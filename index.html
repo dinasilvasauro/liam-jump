@@ -14,20 +14,12 @@
   html,body{margin:0;padding:0;height:100%;height:100dvh;overflow:hidden;background:#0f1b3d;touch-action:none;overscroll-behavior:none;}
   body{font-family:"Press Start 2P", monospace; color:var(--ink); padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));}
   #wrap{position:fixed;inset:0;height:100%;height:100dvh;width:100%;display:flex;flex-direction:column;background:#0f1b3d;touch-action:none;}
-  #hud{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:flex-start;padding:10px 12px;pointer-events:none;gap:6px;flex-wrap:wrap;}
+  #hud{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:flex-start;padding:10px 72px 10px 12px;pointer-events:none;gap:6px;flex-wrap:wrap;}
   .pill{background:rgba(10,16,40,.78);border:3px solid #000;box-shadow:0 3px 0 #000, inset 0 0 0 2px #ffd23e;padding:7px 8px;font-size:11px;line-height:1.5;color:#fff;}
   .pill small{display:block;font-size:8px;color:#ffd23e;letter-spacing:.04em;}
   #coinPill{box-shadow:0 3px 0 #000, inset 0 0 0 2px #ffe66d;}
   #stagePill{box-shadow:0 3px 0 #000, inset 0 0 0 2px #8ecbff;}
   #stagePill small{color:#8ecbff;}
-  #powerBarWrap{position:absolute;top:86px;left:50%;transform:translateX(-50%);z-index:6;width:min(440px,86vw);display:none;text-align:center;}
-  #powerBarWrap.on{display:block;}
-  #powerLabel{font-size:11px;color:#8dff6a;text-shadow:2px 2px 0 #000;margin-bottom:6px;}
-  #powerTrack{height:18px;background:#101010;border:3px solid #000;box-shadow:0 3px 0 #000;overflow:hidden;}
-  #powerFill{height:100%;width:100%;background:repeating-linear-gradient(90deg,#57e33c 0 14px,#3fbf2a 14px 28px);transition:width .1s linear;}
-  #powerBarWrap.low #powerFill{background:repeating-linear-gradient(90deg,#ff5252 0 14px,#d32f2f 14px 28px);}
-  #powerBarWrap.low #powerLabel{color:#ff7b7b;animation:blink .3s steps(2) infinite;}
-  @keyframes blink{50%{opacity:.35}}
   #stage{flex:1;position:relative;min-height:0;}
   #game{position:absolute;inset:0;width:100%;height:100%;display:block;image-rendering:pixelated;image-rendering:crisp-edges;touch-action:none;}
   #stageBanner{position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;opacity:0;padding:16px;text-align:center;}
@@ -35,10 +27,22 @@
   @keyframes bannerIn{0%{opacity:0;transform:scale(.65)}12%{opacity:1;transform:scale(1.06)}22%{transform:scale(1)}78%{opacity:1}100%{opacity:0;transform:scale(1) translateY(-16px)}}
   #stageBannerBig{font-size:clamp(28px,9vw,56px);color:#ffd23e;text-shadow:4px 4px 0 #e53935, 8px 8px 0 #000;line-height:1.25;}
   #stageBannerName{margin-top:14px;font-size:clamp(11px,3.6vw,18px);color:#fff;text-shadow:2px 2px 0 #000;background:rgba(10,16,40,.85);padding:10px 14px;border:3px solid #000;box-shadow:inset 0 0 0 2px #8ecbff;line-height:1.6;}
-  #toast{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);z-index:7;font-size:clamp(14px,4.5vw,24px);color:#fff;text-shadow:3px 3px 0 #000;opacity:0;pointer-events:none;text-align:center;line-height:1.6;white-space:nowrap;}
+  #toast{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);z-index:12;font-size:clamp(14px,4.5vw,24px);color:#fff;text-shadow:3px 3px 0 #000;opacity:0;pointer-events:none;text-align:center;line-height:1.6;white-space:nowrap;}
   #toast.show{animation:pop 1.1s steps(12) forwards;}
   @keyframes pop{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-70%) scale(1)}}
   #muteBtn{position:absolute;right:10px;bottom:calc(52px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));z-index:8;width:48px;height:48px;font-size:20px;background:rgba(10,16,40,.85);color:#fff;border:3px solid #000;cursor:pointer;}
+  #atomBtn{position:absolute;top:calc(10px + env(safe-area-inset-top, 0px));right:10px;z-index:11;width:52px;height:52px;padding:4px;background:rgba(10,16,40,.9);border:3px solid #000;box-shadow:0 3px 0 #000, inset 0 0 0 2px #69f0ae;cursor:pointer;}
+  #atomBtn svg{display:block;width:100%;height:100%;pointer-events:none;}
+  #powerPanel{position:absolute;top:calc(72px + env(safe-area-inset-top, 0px));right:10px;z-index:10;width:min(400px,calc(100vw - 20px));max-height:calc(100% - 190px);display:none;flex-direction:column;padding:8px;background:rgba(10,16,40,.95);border:3px solid #000;box-shadow:0 4px 0 #000, inset 0 0 0 2px #69f0ae;}
+  #powerPanel.on{display:flex;}
+  #panelClose{align-self:flex-end;flex:none;width:44px;height:44px;margin-bottom:6px;padding:10px;background:#e53935;border:3px solid #000;cursor:pointer;}
+  #panelClose svg{display:block;width:100%;height:100%;pointer-events:none;}
+  #powerGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;min-height:0;overflow-y:auto;touch-action:pan-y;}
+  .powerIcon{height:48px;padding:0;display:flex;align-items:center;justify-content:center;background:#8fa3d9;border:3px solid #000;cursor:pointer;}
+  .powerIcon canvas{width:44px;height:36px;image-rendering:pixelated;pointer-events:none;}
+  .powerIcon.sel{background:#2e7d5b;box-shadow:inset 0 0 0 3px #ffd23e;}
+  /* short (landscape) screens: leave the right edge free so the mute button stays reachable */
+  @media (max-height:520px){ #powerPanel{right:70px;width:min(560px,calc(100vw - 80px));max-height:calc(100% - 82px);} }
 </style>
 </head>
 <body>
@@ -49,7 +53,11 @@
     <div class="pill" id="coinPill"><small>🪙 MOEDAS</small><span id="coins">0</span></div>
     <div class="pill"><small>RECORDE</small><span id="best">0</span></div>
   </div>
-  <div id="powerBarWrap"><div id="powerLabel">🧟 ZUMBI! <span id="powerSecs">10</span>s</div><div id="powerTrack"><div id="powerFill"></div></div></div>
+  <button id="atomBtn" aria-label="Poderes" aria-expanded="false" aria-controls="powerPanel"><svg viewBox="0 0 48 48" fill="none" stroke="#69f0ae" stroke-width="3" aria-hidden="true"><ellipse cx="24" cy="24" rx="21" ry="8"/><ellipse cx="24" cy="24" rx="21" ry="8" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="21" ry="8" transform="rotate(120 24 24)"/><circle cx="24" cy="24" r="4.5" fill="#ffd23e" stroke="none"/></svg></button>
+  <div id="powerPanel" role="dialog" aria-label="Poderes">
+    <button id="panelClose" aria-label="Fechar"><svg viewBox="0 0 20 20" stroke="#fff" stroke-width="4" stroke-linecap="square" aria-hidden="true"><path d="M3 3L17 17M17 3L3 17"/></svg></button>
+    <div id="powerGrid"></div>
+  </div>
   <div id="stage">
     <canvas id="game" width="480" height="270"></canvas>
     <div id="stageBanner"><div id="stageBannerBig">STAGE 1</div><div id="stageBannerName">FLORESTA</div></div>
@@ -64,7 +72,7 @@
 document.addEventListener('gesturestart', function(e){e.preventDefault();}, {passive:false});
 document.addEventListener('dblclick', function(e){e.preventDefault();}, {passive:false});
 var lastTouchEnd=0;
-document.addEventListener('touchend', function(e){ var now=Date.now(); if(now-lastTouchEnd<=350){ e.preventDefault(); } lastTouchEnd=now; }, {passive:false});
+document.addEventListener('touchend', function(e){ var now=Date.now(); if(now-lastTouchEnd<=350 && !(e.target.closest && e.target.closest('button'))){ e.preventDefault(); } lastTouchEnd=now; }, {passive:false});
 document.addEventListener('touchmove', function(e){ if(e.touches && e.touches.length>1) e.preventDefault(); }, {passive:false});
 
 // ---------- Audio (tiny chiptune bleeps + stage fanfare + spoken stage call) ----------
@@ -231,7 +239,7 @@ var running=false, t=0, frame=0;
 var score=0, coinsCollected=0, best=0, dist=0;
 var worldX=0, scrollNow=0;
 var stage=1, stageElapsed=0, STAGE_MS=60000;
-var power=null, powerUntil=0, powerTotal=10000; // zombie|vampire|hulk|spider|eagle|lion|ship
+var power=null; // current form, chosen in the atom panel; stays until changed
 var lasers=[], spiderT=0, spiderSwinging=false, laserT=0, shipShotT=0;
 var particles=[], floaters=[], coinsArr=[], items=[], robots=[], obstacles=[], platforms=[], clouds=[], trees=[], confetti=[];
 var shake=0;
@@ -277,7 +285,7 @@ function reset(){
   liam.x=centerX(); liam.y=GROUND; liam.vy=0; liam.onGround=true; liam.onPlatform=null; liam.punchT=0; liam.stumbleT=0; liam.face=1; liam.moving=false; liam.vampDouble=false;
   drag.active=false; drag.dx=0; drag.dy=0; keys.left=false; keys.right=false; clearHold(); vampIsBat=false; vampFormT=0;
   fountainT=0; fountainAcc=0; shotT=0; powerSndT=0;
-  spawnT=300; robotT=520; starT=340; platT=560; powerT=1000; respawnT=2400; blueT=2000+Math.random()*1600;
+  spawnT=300; robotT=520; starT=340; platT=560; respawnT=2400; blueT=2000+Math.random()*1600;
   platforms.push({x:320,y:GROUND-58,w:88,h:10});
   items.push({type:'star',x:344,y:GROUND-58-20,taken:false,ph:0});
   items.push({type:'star',x:368,y:GROUND-58-20,taken:false,ph:1});
@@ -285,7 +293,6 @@ function reset(){
   obstacles.push({x:486,y:GROUND,kind:'crate',w:22,h:24,dead:false});
   robots.push({x:610,y:GROUND,type:'walker',w:24,h:30,ph:1,dead:false,hp:1});
   items.push({type:'star',x:250,y:GROUND-40,taken:false,ph:3});
-  document.getElementById('powerBarWrap').classList.remove('on');
   updateHUD();
 }
 function updateHUD(){
@@ -327,7 +334,7 @@ function nextStage(withFx){
 }
 
 // ---------- Spawning (distance-based: new things only appear as the player advances) ----------
-var spawnT=300, robotT=520, powerT=1000, starT=340, platT=560, respawnT=2400, blueT=2400;
+var spawnT=300, robotT=520, starT=340, platT=560, respawnT=2400, blueT=2400;
 function spawnObstacle(side){
   var kinds=['crate','rock','cone','barrier']; var k=kinds[Math.floor(Math.random()*kinds.length)];
   obstacles.push({x: side===-1? -44 : W+30, y:GROUND,kind:k,w:k==='barrier'?30:22,h:k==='rock'?18:(k==='cone'?22:24),dead:false});
@@ -364,19 +371,17 @@ function spawnPlatform(){
     y-=54+Math.random()*8; x=Math.max(W+26,x-18+Math.random()*44); w=Math.max(50,w*0.9);
   }
   var mid=top.x+top.w/2;
-  // a power or blue coin that is almost due may show up on top of the stack
-  if(powerT<450 && Math.random()<0.6){ spawnItem('power',1,mid); powerT=nextPowerGap(); }
-  else if(blueT<450 && Math.random()<0.6){ spawnItem('bluecoin',1,mid); blueT=2600+Math.random()*2200; }
+  // a blue coin that is almost due may show up on top of the stack
+  if(blueT<450 && Math.random()<0.6){ spawnItem('bluecoin',1,mid); blueT=2600+Math.random()*2200; }
   else if(Math.random()<0.6){ for(var i=0;i<3;i++) items.push({type:'star',x:top.x+14+i*20,y:top.y-18,taken:false,ph:i}); }
 }
-function nextPowerGap(){ return 1250+Math.random()*850; }
 // Highest platform covering x (with margin m), or null when there is only ground.
 function platformOver(x,m){
   var best=null;
   for(var i=0;i<platforms.length;i++){ var p=platforms[i]; if(x+m>p.x && x-m<p.x+p.w && (!best||p.y<best.y)) best=p; }
   return best;
 }
-// Powers and blue coins always REST on the ground or on the top platform — never under one.
+// Blue coins always REST on the ground or on the top platform — never under one.
 function settleItem(it){
   var p=null;
   for(var k=0;k<4;k++){
@@ -385,16 +390,9 @@ function settleItem(it){
   }
   it.y=(p? p.y : GROUND)-14;
 }
-var POWER_TYPES=['burger','bat','orb','spider','eagle','lion','wing','foot'];
-var POWER_NAMES={burger:'🍔 HAMBÚRGUER DO ZUMBI!', bat:'🦇 MORCEGO DO VAMPIRO!', orb:'🟢 BOLA VERDE DO HULK!', spider:'🕷️ ARANHA DO HOMEM-ARANHA!', eagle:'🦅 ÁGUIA DO HOMEM-ÁGUIA!', lion:'🦁 LEÃO DO HOMEM-LEÃO!', wing:'🪽 ASA DA NAVEZINHA!', foot:'🦶 PÉ DO PÉ GRANDE!'};
 function spawnItem(type,side,atX){
   var ix = atX!==undefined? atX : (side===-1? -30 : W+30), it;
-  if(type==='power'){
-    var pt=nextPower();
-    it={type:pt,x:ix,y:0,taken:false,ph:0,power:true}; settleItem(it); items.push(it);
-    toast(POWER_NAMES[pt],'#ffd23e');
-  }
-  else if(type==='bluecoin'){
+  if(type==='bluecoin'){
     it={type:'bluecoin',x:ix,y:0,taken:false,ph:Math.random()*6}; settleItem(it); items.push(it);
   }
   else items.push({type:'star',x:ix,y:GROUND-34-Math.random()*44,taken:false,ph:Math.random()*6});
@@ -408,6 +406,7 @@ for(var j=0;j<8;j++) trees.push({x:Math.random()*W, s:0.8+Math.random()*0.5});
 function doJump(){
   if(!running) return;
   if(power==='ship'){ liam.vy=-8.5; sShip(); burst(liam.x+17,liam.y-4,['#ffd23e','#ff9800','#fff'],8,2); return; }
+  if(power==='ironman'){ liam.vy=-9; sPulse(); burst(liam.x+17,liam.y+4,['#ffc400','#ffd23f','#fff'],10,2.4); return; }
   if(power==='eagle'){ liam.vy=-8.5; sEagle(); burst(liam.x+17,liam.y-10,['#ffffff','#ffd23e','#8d5524'],10,2.4); return; }
   if(power==='spider' && spiderSwinging){ liam.vy=-7; sSwing(); return; }
   if(power==='vampire' && vampIsBat){
@@ -434,9 +433,9 @@ function canvasScaleY(){ var r=cv.getBoundingClientRect(); return r.height>0 ? H
 // covers the entire phone screen. HOLD the ground strip on the left half = walk
 // left, on the right half = walk right — no sliding needed. Tap anywhere jumps. Moving the held finger across
 // the middle flips direction instantly. A quick tap (or a flick up) still jumps.
-// Only real buttons (the mute button) are excluded, so it keeps working.
+// Buttons (mute, atom) and the powers panel are excluded, so they keep working.
 var wrapEl=document.getElementById('wrap');
-function onControl(e){ var tg=e.target; return !(tg && tg.closest && tg.closest('button')); }
+function onControl(e){ var tg=e.target; return !(tg && tg.closest && tg.closest('button,#powerPanel')); }
 
 wrapEl.addEventListener('touchstart',function(e){
   if(!onControl(e)) return;
@@ -1377,6 +1376,17 @@ var POWER_INFO={
   ship:{ label:'🚀 NAVEZINHA!', color:'#a8ecff', fill:'repeating-linear-gradient(90deg,#42a5f5 0 14px,#90caf9 14px 28px)' },
   bigfoot:{ label:'🦶 PÉ GRANDE!', color:'#ffcc80', fill:'repeating-linear-gradient(90deg,#8d5524 0 14px,#5d3a16 14px 28px)' }
 };
+// How each classic form starts: panel icon, toast, sound, screen shake and burst colors.
+var CLASSIC_POWERS={
+  zombie:{item:'burger', toast:'🧟 LIAM ZUMBI! 🍔', color:'#8dff6a', sound:sBurger, shake:6, burst:['#69c24a','#8dff6a','#2e5b23']},
+  vampire:{item:'bat', toast:'🧛 LIAM VAMPIRO! 🦇', color:'#d9a8ff', sound:sVampire, shake:5, burst:['#b39ddb','#7a2e9e','#ff5252','#fff']},
+  hulk:{item:'orb', toast:'💪 LIAM HULK! 🟢', color:'#a5ff8a', sound:sHulk, shake:9, burst:['#57e33c','#2ee66b','#d2ffb8']},
+  spider:{item:'spider', toast:'🕷️ LIAM HOMEM-ARANHA! 🕸️', color:'#ff8a80', sound:sSpider, shake:6, burst:['#e53935','#1565c0','#ffffff']},
+  eagle:{item:'eagle', toast:'🦅 LIAM HOMEM-ÁGUIA!', color:'#ffe082', sound:sEagle, shake:6, burst:['#ffffff','#ffb300','#8d5524']},
+  lion:{item:'lion', toast:'🦁 LIAM HOMEM-LEÃO! ⚡', color:'#ffcc80', sound:sLion, shake:7, burst:['#ff9800','#ffd23e','#c96a12']},
+  ship:{item:'wing', toast:'🚀 LIAM NAVEZINHA! 🪽', color:'#a8ecff', sound:sShip, shake:7, burst:['#42a5f5','#a8ecff','#ffffff','#ffd23e']},
+  bigfoot:{item:'foot', toast:'🦶 LIAM PÉ GRANDE! 🌲', color:'#ffcc80', sound:sBigfoot, shake:8, burst:['#8d5524','#7a4a21','#ffcf9e','#c49a6c']}
+};
 // ---------- NEW POWERS (data table: item -> form, label, colors, tint, sound) ----------
 // Animation clock for the new art: 60 units per second.
 var aT=0;
@@ -1393,10 +1403,9 @@ var NEW_POWERS={
   cat:{item:'fish', name:'🐟 PEIXE DO GATO!', label:'🐱 GATO!', toast:'🐱 LIAM GATO!', color:'#cfd8dc', c1:'#90a4ae', c2:'#546e7a', rgb:'120,144,180', sound:sMeow},
   musical:{item:'overalls', name:'👖 MACACÃO MUSICAL!', label:'🎶 MUSICAL!', toast:'🎶 LIAM MUSICAL!', color:'#fff176', c1:'#fdd835', c2:'#26a69a', rgb:'253,216,53', sound:sMusical},
   train:{item:'chimney', name:'🚂 CHAMINÉ DO TREM!', label:'🚂 TREM!', toast:'🚂 LIAM TREM!', color:'#a5d6a7', c1:'#388e3c', c2:'#ffb300', rgb:'56,142,60', sound:sTrain},
-  turbo:{item:'wheel', name:'🛞 RODA TURBO!', label:'🏎️ TURBO!', toast:'🏎️ LIAM TURBO!', color:'#d4ff5c', c1:'#aeea00', c2:'#6a1b9a', rgb:'174,234,0', sound:sEngine}
+  turbo:{item:'wheel', name:'🛞 RODA TURBO!', label:'🏎️ TURBO!', toast:'🏎️ LIAM TURBO!', color:'#d4ff5c', c1:'#aeea00', c2:'#6a1b9a', rgb:'174,234,0', sound:sEngine},
+  ironman:{item:'ironmanHelm', name:'IRON MAN!', label:'IRON MAN!', toast:'LIAM IRON MAN!', color:'#ffc400', c1:'#c8102e', c2:'#ffc400', rgb:'200,16,46', sound:sIronman}
 };
-var ITEM_TO_POWER={};
-(function(){ for(var k in NEW_POWERS){ var n=NEW_POWERS[k]; ITEM_TO_POWER[n.item]=k; POWER_TYPES.push(n.item); POWER_NAMES[n.item]=n.name; POWER_INFO[k]={label:n.label,color:n.color,fill:stripes(n.c1,n.c2)}; } })();
 
 // --- sounds (all original little tunes) ---
 function tune(seq,dur,type,vol){ for(var i=0;i<seq.length;i++) noteAt(seq[i][0],seq[i][1],dur,type,vol); }
@@ -1415,10 +1424,14 @@ function sMusical(){ tune([[440,0],[554,130],[659,260],[554,390],[740,520],[659,
 function sTrain(){ tune([[740,0],[932,0],[740,260],[932,260]],.2,'triangle',.06); tune([[740,520],[932,520]],.5,'triangle',.06); }
 function sChug(){ beep(95,.06,'sawtooth',.05,-40); }
 function sEngine(){ beep(70,.4,'sawtooth',.09,210); setTimeout(function(){beep(120,.5,'sawtooth',.08,330);},330); }
+function sIronman(){ tune([[262,0],[392,90],[659,180],[988,270],[1319,380]],.16,'triangle',.08); }
+function sPulse(){ beep(1100,.1,'triangle',.05,-650); }
 function sRev(){ beep(95,.3,'sawtooth',.04,120); }
 
 // --- item sprites: centered on cx,cy; every one fits inside cy-14..cy+12 ---
 var ITEM_ART={
+  burger:drawBurger, bat:drawBat, orb:drawOrb, spider:drawSpiderItem, eagle:drawEagleItem, lion:drawLionItem, wing:drawWingItem, foot:drawFootItem,
+  ironmanHelm:function(x,y){ px(x-15,y-12,10,3,'#ffc400'); px(x-12,y-9,8,3,'#ff7a59'); px(x-7,y-11,15,3,'#ffd23f'); px(x-10,y-8,21,17,'#c8102e'); px(x-10,y+5,21,4,'#7a0e16'); px(x-5,y-3,17,7,'#ffc400'); px(x-3,y-2,6,2,'#ffffff'); px(x-6,y+9,14,3,'#ffd23f'); px(x-9,y-1,3,4,'#ff7a59'); },
   mushroom:function(x,y){ px(x-4,y+1,8,11,'#fff3e0'); px(x+2,y+1,2,11,'#e0c9a8'); px(x-12,y-5,24,7,'#00a79d'); px(x-9,y-10,18,5,'#00a79d'); px(x-5,y-13,10,3,'#2ed1c4'); px(x-12,y,24,2,'#00796b'); px(x-8,y-7,4,4,'#ffe066'); px(x+1,y-10,4,4,'#ffe066'); px(x+6,y-4,3,3,'#ffe066'); px(x-3,y+4,2,3,'#33241a'); px(x+1,y+4,2,3,'#33241a'); },
   ramen:function(x,y){ px(x+3,y-14,2,12,'#8a5a2b'); px(x+7,y-13,2,11,'#8a5a2b'); px(x-11,y-4,22,4,'#ffe0a0'); px(x-9,y-5,4,2,'#f2c14e'); px(x-3,y-5,4,2,'#f2c14e'); px(x-6,y-4,5,3,'#fff'); px(x-5,y-3,3,2,'#ff9800'); px(x+4,y-4,4,3,'#43a047'); px(x-13,y,26,4,'#3949ab'); px(x-11,y+4,22,4,'#303f9f'); px(x-6,y+8,12,3,'#1a237e'); px(x-10,y+2,20,1,'#c5cae9'); for(var i=0;i<3;i++){ var k=(aT/26+i/3)%1; px(x-9+i*6+Math.round(Math.sin(k*6+i)*2),y-7-Math.round(k*7),2,3,'rgba(255,255,255,'+(0.9-k*0.8)+')'); } },
   drumstick:function(x,y){ px(x-9,y-11,14,14,'#a8592a'); px(x-11,y-8,18,9,'#a8592a'); px(x-8,y-10,6,4,'#d98a4e'); px(x-4,y+1,9,3,'#8a431c'); px(x+3,y+2,4,4,'#fff3e0'); px(x+6,y+5,4,4,'#fff3e0'); px(x+9,y+5,3,3,'#fff'); px(x+6,y+8,3,3,'#fff'); },
@@ -1570,6 +1583,26 @@ function drawTurboLiam(P,X,F,o){
   [-9,32].forEach(function(w){ P(X+w,F-13,13,13,'#22222a'); P(X+w+3,F-10,7,7,'#cfd8dc'); if(k) P(X+w+6,F-10,1,7,'#22222a'); else P(X+w+3,F-7,7,1,'#22222a'); });
   if(o.punch) P(X+54,F-18,6,8,'#ffd23e');
 }
+// LIAM IRON MAN: red-and-gold armored hero with an arc-reactor helmet, repulsor blasts and flight.
+// star badge, boot jets, and energy pulses that leave from his open hands.
+function drawIronmanLiam(P,X,F,o){
+  var k=Math.floor(aT/4)%2, V='#c8102e', D='#7a0e16', S='#ffd23f', M='#ffc400', C='#ff7a59';
+  // boot jets
+  P(X+9,F,7,5+k*4,M); P(X+11,F,3,9+k*4,'#fff'); P(X+20,F,7,9-k*4,M); P(X+22,F,3,12-k*4,'#fff');
+  // ironman tail streaming from the helmet
+  P(X-10-k*3,F-53,16+k*3,4,M); P(X-5,F-49,11,4,C);
+  // back arm, legs, torso
+  P(X+1,F-29,7,11,D); P(X,F-19,8,6,S); P(X+2,F-14,4,3,M);
+  P(X+8,F-16,9,11,V); P(X+19,F-16,9,11,V); P(X+7,F-6,11,6,S); P(X+18,F-6,11,6,S);
+  P(X+7,F-31,22,16,S); P(X+7,F-31,5,16,V); P(X+24,F-31,5,16,V); P(X+7,F-18,22,3,D);
+  P(X+16,F-29,4,10,C); P(X+13,F-26,10,4,C); P(X+17,F-25,2,2,'#fff'); // star badge
+  // front arm stretched out, glowing palm
+  P(X+26,F-30,11,6,V); P(X+33,F-31,6,8,S); P(X+39,F-30,3,6,M);
+  if(o.punch||shotT>250){ P(X+42,F-32,5,10,M); P(X+43,F-29,7,4,'#fff'); }
+  // open helmet with Liam's face
+  P(X+4,F-53,27,22,V); P(X+8,F-56,19,4,'#ffd23f'); P(X+4,F-35,27,4,D); liamFace(P,X+10,F-48);
+  P(X+8,F-52,22,5,M); P(X+10,F-51,8,2,'#fff'); P(X+3,F-44,5,8,C);
+}
 function drawNewForm(g,X,FEET,kind,o){
   function P(x,y,w,h,c){ gpx(g,x,y,w,h,c); }
   if(COSTUME_PAL[kind]) drawCostume(g,X,FEET,o,kind);
@@ -1579,6 +1612,7 @@ function drawNewForm(g,X,FEET,kind,o){
   else if(kind==='dog'||kind==='cat') drawPetLiam(P,X,FEET,o,kind==='cat');
   else if(kind==='train') drawTrainLiam(P,X,FEET,o);
   else if(kind==='turbo') drawTurboLiam(P,X,FEET,o);
+  else if(kind==='ironman') drawIronmanLiam(P,X,FEET,o);
 }
 function drawNotes(X,FEET){ // musical notes floating up around Liam
   var cols=['#ffd23e','#ff8ac2','#7af5d4','#a8ecff','#b39ddb'];
@@ -1592,9 +1626,10 @@ var PROJ={
   lion:{pts:50,msg:'+50 LASER! 🦁',c:'#ffcc80'}, ship:{pts:40,msg:'+40 NAVE! 🚀',c:'#a8ecff'},
   shuriken:{pts:50,msg:'+50 SHURIKEN! 🥷',c:'#ffb37a',every:300,speed:9,life:60,up:28,sound:sThrow},
   fire:{pts:50,msg:'+50 FOGO! 🔥',c:'#ff9e80',every:75,speed:6.5,life:34,up:42,sound:sFire},
-  bone:{pts:50,msg:'+50 OSSO! 🦴',c:'#f5f5f0',every:380,speed:8,life:60,up:30,sound:sThrow}
+  bone:{pts:50,msg:'+50 OSSO! 🦴',c:'#f5f5f0',every:380,speed:8,life:60,up:30,sound:sThrow},
+  pulse:{pts:50,msg:'+50 PULSO! ☄️',c:'#ffc400',every:360,speed:10,life:60,up:27,sound:sPulse}
 };
-var POWER_SHOT={ninja:'shuriken',dragon:'fire',skeleton:'bone'};
+var POWER_SHOT={ninja:'shuriken',dragon:'fire',skeleton:'bone',ironman:'pulse'};
 // Thrown shots bend up/down toward the nearest target ahead, so short rocks and tiny or flying robots get hit too.
 function steerShot(l,f){
   var d=l.vx>0?1:-1, best=170, ty=null, i, q, gap;
@@ -1610,35 +1645,44 @@ function drawProjectile(l){
   } else if(l.kind==='bone'){
     if(a){ px(x-6,y-1,12,3,'#f5f5f0'); px(x-8,y-4,4,4,'#fff'); px(x-8,y+1,4,4,'#fff'); px(x+4,y-4,4,4,'#fff'); px(x+4,y+1,4,4,'#fff'); }
     else { px(x-1,y-6,3,12,'#f5f5f0'); px(x-4,y-8,4,4,'#fff'); px(x+1,y-8,4,4,'#fff'); px(x-4,y+4,4,4,'#fff'); px(x+1,y+4,4,4,'#fff'); }
+  } else if(l.kind==='pulse'){
+    px(x-9,y-5,16,10,'rgba(255,196,0,0.45)'); px(x-6,y-3,14,6,'#ffc400'); px(x-2,y-1-a,9,3,'#fff'); px(x-14-a*3,y-1,6,2,'#ffd23f');
   } else { // fire puff grows and cools as it flies
     var age=1-l.life/PROJ.fire.life, s=6+Math.round(age*13); ctx.globalAlpha=1-age*0.6;
     px(x-s/2,y-s/2,s,s,age>0.6?'#d84315':'#ff5722'); px(x-s/3,y-s/3,s*0.66,s*0.66,'#ff9800'); px(x-s/6,y-s/6,Math.max(2,s*0.33),Math.max(2,s*0.33),'#ffeb3b'); ctx.globalAlpha=1;
   }
 }
-// Equal chance, stable rotation: each power appears once per cycle.
-var nextPower=makeBag(POWER_TYPES);
 function activatePower(kind){
-  power=kind;
-  powerTotal = kind==='ship'? 3500 : ((kind==='spider'||kind==='eagle'||kind==='lion')? 12000 : 10000);
-  powerUntil=Date.now()+powerTotal;
+  power=kind; liam.punchT=0;
   vampIsBat=false; vampFormT=0; spiderT=0; spiderSwinging=false; laserT=0; shipShotT=0; shotT=0; powerSndT=1500; lasers=[];
-  var pl=document.getElementById('powerLabel');
-  var info=POWER_INFO[kind];
-  var wrap=document.getElementById('powerBarWrap');
-  wrap.classList.add('on'); wrap.classList.remove('low');
-  document.getElementById('powerLabel').innerHTML=info.label+' <span id="powerSecs">'+Math.ceil(powerTotal/1000)+'</span>s';
-  document.getElementById('powerLabel').style.color=info.color;
-  document.getElementById('powerFill').style.background=info.fill;
-  document.getElementById('powerFill').style.width='100%';
+  var n=CLASSIC_POWERS[kind]||NEW_POWERS[kind];
+  toast(n.toast,n.color); n.sound(); shake=n.shake||6;
+  burst(liam.x+17,liam.y-26,n.burst||[n.c1,n.c2,n.color,'#ffffff'],24,4);
 }
 function endPower(){
   power=null; vampIsBat=false; vampFormT=0; spiderSwinging=false; lasers=[];
   if(liam.y>GROUND) liam.y=GROUND;
-  document.getElementById('powerBarWrap').classList.remove('on');
-  document.getElementById('powerBarWrap').classList.remove('low');
   toast('Liam voltou ao normal! 😊','#fff');
   burst(liam.x+17,liam.y-26,['#ffffff','#ffd23e','#8ecbff'],16,3); sStar();
 }
+
+// ---------- Atom button + powers panel (icons only) ----------
+var atomBtn=document.getElementById('atomBtn'), powerPanel=document.getElementById('powerPanel'), powerIcons={};
+function showPanel(on){ powerPanel.classList.toggle('on',on); atomBtn.setAttribute('aria-expanded',on?'true':'false'); }
+function markPower(){ for(var k in powerIcons){ powerIcons[k].classList.toggle('sel',k===power); powerIcons[k].setAttribute('aria-pressed',k===power?'true':'false'); } }
+// Tap a power to become it for good; tap the same one again to be normal Liam.
+function togglePower(kind){ if(power===kind) endPower(); else activatePower(kind); markPower(); }
+function addPowerIcon(kind,def){
+  var b=document.createElement('button'), c=document.createElement('canvas');
+  b.className='powerIcon'; b.setAttribute('aria-label',def.toast); c.width=44; c.height=36;
+  // the item art paints on the shared ctx, so point it at the icon for a moment
+  var game=ctx; ctx=c.getContext('2d'); ITEM_ART[def.item](22,18); ctx=game;
+  b.appendChild(c); b.addEventListener('click',function(){ b.blur(); ac(); togglePower(kind); });
+  document.getElementById('powerGrid').appendChild(b); powerIcons[kind]=b;
+}
+(function(){ var k; for(k in CLASSIC_POWERS) addPowerIcon(k,CLASSIC_POWERS[k]); for(k in NEW_POWERS) addPowerIcon(k,NEW_POWERS[k]); markPower(); })();
+atomBtn.addEventListener('click',function(){ atomBtn.blur(); showPanel(!powerPanel.classList.contains('on')); });
+document.getElementById('panelClose').addEventListener('click',function(){ this.blur(); showPanel(false); });
 
 // ---------- Update ----------
 function rectsOverlap(ax,ay,aw,ah,bx,by,bw,bh){ return ax<bx+bw && ax+aw>bx && ay<by+bh && ay+ah>by; }
@@ -1659,7 +1703,7 @@ function update(dt){
   if(hold.active && hold.dir!==0){ dir=hold.dir; mag=1; }
   if(keys.left){ dir=-1; mag=1; }
   if(keys.right){ dir=1; mag=1; }
-  var maxSp = power==='turbo'? 6.4 : power==='ninja'? 5 : power==='train'? 4.9 : power==='ship'? 4.6 : ((power==='hulk'||power==='bigfoot')? 3.9 : (power==='eagle'||power==='spider'? 3.8 : (power==='zombie'? 3.7 : (power==='vampire'? 3.6 : 3.3))));
+  var maxSp = power==='turbo'? 6.4 : power==='ninja'? 5 : power==='train'? 4.9 : (power==='ship'||power==='ironman')? 4.6 : ((power==='hulk'||power==='bigfoot')? 3.9 : (power==='eagle'||power==='spider'? 3.8 : (power==='zombie'? 3.7 : (power==='vampire'? 3.6 : 3.3))));
   var step = dir*mag*maxSp*f;
   if(dir!==0) liam.face=dir;
   var scroll=0;
@@ -1704,8 +1748,6 @@ function update(dt){
       sVampire();
       if(vampIsBat){ floater(liam.x+17,liam.y-58,'🦇 MORCEGUINHO!','#d9a8ff'); }
       else { floater(liam.x+17,liam.y-58,'🧛 VAMPIRO!','#d9a8ff'); }
-      var vlbl=document.getElementById('powerLabel');
-      if(vlbl){ vlbl.innerHTML=(vampIsBat?'🦇 MORCEGUINHO! ':'🧛 VAMPIRO! ')+' <span id="powerSecs">'+Math.max(0,Math.ceil((powerUntil-Date.now())/1000))+'</span>s'; }
     }
   } else if(vampIsBat || vampFormT!==0){ vampIsBat=false; vampFormT=0; }
 
@@ -1788,17 +1830,6 @@ function update(dt){
     if(lzDead) lasers.splice(lzi,1);
   }
 
-  // power timer
-  if(power){
-    var remain=powerUntil-Date.now();
-    var pwrap=document.getElementById('powerBarWrap');
-    var secsEl=document.getElementById('powerSecs');
-    if(secsEl) secsEl.textContent=Math.max(0,Math.ceil(remain/1000));
-    document.getElementById('powerFill').style.width=Math.max(0,remain/powerTotal*100)+'%';
-    pwrap.classList.toggle('low', remain<3000);
-    if(remain<=0) endPower();
-  }
-
   // confetti physics (falls and twirls until it leaves the screen)
   for(var ci2=confetti.length-1;ci2>=0;ci2--){ var cf=confetti[ci2];
     cf.sway+=0.09; cf.x+=cf.vx+Math.sin(cf.sway)*0.9; cf.y+=cf.vy; cf.rot+=cf.vr; cf.life--;
@@ -1839,6 +1870,15 @@ function update(dt){
     if(liam.y>GROUND-8) liam.y=GROUND-8;
     if(liam.y<56) liam.y=56;
     liam.onPlatform=null; liam.onGround=false;
+  } else if(power==='ironman'){
+    // IRON MAN FLIES: boot jets hold him up; a tap boosts him higher.
+    var ironmanHover = GROUND - 84 + Math.sin(t*0.12)*5;
+    liam.vy+=0.45*f; if(liam.vy>2.6) liam.vy=2.6;
+    liam.y+=liam.vy*f;
+    liam.y += (ironmanHover - liam.y)*0.08*f;
+    if(liam.y>GROUND-12) liam.y=GROUND-12;
+    if(liam.y<64) liam.y=64;
+    liam.onPlatform=null; liam.onGround=false;
   } else if(power==='ship'){
     // SPACESHIP MODE: the little ship cruises high, bobbing as it flies.
     // Taps boost it up, then it settles back to cruising height.
@@ -1875,23 +1915,21 @@ function update(dt){
 
   // ---- spawns advance only as the player walks forward ----
   if(scroll>0){
-    spawnT-=scroll; robotT-=scroll; starT-=scroll; platT-=scroll; powerT-=scroll; blueT-=scroll;
+    spawnT-=scroll; robotT-=scroll; starT-=scroll; platT-=scroll; blueT-=scroll;
     if(spawnT<=0){ spawnObstacle(); spawnT=Math.max(150,215+Math.random()*185-stage*2); }
     if(robotT<=0){ spawnRobot(); robotT=280+Math.random()*280; }
     if(starT<=0){ spawnItem('star'); starT=220+Math.random()*240; }
     if(platT<=0){ spawnPlatform(); platT=360+Math.random()*280; }
-    if(powerT<=0){ spawnItem('power'); powerT=nextPowerGap(); }
     if(blueT<=0){ spawnItem('bluecoin'); blueT=2600+Math.random()*2200; }
   }
   if(scroll<0){
     // WALKING BACK: the world RESPAWNS behind him too — cleared areas fill up
     // again with fresh robots and obstacles, so going back is never empty.
     var back=-scroll;
-    spawnT-=back; robotT-=back; starT-=back; powerT-=back; blueT-=back;
+    spawnT-=back; robotT-=back; starT-=back; blueT-=back;
     if(robotT<=0){ spawnRobot(-1); robotT=280+Math.random()*280; }
     if(spawnT<=0){ spawnObstacle(-1); spawnT=Math.max(150,215+Math.random()*185-stage*2); }
     if(starT<=0){ spawnItem('star',-1); starT=220+Math.random()*240; }
-    if(powerT<=0){ spawnItem('power',-1); powerT=nextPowerGap(); }
     if(blueT<=0){ spawnItem('bluecoin',-1); blueT=2600+Math.random()*2200; }
   }
   // AMBIENT RESPAWN: even standing still, a fresh robot wanders in now and
@@ -1935,7 +1973,7 @@ function update(dt){
     var rTop = robotTop(r);
     var aheadGap = liam.face>0 ? (r.x-(lx+liam.w)) : (lx-(r.x+r.w));
     var nearX = aheadGap<punchRange && aheadGap>-12;
-    var nearY = Math.abs((lyTop+liam.h/2)-(rTop+r.h/2))<(((power==='vampire'&&vampIsBat)||power==='eagle'||power==='ship'||(power==='spider'&&spiderSwinging))?76:46)+Math.max(0,(r.h-liam.h)/2);
+    var nearY = Math.abs((lyTop+liam.h/2)-(rTop+r.h/2))<(((power==='vampire'&&vampIsBat)||power==='eagle'||power==='ironman'||power==='ship'||(power==='spider'&&spiderSwinging))?76:46)+Math.max(0,(r.h-liam.h)/2);
     // moving robots can also walk right into him from behind; train and car ram everything they touch
     var touching = rectsOverlap(lx,lyTop,liam.w,liam.h, r.x,rTop,r.w,r.h);
     if(r.spec && touching){ nearX=true; nearY=true; }
@@ -1992,62 +2030,13 @@ function update(dt){
     }
   }
 
-  // ---- items (stars / RANDOM powers / blue coin) ----
+  // ---- items (stars / blue coin) ----
   for(i=items.length-1;i>=0;i--){ var it=items[i]; it.x-=scroll; it.ph+=0.1;
-    if(it.x<-40 || it.x>W+160){
-      if(it.power) powerT=Math.min(powerT,400); // missed it? the next power comes soon, on either side
-      items.splice(i,1); continue;
-    }
+    if(it.x<-40 || it.x>W+160){ items.splice(i,1); continue; }
     if(it.type!=='star') settleItem(it);
     var iw=22, ih=20;
     if(rectsOverlap(lx,lyTop,liam.w,liam.h, it.x-iw/2,it.y-ih/2,iw,ih)){
       if(it.type==='star'){ score+=20; sStar(); floater(it.x,it.y-16,'+20 ⭐','#ffe66d'); burst(it.x,it.y,['#ffe66d','#fff'],10,2.4); }
-      else if(it.type==='burger'){
-        activatePower('zombie');
-        toast('🧟 LIAM ZUMBI! 🍔','#8dff6a'); sBurger(); shake=6;
-        burst(liam.x+17,liam.y-26,['#69c24a','#8dff6a','#2e5b23'],22,3.6);
-      }
-      else if(it.type==='bat'){
-        activatePower('vampire');
-        toast('🧛 LIAM VAMPIRO! 🦇','#d9a8ff'); sVampire(); shake=5;
-        burst(liam.x+17,liam.y-26,['#b39ddb','#7a2e9e','#ff5252','#fff'],22,3.6);
-      }
-      else if(it.type==='orb'){
-        activatePower('hulk');
-        toast('💪 LIAM HULK! 🟢','#a5ff8a'); sHulk(); shake=9;
-        burst(liam.x+17,liam.y-26,['#57e33c','#2ee66b','#d2ffb8'],24,4);
-      }
-      else if(it.type==='spider'){
-        activatePower('spider');
-        toast('🕷️ LIAM HOMEM-ARANHA! 🕸️','#ff8a80'); sSpider(); shake=6;
-        burst(liam.x+17,liam.y-26,['#e53935','#1565c0','#ffffff'],24,4);
-      }
-      else if(it.type==='eagle'){
-        activatePower('eagle');
-        toast('🦅 LIAM HOMEM-ÁGUIA!','#ffe082'); sEagle(); shake=6;
-        burst(liam.x+17,liam.y-26,['#ffffff','#ffb300','#8d5524'],24,4);
-      }
-      else if(it.type==='lion'){
-        activatePower('lion');
-        toast('🦁 LIAM HOMEM-LEÃO! ⚡','#ffcc80'); sLion(); shake=7;
-        burst(liam.x+17,liam.y-26,['#ff9800','#ffd23e','#c96a12'],24,4);
-      }
-      else if(it.type==='wing'){
-        activatePower('ship');
-        toast('🚀 LIAM NAVEZINHA! 🪽','#a8ecff'); sShip(); shake=7;
-        burst(liam.x+17,liam.y-26,['#42a5f5','#a8ecff','#ffffff','#ffd23e'],26,4);
-      }
-      else if(it.type==='foot'){
-        activatePower('bigfoot');
-        toast('🦶 LIAM PÉ GRANDE! 🌲','#ffcc80'); sBigfoot(); shake=8;
-        burst(liam.x+17,liam.y-26,['#8d5524','#7a4a21','#ffcf9e','#c49a6c'],26,4);
-      }
-      else if(ITEM_TO_POWER[it.type]){
-        var nk=ITEM_TO_POWER[it.type], np=NEW_POWERS[nk];
-        activatePower(nk);
-        toast(np.toast,np.color); np.sound(); shake=6;
-        burst(liam.x+17,liam.y-26,[np.c1,np.c2,np.color,'#ffffff'],24,4);
-      }
       else if(it.type==='bluecoin'){
         // RARE BLUE COIN = JACKPOT FOUNTAIN! A volcano of collectible yellow
         // coins erupts out of Liam in every direction — grab them all!
@@ -2078,15 +2067,6 @@ function render(){
   for(i=0;i<platforms.length;i++) drawPlatform(platforms[i]);
   for(i=0;i<items.length;i++){ var it=items[i];
     if(it.type==='star') drawStar(it.x,it.y+Math.sin(t*0.1+it.ph)*2,1,it.ph);
-    else if(it.type==='burger') drawBurger(it.x,it.y);
-    else if(it.type==='bat') drawBat(it.x,it.y);
-    else if(it.type==='orb') drawOrb(it.x,it.y);
-    else if(it.type==='spider') drawSpiderItem(it.x,it.y);
-    else if(it.type==='eagle') drawEagleItem(it.x,it.y);
-    else if(it.type==='lion') drawLionItem(it.x,it.y);
-    else if(it.type==='wing') drawWingItem(it.x,it.y);
-    else if(it.type==='foot') drawFootItem(it.x,it.y);
-    else if(ITEM_ART[it.type]) ITEM_ART[it.type](Math.round(it.x),Math.round(it.y+Math.sin(aT*0.08)*1.5));
     else if(it.type==='bluecoin') drawBlueCoin(it.x,it.y);
   }
   for(i=0;i<obstacles.length;i++) drawObstacle(obstacles[i]);
