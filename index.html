@@ -32,7 +32,7 @@
   @keyframes pop{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-70%) scale(1)}}
   #muteBtn{position:absolute;right:10px;bottom:calc(52px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));z-index:8;width:48px;height:48px;font-size:20px;background:rgba(10,16,40,.85);color:#fff;border:3px solid #000;cursor:pointer;}
   #atomBtn{position:absolute;top:calc(10px + env(safe-area-inset-top, 0px));right:10px;z-index:11;width:52px;height:52px;padding:4px;background:rgba(10,16,40,.9);border:3px solid #000;box-shadow:0 3px 0 #000, inset 0 0 0 2px #69f0ae;cursor:pointer;}
-  #atomBtn svg{display:block;width:100%;height:100%;pointer-events:none;}
+  #atomBtn svg{display:block;width:100%;height:100%;pointer-events:none;} #poopBtn{position:absolute;top:calc(70px + env(safe-area-inset-top, 0px));right:10px;z-index:11;width:52px;height:52px;padding:4px;background:rgba(10,16,40,.9);border:3px solid #000;box-sizing:border-box;border-radius:14px;font-size:30px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;}
   #powerPanel{position:absolute;top:calc(72px + env(safe-area-inset-top, 0px));right:10px;z-index:10;width:min(400px,calc(100vw - 20px));max-height:calc(100% - 190px);display:none;flex-direction:column;padding:8px;background:rgba(10,16,40,.95);border:3px solid #000;box-shadow:0 4px 0 #000, inset 0 0 0 2px #69f0ae;}
   #powerPanel.on{display:flex;}
   #panelClose{align-self:flex-end;flex:none;width:44px;height:44px;margin-bottom:6px;padding:10px;background:#e53935;border:3px solid #000;cursor:pointer;}
@@ -54,7 +54,7 @@
     <div class="pill" id="coinPill"><small>🪙 MOEDAS</small><span id="coins">0</span></div>
     <div class="pill"><small>RECORDE</small><span id="best">0</span></div>
   </div>
-  <button id="atomBtn" aria-label="Poderes" aria-expanded="false" aria-controls="powerPanel"><svg viewBox="0 0 48 48" fill="none" stroke="#69f0ae" stroke-width="3" aria-hidden="true"><ellipse cx="24" cy="24" rx="21" ry="8"/><ellipse cx="24" cy="24" rx="21" ry="8" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="21" ry="8" transform="rotate(120 24 24)"/><circle cx="24" cy="24" r="4.5" fill="#ffd23e" stroke="none"/></svg></button>
+  <button id="atomBtn" aria-label="Poderes" aria-expanded="false" aria-controls="powerPanel"><svg viewBox="0 0 48 48" fill="none" stroke="#69f0ae" stroke-width="3" aria-hidden="true"><ellipse cx="24" cy="24" rx="21" ry="8"/><ellipse cx="24" cy="24" rx="21" ry="8" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="21" ry="8" transform="rotate(120 24 24)"/><circle cx="24" cy="24" r="4.5" fill="#ffd23e" stroke="none"/></svg></button><button id="poopBtn" aria-label="Poop">💩</button>
   <div id="powerPanel" role="dialog" aria-label="Poderes">
     <button id="panelClose" aria-label="Fechar"><svg viewBox="0 0 20 20" stroke="#fff" stroke-width="4" stroke-linecap="square" aria-hidden="true"><path d="M3 3L17 17M17 3L3 17"/></svg></button>
     <div id="powerGrid"></div>
@@ -1783,7 +1783,7 @@ function endPower(){
 }
 
 // ---------- Atom button + powers panel (icons only) ----------
-var atomBtn=document.getElementById('atomBtn'), powerPanel=document.getElementById('powerPanel'), powerIcons={};
+var poopBtn=document.getElementById('poopBtn'); var atomBtn=document.getElementById('atomBtn'), powerPanel=document.getElementById('powerPanel'), powerIcons={};
 // Pick the column count that gives the biggest buttons with every power on screen (no scrolling).
 function layoutPanel(){
   if(!powerPanel.classList.contains('on')) return;
@@ -1803,7 +1803,7 @@ window.addEventListener('orientationchange',function(){ setTimeout(layoutPanel,8
 function showPanel(on){ powerPanel.classList.toggle('on',on); layoutPanel(); atomBtn.setAttribute('aria-expanded',on?'true':'false'); }
 function markPower(){ for(var k in powerIcons){ powerIcons[k].classList.toggle('sel',k===power); powerIcons[k].setAttribute('aria-pressed',k===power?'true':'false'); } }
 // Tap a power to become it for good; tap the same one again to be normal Liam.
-function togglePower(kind){ if(power===kind){ stopPowerVoice(); endPower(); } else { activatePower(kind); sPowerVoice(kind); } markPower(); }
+function togglePower(kind){ if(power===kind){ stopPowerVoice(); endPower(); } else { activatePower(kind); sPowerVoice(kind); } markPower(); updatePoopBtn(); }
 function addPowerIcon(kind,def){
   var b=document.createElement('button'), c=document.createElement('canvas');
   b.className='powerIcon'; b.setAttribute('aria-label',def.toast); c.width=44; c.height=36;
@@ -1813,7 +1813,7 @@ function addPowerIcon(kind,def){
   document.getElementById('powerGrid').appendChild(b); powerIcons[kind]=b;
 }
 (function(){ var k; for(k in CLASSIC_POWERS) addPowerIcon(k,CLASSIC_POWERS[k]); for(k in NEW_POWERS) addPowerIcon(k,NEW_POWERS[k]); markPower(); })();
-atomBtn.addEventListener('click',function(){ atomBtn.blur(); showPanel(!powerPanel.classList.contains('on')); });
+atomBtn.addEventListener('click',function(){ atomBtn.blur(); showPanel(!powerPanel.classList.contains('on')); }); poopBtn.addEventListener('click',function(){ poopBtn.blur(); if(!poopAllowed()) return; poops.push({x:liam.x+liam.w/2, y:GROUND, life:30000, seed:Math.random()*10, walk:false}); sFart(); }); function poopAllowed(){ return !power; } function updatePoopBtn(){ poopBtn.style.display=poopAllowed()?'flex':'none'; } updatePoopBtn();
 document.getElementById('panelClose').addEventListener('click',function(){ this.blur(); showPanel(false); });
 
 // ---------- Update ----------
