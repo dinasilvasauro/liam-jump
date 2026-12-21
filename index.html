@@ -32,7 +32,7 @@
   @keyframes pop{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-70%) scale(1)}}
   
   #atomBtn{position:absolute;top:calc(10px + env(safe-area-inset-top, 0px));right:10px;z-index:11;width:52px;height:52px;padding:4px;background:rgba(10,16,40,.9);border:3px solid #000;box-shadow:0 3px 0 #000, inset 0 0 0 2px #69f0ae;cursor:pointer;}
-  #atomBtn svg{display:block;width:100%;height:100%;pointer-events:none;} #poopBtn{position:absolute;top:calc(80px + env(safe-area-inset-top, 0px));right:10px;z-index:11;width:52px;height:52px;padding:4px;background:rgba(10,16,40,.9);border:3px solid #000;box-sizing:border-box;border-radius:14px;font-size:30px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;}
+  #atomBtn svg{display:block;width:100%;height:100%;pointer-events:none;} #poopBtn{position:absolute;top:calc(80px + env(safe-area-inset-top, 0px));right:10px;z-index:11;width:52px;height:52px;padding:4px;background:rgba(10,16,40,.9);border:3px solid #000;box-sizing:border-box;border-radius:14px;font-size:30px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;} #throwPoopBtn{position:absolute;top:calc(140px + env(safe-area-inset-top, 0px));right:10px;z-index:11;width:52px;height:52px;padding:4px;background:rgba(10,16,40,.9);border:3px solid #000;box-sizing:border-box;border-radius:14px;font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;}
   #powerPanel{position:absolute;top:calc(72px + env(safe-area-inset-top, 0px));right:10px;z-index:10;width:min(400px,calc(100vw - 20px));max-height:calc(100% - 190px);display:none;flex-direction:column;padding:8px;background:rgba(10,16,40,.95);border:3px solid #000;box-shadow:0 4px 0 #000, inset 0 0 0 2px #69f0ae;}
   #powerPanel.on{display:flex;}
   #panelClose{align-self:flex-end;flex:none;width:44px;height:44px;margin-bottom:6px;padding:10px;background:#e53935;border:3px solid #000;cursor:pointer;}
@@ -54,7 +54,7 @@
     <div class="pill" id="coinPill"><small>🪙 MOEDAS</small><span id="coins">0</span></div>
     <div class="pill"><small>RECORDE</small><span id="best">0</span></div>
   </div>
-  <button id="atomBtn" aria-label="Poderes" aria-expanded="false" aria-controls="powerPanel"><svg viewBox="0 0 48 48" fill="none" stroke="#69f0ae" stroke-width="3" aria-hidden="true"><ellipse cx="24" cy="24" rx="21" ry="8"/><ellipse cx="24" cy="24" rx="21" ry="8" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="21" ry="8" transform="rotate(120 24 24)"/><circle cx="24" cy="24" r="4.5" fill="#ffd23e" stroke="none"/></svg></button><button id="poopBtn" aria-label="Poop">💩</button>
+  <button id="atomBtn" aria-label="Poderes" aria-expanded="false" aria-controls="powerPanel"><svg viewBox="0 0 48 48" fill="none" stroke="#69f0ae" stroke-width="3" aria-hidden="true"><ellipse cx="24" cy="24" rx="21" ry="8"/><ellipse cx="24" cy="24" rx="21" ry="8" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="21" ry="8" transform="rotate(120 24 24)"/><circle cx="24" cy="24" r="4.5" fill="#ffd23e" stroke="none"/></svg></button><button id="poopBtn" aria-label="Poop">💩</button><button id="throwPoopBtn" aria-label="Throw Poop">💩💨</button>
   <div id="powerPanel" role="dialog" aria-label="Poderes">
     <button id="panelClose" aria-label="Fechar"><svg viewBox="0 0 20 20" stroke="#fff" stroke-width="4" stroke-linecap="square" aria-hidden="true"><path d="M3 3L17 17M17 3L3 17"/></svg></button>
     <div id="powerGrid"></div>
@@ -280,7 +280,7 @@ var power=null; // current form, chosen in the atom panel; stays until changed
 var lasers=[], spiderT=0, spiderSwinging=false, laserT=0, shipShotT=0;
 var particles=[], floaters=[], coinsArr=[], items=[], robots=[], obstacles=[], platforms=[], clouds=[], trees=[], confetti=[];
 var shake=0;
-var shotT=0, powerSndT=0, fartT=0, poopT=0, poops=[];            // new powers: auto-fire and repeating sound timers
+var shotT=0, powerSndT=0, fartT=0, poopT=0, poops=[], thrownPoops=[];            // new powers: auto-fire and repeating sound timers
 var fountainT=0, fountainAcc=0;      // blue coin jackpot: ms of coin stream left
 var FOUNTAIN_MS=1600, FOUNTAIN_EVERY=32;
 var CONFETTI_COLORS=['#ffd23e','#e53935','#42a5f5','#69f0ae','#ff8ac2','#b39ddb','#ffffff','#ff9800'];
@@ -1783,7 +1783,7 @@ function endPower(){
 }
 
 // ---------- Atom button + powers panel (icons only) ----------
-var poopBtn=document.getElementById('poopBtn'); var atomBtn=document.getElementById('atomBtn'), powerPanel=document.getElementById('powerPanel'), powerIcons={};
+var poopBtn=document.getElementById('poopBtn'); var throwPoopBtn=document.getElementById('throwPoopBtn'); var atomBtn=document.getElementById('atomBtn'), powerPanel=document.getElementById('powerPanel'), powerIcons={};
 // Pick the column count that gives the biggest buttons with every power on screen (no scrolling).
 function layoutPanel(){
   if(!powerPanel.classList.contains('on')) return;
@@ -1803,7 +1803,7 @@ window.addEventListener('orientationchange',function(){ setTimeout(layoutPanel,8
 function showPanel(on){ powerPanel.classList.toggle('on',on); layoutPanel(); atomBtn.setAttribute('aria-expanded',on?'true':'false'); }
 function markPower(){ for(var k in powerIcons){ powerIcons[k].classList.toggle('sel',k===power); powerIcons[k].setAttribute('aria-pressed',k===power?'true':'false'); } }
 // Tap a power to become it for good; tap the same one again to be normal Liam.
-function togglePower(kind){ if(power===kind){ stopPowerVoice(); endPower(); } else { activatePower(kind); sPowerVoice(kind); } markPower(); updatePoopBtn(); }
+function togglePower(kind){ if(power===kind){ stopPowerVoice(); endPower(); } else { activatePower(kind); sPowerVoice(kind); } markPower(); updatePoopBtn(); updateThrowPoopBtn(); }
 function addPowerIcon(kind,def){
   var b=document.createElement('button'), c=document.createElement('canvas');
   b.className='powerIcon'; b.setAttribute('aria-label',def.toast); c.width=44; c.height=36;
@@ -1813,7 +1813,7 @@ function addPowerIcon(kind,def){
   document.getElementById('powerGrid').appendChild(b); powerIcons[kind]=b;
 }
 (function(){ var k; for(k in CLASSIC_POWERS) addPowerIcon(k,CLASSIC_POWERS[k]); for(k in NEW_POWERS) addPowerIcon(k,NEW_POWERS[k]); markPower(); })();
-atomBtn.addEventListener('click',function(){ atomBtn.blur(); showPanel(!powerPanel.classList.contains('on')); }); poopBtn.addEventListener('click',function(){ poopBtn.blur(); if(!poopAllowed()) return; poops.push({x:liam.x+liam.w/2, y:GROUND, life:30000, seed:Math.random()*10, walk:power==='tiomike', dir:Math.random()<0.5?-1:1, big:power==='bigfoot'?2:(power==='hulk'?1.5:1), green:power==='hulk', flies:power==='hulk'?8:2}); sFart(); }); function poopAllowed(){ return !power || power==='tiomike' || power==='bigfoot' || power==='hulk'; } function updatePoopBtn(){ poopBtn.style.display=poopAllowed()?'flex':'none'; } updatePoopBtn();
+atomBtn.addEventListener('click',function(){ atomBtn.blur(); showPanel(!powerPanel.classList.contains('on')); }); poopBtn.addEventListener('click',function(){ poopBtn.blur(); if(!poopAllowed()) return; poops.push({x:liam.x+liam.w/2, y:GROUND, life:30000, seed:Math.random()*10, walk:power==='tiomike', dir:Math.random()<0.5?-1:1, big:power==='bigfoot'?2:(power==='hulk'?1.5:1), green:power==='hulk', flies:power==='hulk'?8:2}); sFart(); }); function poopAllowed(){ return !power || power==='tiomike' || power==='bigfoot' || power==='hulk'; } function updatePoopBtn(){ poopBtn.style.display=poopAllowed()?'flex':'none'; } updatePoopBtn(); throwPoopBtn.addEventListener('click',function(){ throwPoopBtn.blur(); if(power) return; thrownPoops.push({x:liam.x+liam.w/2, y:liam.y-30, vx:liam.face*7, vy:-7, life:200}); sFart(); }); function updateThrowPoopBtn(){ throwPoopBtn.style.display=!power?'flex':'none'; } updateThrowPoopBtn();
 document.getElementById('panelClose').addEventListener('click',function(){ this.blur(); showPanel(false); });
 
 // ---------- Update ----------
@@ -1932,7 +1932,7 @@ function update(dt){
     }
   }
   if(power==='cocozao'||power==='sapoazul'){ fartT-=dt; if(fartT<=0){ fartT=500+Math.random()*400; burst(liam.x+liam.w/2, liam.y-6, ['#a3c14a','#7a9e2e','#d7f0b0','#fff'], 8, 1.4); sFart(); if(Math.random()<0.25){ liam.vy-=3; liam.onGround=false; burst(liam.x+liam.w/2, liam.y-2, ['#a3c14a','#d7f0b0','#fff'], 12, 2.2); } } }
-if(power==='sapoazul'){ poopT-=dt; if(poopT<=0){ poopT=8000+Math.random()*7000; poops.push({x:liam.x+liam.w/2, y:GROUND, life:30000, seed:Math.random()*10, walk:false}); } } for(var pi=poops.length-1; pi>=0; pi--){ var pp=poops[pi]; pp.x-=scroll; if(pp.walk && pp.life<27000){ pp.x+=pp.dir*0.8*f; } pp.life-=dt; if(pp.life<=0 || pp.x<-40 || pp.x>W+40){ poops.splice(pi,1); } } // laser bolts fly, zap robots and smash obstacles
+if(power==='sapoazul'){ poopT-=dt; if(poopT<=0){ poopT=8000+Math.random()*7000; poops.push({x:liam.x+liam.w/2, y:GROUND, life:30000, seed:Math.random()*10, walk:false}); } } for(var pi=poops.length-1; pi>=0; pi--){ var pp=poops[pi]; pp.x-=scroll; if(pp.walk && pp.life<27000){ pp.x+=pp.dir*0.8*f; } pp.life-=dt; if(pp.life<=0 || pp.x<-40 || pp.x>W+40){ poops.splice(pi,1); } } for(var tpi=thrownPoops.length-1; tpi>=0; tpi--){ var tpo=thrownPoops[tpi]; tpo.vy+=0.35*f; tpo.x+=tpo.vx*f - scroll; tpo.y+=tpo.vy*f; tpo.life--; var tpoDead=tpo.life<=0 || tpo.x<-24 || tpo.x>W+24 || tpo.y>=GROUND; if(!tpoDead){ for(var trj=robots.length-1; trj>=0; trj--){ var trr=robots[trj]; var trrTop=robotTop(trr); if(rectsOverlap(tpo.x-6, tpo.y-6, 12, 12, trr.x, trrTop, trr.w, trr.h)){ burst(trr.x+trr.w/2, trrTop+trr.h/2, ['#a06a35','#6b4a1f','#8b5e2e','#fff'], 16, 3.4); score+=50; floater(trr.x, trrTop-10, '+50 POOP! 💩', '#a06a35'); robots.splice(trj,1); tpoDead=true; shake=Math.max(shake,5); sFart(); break; } } } if(tpoDead){ if(tpo.y>=GROUND){ burst(tpo.x, GROUND, ['#a06a35','#6b4a1f','#8b5e2e'], 12, 3); } thrownPoops.splice(tpi,1); } } // laser bolts fly, zap robots and smash obstacles
   for(var lzi=lasers.length-1;lzi>=0;lzi--){ var lz=lasers[lzi];
     var pk=PROJ[lz.kind];
     if(pk.speed) steerShot(lz,f);
@@ -2204,7 +2204,7 @@ function render(){
   }
   for(i=0;i<obstacles.length;i++) drawObstacle(obstacles[i]);
   for(i=0;i<robots.length;i++) drawRobot(robots[i]);
-  for(i=0;i<coinsArr.length;i++) drawCoin(coinsArr[i]); for(var pdi=0; pdi<poops.length; pdi++){ var po=poops[pdi]; var pb=po.big||1, pn=po.flies||2; ctx.globalAlpha=po.life<5000?po.life/5000:1; if(po.walk && po.life<27000){ px(po.x-11*pb,po.y-6*pb,4,3,'#5b3a1a'); px(po.x+7*pb,po.y-6*pb,4,3,'#5b3a1a'); px(po.x-10*pb,po.y-4,3,4,'#5b3a1a'); px(po.x+7*pb,po.y-4,3,4,'#5b3a1a'); } px(po.x-9*pb,po.y-8*pb,18*pb,8*pb,po.green?'#4d8f2f':'#7b4b21'); px(po.x-6*pb,po.y-14*pb,12*pb,7*pb,po.green?'#5da130':'#8d5a2b'); px(po.x-3*pb,po.y-19*pb,6*pb,6*pb,po.green?'#6db33f':'#a06a35'); if(po.green){ px(po.x-14*pb,po.y-24*pb,4,2,'#b5e048'); px(po.x+10*pb,po.y-27*pb,4,2,'#b5e048'); } for(var fi=0; fi<pn; fi++){ var fa=aT*0.12+po.seed+fi*2.1; px(po.x+Math.cos(fa)*11*pb, po.y-16*pb+Math.sin(fa*1.7)*5, 2, 2, '#222'); } ctx.globalAlpha=1; }
+  for(i=0;i<coinsArr.length;i++) drawCoin(coinsArr[i]); for(var tdi=0; tdi<thrownPoops.length; tdi++){ var td=thrownPoops[tdi]; px(td.x-8, td.y-8, 16, 8, '#6b4a1f'); px(td.x-6, td.y-12, 12, 6, '#8b5e2e'); px(td.x-4, td.y-16, 8, 5, '#a06a35'); px(td.x-3, td.y-19, 4, 3, '#c08a4e'); px(td.x-6, td.y-10, 2, 2, '#fff'); px(td.x+2, td.y-10, 2, 2, '#fff'); } for(var pdi=0; pdi<poops.length; pdi++){ var po=poops[pdi]; var pb=po.big||1, pn=po.flies||2; ctx.globalAlpha=po.life<5000?po.life/5000:1; if(po.walk && po.life<27000){ px(po.x-11*pb,po.y-6*pb,4,3,'#5b3a1a'); px(po.x+7*pb,po.y-6*pb,4,3,'#5b3a1a'); px(po.x-10*pb,po.y-4,3,4,'#5b3a1a'); px(po.x+7*pb,po.y-4,3,4,'#5b3a1a'); } px(po.x-9*pb,po.y-8*pb,18*pb,8*pb,po.green?'#4d8f2f':'#7b4b21'); px(po.x-6*pb,po.y-14*pb,12*pb,7*pb,po.green?'#5da130':'#8d5a2b'); px(po.x-3*pb,po.y-19*pb,6*pb,6*pb,po.green?'#6db33f':'#a06a35'); if(po.green){ px(po.x-14*pb,po.y-24*pb,4,2,'#b5e048'); px(po.x+10*pb,po.y-27*pb,4,2,'#b5e048'); } for(var fi=0; fi<pn; fi++){ var fa=aT*0.12+po.seed+fi*2.1; px(po.x+Math.cos(fa)*11*pb, po.y-16*pb+Math.sin(fa*1.7)*5, 2, 2, '#222'); } ctx.globalAlpha=1; }
   drawLiam();
   // laser bolts on top of everything
   for(i=0;i<lasers.length;i++){ var lz2=lasers[i];
