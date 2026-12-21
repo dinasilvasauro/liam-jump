@@ -1338,26 +1338,26 @@ function drawDecor(kind, tx, s, idx){
 // ---------- Background (colors + scenery come from the current stage theme) ----------
 function drawBG(){
   var th=theme();
-  var g=ctx.createLinearGradient(0,0,0,H);
+  var g=ctx.createLinearGradient(0,-camY,0,H-camY);
   g.addColorStop(0,th.sky[0]); g.addColorStop(0.55,th.sky[1]); g.addColorStop(1,th.sky[2]);
-  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle=g; ctx.fillRect(0,-camY,W,H);
   if(th.name==='ESPAÇO'||th.name==='NOITE ESTRELADA'||th.name==='NEON CYBER'){ // stars
     ctx.fillStyle='rgba(255,255,255,0.85)';
     for(var si=0;si<26;si++){ var sx2=((si*67+Math.floor(worldX*0.05))%W), sy2=(si*37)%Math.max(60,GROUND-70); if((si+Math.floor(t/20))%5!==0) ctx.fillRect(sx2,sy2,2,2); }
   }
   if(th.moon){
-    var mx=W-72; px(mx,18,26,26,'#e8ecf5'); px(mx-4,23,34,16,'#e8ecf5'); px(mx+5,24,4,4,'#b9c2d4'); px(mx+15,32,3,3,'#b9c2d4'); px(mx+9,36,3,3,'#cdd5e4');
+    var mx=W-72; px(mx,18-camY,26,26,'#e8ecf5'); px(mx-4,23-camY,34,16,'#e8ecf5'); px(mx+5,24-camY,4,4,'#b9c2d4'); px(mx+15,32-camY,3,3,'#b9c2d4'); px(mx+9,36-camY,3,3,'#cdd5e4');
   } else {
     var sx=W-66;
-    px(sx,14,22,22,th.sun); px(sx-4,18,30,14,th.sun); px(sx+4,10,14,30,th.sun);
-    px(sx+6,20,10,10,'rgba(255,255,255,0.45)');
+    px(sx,14-camY,22,22,th.sun); px(sx-4,18-camY,30,14,th.sun); px(sx+4,10-camY,14,30,th.sun);
+    px(sx+6,20-camY,10,10,'rgba(255,255,255,0.45)');
   }
   for(var i=0;i<clouds.length;i++){ var c=clouds[i]; var cx=Math.round(c.x), cy=Math.round(c.y), s=c.sz;
     ctx.fillStyle= th.moon? 'rgba(200,210,235,0.85)':'rgba(255,255,255,0.95)';
     ctx.fillRect(cx,cy,34*s,8*s); ctx.fillRect(cx+6*s,cy-5*s,20*s,6*s); ctx.fillRect(cx+10*s,cy+6*s,16*s,4*s);
   }
   ctx.fillStyle=th.hill;
-  ctx.beginPath(); ctx.moveTo(0,GROUND);
+  var altH=GROUND-liam.y; if(altH>400){ var dkA=Math.min(0.85,(altH-400)/600); ctx.globalAlpha=dkA; ctx.fillStyle='#000'; ctx.fillRect(0,-camY,W,H); ctx.globalAlpha=1; } ctx.fillStyle=th.hill; if(altH>200){ var clA=Math.min(1,(altH-200)/200); ctx.globalAlpha=clA; for(var cai=0; cai<3; cai++){ var ccx=((cai*317+Math.floor(worldX*0.1))%(W+160))-80, ccy=60+cai*55-camY; ctx.fillStyle='rgba(255,255,255,0.95)'; ctx.fillRect(ccx,ccy,44,9); ctx.fillRect(ccx+8,ccy-6,26,7); ctx.fillRect(ccx+12,ccy+7,22,5);} for(var bai=0; bai<3; bai++){ var bbx=(bai*211+Math.floor(t*0.6))%(W+60)-30, bby=90+bai*70-camY+Math.sin(t*0.05+bai*2)*8, flap=Math.sin(t*0.3+bai)*3; px(bbx,bby,10,3,'#333'); px(bbx+1,bby-3-flap,4,3,'#333'); px(bbx+5,bby-3+flap,4,3,'#333');} ctx.globalAlpha=1; } ctx.fillStyle=th.hill; if(altH>1000){ var spA=Math.min(1,(altH-1000)/400); ctx.globalAlpha=spA; for(var sxi=0; sxi<4; sxi++){ var sax=((sxi*397+Math.floor(t*0.25))%(W+120))-60, say=40+sxi*60-camY; px(sax,say,16,4,'#cfd8dc'); px(sax+5,say-3,6,3,'#eceff1'); px(sax+5,say+4,6,3,'#eceff1');} ctx.fillStyle='#fff'; for(var sti=0; sti<26; sti++){ var stx=(sti*67+Math.floor(worldX*0.05))%W, sty=(sti*37)%Math.max(60,GROUND-70)-camY; if((sti+Math.floor(t/20))%5!==0) ctx.fillRect(stx,sty,2,2);} ctx.globalAlpha=1;} if(altH>1600){ ctx.globalAlpha=0.9; ctx.fillStyle='#fff'; for(var ei=0; ei<30; ei++){ var ex=(ei*53+Math.floor(worldX*0.03))%W, ey=(ei*29)%Math.max(60,GROUND-70)-camY; ctx.fillRect(ex,ey,3,3);} ctx.globalAlpha=1;} ctx.fillStyle=th.hill; ctx.beginPath(); ctx.moveTo(0,GROUND);
   for(var hx=0;hx<=W;hx+=40){ var off=(worldX*0.25)%40; var hh=GROUND-34-18*Math.sin((hx+worldX*0.25)*0.02+stage); ctx.lineTo(hx-off,hh); }
   ctx.lineTo(W,GROUND); ctx.closePath(); ctx.fill();
   for(var ti=0;ti<trees.length;ti++){ drawDecor(th.decor, Math.round(trees[ti].x), trees[ti].s, ti); }
@@ -1426,7 +1426,7 @@ var CLASSIC_POWERS={
 };
 // ---------- NEW POWERS (data table: item -> form, label, colors, tint, sound) ----------
 // Animation clock for the new art: 60 units per second.
-var aT=0;
+var camY=0; var aT=0;
 function stripes(a,b){ return 'repeating-linear-gradient(90deg,'+a+' 0 14px,'+b+' 14px 28px)'; }
 var NEW_POWERS={
   shroom:{item:'mushroom', name:'🍄 COGUMELO SALTADOR!', label:'🍄 COGUMELO!', toast:'🍄 LIAM MARIO!', color:'#7af5d4', c1:'#00a79d', c2:'#00796b', rgb:'0,167,157', sound:sShroom},
@@ -2187,14 +2187,14 @@ if(power==='sapoazul'){ poopT-=dt; if(poopT<=0){ poopT=8000+Math.random()*7000; 
   // particles & floaters
   for(i=particles.length-1;i>=0;i--){ var pt=particles[i]; pt.x+=pt.vx-scroll*0.85; pt.y+=pt.vy; pt.vy+=pt.g; pt.life-=dt*0.06; if(pt.life<=0) particles.splice(i,1); }
   for(i=floaters.length-1;i>=0;i--){ var fl=floaters[i]; fl.x-=scroll; fl.y-=0.6; fl.life-=dt*0.06; if(fl.life<=0) floaters.splice(i,1); }
-  if(shake>0) shake*=0.85; if(shake<0.3) shake=0;
+  var targetCamY=Math.max(0,(GROUND-250)-liam.y); camY+=(targetCamY-camY)*0.2*f; if(Math.abs(targetCamY-camY)<0.5) camY=targetCamY; if(shake>0) shake*=0.85; if(shake<0.3) shake=0;
   if(Math.floor(score)>Math.floor(best)){ best=score; }
 }
 
 // ---------- Render ----------
 function render(){
   ctx.save();
-  if(shake>0) ctx.translate((Math.random()-0.5)*shake,(Math.random()-0.5)*shake);
+  if(shake>0) ctx.translate((Math.random()-0.5)*shake,(Math.random()-0.5)*shake); ctx.translate(0,camY);
   drawBG();
   var i;
   for(i=0;i<platforms.length;i++) drawPlatform(platforms[i]);
