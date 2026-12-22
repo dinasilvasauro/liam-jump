@@ -168,6 +168,29 @@
   #flyBtn.flying{box-shadow:0 3px 0 #000, inset 0 0 0 2px #ffffff, 0 0 20px rgba(255,210,62,.95);animation:flyGlow .7s steps(2) infinite alternate;}
   @keyframes flyGlow{from{filter:brightness(1)}to{filter:brightness(1.28)}}
   #flyBtn.holding{transform:scale(1.2);box-shadow:0 3px 0 #000, inset 0 0 0 2px #ffd23e, 0 0 24px rgba(255,210,62,1);}
+  /* TARTARUGA NINJA WEAPON BUTTONS — THREE buttons in a column right
+     BELOW the atom (power) button, ONLY while TARTARUGA NINJA is
+     active: ESPADAS (two katanas, one in each hand), CHACOS (two
+     nunchucks, one in each hand) and BASTÃO (one long bō staff).
+     Tapping one swaps the weapon in his hands at once; the chosen
+     button lights up (.active) with the bandana color of its weapon:
+     blue for the swords, orange for the nunchucks, purple for the
+     staff — the same colors his mask wears for each weapon. They sit
+     in the poop/throw button slots (90 / 148 / 206), which stay
+     hidden while the turtle is out (he has no poop button). */
+  .ninjaWeaponBtn{position:absolute;right:14px;z-index:20;width:50px;height:50px;border-radius:50%;border:3px solid #000;cursor:pointer;display:none;align-items:center;justify-content:center;padding:0;}
+  .ninjaWeaponBtn:active{transform:translateY(2px);}
+  .ninjaWeaponBtn svg{width:38px;height:38px;overflow:visible;}
+  #swordBtn{top:90px;background:radial-gradient(circle at 50% 42%, #2e7d32 0%, #1b5e20 62%, #0d3311 100%);box-shadow:0 3px 0 #000, inset 0 0 0 2px #64b5f6, 0 0 12px rgba(30,136,229,.5);}
+  #swordBtn:active{box-shadow:0 1px 0 #000, inset 0 0 0 2px #64b5f6;}
+  #nunchuckBtn{top:148px;background:radial-gradient(circle at 50% 42%, #2e7d32 0%, #1b5e20 62%, #0d3311 100%);box-shadow:0 3px 0 #000, inset 0 0 0 2px #ffb74d, 0 0 12px rgba(251,140,0,.5);}
+  #nunchuckBtn:active{box-shadow:0 1px 0 #000, inset 0 0 0 2px #ffb74d;}
+  #staffBtn{top:206px;background:radial-gradient(circle at 50% 42%, #2e7d32 0%, #1b5e20 62%, #0d3311 100%);box-shadow:0 3px 0 #000, inset 0 0 0 2px #ce93d8, 0 0 12px rgba(142,36,170,.5);}
+  #staffBtn:active{box-shadow:0 1px 0 #000, inset 0 0 0 2px #ce93d8;}
+  .ninjaWeaponBtn.active{transform:scale(1.14);}
+  #swordBtn.active{box-shadow:0 3px 0 #000, inset 0 0 0 3px #ffffff, 0 0 22px rgba(30,136,229,.95);animation:flyGlow .7s steps(2) infinite alternate;}
+  #nunchuckBtn.active{box-shadow:0 3px 0 #000, inset 0 0 0 3px #ffffff, 0 0 22px rgba(251,140,0,.95);animation:flyGlow .7s steps(2) infinite alternate;}
+  #staffBtn.active{box-shadow:0 3px 0 #000, inset 0 0 0 3px #ffffff, 0 0 22px rgba(186,104,200,.95);animation:flyGlow .7s steps(2) infinite alternate;}
   /* POWERS SCREEN — icons only, no words */
   #powerPanel{position:absolute;inset:0;z-index:30;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(5,9,26,.92);padding:18px 14px calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));}
   #powerPanel.open{display:flex;}
@@ -203,6 +226,9 @@
   <button id="batBtn" aria-label="Soltar o morceguinho teleguiado"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="26" rx="17" ry="11" fill="#ffd23e"/><path d="M7 24 Q11 14 16 21 Q18 12 22 19 Q24 13 26 19 Q30 12 32 21 Q37 14 41 24 Q37 22 34 26 Q31 22 28 27 L24 24 L20 27 Q17 22 14 26 Q11 22 7 24 Z" fill="#11131c"/><circle cx="21" cy="21" r="1.4" fill="#ffd23e"/><circle cx="27" cy="21" r="1.4" fill="#ffd23e"/></svg></button>
   <button id="flyBtn" aria-label="Voar: segure para subir, solte para ficar na altura, toque de novo para cair"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 6 L16 2 L18 8 M40 6 L32 2 L30 8" stroke="#ffffff" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M10 12 H38 L38 24 L24 43 L10 24 Z" fill="#ffd23e"/><path d="M13 15 H35 L35 23 L24 38 L13 23 Z" fill="#d32f2f"/><text x="24" y="29" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#ffd23e" text-anchor="middle">S</text><path d="M6 34 Q2 40 6 44 M42 34 Q46 40 42 44" stroke="#e53935" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></button>
   <button id="ropeBtn" aria-label="Jogar a corda e balançar"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 44 Q16 30 22 22" stroke="#cfd8dc" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-dasharray="4 2.6"/><path d="M22 22 L30 12" stroke="#ffd23e" stroke-width="3" stroke-linecap="round"/><path d="M30 12 Q29 5 35 5 Q41 5 40 11 Q39 16 34 15" stroke="#ffd23e" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="13" cy="45" r="2.6" fill="#90a4ae"/></svg></button>
+  <button id="swordBtn" class="ninjaWeaponBtn" aria-label="Escolher as espadas: duas espadas, uma em cada mão"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 6 L30 30" stroke="#eceff1" stroke-width="4" stroke-linecap="round"/><path d="M10 6 L30 30" stroke="#90a4ae" stroke-width="1.4" stroke-linecap="round"/><path d="M38 6 L18 30" stroke="#eceff1" stroke-width="4" stroke-linecap="round"/><path d="M38 6 L18 30" stroke="#90a4ae" stroke-width="1.4" stroke-linecap="round"/><path d="M27 27 L35 35" stroke="#ffd23e" stroke-width="3.4" stroke-linecap="round"/><path d="M21 27 L13 35" stroke="#ffd23e" stroke-width="3.4" stroke-linecap="round"/><path d="M33 33 L40 40" stroke="#5d3a16" stroke-width="4.4" stroke-linecap="round"/><path d="M15 33 L8 40" stroke="#5d3a16" stroke-width="4.4" stroke-linecap="round"/><circle cx="42" cy="42" r="2.4" fill="#ffd23e"/><circle cx="6" cy="42" r="2.4" fill="#ffd23e"/></svg></button>
+  <button id="nunchuckBtn" class="ninjaWeaponBtn" aria-label="Escolher os chacos: dois chacos, um em cada mão"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 8 L16 20" stroke="#8d5524" stroke-width="5" stroke-linecap="round"/><path d="M16 20 L28 24" stroke="#cfd8dc" stroke-width="1.8" stroke-dasharray="3 2.4" fill="none"/><path d="M28 24 L24 38" stroke="#8d5524" stroke-width="5" stroke-linecap="round"/><path d="M40 8 L32 20" stroke="#8d5524" stroke-width="5" stroke-linecap="round"/><path d="M32 20 L20 24" stroke="#cfd8dc" stroke-width="1.8" stroke-dasharray="3 2.4" fill="none"/><path d="M20 24 L24 10" stroke="#a9713a" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="24" r="2" fill="#ffd23e"/></svg></button>
+  <button id="staffBtn" class="ninjaWeaponBtn" aria-label="Escolher o bastão: um bastão comprido"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 42 L42 6" stroke="#a9713a" stroke-width="5" stroke-linecap="round"/><path d="M6 42 L42 6" stroke="#c98d54" stroke-width="2" stroke-linecap="round"/><path d="M19 29 L24 24 M22 32 L27 27 M16 26 L21 21" stroke="#5d3a16" stroke-width="5.4" stroke-linecap="round"/><circle cx="6" cy="42" r="3" fill="#8d5524"/><circle cx="42" cy="6" r="3" fill="#8d5524"/><path d="M36 4 L44 2 M44 12 L46 4" stroke="#ffd23e" stroke-width="2" stroke-linecap="round"/></svg></button>
   <button id="throwBtn" aria-label="Jogar um cocô"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 15 H13 M1 23 H12 M3 31 H13" stroke="#7ecbff" stroke-width="2.6" stroke-linecap="round"/><path d="M8 38 Q20 44 33 41" stroke="#ffd23e" stroke-width="2.2" fill="none" stroke-dasharray="3.5 3" stroke-linecap="round"/><path d="M31 6 Q36 10 33 14 Q40 15 41 20 Q46 23 45 30 Q44 39 31 39 Q18 39 17 30 Q16 23 23 20 Q24 14 30 14 Q27 10 31 6 Z" fill="#8d5524"/><path d="M23 19 Q31 16 38 19" stroke="#5d3a16" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M19 29 Q31 25 43 29" stroke="#5d3a16" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M24 13 Q31 10 36 13" stroke="#d29a55" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></button>
   <div id="powerPanel" role="dialog" aria-label="Poderes">
     <button id="powerClose" aria-label="Fechar">✕</button>
@@ -438,6 +464,38 @@ function sFlyFall(){ // FALLING back down (a tap on the fly button while flying)
 function sBatSqueak(){ // the little HOMING BAT's squeak every time it dives on a bicho
   beep(2100,.06,'sine',.04,-700); setTimeout(function(){ beep(2600,.05,'sine',.032,-800); },45);
 }
+function sNinjaTurtle(){ // TARTARUGA NINJA transformation: a fast ninja arpeggio zipping up, a sword SHING and a happy "cowabunga" sparkle on top!
+  beep(660,.07,'square',.06,300); setTimeout(function(){ beep(880,.07,'square',.06,300); },55);
+  setTimeout(function(){ beep(1174,.07,'square',.06,300); },110); setTimeout(function(){ beep(1568,.09,'triangle',.07,400); },165);
+  setTimeout(function(){ beep(2400,.12,'sawtooth',.035,-1400); },120); // the SHING of a blade leaving its sheath!
+  setTimeout(function(){ beep(523,.12,'square',.06); },300); setTimeout(function(){ beep(784,.12,'square',.06); },390);
+  setTimeout(function(){ beep(1046,.2,'triangle',.07,200); },480);
+}
+function sSwordPick(){ // CHOOSING THE SWORDS: two blades SHING out, one after the other — SCHING! SCHING!
+  beep(2300,.13,'sawtooth',.04,-1500); setTimeout(function(){ beep(1800,.07,'square',.03,-600); },40);
+  setTimeout(function(){ beep(2500,.13,'sawtooth',.04,-1500); },130); setTimeout(function(){ beep(1950,.07,'square',.03,-600); },170);
+}
+function sNunchuckPick(){ // CHOOSING THE CHACOS: wooden CLACK-CLACKS and a fast whir as both nunchucks spin up!
+  beep(900,.05,'square',.07,-300); setTimeout(function(){ beep(700,.05,'square',.07,-200); },70);
+  setTimeout(function(){ beep(950,.05,'square',.07,-300); },140);
+  setTimeout(function(){ beep(500,.16,'sawtooth',.045,900); },210); setTimeout(function(){ beep(760,.12,'sawtooth',.04,700); },300);
+}
+function sStaffPick(){ // CHOOSING THE BASTÃO: the long staff WHOOSHES around him in a big spin and KNOCKS to a stop!
+  beep(300,.22,'sawtooth',.05,700); setTimeout(function(){ beep(520,.18,'square',.04,600); },70);
+  setTimeout(function(){ beep(210,.07,'square',.08,-60); },300); setTimeout(function(){ beep(150,.1,'square',.07,-40); },360);
+}
+function sSwordSlash(){ // SWORD HIT: a fast metallic SLASH slicing down!
+  beep(2100,.1,'sawtooth',.05,-1300); setTimeout(function(){ beep(1500,.08,'square',.04,-700); },35);
+  setTimeout(function(){ beep(320,.07,'square',.05,-120); },70);
+}
+function sNunchuckHit(){ // NUNCHUCK HIT: a wooden WHIR and a hard CLACK on the bicho!
+  beep(620,.07,'sawtooth',.05,500); setTimeout(function(){ beep(1050,.05,'square',.08,-450); },55);
+  setTimeout(function(){ beep(760,.06,'square',.06,-300); },105);
+}
+function sStaffHit(){ // STAFF HIT: a deep wooden THOCK — the long bō lands with a knock and a low thump!
+  beep(240,.09,'square',.09,-90); setTimeout(function(){ beep(130,.13,'sawtooth',.08,-50); },45);
+  setTimeout(function(){ beep(480,.05,'square',.05,-200); },30);
+}
 function sRope(){ // BATMAN's ROPE/GUN: a sharp THWIP up, the hook CLINKS on the ceiling, then the swing whoosh (sSwing joins in)
   beep(500,.14,'sawtooth',.055,900); setTimeout(function(){ beep(1500,.06,'square',.06,-300); },110);
   setTimeout(function(){ beep(2400,.05,'square',.045,-500); },150);
@@ -547,7 +605,8 @@ var POWER_VOICE_FILES={
   dara:'poder-mamae-dara.mp3', vivian:'poder-mama-vivian.mp3',
   wolf:'poder-homem-lobo.mp3', tiogu:'poder-tio-gu.mp3',
   batman:'poder-batman.mp3',
-  superman:'poder-super-homem.mp3'
+  superman:'poder-super-homem.mp3',
+  tartaruganinja:'poder-tartaruga-ninja.mp3'
 };
 var powerVoiceBufs={}, powerVoiceLoading={}, powerVoiceEls={}, powerVoicesUnlocked=false;
 function powerVoiceEl(kind){
@@ -732,6 +791,7 @@ var thrownPoops=[]; // THROW-POOP projectiles: poops Liam hurls forward in an ar
 var explosions=[], explosionFlash=0; // COCÔ EXPLOSIVO: ONLY normal Liam's THROWN cocô explodes — when it hits the GROUND or a platform, it EXPLODES: a cinematic fireball + shockwave + screen flash + big shake + sExplosion() — and EVERY bicho the blast touches is defeated, even the toughest (see explodePoop / the explosions pass in update()). Every OTHER character's thrown cocô (Vovó Eleuse's, say) just SPLASHES on the floor, no explosion. explosions[] entries: {x,y,t,dur,maxR}
 var homingBats=[]; // BATMAN's MORCEGUINHOS TELEGUIDADOS (the #batBtn button): little bats released by Batman that fly OFF BY THEMSELVES, steering (homing!) after the nearest enemy, defeating every bicho they touch — one after another — until their flight time (life) runs out and they poof away. Entries: {x,y,ang,life,ph}
 var superFly=false, superHold=false, superHoverY=0, superPressAt=0, superPressY=0, superWasFlying=false, superTouchEndAt=0; // SUPER-HOMEM's FLIGHT (the #flyBtn button): superFly = he is UP IN THE AIR (flying/hovering); superHold = the fly button is being HELD right now (while held he RISES); superHoverY = the EXACT height he stays at when the button is released — he hovers there and can fly forward/backward at that height; superPressAt/superPressY/superWasFlying remember the current press so a quick TAP while already flying reads as "fall back down" while a real HOLD reads as "rise, then stay" (see superFlyPress/superFlyRelease)
+var ninjaWeapon='swords'; // TARTARUGA NINJA's WEAPON (the three buttons below the atom button): 'swords' = TWO KATANAS, one in each hand (blue mask); 'nunchucks' = TWO NUNCHUCKS (chacos), one in each hand (orange mask); 'staff' = ONE long BŌ STAFF held in both hands (purple mask). Transforming always starts on the swords; tapping a weapon button swaps at once (see setNinjaWeapon).
 var batSwing=null; // BATMAN's ROPE SWING (the #ropeBtn button): while active, {anchorX} — the rope is stuck to the top of the screen at anchorX and Batman SWINGS on it (Spider-Man style hover physics in update()), smashing through every enemy he touches (the robot loop's nearY window widens while swinging, and his hits read BAT-SWING). He STAYS on the rope — there is NO timer letting go for him: pressing the rope button AGAIN swaps him onto a NEW rope fired ahead (cordinha em cordinha, Spider-Man style). A jump tap lets go (he drops back to the ground), and any character change cuts the rope.
 var giftShots=[], gifts=[]; // MAMA VIVIAN's PRESENTS: giftShots fly in an arc; when one lands it becomes a gifts[] entry that STAYS on the ground where it fell — it never disappears (only scrolls away with the world, like everything else)
 var smokePuffs=[]; // puffs of SMOKE: the pickup-summon poof + the driving pickup's little exhaust puffs
@@ -793,7 +853,7 @@ var VAMP_FORM_MS=2300, BAT_FORM_MS=1900;
 
 function reset(){
   score=0; coinsCollected=0; dist=0; worldX=0; scrollNow=0;
-  stage=1; stageElapsed=0; power=null; menuOpen=false; currentThemeIdx=0; lasers=[]; spiderT=0; spiderSwinging=false; laserT=0; shipShotT=0; shurikenT=0; fireT=0; jackpotT=0; danceNoteT=0; boneT=0; barkT=0; meowT=0; smokeT=0; whistleT=0; revT=0; repulsorT=0; iggyT=0; labubuT=0; inkT=0; gasT=0; fartT=0; bigFartT=3000; gasClouds=[]; tongueT=0; tongueStrike=null; frogHopT=0; poops=[]; poopT=0; dinoPoopHold=null; narutoPoopHold=null; thrownPoops=[]; explosions=[]; explosionFlash=0; homingBats=[]; batSwing=null; superFly=false; superHold=false; superHoverY=0; cheeseT=0; cheeses=[]; vovoPoopMode=false; slipperT=0; atomicT=0; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; camY=0; altZone=0; giftShots=[]; gifts=[]; smokePuffs=[]; pickup=null; truckRide=false; mountAnim=null; marioGrow=0; spinDash=null; poopAnim=null;
+  stage=1; stageElapsed=0; power=null; menuOpen=false; currentThemeIdx=0; lasers=[]; spiderT=0; spiderSwinging=false; laserT=0; shipShotT=0; shurikenT=0; fireT=0; jackpotT=0; danceNoteT=0; boneT=0; barkT=0; meowT=0; smokeT=0; whistleT=0; revT=0; repulsorT=0; iggyT=0; labubuT=0; inkT=0; gasT=0; fartT=0; bigFartT=3000; gasClouds=[]; tongueT=0; tongueStrike=null; frogHopT=0; poops=[]; poopT=0; dinoPoopHold=null; narutoPoopHold=null; thrownPoops=[]; explosions=[]; explosionFlash=0; homingBats=[]; batSwing=null; ninjaWeapon='swords'; superFly=false; superHold=false; superHoverY=0; cheeseT=0; cheeses=[]; vovoPoopMode=false; slipperT=0; atomicT=0; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; camY=0; altZone=0; giftShots=[]; gifts=[]; smokePuffs=[]; pickup=null; truckRide=false; mountAnim=null; marioGrow=0; spinDash=null; poopAnim=null;
   var fbR=document.getElementById('flyBtn'); if(fbR){ fbR.classList.remove('flying'); fbR.classList.remove('holding'); }
   var pbR=document.getElementById('poopBtn'); if(pbR){ pbR.classList.remove('growing'); pbR.classList.remove('autoing'); }
   var vbR=document.getElementById('vovoBtn'); if(vbR){ vbR.classList.remove('poopMode'); }
@@ -1180,7 +1240,7 @@ function doJump(){
   }
   if(power==='sapo'){ if(liam.onGround || liam.onPlatform){ liam.vy=-15.2; liam.onGround=false; liam.onPlatform=null; liam.vampDouble=false; sCroak(); burst(liam.x+17,liam.y+2,['#2196f3','#7ecbff','#aed581'],10,2.2); } return; }
   if(liam.onGround || liam.onPlatform || liam.onPoop){
-    liam.vy = power==='vampire'? -12.4 : (power==='mario'? -13.6 : (power==='labubu'? -12.2 : (power==='octopus'? -12.3 : (power==='cocozao'? -11.9 : (power==='iggy'? -11.8 : (power==='hulk'? -11.6 : -10.8))))));
+    liam.vy = power==='vampire'? -12.4 : (power==='mario'? -13.6 : (power==='labubu'? -12.2 : (power==='octopus'? -12.3 : (power==='tartaruganinja'? -12.4 : (power==='cocozao'? -11.9 : (power==='iggy'? -11.8 : (power==='hulk'? -11.6 : -10.8)))))));
     liam.onGround=false; liam.onPlatform=null; liam.onPoop=null; liam.vampDouble=false; sJump();
     burst(liam.x+12,liam.y+2,['#ffffff','#cfe3ff'],5,1.6);
   } else if(power==='vampire' && !liam.vampDouble){
@@ -2120,6 +2180,127 @@ function drawBatmanLiam(g, X, FEET, o){
   P(hx+4,hy+7,7,2, glow? '#ffffff':'#e3f2fd'); P(hx+15,hy+7,7,2, glow? '#ffffff':'#e3f2fd');
   P(hx+3,hy+5,9,2,BLKD); P(hx+14,hy+5,9,2,BLKD); // heavy cowl brow, angled
   P(hx+12,hy+10,2,3,BLK); // nose shadow between the eyes
+}
+// TARTARUGA NINJA form (38º poder, pedido do dono): Liam becomes a
+// NINJA TURTLE — green skin, a big brown SHELL on his back, a tan
+// PLASTRON (belly shell) with segment lines, a brown belt and a
+// colored MASK. His weapon is chosen with the THREE BUTTONS below the
+// atom button (see setNinjaWeapon), and BOTH the weapon in his hands
+// AND his mask color follow the choice:
+//  • swords    — TWO KATANAS, one in each hand, BLUE mask
+//  • nunchucks — TWO NUNCHUCKS (chacos), one in each hand, the front
+//                one always SPINNING, ORANGE mask
+//  • staff     — ONE long BŌ STAFF held in both hands, PURPLE mask
+// o.weapon carries the choice in; o.punch is the attack pose (both
+// weapons swing/thrust forward, with slash/whir streaks).
+function drawTartarugaNinjaLiam(g, X, FEET, o){
+  function P(x,y,w,h,c){ gpx(g,x,y,w,h,c); }
+  function LN(x1,y1,x2,y2,c,w){ g.strokeStyle=c; g.lineWidth=w; g.lineCap='round'; g.beginPath(); g.moveTo(x1,y1); g.lineTo(x2,y2); g.stroke(); g.lineCap='butt'; }
+  var moving=o.moving, punch=o.punch, weapon=o.weapon||'swords';
+  var step=moving? (Math.floor(o.t/5)%2) : 0;
+  var bob=moving? 0 : (Math.floor(o.t/14)%2===0?0:1);
+  var top=FEET-52+bob;
+  var SKIN='#3fa34d', SKIND='#2e7d32', SKINL='#66bb6a';
+  var SHELL='#7a5230', SHELLD='#4e3319', SHELLL='#9c6b3d';
+  var BELLY='#f3e2b3', BELLYD='#d9bc72';
+  var MASK = weapon==='swords'? '#1e88e5' : (weapon==='nunchucks'? '#fb8c00' : '#8e24aa');
+  var MASKD = weapon==='swords'? '#0d47a1' : (weapon==='nunchucks'? '#e65100' : '#4a148c');
+  var flap=(Math.floor(o.t/6)%2===0)?1:0;
+  // ----- THE BIG SHELL on his back (behind everything, back side) -----
+  P(X-7,top+15,15,30,SHELLD); P(X-6,top+13,14,32,SHELL); P(X-6,top+13,14,5,SHELLL);
+  P(X-5,top+22,12,2,SHELLD); P(X-5,top+31,12,2,SHELLD); P(X-5,top+40,11,2,SHELLD); // shell segment lines
+  P(X-1,top+18,3,22,SHELLL); // shell rim catching the light
+  P(X-4,top+45,10,3,SHELLD); // shell bottom rim under the belt line
+  // ----- tiny turtle TAIL -----
+  P(X-6,FEET-10+flap,5,3,SKIND);
+  // ----- LEGS: green, with MASK-COLORED knee pads and two-toed feet -----
+  function foot(sx,sy){ P(sx,sy,11,4,SKIN); P(sx,sy+3,11,2,SKIND); P(sx+8,sy-2,3,3,SKIN); P(sx+4,sy-2,2,2,SKINL); } // two chunky toes!
+  if(moving && step===0){ P(X+8,FEET-13,7,7,SKIN); P(X+7,FEET-9,8,3,MASK); foot(X+5,FEET-5); P(X+22,FEET-12,7,6,SKIN); P(X+21,FEET-8,8,3,MASKD); foot(X+21,FEET-5); }
+  else if(moving){ P(X+22,FEET-13,7,7,SKIN); P(X+21,FEET-9,8,3,MASK); foot(X+20,FEET-5); P(X+8,FEET-12,7,6,SKIN); P(X+7,FEET-8,8,3,MASKD); foot(X+6,FEET-5); }
+  else { P(X+8,FEET-12,7,6,SKIN); P(X+7,FEET-8,8,3,MASK); foot(X+5,FEET-5); P(X+22,FEET-12,7,6,SKIN); P(X+21,FEET-8,8,3,MASK); foot(X+21,FEET-5); }
+  // ----- TORSO: green sides + TAN PLASTRON with segment lines + BELT -----
+  var ty=top+25;
+  P(X+4,ty,28,16,SKIN); P(X+4,ty,28,3,SKINL); P(X+4,ty+13,28,3,SKIND);
+  P(X+10,ty+1,17,13,BELLY); P(X+10,ty+1,17,3,'#fff3d6'); // the plastron!
+  P(X+10,ty+6,17,2,BELLYD); P(X+10,ty+10,17,2,BELLYD); // plastron segment lines
+  P(X+17,ty+1,2,13,BELLYD); // center line
+  P(X+4,ty+14,28,4,'#5d3a16'); P(X+4,ty+14,28,1,'#7a4a21'); // brown BELT
+  P(X+15,ty+13,6,6,'#ffd23e'); P(X+16,ty+14,4,4,'#c79a00'); // gold buckle
+  // ----- ARMS + WEAPONS (the whole point of this power!) -----
+  var shF={x:X+29,y:ty+2}, shB={x:X+3,y:ty+2}; // front / back shoulders
+  if(weapon==='staff'){
+    // ===== BASTÃO: ONE long staff, BOTH hands gripping it =====
+    if(punch){ // THRUST! the staff shoots straight forward, way out front — that long reach!
+      LN(X-10,ty+9,X+56,ty+7,'#a9713a',5); LN(X-10,ty+9,X+56,ty+7,'#c98d54',2);
+      P(X+52,ty+4,5,5,'#8d5524'); P(X-13,ty+6,5,5,'#8d5524'); // wrapped end caps
+      P(X+26,ty+4,7,6,SKIN); P(X+27,ty+3,6,3,SKINL); // front hand gripping far along the staff
+      P(X+2,ty+5,7,6,SKIN); // back hand at the rear grip
+      P(X+44,ty+2,3,2,'#ffffff'); P(X+49,ty+11,3,2,'#ffffff'); // thrust speed streaks!
+    } else {
+      // carried diagonally across the body, one end up behind his shell, the other down front
+      LN(X-12,ty-3,X+42,ty+19,'#a9713a',5); LN(X-12,ty-3,X+42,ty+19,'#c98d54',2);
+      P(X-14,ty-6,5,5,'#8d5524'); P(X+40,ty+17,5,5,'#8d5524'); // end caps
+      P(X+8,ty+2,7,6,SKIN); P(X+9,ty+1,6,3,SKINL); // back hand gripping high
+      P(X+27,ty+11,7,6,SKIN); P(X+28,ty+10,6,3,SKINL); // front hand gripping low
+      if(moving){ P(X+36,ty+22,3,2,'rgba(255,255,255,0.8)'); }
+    }
+  } else if(weapon==='nunchucks'){
+    // ===== CHACOS: TWO nunchucks, ONE IN EACH HAND — the front one SPINS non-stop! =====
+    // back nunchuck: held down at his side, second stick hanging on its chain
+    P(X+0,ty+3,6,7,SKIN); LN(X+2,ty+9,X+0,ty+16,'#8d5524',4); LN(X+0,ty+16,X+3,ty+19,'#cfd8dc',1.6); LN(X+3,ty+19,X+1,ty+26,'#8d5524',4);
+    // front arm out, hand spinning its nunchuck in a blur!
+    P(X+29,ty+2,7,6,SKIN);
+    var hx2=X+38, hy2=ty+6;
+    var rot=Math.floor(o.t/2)%4; // the spinning stick visits 4 positions — a real whirling blur!
+    var spinPts=[[0,-10],[9,-4],[7,7],[-4,9],[-9,2]];
+    var sp=spinPts[rot], sp2=spinPts[(rot+2)%spinPts.length];
+    P(hx2-8,hy2-8,16,2,'rgba(207,216,220,0.5)'); P(hx2-2,hy2-10,3,2,'rgba(207,216,220,0.5)'); P(hx2+6,hy2+4,3,2,'rgba(207,216,220,0.5)'); // motion blur ghosts
+    LN(hx2,hy2,hx2+sp[0],hy2+sp[1],'#8d5524',4); // the stick in his hand, whipping around
+    LN(hx2+sp[0],hy2+sp[1],hx2+sp2[0],hy2+sp2[1],'#cfd8dc',1.6); // the chain
+    LN(hx2+sp2[0],hy2+sp2[1],hx2+sp2[0]*1.7,hy2+sp2[1]*1.7,'#a9713a',4); // the free stick flying!
+    P(hx2-3,hy2-3,6,6,SKIN); P(hx2-3,hy2-3,6,2,SKINL); // his fist at the center of the spin
+    if(punch){ // FLURRY HIT: the spin lashes FORWARD — chain stretched, free stick striking far ahead!
+      LN(hx2,hy2,hx2+13,hy2-2,'#cfd8dc',1.6); LN(hx2+13,hy2-2,hx2+24,hy2-3,'#8d5524',4);
+      P(hx2+25,hy2-6,3,2,'#ffffff'); P(hx2+27,hy2+2,3,2,'#ffd23e'); // impact sparkles!
+    }
+  } else {
+    // ===== ESPADAS: TWO katanas, ONE IN EACH HAND =====
+    // back katana: held up behind his shell, blade pointing up-back
+    P(X+0,ty+3,6,7,SKIN);
+    LN(X+1,ty+8,X-4,ty+2,'#5d3a16',4); // back handle
+    P(X-6,ty-1,5,3,'#ffd23e'); // gold guard
+    LN(X-5,ty-1,X-13,ty-13,'#eceff1',3.4); LN(X-5,ty-1,X-13,ty-13,'#ffffff',1.4); // back blade up!
+    if(punch){ // DOUBLE SLASH! both blades sweep forward in crossing arcs!
+      P(X+29,ty+2,7,6,SKIN); P(X+35,ty+3,8,5,SKIN);
+      LN(X+41,ty+5,X+47,ty+7,'#5d3a16',4); P(X+46,ty+5,4,4,'#ffd23e');
+      LN(X+49,ty+6,X+60,ty-3,'#eceff1',3.4); LN(X+49,ty+6,X+60,ty-3,'#ffffff',1.4); // front blade slashing up-forward
+      LN(X+40,ty+10,X+55,ty+16,'#eceff1',3); // the second blade crossing low (from the back hand, swept around)
+      P(X+52,ty-8,4,2,'#ffffff'); P(X+57,ty+2,4,2,'#ffffff'); P(X+50,ty+13,4,2,'#e3f2fd'); // slash arc streaks!
+    } else {
+      // front katana: held forward-down, ready
+      P(X+29,ty+2,7,6,SKIN); P(X+34,ty+7,7,5,SKIN);
+      LN(X+39,ty+10,X+44,ty+14,'#5d3a16',4); P(X+43,ty+12,4,4,'#ffd23e');
+      LN(X+45,ty+14,X+55,ty+22,'#eceff1',3.4); LN(X+45,ty+14,X+55,ty+22,'#ffffff',1.4); // blade angled down-forward
+      if(moving && step===0){ P(X+52,ty+18,3,2,'rgba(255,255,255,0.8)'); } // blade glint while running
+    }
+  }
+  // ----- HEAD: green, with the colored MASK + flowing mask tails -----
+  var hx=X+5, hy=top+2;
+  P(hx,hy+3,26,20,SKIN); P(hx,hy+3,26,4,SKINL); P(hx,hy+21,26,2,SKIND);
+  P(hx-2,hy+10,3,5,SKIN); P(hx+25,hy+10,3,5,SKIN); // ears/sides
+  P(hx+8,hy+19,10,4,'#b9e6a8'); // lighter snout/muzzle
+  // mask TAILS flowing behind his head (back side), flapping as he runs
+  P(hx-9,hy+6+flap,8,3,MASKD); P(hx-11,hy+10+flap,7,3,MASK); P(hx-8,hy+13-flap,5,2,MASKD);
+  // THE MASK: a bold band across his eyes, in the weapon's color, with a knot at the back
+  P(hx-2,hy+6,30,8,MASK); P(hx-2,hy+6,30,2,MASKD); P(hx-2,hy+12,30,2,MASKD);
+  P(hx-4,hy+8,3,4,MASKD); // the knot
+  // white eye holes with fierce ninja eyes inside!
+  P(hx+4,hy+8,7,5,'#ffffff'); P(hx+16,hy+8,7,5,'#ffffff');
+  P(hx+6,hy+9,3,3,'#12240f'); P(hx+18,hy+9,3,3,'#12240f');
+  P(hx+3,hy+6,9,2,SKIND); P(hx+15,hy+6,9,2,SKIND); // determined brows over the mask
+  // grin with gritted teeth — ready for action!
+  P(hx+8,hy+17,11,3,'#ffffff'); P(hx+8,hy+17,11,1,'#c8e6c9'); P(hx+11,hy+17,1,3,SKIND); P(hx+15,hy+17,1,3,SKIND);
+  P(hx+1,hy+15,4,3,'#7cc47f'); P(hx+21,hy+15,4,3,'#7cc47f'); // cheeks
 }
 // SONIC form: blue hedgehog — red shoes, tan arms/belly, big quills.
 // When he JUMPS he curls into the classic SPIN BALL (rodinha)!
@@ -3396,6 +3577,8 @@ function drawLiam(){
     drawWolfLiam(ctx, X, FEET, { t:t, punch:liam.punchT>0, moving:liam.moving });
   } else if(power==='superman'){
     drawSupermanLiam(ctx, X, FEET, { t:t, punch:liam.punchT>0, moving:liam.moving, air:air, flying:superFly, rising:(superFly&&superHold) });
+  } else if(power==='tartaruganinja'){
+    drawTartarugaNinjaLiam(ctx, X, FEET, { t:t, punch:liam.punchT>0, moving:liam.moving, air:air, weapon:ninjaWeapon });
   } else if(power==='batman'){
     if(batSwing){ // THE ROPE: from the hook stuck at the TOP of the screen down to his raised hand, swinging with him!
       // NOTE: this runs inside drawLiam's face-flip transform — when he
@@ -3452,6 +3635,7 @@ function drawLiam(){
   if(power==='cat' && Math.floor(t/6)%2===0){ px(X-8,FEET-34,2,2,'#ff9a3d'); px(X+44,FEET-22,2,2,'#69f0ae'); }
   if(power==='wolf' && Math.floor(t/6)%2===0){ px(X-6,FEET-44,2,2,'#ff5252'); px(X+44,FEET-28,2,2,'#90a4ae'); px(X+16,FEET-50,2,2,'#2246c8'); }
   if(power==='batman' && Math.floor(t/6)%2===0){ px(X-6,FEET-52,2,2,'#ffd23e'); px(X+42,FEET-34,2,2,'#171a24'); px(X+16,FEET-58,2,2,'#ffffff'); }
+  if(power==='tartaruganinja' && Math.floor(t/6)%2===0){ px(X-8,FEET-44,2,2,'#69f0ae'); px(X+44,FEET-30,2,2,'#fb8c00'); px(X+16,FEET-58,2,2,'#2e9e4f'); if(ninjaWeapon==='swords'){ px(X+52,FEET-40,3,2,'#eceff1'); } else if(ninjaWeapon==='nunchucks'){ px(X+46,FEET-44,2,2,'#ffb74d'); } else { px(X+50,FEET-36,3,2,'#ce93d8'); } }
   if(power==='superman' && Math.floor(t/5)%2===0){ px(X-8,FEET-40,2,2,'#2f6bff'); px(X+42,FEET-30,2,2,'#d32f2f'); px(X+16,FEET-58,2,2,'#ffd23e'); if(superFly){ px(X-12,FEET-14,3,2,'#ffffff'); px(X+40,FEET-18,3,2,'#a8ecff'); } }
   if(power==='tiogu' && Math.floor(t/6)%2===0){ px(X-6,FEET-58,2,2,'#f2b183'); px(X+44,FEET-40,2,2,'#e07f1e'); px(X+16,FEET-66,2,2,'#ffd23e'); }
   if(power==='missrachel' && Math.floor(t/7)%2===0){ px(X-5,FEET-50,2,2,'#ff8ac2'); px(X+40,FEET-30,2,2,'#ffd23e'); }
@@ -4164,6 +4348,7 @@ function drawBG(){
   if(power==='dara'){ ctx.fillStyle='rgba(255,46,126,0.08)'; ctx.fillRect(0,0,W,H); }
   if(power==='batman'){ ctx.fillStyle='rgba(8,10,24,0.16)'; ctx.fillRect(0,0,W,H); } // Gotham night falls while Batman is out!
   if(power==='superman'){ ctx.fillStyle='rgba(30,86,232,0.09)'; ctx.fillRect(0,0,W,H); if(superFly){ ctx.fillStyle='rgba(126,203,255,0.07)'; ctx.fillRect(0,0,W,H); } } // a heroic blue sky glow while Super-Homem is out — brighter while he flies!
+  if(power==='tartaruganinja'){ ctx.fillStyle='rgba(46,158,79,0.10)'; ctx.fillRect(0,0,W,H); } // a fresh turtle-green glow while the Tartaruga Ninja is out!
 }
 
 // ---------- ALTITUDE ZONES (pedido do dono, 2026-12-20) ----------
@@ -4279,7 +4464,8 @@ var POWER_INFO={
   wolf:{ label:'LIAM HOMEM LOBO!', color:'#ff5252', fill:'repeating-linear-gradient(90deg,#607d8b 0 14px,#2246c8 14px 28px)' },
   tiogu:{ label:'LIAM TIO GU!', color:'#ffb74d', fill:'repeating-linear-gradient(90deg,#f2b183 0 14px,#e07f1e 14px 28px)' },
   batman:{ label:'🦇 LIAM BATMAN!', color:'#ffd23e', fill:'repeating-linear-gradient(90deg,#2b2f3a 0 14px,#ffd23e 14px 28px)' },
-  superman:{ label:'🦸 LIAM SUPER-HOMEM!', color:'#7ecbff', fill:'repeating-linear-gradient(90deg,#1e56e8 0 14px,#d32f2f 14px 28px)' }
+  superman:{ label:'🦸 LIAM SUPER-HOMEM!', color:'#7ecbff', fill:'repeating-linear-gradient(90deg,#1e56e8 0 14px,#d32f2f 14px 28px)' },
+  tartaruganinja:{ label:'🐢 LIAM TARTARUGA NINJA!', color:'#69f0ae', fill:'repeating-linear-gradient(90deg,#2e9e4f 0 14px,#fb8c00 14px 28px)' }
 };
 // PERMANENT POWERS (pedido do Liam, 2026-12-20): a transformation chosen
 // on the powers screen NEVER expires — no timer, no countdown. It stays
@@ -4290,7 +4476,7 @@ function activatePower(kind){
   if(narutoPoopHold) narutoPoopRelease(); // switching forms stops Naruto's auto-poop stream
   power=kind;
   powerTotal=0; powerUntil=Infinity;
-  vampIsBat=false; vampFormT=0; spiderT=0; spiderSwinging=false; laserT=0; shipShotT=0; shurikenT=0; fireT=0; danceNoteT=0; boneT=0; barkT=0; meowT=0; smokeT=0; whistleT=0; revT=0; repulsorT=0; iggyT=0; labubuT=0; inkT=0; lasers=[]; enemyLasers=[]; gasT=0; fartT=300; bigFartT=2400; gasClouds=[]; tongueT=0; tongueStrike=null; frogHopT=0; poopT=3500; cheeseT=250; cheeses=[]; vovoPoopMode=false; slipperT=0; atomicT=12000+Math.random()*6000; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; truckRide=false; mountAnim=null; pickup=null; marioGrow=0; spinDash=null; poopAnim=null; homingBats=[]; batSwing=null; superFly=false; superHold=false; superHoverY=0; // changing character ALWAYS lands Super-Homem — no flying carries over to another form // changing character ALWAYS resets Mario's mushroom growth AND cancels Sonic's spin dash (and any pants-down squat in progress) — and Batman's homing bats vanish + his rope swing is cut. Enemy lasers vanish too: the aliens/UFOs only exist while HOMEM LOBO is active — any other form brings the normal robots (and no enemy fire) back.
+  vampIsBat=false; vampFormT=0; spiderT=0; spiderSwinging=false; laserT=0; shipShotT=0; shurikenT=0; fireT=0; danceNoteT=0; boneT=0; barkT=0; meowT=0; smokeT=0; whistleT=0; revT=0; repulsorT=0; iggyT=0; labubuT=0; inkT=0; lasers=[]; enemyLasers=[]; gasT=0; fartT=300; bigFartT=2400; gasClouds=[]; tongueT=0; tongueStrike=null; frogHopT=0; poopT=3500; cheeseT=250; cheeses=[]; vovoPoopMode=false; slipperT=0; atomicT=12000+Math.random()*6000; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; truckRide=false; mountAnim=null; pickup=null; marioGrow=0; spinDash=null; poopAnim=null; homingBats=[]; batSwing=null; ninjaWeapon='swords'; superFly=false; superHold=false; superHoverY=0; // changing character ALWAYS lands Super-Homem — no flying carries over to another form // changing character ALWAYS resets Mario's mushroom growth AND cancels Sonic's spin dash (and any pants-down squat in progress) — and Batman's homing bats vanish + his rope swing is cut. Enemy lasers vanish too: the aliens/UFOs only exist while HOMEM LOBO is active — any other form brings the normal robots (and no enemy fire) back.
   robots=robots.filter(function(r){ return !r.saucer; }); // ambient saucers belong to the WOLF only — any form change makes the discs vanish from the sky
   if(kind==='wolf'){ for(var wi=0;wi<robots.length;wi++){ robots[wi].shootT=500+Math.random()*1100; } saucerT=1500; robots.push(makeSaucer(Math.random()<0.5?-1:1)); burst(liam.x+17,liam.y-26,['#90a4ae','#607d8b','#ff5252','#2246c8'],10,2); }
   document.getElementById('powerBarWrap').classList.remove('on');
@@ -4300,7 +4486,7 @@ function activatePower(kind){
 function endPower(silent){
   if(dinoPoopHold) dinoPoopRelease(); // turning back to normal drops the dino's growing poop at its current size
   if(narutoPoopHold) narutoPoopRelease(); // turning back to normal stops Naruto's auto-poop stream
-  power=null; powerUntil=0; vampIsBat=false; vampFormT=0; spiderSwinging=false; lasers=[]; enemyLasers=[]; gasClouds=[]; tongueStrike=null; tongueT=0; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; truckRide=false; mountAnim=null; pickup=null; vovoPoopMode=false; cheeses=[]; slipperT=0; marioGrow=0; spinDash=null; poopAnim=null; homingBats=[]; batSwing=null; superFly=false; superHold=false; superHoverY=0; // back to normal Liam: Super-Homem's flight is over too — he drops back to the ground (the y clamp right below puts him there) // back to normal Liam: Mario growth and spin dash reset too (and any pants-down squat in progress), Batman's bats vanish and his rope is cut — and the aliens turn back into the usual robots, enemy lasers gone
+  power=null; powerUntil=0; vampIsBat=false; vampFormT=0; spiderSwinging=false; lasers=[]; enemyLasers=[]; gasClouds=[]; tongueStrike=null; tongueT=0; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; truckRide=false; mountAnim=null; pickup=null; vovoPoopMode=false; cheeses=[]; slipperT=0; marioGrow=0; spinDash=null; poopAnim=null; homingBats=[]; batSwing=null; ninjaWeapon='swords'; superFly=false; superHold=false; superHoverY=0; // back to normal Liam: Super-Homem's flight is over too — he drops back to the ground (the y clamp right below puts him there) // back to normal Liam: Mario growth and spin dash reset too (and any pants-down squat in progress), Batman's bats vanish and his rope is cut — and the aliens turn back into the usual robots, enemy lasers gone
   robots=robots.filter(function(r){ return !r.saucer; }); saucerT=0; // the ambient flying saucers vanish too — they only exist while the wolf is out
   if(liam.y>GROUND) liam.y=GROUND;
   document.getElementById('powerBarWrap').classList.remove('on');
@@ -4333,6 +4519,7 @@ var WOLF_ICON='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 6 L15 16 
 var GU_ICON='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 48 L8 30 Q10 22 17 20 L24 18 L31 20 Q38 22 40 30 L44 48 Z" fill="#f2b183"/><path d="M17 20 L24 18 L31 20 L30 26 Q24 29 18 26 Z" fill="#d98e5a"/><ellipse cx="17.5" cy="33" rx="5.4" ry="4.4" fill="#eda06a"/><ellipse cx="30.5" cy="33" rx="5.4" ry="4.4" fill="#eda06a"/><path d="M24 30 v12 M19 38 h10" stroke="#d98e5a" stroke-width="1.8"/><circle cx="24" cy="12" r="8.6" fill="#f2b183"/><path d="M15.4 11 Q15 3.6 24 3.6 Q33 3.6 32.6 11 L31 7.6 Q24 5.8 17 7.6 Z" fill="#241305"/><path d="M17.4 11.2 h5.2 v1.9 h-5.2 Z M25.4 11.2 h5.2 v1.9 h-5.2 Z" fill="#120802"/><circle cx="20" cy="14.6" r="1.5" fill="#2a1408"/><circle cx="28" cy="14.6" r="1.5" fill="#2a1408"/><path d="M20 19 h8 v2.8 h-8 Z" fill="#ffffff"/><path d="M22.2 19 v2.8 M24.6 19 v2.8 M27 19 v2.8" stroke="#b08968" stroke-width="0.8"/></svg>';
 var BATMAN_ICON='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 4 L18 14 L22 6 L26 6 L30 14 L34 4 L36 16 Q36 26 24 26 Q12 26 12 16 Z" fill="#171a24"/><path d="M16 8 L18.6 14 L21 8 Z" fill="#2b2f3a"/><path d="M32 8 L29.4 14 L27 8 Z" fill="#2b2f3a"/><rect x="16" y="17" width="6" height="2.8" fill="#ffffff"/><rect x="26" y="17" width="6" height="2.8" fill="#ffffff"/><ellipse cx="24" cy="37" rx="13" ry="8" fill="#ffd23e"/><path d="M11 35 Q14 29 17.5 33.5 Q19.5 28 22 32.5 Q24 29 26 32.5 Q28.5 28 30.5 33.5 Q34 29 37 35 Q34 33.4 31.5 36.6 Q29 33.8 26.5 37.4 L24 35.4 L21.5 37.4 Q19 33.8 16.5 36.6 Q14 33.4 11 35 Z" fill="#11131c"/></svg>';
 var SUPERMAN_ICON='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 34 Q2 40 5 45 L14 40 L12 30 Z" fill="#d32f2f"/><path d="M42 34 Q46 40 43 45 L34 40 L36 30 Z" fill="#d32f2f"/><path d="M9 6 H39 L39 22 L24 43 L9 22 Z" fill="#ffd23e"/><path d="M12.5 9.5 H35.5 L35.5 20.5 L24 38 L12.5 20.5 Z" fill="#d32f2f"/><text x="24" y="27" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#ffd23e" text-anchor="middle">S</text></svg>';
+var TURTLE_ICON='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M40 30 Q46 36 42 43 Q36 46 33 40 Q38 38 37 33 Q35 29 40 30 Z" fill="#fb8c00"/><ellipse cx="22" cy="27" rx="17" ry="15" fill="#2e9e4f"/><ellipse cx="22" cy="27" rx="17" ry="15" fill="none"/><path d="M8 20 Q22 12 36 20 L36 24 Q22 17 8 24 Z" fill="#1e7a35"/><ellipse cx="22" cy="31" rx="11" ry="9" fill="#f3e2b3"/><path d="M13 29 h18 M14 35 h16" stroke="#d9bc72" stroke-width="1.8"/><rect x="5" y="14" width="34" height="8" rx="4" fill="#fb8c00"/><circle cx="15" cy="18" r="3" fill="#ffffff"/><circle cx="29" cy="18" r="3" fill="#ffffff"/><circle cx="15.6" cy="18.4" r="1.5" fill="#12240f"/><circle cx="29.6" cy="18.4" r="1.5" fill="#12240f"/><path d="M17 26 Q22 29 27 26" stroke="#14532a" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 var POWER_MENU=[
   ['zombie','🧟'],['vampire','🧛'],['hulk','💪'],['spider','🕷️'],['eagle','🦅'],
   ['lion','🦁'],['ship','🚀'],['bigfoot','🦶'],['mario','🍄'],['naruto','🍜'],
@@ -4340,7 +4527,7 @@ var POWER_MENU=[
   ['cat','🐱'],['missrachel','👩‍🏫'],['train','🚂'],['car','🏎️'],
   ['ironman',IRONMAN_ICON],['sonic',SONIC_ICON],['labubu',LABUBU_ICON],['shrek',SHREK_ICON],['iggy',IGGY_ICON],
   ['octopus',OCTOPUS_ICON],['cocozao',COCO_ICON],['sapo',FROG_ICON],['tiomike',TIOMIKE_ICON],['vovo',VOVO_ICON],
-  ['luna',LUNA_ICON],['didizona',DIDIZONA_ICON],['dara',DARA_ICON],['vivian',VIVIAN_ICON],['wolf',WOLF_ICON],['tiogu',GU_ICON],['batman',BATMAN_ICON],['superman',SUPERMAN_ICON]
+  ['luna',LUNA_ICON],['didizona',DIDIZONA_ICON],['dara',DARA_ICON],['vivian',VIVIAN_ICON],['wolf',WOLF_ICON],['tiogu',GU_ICON],['batman',BATMAN_ICON],['superman',SUPERMAN_ICON],['tartaruganinja',TURTLE_ICON]
 ];
 var POWER_SOUNDS={
   zombie:function(){ sBurger(); }, vampire:function(){ sVampire(); }, hulk:function(){ sHulk(); },
@@ -4358,7 +4545,8 @@ var POWER_SOUNDS={
   wolf:function(){ sWolf(); },
   tiogu:function(){ sGu(); },
   batman:function(){ sBatman(); },
-  superman:function(){ sSuperman(); }
+  superman:function(){ sSuperman(); },
+  tartaruganinja:function(){ sNinjaTurtle(); }
 };
 var POWER_BURSTS={
   zombie:['#69c24a','#8dff6a','#2e5b23'], vampire:['#b39ddb','#7a2e9e','#ff5252','#fff'],
@@ -4385,7 +4573,8 @@ var POWER_BURSTS={
   wolf:['#78909c','#546e7a','#ff5252','#2246c8','#cfd8dc','#ffffff'],
   tiogu:['#f2b183','#d98e5a','#e07f1e','#ffd23e','#ffffff'],
   batman:['#171a24','#2b2f3a','#ffd23e','#9e9e9e','#ffffff'],
-  superman:['#1e56e8','#2f6bff','#d32f2f','#ffd23e','#ffffff']
+  superman:['#1e56e8','#2f6bff','#d32f2f','#ffd23e','#ffffff'],
+  tartaruganinja:['#2e9e4f','#69f0ae','#fb8c00','#f3e2b3','#ffffff']
 };
 function refreshPowerMenu(){
   var btns=document.querySelectorAll('#powerGrid .powerBtn');
@@ -4455,6 +4644,17 @@ function refreshPowerMenu(){
     if(superFly) fb.classList.add('flying'); else fb.classList.remove('flying');
     if(superHold) fb.classList.add('holding'); else fb.classList.remove('holding');
   }
+  // TARTARUGA NINJA'S THREE WEAPON BUTTONS: they show ONLY while the
+  // turtle is active, in a column right below the atom button, and
+  // the one holding his CURRENT weapon glows (.active) — swords,
+  // nunchucks or staff, following ninjaWeapon.
+  var wShow = power==='tartaruganinja';
+  var swb=document.getElementById('swordBtn');
+  if(swb){ swb.style.display = wShow ? 'flex' : 'none'; if(ninjaWeapon==='swords') swb.classList.add('active'); else swb.classList.remove('active'); }
+  var ncb=document.getElementById('nunchuckBtn');
+  if(ncb){ ncb.style.display = wShow ? 'flex' : 'none'; if(ninjaWeapon==='nunchucks') ncb.classList.add('active'); else ncb.classList.remove('active'); }
+  var stb=document.getElementById('staffBtn');
+  if(stb){ stb.style.display = wShow ? 'flex' : 'none'; if(ninjaWeapon==='staff') stb.classList.add('active'); else stb.classList.remove('active'); }
 }
 // SUPER-HOMEM FLY BUTTON (pedido do dono): while SUPER-HOMEM is active,
 // a FLY button (the S shield) appears below the poop-button slot. The
@@ -4684,6 +4884,28 @@ function bigfootFart(){
   burst(liam.x+17, liam.y-8, ['#8d5524','#a67c52','#7cb342','#90a4ae','#cfd8dc'],18,3.2);
   floater(liam.x+17, liam.y-76, 'FUMAÇÂO DO PÉ GRANDE! 💨🦶', '#ffcc80');
   shake=Math.max(shake,5);
+}
+// TARTARUGA NINJA WEAPON BUTTONS (pedido do dono): while TARTARUGA
+// NINJA is active, THREE buttons appear in a column right below the
+// atom (power) button — one per weapon. Tapping one swaps the weapon
+// in his hands AT ONCE (and his mask changes to that weapon's color):
+//  • ESPADAS — TWO katanas, ONE IN EACH HAND (blue mask): balanced
+//    slashes, +50 a hit.
+//  • CHACOS — TWO nunchucks, ONE IN EACH HAND (orange mask): a fast
+//    flurry — his hits come out much quicker than any other weapon.
+//  • BASTÃO — ONE long bō staff, held in BOTH hands (purple mask):
+//    the LONGEST reach of the three — he bonks bichos from far away.
+// Transforming always starts on the ESPADAS. Tapping the button of
+// the weapon he already holds just shows it off again (pose + sound).
+function setNinjaWeapon(w){
+  ac();
+  if(power!=='tartaruganinja') return; // safety: the weapon buttons only exist for the turtle
+  ninjaWeapon=w;
+  liam.punchT=Math.max(liam.punchT,220); // the weapon-show pose: arms out with the new weapon!
+  if(w==='swords'){ sSwordPick(); burst(liam.x+17, liam.y-30, ['#64b5f6','#eceff1','#ffffff','#ffd23e'],14,3); floater(liam.x+17, liam.y-74, 'DUAS ESPADAS! ⚔️', '#64b5f6'); }
+  else if(w==='nunchucks'){ sNunchuckPick(); burst(liam.x+17, liam.y-30, ['#ffb74d','#fb8c00','#8d5524','#ffffff'],14,3); floater(liam.x+17, liam.y-74, 'DOIS CHACOS! 🐢', '#ffb74d'); }
+  else { sStaffPick(); burst(liam.x+17, liam.y-30, ['#ce93d8','#a9713a','#8d5524','#ffffff'],14,3); floater(liam.x+17, liam.y-74, 'BASTÃO! 🐢', '#ce93d8'); }
+  refreshPowerMenu();
 }
 // PANTS-DOWN SQUAT ANIMATION (pedido do dono): EVERY time a character
 // who can poop makes a cocô — normal Liam, Tio Mike, Pé Grande, Hulk,
@@ -5185,6 +5407,9 @@ function closePowerMenu(){
   document.getElementById('bigfootFartBtn').addEventListener('click',function(e){ e.stopPropagation(); bigfootFart(); });
   document.getElementById('batBtn').addEventListener('click',function(e){ e.stopPropagation(); launchHomingBat(); });
   document.getElementById('ropeBtn').addEventListener('click',function(e){ e.stopPropagation(); startBatSwing(); });
+  document.getElementById('swordBtn').addEventListener('click',function(e){ e.stopPropagation(); setNinjaWeapon('swords'); });
+  document.getElementById('nunchuckBtn').addEventListener('click',function(e){ e.stopPropagation(); setNinjaWeapon('nunchucks'); });
+  document.getElementById('staffBtn').addEventListener('click',function(e){ e.stopPropagation(); setNinjaWeapon('staff'); });
   // SUPER-HOMEM FLY BUTTON wiring — HOLD-TO-FLY, so (like the dino's
   // and Naruto's poop holds) it runs on press/release events, NEVER on
   // click: pressing starts the rise, releasing anywhere locks the
@@ -5236,6 +5461,7 @@ function update(dt){
   else if(power==='ironman') maxSp=4.8;
   else if(power==='ship') maxSp=4.6;
   else if(power==='superman') maxSp= superFly? 5.4 : 4.2; // SUPER-HOMEM: fast on foot — and even FASTER in the air, flying forward/backward at his locked height!
+  else if(power==='tartaruganinja') maxSp=4.5; // TARTARUGA NINJA: quick and agile — ninja-fast on his little turtle feet!
   else if(power==='naruto') maxSp=4.5;
   else if(power==='cat') maxSp=4.2;
   else if(power==='wolf') maxSp=4.6; // HOMEM LOBO: a fast, fierce predator — quicker than the cat!
@@ -6432,6 +6658,7 @@ function update(dt){
 
   // ---- robots: auto-punch on proximity, NEVER hurt Liam ----
   var punchRange = power? 54:36;
+  if(power==='tartaruganinja'){ punchRange = ninjaWeapon==='staff'? 86 : (ninjaWeapon==='nunchucks'? 58 : 62); } // TARTARUGA NINJA: the BASTÃO reaches FARTHEST (that long bō!), the spinning CHACOS a bit past his hands, the ESPADAS a clean slash range
   for(i=robots.length-1;i>=0;i--){ var r=robots[i]; r.x-=scroll; r.ph+=0.02*dt;
     if(r.flashT>0) r.flashT-=dt;
     if(r.squashed){ // ESPREMIDA PELA CHINELADA DA VOVÓ: the barata lies FLAT on the floor for a moment (drawn by drawSquashedCockroach) — a slapped flyer drops straight to the floor first — and THEN the normal flow takes over: coins pop and she's gone, just like any defeated robot.
@@ -6460,7 +6687,8 @@ function update(dt){
     var nearX = aheadGap<punchRange && aheadGap>-12;
     var nearY = Math.abs((lyTop+liam.h/2)-(rTop+r.h/2))<(((power==='vampire'&&vampIsBat)||power==='eagle'||power==='ironman'||power==='ship'||power==='sonic'||(power==='spider'&&spiderSwinging)||!!batSwing||(power==='superman'&&superFly))?76:46);
     if(nearX && nearY && liam.punchT<=0){
-      liam.punchT=240; if(power==='wolf') sBite(); else if(power!=='vovo') sPunch(); // HOMEM LOBO doesn't punch — he BITES (jaws snap in drawWolfLiam via punchT)! VOVÓ ELEUSE doesn't punch either — she CHINELA (her slap sound is in her own branch, right below)!
+      liam.punchT = (power==='tartaruganinja' && ninjaWeapon==='nunchucks')? 140 : 240; // the CHACOS hit FAST — a flurry! his next hit can come much sooner than any other weapon's
+      if(power==='wolf') sBite(); else if(power==='tartaruganinja'){ if(ninjaWeapon==='swords') sSwordSlash(); else if(ninjaWeapon==='nunchucks') sNunchuckHit(); else sStaffHit(); } else if(power!=='vovo') sPunch(); // HOMEM LOBO doesn't punch — he BITES (jaws snap in drawWolfLiam via punchT)! VOVÓ ELEUSE doesn't punch either — she CHINELA (her slap sound is in her own branch, right below)! TARTARUGA NINJA doesn't punch either — he SLASHES, CLACKS or BONKS with the chosen weapon!
       if(power==='vovo'){ // CHINELADA DA VOVÓ ELEUSE (pedido do dono): her CLOSE attack on the baratas — when she gets PERTO of one, she slaps it with her CHINELO ("PÁ!", sChinelada) and the barata fica ESPREMIDA — squashed FLAT on the floor for a moment (r.squashed, handled at the top of this loop), then the normal coin flow takes over. ONE slap squashes ANY barata, even the toughest — chinelo de vó não falha! Her pão de queijo / cocô throw (the toggle) stays her FAR attack.
         r.squashed=true; r.squashT=900; slipperT=280;
         sChinelada(); shake=Math.max(shake,4);
@@ -6489,7 +6717,7 @@ function update(dt){
       }
       burst(r.x+r.w/2, rTop+r.h/2, ['#90a4ae','#42a5f5','#ffd23e','#ff5252','#fff'],20,3.8);
       shake=Math.max(shake, power==='hulk'?8:5);
-      var rPts = (power==='hulk'||power==='bigfoot'||power==='dino'||power==='dragon'||power==='monster'||power==='train'||power==='car'||power==='ironman'||power==='sonic'||power==='shrek'||power==='wolf'||power==='superman')? 50 : (power==='vampire'||power==='octopus'||power==='cocozao'||power==='sapo'||power==='batman'? 40:30);
+      var rPts = (power==='hulk'||power==='bigfoot'||power==='dino'||power==='dragon'||power==='monster'||power==='train'||power==='car'||power==='ironman'||power==='sonic'||power==='shrek'||power==='wolf'||power==='superman'||power==='tartaruganinja')? 50 : (power==='vampire'||power==='octopus'||power==='cocozao'||power==='sapo'||power==='batman'? 40:30);
       var rMsg='+30 SOCO! 👊';
       if(power==='batman' && batSwing){ rPts=50; rMsg='+50 BAT-SWING! 🦇'; }
       else if(power==='batman') rMsg='+40 BATMAN! 🦇';
@@ -6509,6 +6737,7 @@ function update(dt){
       else if(power==='sapo') rMsg='+40 SAPO AZUL! 🐸';
       else if(power==='ironman') rMsg='+50 HOMEM DE FERRO! 🤖';
       else if(power==='superman') rMsg='+50 SUPER-HOMEM! 🦸';
+      else if(power==='tartaruganinja') rMsg= ninjaWeapon==='swords'? '+50 ESPADAS! ⚔️' : (ninjaWeapon==='nunchucks'? '+50 CHACOS! 🐢' : '+50 BASTÃO! 🐢');
       else if(power==='wolf') rMsg='+50 MORDIDA DO LOBO! 🐺';
       else if(power==='didizona') rMsg='+30 MORDIDA! 🐶';
       else if(power==='cat') rMsg='+30 ARRANHÃO! 🐱';
@@ -7161,6 +7390,7 @@ function render(){
   if(power==='tiogu'){ ctx.strokeStyle='rgba(255,145,0,0.6)'; ctx.lineWidth=6; ctx.strokeRect(0,0,W,H); }
   if(power==='batman'){ ctx.strokeStyle='rgba(23,26,36,0.7)'; ctx.lineWidth=6; ctx.strokeRect(0,0,W,H); }
   if(power==='superman'){ ctx.strokeStyle= superFly? 'rgba(255,210,62,0.7)' : 'rgba(30,86,232,0.6)'; ctx.lineWidth=6; ctx.strokeRect(0,0,W,H); }
+  if(power==='tartaruganinja'){ ctx.strokeStyle= ninjaWeapon==='swords'? 'rgba(30,136,229,0.6)' : (ninjaWeapon==='nunchucks'? 'rgba(251,140,0,0.6)' : 'rgba(186,104,200,0.6)'); ctx.lineWidth=6; ctx.strokeRect(0,0,W,H); } // the frame wears the current weapon's color!
   // COCÔ EXPLOSIVO FLASH: a blinding white-orange flash right after a blast, fading fast (drawn in screen space, over everything)
   if(explosionFlash>0.02){ ctx.fillStyle='rgba(255,214,120,'+(explosionFlash*0.38)+')'; ctx.fillRect(0,0,W,H); ctx.fillStyle='rgba(255,255,255,'+(explosionFlash*0.30)+')'; ctx.fillRect(0,0,W,H); }
   // No hold overlay: pressing/holding the screen must NOT tint or recolor
