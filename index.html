@@ -86,11 +86,13 @@
   #burstBtn:active{transform:translateY(2px);box-shadow:0 1px 0 #000, inset 0 0 0 2px #ff9800;}
   #burstBtn svg{width:38px;height:38px;overflow:visible;}
   #burstBtn.firing{box-shadow:0 3px 0 #000, inset 0 0 0 2px #ffd23e, 0 0 22px rgba(255,87,34,.95);animation:flyGlow .5s steps(2) infinite alternate;}
-  /* PEE-STREAM BUTTON — in the slot below the poop button, ONLY while
-     XIXI PEIDANDO is active: tap it and Liam lets loose a STREAM of
-     xixi that flies at the nearest bicho — and any bicho it soaks
-     turns YELLOW! While the stream is flowing the button glows and
-     swells (.streaming). */
+  /* PEE BUTTON — in the slot below the poop button, ONLY while the
+     CACHORRINHA XIXI PEIDANDO is active: HOLD it and she lets loose
+     the XIXI LONJÃO — a LONG stream that flies FAR at the nearest
+     bicho; RELEASE it and she goes right back to her xixi pouquinho
+     (the little pee that never stops). Any bicho the xixi soaks
+     turns YELLOW! While held the button glows and swells
+     (.streaming). */
   #peeBtn{position:absolute;top:148px;right:14px;z-index:20;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 50% 42%, #ffee58 0%, #ffd23e 55%, #f9a825 100%);border:3px solid #000;box-shadow:0 3px 0 #000, inset 0 0 0 2px #fff9c4, 0 0 14px rgba(255,210,62,.75);cursor:pointer;display:none;align-items:center;justify-content:center;padding:0;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:none;}
   #peeBtn:active{transform:translateY(2px);box-shadow:0 1px 0 #000, inset 0 0 0 2px #fff9c4;}
   #peeBtn svg{width:38px;height:38px;overflow:visible;}
@@ -249,7 +251,7 @@
   <button id="nunchuckBtn" class="ninjaWeaponBtn" aria-label="Escolher os chacos: dois chacos, um em cada mão"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 8 L16 20" stroke="#8d5524" stroke-width="5" stroke-linecap="round"/><path d="M16 20 L28 24" stroke="#cfd8dc" stroke-width="1.8" stroke-dasharray="3 2.4" fill="none"/><path d="M28 24 L24 38" stroke="#8d5524" stroke-width="5" stroke-linecap="round"/><path d="M40 8 L32 20" stroke="#8d5524" stroke-width="5" stroke-linecap="round"/><path d="M32 20 L20 24" stroke="#cfd8dc" stroke-width="1.8" stroke-dasharray="3 2.4" fill="none"/><path d="M20 24 L24 10" stroke="#a9713a" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="24" r="2" fill="#ffd23e"/></svg></button>
   <button id="staffBtn" class="ninjaWeaponBtn" aria-label="Escolher o bastão: um bastão comprido"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 42 L42 6" stroke="#a9713a" stroke-width="5" stroke-linecap="round"/><path d="M6 42 L42 6" stroke="#c98d54" stroke-width="2" stroke-linecap="round"/><path d="M19 29 L24 24 M22 32 L27 27 M16 26 L21 21" stroke="#5d3a16" stroke-width="5.4" stroke-linecap="round"/><circle cx="6" cy="42" r="3" fill="#8d5524"/><circle cx="42" cy="6" r="3" fill="#8d5524"/><path d="M36 4 L44 2 M44 12 L46 4" stroke="#ffd23e" stroke-width="2" stroke-linecap="round"/></svg></button>
   <button id="throwBtn" aria-label="Jogar um cocô"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 15 H13 M1 23 H12 M3 31 H13" stroke="#7ecbff" stroke-width="2.6" stroke-linecap="round"/><path d="M8 38 Q20 44 33 41" stroke="#ffd23e" stroke-width="2.2" fill="none" stroke-dasharray="3.5 3" stroke-linecap="round"/><path d="M31 6 Q36 10 33 14 Q40 15 41 20 Q46 23 45 30 Q44 39 31 39 Q18 39 17 30 Q16 23 23 20 Q24 14 30 14 Q27 10 31 6 Z" fill="#8d5524"/><path d="M23 19 Q31 16 38 19" stroke="#5d3a16" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M19 29 Q31 25 43 29" stroke="#5d3a16" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M24 13 Q31 10 36 13" stroke="#d29a55" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></button>
-  <button id="peeBtn" aria-label="Soltar o jato de xixi no inimigo"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 8 Q24 12 34 22 Q42 30 40 40" stroke="#f9a825" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M6 8 Q24 12 34 22 Q42 30 40 40" stroke="#ffd23e" stroke-width="2.2" fill="none" stroke-linecap="round"/><ellipse cx="38" cy="42" rx="9" ry="3" fill="#f9a825"/><path d="M14 4 Q17 8 17 10.6 Q17 13.4 14.8 13.4 Q12.6 13.4 12.6 10.6 Q12.6 8 14 4 Z" fill="#ffd23e"/><circle cx="24" cy="16" r="1.6" fill="#ffea00"/><circle cx="31" cy="24" r="1.6" fill="#ffea00"/><circle cx="37" cy="33" r="1.6" fill="#ffea00"/></svg></button>
+  <button id="peeBtn" aria-label="Segure para o xixi lonjão, solte para o xixi pouquinho"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 8 Q24 12 34 22 Q42 30 40 40" stroke="#f9a825" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M6 8 Q24 12 34 22 Q42 30 40 40" stroke="#ffd23e" stroke-width="2.2" fill="none" stroke-linecap="round"/><ellipse cx="38" cy="42" rx="9" ry="3" fill="#f9a825"/><path d="M14 4 Q17 8 17 10.6 Q17 13.4 14.8 13.4 Q12.6 13.4 12.6 10.6 Q12.6 8 14 4 Z" fill="#ffd23e"/><circle cx="24" cy="16" r="1.6" fill="#ffea00"/><circle cx="31" cy="24" r="1.6" fill="#ffea00"/><circle cx="37" cy="33" r="1.6" fill="#ffea00"/></svg></button>
   <button id="burstBtn" aria-label="Explosão de cocô para todos os lados"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 1 V8 M24 40 V47 M1 24 H8 M40 24 H47 M8 8 L13 13 M35 35 L40 40 M40 8 L35 13 M13 35 L8 40" stroke="#ff9800" stroke-width="3" stroke-linecap="round"/><path d="M24 14 Q27 17 25.4 20 Q30 21 30.6 24.6 Q34 26.4 33.4 30.4 Q32.8 35.4 24 35.4 Q15.2 35.4 14.6 30.4 Q14 26.4 17.4 24.6 Q18 21 22.6 20 Q21 17 24 14 Z" fill="#8d5524"/><path d="M19.4 25.4 Q24 23.4 28.6 25.4" stroke="#5d3a16" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M17.4 30.6 Q24 28.4 30.6 30.6" stroke="#5d3a16" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M20.6 19.6 Q24 18.2 27.4 19.6" stroke="#d29a55" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button>
   <div id="powerPanel" role="dialog" aria-label="Poderes">
     <button id="powerClose" aria-label="Fechar">✕</button>
@@ -820,7 +822,7 @@ var narutoPoopHold=null; // NARUTO's HOLD-TO-REPEAT poop: while his poop button 
 var narutoTouchEndAt=0; // timestamp of the last touchend on the poop button — used to ignore the emulated mousedown browsers fire right after a touch, so one touch-hold never double-fires
 var thrownPoops=[]; // THROW-POOP projectiles: poops Liam hurls forward in an arc (normal Liam only)
 var burstQueue=[]; // BURST (cocô pra todo lado): pending launches of the all-directions ring — {t, ang} entries, t = ms until THIS cocô flies, ang = its direction; one tap queues 8 of them, each 500ms after the previous (see throwBurst / the burst pass in update())
-var peeDrops=[], peeStreamT=0, peeFallT=0, peeShotT=0; // XIXI PEIDANDO: peeDrops = every flying/falling drop of xixi in the world ({x,y,vx,vy}) — the constant little WATERFALL at his front AND the aimed STREAM from his button; a drop that touches a bicho turns it YELLOW (r.yellowT). peeStreamT = ms left of the button's stream; peeFallT/peeShotT = spawn timers.
+var peeDrops=[], peeStreamT=0, peeFallT=0, peeShotT=0, peeHold=false, peeTouchEndAt=0; // CACHORRINHA XIXI PEIDANDO: peeDrops = every flying/falling drop of xixi in the world ({x,y,vx,vy}) — the constant little pee (xixi pouquinho) under her raised back leg AND the held-button XIXI LONJÃO; a drop that touches a bicho turns it YELLOW (r.yellowT). peeHold = the pee button is being HELD right now (lonjão flowing!); peeStreamT/peeFallT/peeShotT = timers; peeTouchEndAt guards against the emulated mousedown browsers fire right after a touch.
 var explosions=[], explosionFlash=0; // COCÔ EXPLOSIVO: ONLY normal Liam's THROWN cocô explodes — when it hits the GROUND or a platform, it EXPLODES: a cinematic fireball + shockwave + screen flash + big shake + sExplosion() — and EVERY bicho the blast touches is defeated, even the toughest (see explodePoop / the explosions pass in update()). Every OTHER character's thrown cocô (Vovó Eleuse's, say) just SPLASHES on the floor, no explosion. explosions[] entries: {x,y,t,dur,maxR}
 var homingBats=[]; // BATMAN's MORCEGUINHOS TELEGUIDADOS (the #batBtn button): little bats released by Batman that fly OFF BY THEMSELVES, steering (homing!) after the nearest enemy, defeating every bicho they touch — one after another — until their flight time (life) runs out and they poof away. Entries: {x,y,ang,life,ph}
 var superFly=false, superHold=false, superHoverY=0, superPressAt=0, superPressY=0, superWasFlying=false, superTouchEndAt=0; // SUPER-HOMEM's FLIGHT (the #flyBtn button): superFly = he is UP IN THE AIR (flying/hovering); superHold = the fly button is being HELD right now (while held he RISES); superHoverY = the EXACT height he stays at when the button is released — he hovers there and can fly forward/backward at that height; superPressAt/superPressY/superWasFlying remember the current press so a quick TAP while already flying reads as "fall back down" while a real HOLD reads as "rise, then stay" (see superFlyPress/superFlyRelease)
@@ -886,7 +888,7 @@ var VAMP_FORM_MS=2300, BAT_FORM_MS=1900;
 
 function reset(){
   score=0; coinsCollected=0; dist=0; worldX=0; scrollNow=0;
-  stage=1; stageElapsed=0; power=null; menuOpen=false; currentThemeIdx=0; lasers=[]; spiderT=0; spiderSwinging=false; laserT=0; shipShotT=0; shurikenT=0; fireT=0; jackpotT=0; danceNoteT=0; boneT=0; barkT=0; meowT=0; smokeT=0; whistleT=0; revT=0; repulsorT=0; iggyT=0; labubuT=0; inkT=0; gasT=0; fartT=0; bigFartT=3000; gasClouds=[]; tongueT=0; tongueStrike=null; frogHopT=0; poops=[]; poopT=0; dinoPoopHold=null; narutoPoopHold=null; thrownPoops=[]; burstQueue=[]; peeDrops=[]; peeStreamT=0; peeFallT=0; peeShotT=0; explosions=[]; explosionFlash=0; homingBats=[]; batSwing=null; ninjaWeapon='swords'; superFly=false; superHold=false; superHoverY=0; cheeseT=0; cheeses=[]; vovoPoopMode=false; slipperT=0; atomicT=0; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; camY=0; altZone=0; giftShots=[]; gifts=[]; smokePuffs=[]; pickup=null; truckRide=false; mountAnim=null; marioGrow=0; spinDash=null; poopAnim=null;
+  stage=1; stageElapsed=0; power=null; menuOpen=false; currentThemeIdx=0; lasers=[]; spiderT=0; spiderSwinging=false; laserT=0; shipShotT=0; shurikenT=0; fireT=0; jackpotT=0; danceNoteT=0; boneT=0; barkT=0; meowT=0; smokeT=0; whistleT=0; revT=0; repulsorT=0; iggyT=0; labubuT=0; inkT=0; gasT=0; fartT=0; bigFartT=3000; gasClouds=[]; tongueT=0; tongueStrike=null; frogHopT=0; poops=[]; poopT=0; dinoPoopHold=null; narutoPoopHold=null; thrownPoops=[]; burstQueue=[]; peeDrops=[]; peeStreamT=0; peeFallT=0; peeShotT=0; peeHold=false; explosions=[]; explosionFlash=0; homingBats=[]; batSwing=null; ninjaWeapon='swords'; superFly=false; superHold=false; superHoverY=0; cheeseT=0; cheeses=[]; vovoPoopMode=false; slipperT=0; atomicT=0; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; camY=0; altZone=0; giftShots=[]; gifts=[]; smokePuffs=[]; pickup=null; truckRide=false; mountAnim=null; marioGrow=0; spinDash=null; poopAnim=null;
   var fbR=document.getElementById('flyBtn'); if(fbR){ fbR.classList.remove('flying'); fbR.classList.remove('holding'); }
   var pbR=document.getElementById('poopBtn'); if(pbR){ pbR.classList.remove('growing'); pbR.classList.remove('autoing'); }
   var vbR=document.getElementById('vovoBtn'); if(vbR){ vbR.classList.remove('poopMode'); }
@@ -2466,8 +2468,12 @@ function drawShrekLiam(g, X, FEET, o){
   P(hx+8,hy+18,12,3,'#3f6212'); P(hx+9,hy+18,10,1,'#ffffff'); // big grin with teeth
   P(hx+1,hy+15,4,3,'#a8d97a'); P(hx+23,hy+15,4,3,'#a8d97a');
 }
-// IGGY form: Iggy Koopa — green head, big round GLASSES, wild rainbow-green
-// mohawk hair, cream snout with fang, green shell with white spikes, wand!
+// IGGY form: Iggy Koopa — green head, big round GLASSES, cream snout
+// with fang, green shell with white spikes, wand — and THE HAIR: one
+// single TALL, THIN BLUE CREST (topetão) rising straight up off the
+// top of his head, way taller than the head itself, curving slightly
+// BACK at the tip — dark blue at the base, lighter blue-green at the
+// point (from Mike's own Larry Koopa figure photo, 2026-12-22).
 function drawIggyLiam(g, X, FEET, o){
   function P(x,y,w,h,c){ gpx(g,x,y,w,h,c); }
   var moving=o.moving, punch=o.punch;
@@ -2493,9 +2499,18 @@ function drawIggyLiam(g, X, FEET, o){
   P(X-3,ty+12,7,4,SKIN); P(X-5,ty+13,3,3,SKIND);
   // HEAD: green, big snout, GLASSES, wild hair
   var hx=X+6, hy=top;
-  // wild spiky hair — green with rainbow tips (Iggy signature!)
-  P(hx+1,hy-9,5,8,'#43d13d'); P(hx+7,hy-12,6,11,'#43d13d'); P(hx+14,hy-10,6,9,'#7be382'); P(hx+20,hy-7,5,6,'#43d13d');
-  P(hx+2,hy-10,3,3,'#ffd23e'); P(hx+9,hy-13,3,3,'#ff5a8a'); P(hx+16,hy-11,3,3,'#42a5f5'); P(hx+21,hy-8,3,2,'#ffd23e');
+  // THE TOPETE (from Mike's figure photo): ONE tall, thin BLUE crest —
+  // a single fin that shoots STRAIGHT UP from the top of his head,
+  // way taller than the head itself, and curves slightly BACK at the
+  // tip. Dark blue at the base, lighter blue-GREEN at the point!
+  P(hx+9,hy+2,9,4,'#0d47a1'); // dark base, tucked into the head top
+  P(hx+9,hy-7,8,10,'#1565c0');
+  P(hx+9,hy-15,7,9,'#1e88e5');
+  P(hx+8,hy-22,6,8,'#2196f3');
+  P(hx+6,hy-28,6,7,'#29b6f6'); // starting to lean back as it rises...
+  P(hx+4,hy-33,5,6,'#3fd9c0'); // ...the tip curving BACK, turning blue-green
+  P(hx+2,hy-36,4,4,'#7fe8cf'); // the light point of the crest!
+  P(hx+10,hy-20,2,16,'#90caf9'); // glossy shine streak up the front edge
   P(hx,hy+1,27,19,SKIN); P(hx,hy+1,27,3,'#a5ec8a');
   // snout (cream, sticking right)
   P(hx+14,hy+11,17,9,CREAM); P(hx+14,hy+11,17,3,'#fff9d6');
@@ -3528,27 +3543,83 @@ function drawTongueCreature(r){
   px(headCx-2,headCy+3,4,1,'#8a4b2a'); px(headCx-1,headCy+4,2,1,'#8a4b2a'); // tiny SMILE
   if(r.flashT>0){ ctx.fillStyle='rgba(255,255,255,0.55)'; ctx.beginPath(); ctx.ellipse(cx,bodyCy,Math.round(bodyW/2)+2,Math.round(bodyH/2)+2,0,0,7); ctx.fill(); ctx.beginPath(); ctx.arc(headCx,headCy,headR+2,0,7); ctx.fill(); }
 }
-// XIXI PEIDANDO's WATERFALL, drawn on the sprite (inside drawLiam's
-// facing flip, so the front is always +x here): a bright yellow stream
-// spills out of his front, arcs down and splashes into a wobbly little
-// puddle at his feet — droplets chase each other down the arc, faster
-// and faster, forever. The drops that keep falling to the real ground
-// (even mid-jump) are the peeDrops in update().
+// CACHORRINHA XIXI PEIDANDO form (correção do dono, 2026-12-22): the
+// xixi power is NOT Liam peeing — Liam becomes a little FEMALE DOG
+// (uma cachorrinha!): a cream-white puppy with light-brown patches,
+// long floppy ears, a PINK BOW on top of her head and a pink collar.
+// She stands in the classic puppy pee pose with one back leg LIFTED
+// the whole time, peeing non-stop — a little pee (xixi pouquinho)
+// normally, and the XIXI LONJÃO while the pee button is held (see
+// drawXixiFall and the pee pass in update()). She still farts
+// non-stop like the other peidorreiros (the shared gas code) — a
+// peeing, farting puppy!
+function drawXixiDogLiam(g, X, FEET, o){
+  function P(x,y,w,h,c){ gpx(g,x,y,w,h,c); }
+  var moving=o.moving;
+  var step=moving? (Math.floor(o.t/5)%2) : 0;
+  var bob=moving? 0 : (Math.floor(o.t/14)%2===0?0:1);
+  var top=FEET-34+bob;
+  var fur='#f7ead0', furD='#d9b77c', furL='#fffaf0', patch='#c98d54';
+  var wag=(Math.floor(o.t/4)%2===0)?0:3; // her tail wags FAST — happy puppy!
+  // wagging tail
+  P(X-8,top+4-wag,10,4,furD); P(X-11,top+1-wag,5,4,patch);
+  // THE LIFTED BACK LEG — the pee pose! Her far back leg stays UP in
+  // the air the whole time (the xixi comes out from under it!)
+  P(X+3,FEET-17,6,5,furD); P(X-1,FEET-21,6,5,furD); P(X-3,FEET-22,4,3,furL);
+  // three standing legs (running cycle)
+  if(moving && step===0){ P(X+30,FEET-10,5,7,furD); P(X+31,FEET-4,9,4,fur); P(X+13,FEET-9,5,6,fur); P(X+23,FEET-11,5,8,furD); }
+  else if(moving){ P(X+23,FEET-10,5,7,fur); P(X+13,FEET-9,5,6,furD); P(X+30,FEET-11,5,8,fur); P(X+31,FEET-4,9,4,furL); }
+  else { P(X+14,FEET-10,5,7,fur); P(X+25,FEET-10,5,7,furD); P(X+24,FEET-4,9,4,fur); P(X+31,FEET-10,5,7,fur); }
+  // cream-white body with light-brown patches and a pale belly
+  P(X+2,top+6,36,16,fur); P(X+2,top+6,36,4,furL); P(X+2,top+18,36,4,furD);
+  P(X+10,top+12,16,9,'#fff3da'); // pale belly patch
+  P(X+6,top+7,7,6,patch); P(X+27,top+13,5,5,patch); // light-brown patches
+  // pink collar with a gold heart tag
+  P(X+31,top+3,6,14,'#ff6fa5'); P(X+33,top+13,4,4,'#ffd23e');
+  // head: snout, shiny nose, tongue, TWO long floppy ears, PINK BOW!
+  var hx=X+30, hy=top-8+bob;
+  P(hx,hy+4,17,13,fur); P(hx,hy+4,17,4,furL);
+  P(hx+11,hy+10,12,7,'#fff3da'); // snout
+  P(hx+19,hy+9,5,5,'#3a2410'); // shiny nose
+  P(hx+20,hy+9,2,2,'#ffffff'); // nose shine
+  P(hx+13,hy+16,6,4,'#ff8a80'); // tongue out!
+  P(hx+13,hy+15,8,2,furD); // mouth line
+  P(hx+1,hy+1,7,14,furD); P(hx+2,hy+2,5,9,patch); // front floppy ear
+  P(hx-4,hy+2,5,11,furD); // back floppy ear peeking behind
+  P(hx+5,hy+6,5,5,'#ffffff'); P(hx+6,hy+7,3,3,'#201004'); // big puppy eye
+  P(hx+6,hy+6,1,1,'#ffffff');
+  P(hx+4,hy+4,6,2,furD); // brow
+  // THE PINK BOW on top of her head — she's a cachorrinha!
+  P(hx+3,hy-3,6,5,'#ff6fa5'); P(hx+11,hy-3,6,5,'#ff6fa5'); P(hx+8,hy-2,4,3,'#ff2e7e'); P(hx+4,hy-2,2,2,'#ff9ec4'); P(hx+14,hy-2,2,2,'#ff9ec4');
+}
+// The CACHORRINHA's pee, drawn on the sprite (inside drawLiam's
+// facing flip, so the front is always +x here): it spills from under
+// her LIFTED back leg, at the rear of the sprite. While the pee
+// button is NOT held it's the XIXI POUQUINHO — a little stream arcing
+// a short way down into a wobbly puddle right by her feet. While the
+// button is HELD (peeHold) it's the XIXI LONJÃO: the stream stretches
+// FAR out in a long, flatter arc and the puddle lands way out front!
+// The drops that keep falling to the real ground (and soak bichos
+// yellow) are the peeDrops in update().
 function drawXixiFall(X, FEET, t){
-  var sx=X+30, sy=FEET-22;
-  for(var xk=0;xk<12;xk++){
-    var xp=((t*0.030)+(xk/12))%1;
-    var dx2=xp*15, dy2=xp*xp*23;
+  var far=peeHold;
+  var sx=X+4, sy=FEET-15; // from under her raised back leg!
+  var n= far? 26:12, reach= far? 96:17;
+  for(var xk=0;xk<n;xk++){
+    var xp=((t*(far?0.075:0.030))+(xk/n))%1;
+    var dx2=xp*reach;
+    var dy2= far? (xp*xp*17-(1-xp)*xp*7) : (xp*xp*16); // lonjão: bows up a little, then falls FAR away; pouquinho: a short hop down
     ctx.fillStyle= xk%3===0? '#f9a825' : (xk%2===0? '#ffea00' : '#ffd23e');
     ctx.fillRect(Math.round(sx+dx2), Math.round(sy+dy2), 2, 3);
   }
   px(sx-1,sy-2,3,3,'#fff59d'); // the sparkle at the source!
-  var pw=15+Math.round(Math.sin(t*0.22)*2.5); // the puddle wobbles as it fills!
+  var pudX=sx+reach-4; // the puddle sits where the stream lands — near her feet, or WAY out front while held!
+  var pw=(far?13:15)+Math.round(Math.sin(t*0.22)*2.5); // the puddle wobbles as it fills!
   ctx.fillStyle='rgba(255,210,62,0.5)';
-  ctx.beginPath(); ctx.ellipse(X+40, FEET+1, pw, 2.6, 0, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(pudX, FEET+1, pw, 2.6, 0, 0, 7); ctx.fill();
   ctx.fillStyle='rgba(255,234,0,0.65)';
-  ctx.beginPath(); ctx.ellipse(X+40, FEET+1, Math.round(pw*0.55), 1.6, 0, 0, 7); ctx.fill();
-  if(Math.floor(t/3)%2===0){ px(X+33,FEET-2,2,2,'#ffea00'); px(X+47,FEET-3,2,2,'#ffd23e'); } // splash ticks!
+  ctx.beginPath(); ctx.ellipse(pudX, FEET+1, Math.round(pw*0.55), 1.6, 0, 0, 7); ctx.fill();
+  if(Math.floor(t/3)%2===0){ px(pudX-7,FEET-2,2,2,'#ffea00'); px(pudX+7,FEET-3,2,2,'#ffd23e'); } // splash ticks!
 }
 function drawLiam(){
   var X=Math.round(liam.x), FEET=Math.round(liam.y);
@@ -3635,8 +3706,8 @@ function drawLiam(){
   } else if(power==='tartaruganinja'){
     drawTartarugaNinjaLiam(ctx, X, FEET, { t:t, punch:liam.punchT>0, moving:liam.moving, air:air, weapon:ninjaWeapon });
   } else if(power==='xixi'){
-    drawLiamSprite(ctx, X, FEET, { air:air, punch:liam.punchT>0, moving:liam.moving, runFrame:Math.floor(liam.runPh)%2, t:t });
-    drawXixiFall(X, FEET, t); // the little WATERFALL spilling out of his front, drawn right on him!
+    drawXixiDogLiam(ctx, X, FEET, { t:t, punch:liam.punchT>0, moving:liam.moving }); // NOT Liam — a little DOG (cachorrinha) peeing!
+    drawXixiFall(X, FEET, t); // her pee, drawn right on her: pouquinho normally, LONJÃO while the pee button is held!
   } else if(power==='batman'){
     if(batSwing){ // THE ROPE: from the hook stuck at the TOP of the screen down to his raised hand, swinging with him!
       // NOTE: this runs inside drawLiam's face-flip transform — when he
@@ -3693,7 +3764,7 @@ function drawLiam(){
   if(power==='cat' && Math.floor(t/6)%2===0){ px(X-8,FEET-34,2,2,'#ff9a3d'); px(X+44,FEET-22,2,2,'#69f0ae'); }
   if(power==='wolf' && Math.floor(t/6)%2===0){ px(X-6,FEET-44,2,2,'#ff5252'); px(X+44,FEET-28,2,2,'#90a4ae'); px(X+16,FEET-50,2,2,'#2246c8'); }
   if(power==='batman' && Math.floor(t/6)%2===0){ px(X-6,FEET-52,2,2,'#ffd23e'); px(X+42,FEET-34,2,2,'#171a24'); px(X+16,FEET-58,2,2,'#ffffff'); }
-  if(power==='xixi' && Math.floor(t/5)%2===0){ px(X-6,FEET-30,2,2,'#aed581'); px(X+44,FEET-16,2,3,'#ffd23e'); px(X+16,FEET-58,2,2,'#ffea00'); }
+  if(power==='xixi' && Math.floor(t/5)%2===0){ px(X-6,FEET-30,2,2,'#aed581'); px(X+44,FEET-16,2,3,'#ffd23e'); px(X+16,FEET-44,2,2,'#ffea00'); }
   if(power==='tartaruganinja' && Math.floor(t/6)%2===0){ px(X-8,FEET-44,2,2,'#69f0ae'); px(X+44,FEET-30,2,2,'#fb8c00'); px(X+16,FEET-58,2,2,'#2e9e4f'); if(ninjaWeapon==='swords'){ px(X+52,FEET-40,3,2,'#eceff1'); } else if(ninjaWeapon==='nunchucks'){ px(X+46,FEET-44,2,2,'#ffb74d'); } else { px(X+50,FEET-36,3,2,'#ce93d8'); } }
   if(power==='superman' && Math.floor(t/5)%2===0){ px(X-8,FEET-40,2,2,'#2f6bff'); px(X+42,FEET-30,2,2,'#d32f2f'); px(X+16,FEET-58,2,2,'#ffd23e'); if(superFly){ px(X-12,FEET-14,3,2,'#ffffff'); px(X+40,FEET-18,3,2,'#a8ecff'); } }
   if(power==='tiogu' && Math.floor(t/6)%2===0){ px(X-6,FEET-58,2,2,'#f2b183'); px(X+44,FEET-40,2,2,'#e07f1e'); px(X+16,FEET-66,2,2,'#ffd23e'); }
@@ -3704,7 +3775,7 @@ function drawLiam(){
   if(power==='sonic' && Math.floor(t/4)%2===0){ px(X-8,FEET-28,3,2,'#7ecbff'); px(X+42,FEET-36,2,2,'#ffffff'); if(air){ px(X-12,FEET-18,4,2,'#2f6bff'); } }
   if(power==='labubu' && Math.floor(t/6)%2===0){ px(X-6,FEET-52,2,2,'#ff9ec4'); px(X+40,FEET-34,2,2,'#d9b48f'); }
   if(power==='shrek' && Math.floor(t/7)%2===0){ px(X-6,FEET-52,2,2,'#9be06e'); px(X+42,FEET-30,2,2,'#7ac74f'); }
-  if(power==='iggy' && Math.floor(t/5)%2===0){ px(X-6,FEET-54,2,2,'#69f0ae'); px(X+42,FEET-32,2,2,'#ffd23e'); px(X+16,FEET-60,2,2,'#ff5a8a'); }
+  if(power==='iggy' && Math.floor(t/5)%2===0){ px(X-6,FEET-54,2,2,'#69f0ae'); px(X+42,FEET-32,2,2,'#ffd23e'); px(X+14,FEET-90,2,2,'#3fd9c0'); }
   if(power==='octopus' && Math.floor(t/5)%2===0){ px(X-6,FEET-56,2,2,'#9c4de8'); px(X+42,FEET-34,2,2,'#3ddc97'); px(X+16,FEET-62,2,2,'#ce93d8'); px(X+46,FEET-20,3,3,'#7b1fa2'); }
   if(power==='cocozao' && Math.floor(t/5)%2===0){ px(X+2,FEET-62,2,2,'#7cb342'); px(X+30,FEET-66,2,2,'#aed581'); px(X+16,FEET-60,2,2,'#c0ca33'); px(X-4,FEET-40,2,2,'#7cb342'); }
   if(power==='sapo' && Math.floor(t/5)%2===0){ px(X+2,FEET-60,2,2,'#7ecbff'); px(X+32,FEET-64,2,2,'#aed581'); px(X+17,FEET-58,2,2,'#2196f3'); px(X-4,FEET-38,2,2,'#7cb342'); px(X+42,FEET-30,3,3,'#ff6fa5'); }
@@ -4525,7 +4596,7 @@ var POWER_INFO={
   batman:{ label:'🦇 LIAM BATMAN!', color:'#ffd23e', fill:'repeating-linear-gradient(90deg,#2b2f3a 0 14px,#ffd23e 14px 28px)' },
   superman:{ label:'🦸 LIAM SUPER-HOMEM!', color:'#7ecbff', fill:'repeating-linear-gradient(90deg,#1e56e8 0 14px,#d32f2f 14px 28px)' },
   tartaruganinja:{ label:'🐢 LIAM TARTARUGA NINJA!', color:'#69f0ae', fill:'repeating-linear-gradient(90deg,#2e9e4f 0 14px,#fb8c00 14px 28px)' },
-  xixi:{ label:'💦 LIAM XIXI PEIDANDO!', color:'#ffee58', fill:'repeating-linear-gradient(90deg,#ffd23e 0 14px,#f9a825 14px 28px)' }
+  xixi:{ label:'💦 CACHORRINHA XIXI PEIDANDO!', color:'#ffee58', fill:'repeating-linear-gradient(90deg,#ffd23e 0 14px,#f9a825 14px 28px)' }
 };
 // PERMANENT POWERS (pedido do Liam, 2026-12-20): a transformation chosen
 // on the powers screen NEVER expires — no timer, no countdown. It stays
@@ -4534,6 +4605,7 @@ var POWER_INFO={
 function activatePower(kind){
   if(dinoPoopHold) dinoPoopRelease(); // switching forms drops the dino's growing poop at its current size
   if(narutoPoopHold) narutoPoopRelease(); // switching forms stops Naruto's auto-poop stream
+  if(peeHold) peeRelease(); // switching forms stops the cachorrinha's xixi lonjão
   power=kind;
   powerTotal=0; powerUntil=Infinity;
   vampIsBat=false; vampFormT=0; spiderT=0; spiderSwinging=false; laserT=0; shipShotT=0; shurikenT=0; fireT=0; danceNoteT=0; boneT=0; barkT=0; meowT=0; smokeT=0; whistleT=0; revT=0; repulsorT=0; iggyT=0; labubuT=0; inkT=0; lasers=[]; enemyLasers=[]; gasT=0; fartT=300; bigFartT=2400; gasClouds=[]; tongueT=0; tongueStrike=null; frogHopT=0; poopT=3500; cheeseT=250; cheeses=[]; vovoPoopMode=false; slipperT=0; atomicT=12000+Math.random()*6000; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; truckRide=false; mountAnim=null; pickup=null; marioGrow=0; spinDash=null; poopAnim=null; homingBats=[]; batSwing=null; ninjaWeapon='swords'; superFly=false; superHold=false; superHoverY=0; // changing character ALWAYS lands Super-Homem — no flying carries over to another form // changing character ALWAYS resets Mario's mushroom growth AND cancels Sonic's spin dash (and any pants-down squat in progress) — and Batman's homing bats vanish + his rope swing is cut. Enemy lasers vanish too: the aliens/UFOs only exist while HOMEM LOBO is active — any other form brings the normal robots (and no enemy fire) back.
@@ -4546,6 +4618,7 @@ function activatePower(kind){
 function endPower(silent){
   if(dinoPoopHold) dinoPoopRelease(); // turning back to normal drops the dino's growing poop at its current size
   if(narutoPoopHold) narutoPoopRelease(); // turning back to normal stops Naruto's auto-poop stream
+  if(peeHold) peeRelease(); // turning back to normal stops the xixi lonjão too
   power=null; powerUntil=0; vampIsBat=false; vampFormT=0; spiderSwinging=false; lasers=[]; enemyLasers=[]; gasClouds=[]; tongueStrike=null; tongueT=0; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; truckRide=false; mountAnim=null; pickup=null; vovoPoopMode=false; cheeses=[]; slipperT=0; marioGrow=0; spinDash=null; poopAnim=null; homingBats=[]; batSwing=null; ninjaWeapon='swords'; superFly=false; superHold=false; superHoverY=0; // back to normal Liam: Super-Homem's flight is over too — he drops back to the ground (the y clamp right below puts him there) // back to normal Liam: Mario growth and spin dash reset too (and any pants-down squat in progress), Batman's bats vanish and his rope is cut — and the aliens turn back into the usual robots, enemy lasers gone
   robots=robots.filter(function(r){ return !r.saucer; }); saucerT=0; // the ambient flying saucers vanish too — they only exist while the wolf is out
   if(liam.y>GROUND) liam.y=GROUND;
@@ -4565,7 +4638,7 @@ var IRONMAN_ICON='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 6h28v
 var SONIC_ICON='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 14 L18 10 L12 20 L4 22 L14 26 L6 34 L18 32 L16 42 L26 34 L36 38 L34 28 L44 22 L34 20 L40 10 L28 14 L26 4 L20 12 Z" fill="#1e56e8"/><circle cx="24" cy="24" r="13" fill="#2f6bff"/><circle cx="24" cy="24" r="9" fill="#5b93ff"/><path d="M14 22 Q24 14 34 22" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="20" cy="22" r="2.2" fill="#fff"/><circle cx="28" cy="22" r="2.2" fill="#fff"/></svg>';
 var LABUBU_ICON='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 4 L15 18 L9 20 Z" fill="#b08968"/><path d="M38 4 L33 18 L39 20 Z" fill="#b08968"/><path d="M11 6 L14 16 L11 17 Z" fill="#ff9ec4"/><path d="M37 6 L34 16 L37 17 Z" fill="#ff9ec4"/><circle cx="24" cy="27" r="15" fill="#b08968"/><ellipse cx="24" cy="28" rx="11" ry="10" fill="#f3e2c7"/><circle cx="19" cy="25" r="2.6" fill="#1a1210"/><circle cx="29" cy="25" r="2.6" fill="#1a1210"/><circle cx="20" cy="24" r="0.9" fill="#fff"/><circle cx="30" cy="24" r="0.9" fill="#fff"/><path d="M16 31 Q24 37 32 31 L30 34 L27 32 L24 35 L21 32 L18 34 Z" fill="#4a1f1f"/><path d="M18 31 L20 34 L22 31 L25 34 L27 31 L30 33 L31 31" stroke="#fff" stroke-width="1.6" fill="none"/></svg>';
 var SHREK_ICON='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 18 L12 20 L10 24 L3 22 Z" fill="#7ac74f"/><path d="M44 18 L36 20 L38 24 L45 22 Z" fill="#7ac74f"/><circle cx="24" cy="25" r="15" fill="#7ac74f"/><ellipse cx="24" cy="27" rx="10" ry="8" fill="#8ee06a"/><circle cx="18" cy="23" r="2.4" fill="#fff"/><circle cx="30" cy="23" r="2.4" fill="#fff"/><circle cx="18" cy="23" r="1.2" fill="#3a1a05"/><circle cx="30" cy="23" r="1.2" fill="#3a1a05"/><ellipse cx="24" cy="28" rx="3" ry="2.2" fill="#5da838"/><path d="M17 33 Q24 37 31 33" stroke="#2f4a12" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
-var IGGY_ICON='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 6 L18 14 L22 4 L26 13 L32 5 L33 15 L38 10 L36 20 L12 20 Z" fill="#43d13d"/><circle cx="17" cy="7" r="2" fill="#ff5a8a"/><circle cx="25" cy="6" r="2" fill="#42a5f5"/><circle cx="33" cy="8" r="2" fill="#ffd23e"/><circle cx="24" cy="26" r="14" fill="#8ee06a"/><ellipse cx="28" cy="30" rx="9" ry="6" fill="#fff3b0"/><circle cx="18" cy="24" r="6" fill="rgba(168,236,255,0.45)" stroke="#263238" stroke-width="1.8"/><circle cx="30" cy="24" r="6" fill="rgba(168,236,255,0.45)" stroke="#263238" stroke-width="1.8"/><circle cx="18" cy="24" r="1.6" fill="#111"/><circle cx="30" cy="24" r="1.6" fill="#111"/><path d="M22 32 L24 34 L26 32" stroke="#fff" stroke-width="1.6" fill="none"/></svg>';
+var IGGY_ICON='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M20 16 L21.5 2.5 Q22 0 23.5 0 Q25.5 0 26 3 L27.5 16 Z" fill="#1565c0"/><path d="M21.6 8 L22.3 2.8 Q22.6 0.8 23.5 0.5 L24.6 4.5 L24 9.5 Z" fill="#3fd9c0"/><circle cx="24" cy="26" r="14" fill="#8ee06a"/><ellipse cx="28" cy="30" rx="9" ry="6" fill="#fff3b0"/><circle cx="18" cy="24" r="6" fill="rgba(168,236,255,0.45)" stroke="#263238" stroke-width="1.8"/><circle cx="30" cy="24" r="6" fill="rgba(168,236,255,0.45)" stroke="#263238" stroke-width="1.8"/><circle cx="18" cy="24" r="1.6" fill="#111"/><circle cx="30" cy="24" r="1.6" fill="#111"/><path d="M22 32 L24 34 L26 32" stroke="#fff" stroke-width="1.6" fill="none"/></svg>';
 var OCTOPUS_ICON='<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="15" cy="5" r="2.4" fill="#9c4de8"/><circle cx="33" cy="5" r="2.4" fill="#9c4de8"/><path d="M15 7 L16 12 M33 7 L32 12" stroke="#22a878" stroke-width="1.8"/><ellipse cx="24" cy="19" rx="14" ry="11" fill="#3ddc97"/><ellipse cx="24" cy="15" rx="10" ry="5" fill="#8affd1"/><ellipse cx="18" cy="19" rx="4.4" ry="5.6" fill="#0b1f16"/><ellipse cx="30" cy="19" rx="4.4" ry="5.6" fill="#0b1f16"/><circle cx="16.6" cy="17" r="1.5" fill="#fff"/><circle cx="28.6" cy="17" r="1.5" fill="#fff"/><circle cx="12" cy="13" r="1.8" fill="#9c4de8"/><circle cx="36" cy="12" r="1.6" fill="#9c4de8"/><path d="M20 25 Q24 27.4 28 25" stroke="#0e5c40" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M8 28 Q5 34 8 38 M15 30 Q13 36 15 40 M24 31 Q24 37 22 41 M33 30 Q35 36 33 40 M40 28 Q43 34 40 38" stroke="#3ddc97" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M4 24 Q1 28 3 31 M44 24 Q47 28 45 31" stroke="#22a878" stroke-width="3" fill="none" stroke-linecap="round"/></svg>';
 var COCO_ICON='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 Q29 8 25 12 Q33 13 34 19 Q41 22 40 30 Q39 40 24 40 Q9 40 8 30 Q7 22 14 19 Q15 13 23 12 Q19 8 24 3 Z" fill="#8d5524"/><path d="M14 20 Q24 16 34 20" stroke="#5d3a16" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M10 30 Q24 26 38 30" stroke="#5d3a16" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M15 13 Q24 10 31 13" stroke="#d29a55" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="19" cy="23" rx="3" ry="3.8" fill="#fff"/><ellipse cx="29" cy="23" rx="3" ry="3.8" fill="#fff"/><circle cx="19.8" cy="24" r="1.5" fill="#26130a"/><circle cx="29.8" cy="24" r="1.5" fill="#26130a"/><path d="M18 31 Q24 35.4 30 31 L28.6 34 L24 32.6 L19.4 34 Z" fill="#3a2410"/><path d="M20 32.4 L28 32.4 L27 34.4 L21 34.4 Z" fill="#ff8a80"/><path d="M6 12 Q3 8 6 5 M42 12 Q45 8 42 5" stroke="#7cb342" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 var FROG_ICON='<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="13" cy="11" r="7" fill="#2196f3"/><circle cx="35" cy="11" r="7" fill="#2196f3"/><circle cx="13" cy="10" r="4.6" fill="#fff"/><circle cx="35" cy="10" r="4.6" fill="#fff"/><circle cx="14" cy="11" r="2.2" fill="#0d2f4a"/><circle cx="36" cy="11" r="2.2" fill="#0d2f4a"/><circle cx="13" cy="9" r="1" fill="#fff"/><circle cx="35" cy="9" r="1" fill="#fff"/><ellipse cx="24" cy="29" rx="17" ry="13" fill="#2196f3"/><ellipse cx="24" cy="34" rx="10" ry="6.5" fill="#e8f6ff"/><path d="M13 27 Q24 33 35 27" stroke="#0d47a1" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="20" cy="24" r="1.1" fill="#0d47a1"/><circle cx="28" cy="24" r="1.1" fill="#0d47a1"/><path d="M4 35 Q1 31 4 28 M44 35 Q47 31 44 28" stroke="#7cb342" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
@@ -4580,7 +4653,7 @@ var GU_ICON='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 48 L8 30 Q1
 var BATMAN_ICON='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 4 L18 14 L22 6 L26 6 L30 14 L34 4 L36 16 Q36 26 24 26 Q12 26 12 16 Z" fill="#171a24"/><path d="M16 8 L18.6 14 L21 8 Z" fill="#2b2f3a"/><path d="M32 8 L29.4 14 L27 8 Z" fill="#2b2f3a"/><rect x="16" y="17" width="6" height="2.8" fill="#ffffff"/><rect x="26" y="17" width="6" height="2.8" fill="#ffffff"/><ellipse cx="24" cy="37" rx="13" ry="8" fill="#ffd23e"/><path d="M11 35 Q14 29 17.5 33.5 Q19.5 28 22 32.5 Q24 29 26 32.5 Q28.5 28 30.5 33.5 Q34 29 37 35 Q34 33.4 31.5 36.6 Q29 33.8 26.5 37.4 L24 35.4 L21.5 37.4 Q19 33.8 16.5 36.6 Q14 33.4 11 35 Z" fill="#11131c"/></svg>';
 var SUPERMAN_ICON='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 34 Q2 40 5 45 L14 40 L12 30 Z" fill="#d32f2f"/><path d="M42 34 Q46 40 43 45 L34 40 L36 30 Z" fill="#d32f2f"/><path d="M9 6 H39 L39 22 L24 43 L9 22 Z" fill="#ffd23e"/><path d="M12.5 9.5 H35.5 L35.5 20.5 L24 38 L12.5 20.5 Z" fill="#d32f2f"/><text x="24" y="27" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#ffd23e" text-anchor="middle">S</text></svg>';
 var TURTLE_ICON='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M40 30 Q46 36 42 43 Q36 46 33 40 Q38 38 37 33 Q35 29 40 30 Z" fill="#fb8c00"/><ellipse cx="22" cy="27" rx="17" ry="15" fill="#2e9e4f"/><ellipse cx="22" cy="27" rx="17" ry="15" fill="none"/><path d="M8 20 Q22 12 36 20 L36 24 Q22 17 8 24 Z" fill="#1e7a35"/><ellipse cx="22" cy="31" rx="11" ry="9" fill="#f3e2b3"/><path d="M13 29 h18 M14 35 h16" stroke="#d9bc72" stroke-width="1.8"/><rect x="5" y="14" width="34" height="8" rx="4" fill="#fb8c00"/><circle cx="15" cy="18" r="3" fill="#ffffff"/><circle cx="29" cy="18" r="3" fill="#ffffff"/><circle cx="15.6" cy="18.4" r="1.5" fill="#12240f"/><circle cx="29.6" cy="18.4" r="1.5" fill="#12240f"/><path d="M17 26 Q22 29 27 26" stroke="#14532a" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
-var XIXI_ICON='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 4 Q26 8 30 20 Q33 30 30 40" stroke="#ffd23e" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M14 6 Q28 10 31 19" stroke="#ffea00" stroke-width="1.8" fill="none" stroke-linecap="round"/><ellipse cx="29" cy="42" rx="11" ry="3.6" fill="#ffd23e"/><ellipse cx="29" cy="41" rx="6" ry="2" fill="#ffea00"/><path d="M36 12 Q40 18 40 21.4 Q40 25 36.8 25 Q33.6 25 33.6 21.4 Q33.6 18 36 12 Z" fill="#ffd23e"/><circle cx="35" cy="21" r="1.1" fill="#fff59d"/><path d="M6 34 Q3 30 6 27 M11 38 Q8 35 10 32" stroke="#aed581" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="9" cy="31" rx="5" ry="3.4" fill="#aed581"/><ellipse cx="13" cy="29" rx="4" ry="2.8" fill="#7cb342"/></svg>';
+var XIXI_ICON='<svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="12" cy="27" rx="8.5" ry="5.5" fill="#f7ead0"/><circle cx="19" cy="22" r="4.8" fill="#f7ead0"/><path d="M15.5 18.5 Q13.8 23 15.8 25.5 L18 25.5 Q17 21.5 17.8 18.5 Z" fill="#d9b77c"/><circle cx="20.6" cy="21.6" r="1.1" fill="#201004"/><path d="M22.8 23.4 Q24.4 24.2 23.8 25.6 L21.5 25.4 Z" fill="#fff3da"/><path d="M16.5 16.2 L19.4 18 L16.5 19.8 Z M22.5 16.2 L19.6 18 L22.5 19.8 Z" fill="#ff6fa5"/><circle cx="19.5" cy="18" r="1.5" fill="#ff2e7e"/><path d="M4.5 25 Q1.5 21 3.5 17.5" stroke="#d9b77c" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M7 30.5 Q19 33 29 37.5" stroke="#f9a825" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M7 30.5 Q19 33 29 37.5" stroke="#ffd23e" stroke-width="1.7" fill="none" stroke-linecap="round"/><ellipse cx="32" cy="42" rx="10" ry="3.4" fill="#ffd23e"/><ellipse cx="32" cy="41.2" rx="5.5" ry="1.9" fill="#ffea00"/><ellipse cx="40" cy="12" rx="5" ry="3.4" fill="#aed581"/><ellipse cx="43" cy="10" rx="4" ry="2.8" fill="#7cb342"/></svg>';
 var POWER_MENU=[
   ['zombie','🧟'],['vampire','🧛'],['hulk','💪'],['spider','🕷️'],['eagle','🦅'],
   ['lion','🦁'],['ship','🚀'],['bigfoot','🦶'],['mario','🍄'],['naruto','🍜'],
@@ -4711,10 +4784,11 @@ function refreshPowerMenu(){
     if(superFly) fb.classList.add('flying'); else fb.classList.remove('flying');
     if(superHold) fb.classList.add('holding'); else fb.classList.remove('holding');
   }
-  // XIXI PEIDANDO'S PEE-STREAM BUTTON: shows ONLY while he is active,
-  // and wears the .streaming glow while his jet is flowing.
+  // CACHORRINHA XIXI PEIDANDO'S PEE BUTTON: shows ONLY while she is
+  // active, and wears the .streaming glow while the button is HELD
+  // (the xixi lonjão is flowing).
   var peb=document.getElementById('peeBtn');
-  if(peb){ peb.style.display = power==='xixi' ? 'flex' : 'none'; if(peeStreamT>0) peb.classList.add('streaming'); else peb.classList.remove('streaming'); }
+  if(peb){ peb.style.display = power==='xixi' ? 'flex' : 'none'; if(peeHold) peb.classList.add('streaming'); else peb.classList.remove('streaming'); }
   // TARTARUGA NINJA'S THREE WEAPON BUTTONS: they show ONLY while the
   // turtle is active, in a column right below the atom button, and
   // the one holding his CURRENT weapon glows (.active) — swords,
@@ -5379,21 +5453,28 @@ function throwBurst(){
   floater(liam.x+17, liam.y-66, 'COCÔ PRA TODO LADO! 💩💥', '#ff9800');
   refreshPowerMenu(); // light the button up (.firing) while the ring fires
 }
-// PEE-STREAM BUTTON (XIXI PEIDANDO, pedido do dono, 2026-12-22): tap
-// the droplet button and for a little over a second Liam lets loose a
-// STREAM ("string") of xixi that flies at the NEAREST bicho — the
-// drops steer a little toward it as they fly. Any bicho the xixi
-// soaks turns YELLOW (r.yellowT, drawn as a yellow soak in the render
-// pass) and stays yellow for seconds after. With no bicho around, the
-// stream just arcs out in the direction he is facing.
-function startPeeStream(){
+// PEE BUTTON (CACHORRINHA XIXI PEIDANDO, correção do dono,
+// 2026-12-22): the button is HOLD-TO-PEE-FAR, never a tap. PRESS AND
+// HOLD it and the cachorrinha lets loose the XIXI LONJÃO — a LONG
+// stream that flies FAR at the NEAREST bicho (the drops steer a
+// little toward it as they fly). RELEASE it and she goes straight
+// back to her XIXI POUQUINHO, the little pee that never stops. Any
+// bicho the xixi soaks turns YELLOW (r.yellowT, drawn as a yellow
+// soak in the render pass) and stays yellow for seconds after. With
+// no bicho around, the lonjão just arcs far out the way she faces.
+function peePress(){
   ac();
-  if(power!=='xixi') return; // safety: the pee button only exists for Xixi Peidando
-  peeStreamT=1250; peeShotT=0;
-  liam.punchT=Math.max(liam.punchT,200); // arms-forward aiming pose!
+  if(power!=='xixi') return; // safety: the pee button only exists for the Cachorrinha Xixi Peidando
+  if(peeHold) return; // already peeing far — a second press changes nothing
+  peeHold=true; peeShotT=0;
   sPeeStream();
-  floater(liam.x+17, liam.y-66, 'JATO DE XIXI! 💦', '#ffee58');
-  refreshPowerMenu(); // button glow on (.streaming) while the jet flows
+  floater(liam.x+17, liam.y-56, 'XIXI LONJÃO! 💦', '#ffee58');
+  refreshPowerMenu(); // button glow on (.streaming) while held
+}
+function peeRelease(){
+  if(!peeHold) return;
+  peeHold=false; peeStreamT=0; // the lonjão stops NOW — back to the xixi pouquinho!
+  refreshPowerMenu(); // button glow off
 }
 // MAMA VIVIAN'S GIFT BUTTON (pedido do dono): every tap THROWS A
 // PRESENT forward — the way she is facing — in a nice arc. Where the
@@ -5511,7 +5592,21 @@ function closePowerMenu(){
   window.addEventListener('blur',function(){ dinoPoopRelease(); narutoPoopRelease(); });
   document.getElementById('throwBtn').addEventListener('click',function(e){ e.stopPropagation(); throwPoop(); });
   document.getElementById('burstBtn').addEventListener('click',function(e){ e.stopPropagation(); throwBurst(); });
-  document.getElementById('peeBtn').addEventListener('click',function(e){ e.stopPropagation(); startPeeStream(); });
+  // CACHORRINHA XIXI PEIDANDO PEE BUTTON wiring — HOLD-TO-PEE-FAR, so
+  // (like Superman's fly button and the dino/Naruto poop holds) it
+  // runs on press/release events, NEVER on click: pressing starts the
+  // XIXI LONJÃO, releasing ANYWHERE (button, screen, window) stops it
+  // and she goes right back to the xixi pouquinho.
+  var peeBtnEl=document.getElementById('peeBtn');
+  peeBtnEl.addEventListener('pointerdown',function(e){ e.stopPropagation(); if(e.preventDefault) e.preventDefault(); peePress(); });
+  peeBtnEl.addEventListener('pointerleave',function(){ peeRelease(); });
+  peeBtnEl.addEventListener('touchstart',function(e){ e.stopPropagation(); peePress(); },{passive:true});
+  peeBtnEl.addEventListener('touchend',function(){ peeRelease(); peeTouchEndAt=Date.now(); });
+  peeBtnEl.addEventListener('mousedown',function(e){ e.stopPropagation(); if(Date.now()-peeTouchEndAt>1000) peePress(); }); // the >1000ms guard skips the emulated mousedown fired right after a touch
+  peeBtnEl.addEventListener('mouseup',function(){ peeRelease(); });
+  window.addEventListener('pointerup',function(){ peeRelease(); });
+  window.addEventListener('pointercancel',function(){ peeRelease(); });
+  window.addEventListener('blur',function(){ peeRelease(); });
   document.getElementById('giftBtn').addEventListener('click',function(e){ e.stopPropagation(); throwGift(); });
   document.getElementById('truckBtn').addEventListener('click',function(e){ e.stopPropagation(); summonPickup(); });
   document.getElementById('vovoBtn').addEventListener('click',function(e){ e.stopPropagation(); toggleVovoThrow(); });
@@ -6086,44 +6181,53 @@ function update(dt){
     var pMarg=60+((pp2.s||1)-1)*16; // a screen-size dino poop only leaves once its CENTER is well past the edge
     if(pp2.life<=0 || pp2.x<-pMarg || pp2.x>W+10+pMarg){ poops.splice(pi,1); }
   }
-  // ---- XIXI PEIDANDO: the little WATERFALL that never stops, the
-  // aimed STREAM, and every drop of xixi flying/falling in the world.
+  // ---- CACHORRINHA XIXI PEIDANDO: the little pee that never stops
+  // (xixi pouquinho), the held-button XIXI LONJÃO, and every drop of
+  // xixi flying/falling in the world.
   if(power==='xixi'){
-    // CACHOEIRINHA: drops keep spilling out of his front and falling
-    // in a little arc to the ground — a waterfall that runs the whole
-    // time he wears this form (the near part is also drawn right on
-    // the sprite, see drawXixiFall).
-    peeFallT-=dt;
-    if(peeFallT<=0){
-      peeFallT=55;
-      peeDrops.push({x:liam.x+17+liam.face*13, y:liam.y-21, vx:liam.face*(0.9+Math.random()*0.7), vy:0.4+Math.random()*0.4, stream:false});
+    // XIXI POUQUINHO: while the pee button is NOT held, drops keep
+    // spilling from under her raised back leg and falling in a
+    // little arc to the ground — a tiny waterfall that runs the
+    // whole time she wears this form (the near part is also drawn
+    // right on the sprite, see drawXixiFall).
+    if(!peeHold){
+      peeFallT-=dt;
+      if(peeFallT<=0){
+        peeFallT=55;
+        peeDrops.push({x:liam.x+17-liam.face*11, y:liam.y-14, vx:-liam.face*(0.7+Math.random()*0.5), vy:0.3+Math.random()*0.3, stream:false});
+      }
     }
-    // THE STREAM: while peeStreamT runs, drops BLAST out aimed at the
-    // nearest living bicho (re-aimed at every volley, with a little
-    // spread); no bicho around = the jet arcs out the way he faces.
+    // XIXI LONJÃO: while the pee button is HELD, the stream BLASTS
+    // FAR — a long jet out from under her raised back leg, aimed at
+    // the nearest living bicho (re-aimed at every volley, with a
+    // little spread); no bicho around = the jet arcs far out the way
+    // she faces. The moment the button is released, peeHold drops,
+    // the jet stops and she is right back to the xixi pouquinho.
+    if(peeHold) peeStreamT=200; // the hold itself keeps the jet alive (see peePress/peeRelease)
     if(peeStreamT>0){
       peeStreamT-=dt;
       peeShotT-=dt;
       if(peeShotT<=0){
         peeShotT=34;
+        var pOx=liam.x+17-liam.face*12, pOy=liam.y-16; // the jet leaves from under her raised back leg!
         var pTarget=null, pBest=1e12;
         for(var pj=0;pj<robots.length;pj++){ var pr2=robots[pj]; if(pr2.squashed || pr2.launched) continue;
-          var pcx=pr2.x+pr2.w/2-(liam.x+17), pcy=(robotTop(pr2)+pr2.h/2)-(liam.y-26), pd=pcx*pcx+pcy*pcy;
+          var pcx=pr2.x+pr2.w/2-pOx, pcy=(robotTop(pr2)+pr2.h/2)-pOy, pd=pcx*pcx+pcy*pcy;
           if(pd<pBest){ pBest=pd; pTarget=pr2; }
         }
         var pAng;
-        if(pTarget){ pAng=Math.atan2((robotTop(pTarget)+pTarget.h/2)-(liam.y-26), (pTarget.x+pTarget.w/2)-(liam.x+17)); }
-        else { pAng = liam.face>0? -0.35 : Math.PI+0.35; }
+        if(pTarget){ pAng=Math.atan2((robotTop(pTarget)+pTarget.h/2)-pOy, (pTarget.x+pTarget.w/2)-pOx); }
+        else { pAng = liam.face>0? -0.30 : Math.PI+0.30; }
         for(var pk=0;pk<3;pk++){
-          var pA2=pAng+(Math.random()-0.5)*0.16, pSp=7.6+Math.random()*1.1;
-          peeDrops.push({x:liam.x+17+liam.face*14, y:liam.y-24, vx:Math.cos(pA2)*pSp, vy:Math.sin(pA2)*pSp-0.6, stream:true});
+          var pA2=pAng+(Math.random()-0.5)*0.16, pSp=9.8+Math.random()*1.2; // LONJÃO = faster drops = the jet flies FAR!
+          peeDrops.push({x:pOx, y:pOy, vx:Math.cos(pA2)*pSp, vy:Math.sin(pA2)*pSp-0.6, stream:true});
         }
         if(Math.random()<0.4) sSplash();
       }
       if(peeStreamT<=0) refreshPowerMenu(); // jet over — button glow off
     }
     if(peeDrops.length>110) peeDrops.splice(0, peeDrops.length-110);
-  } else if(peeDrops.length>0 || peeStreamT>0){ peeDrops.length=0; peeStreamT=0; } // any other form: the xixi dries up at once
+  } else if(peeDrops.length>0 || peeStreamT>0 || peeHold){ peeDrops.length=0; peeStreamT=0; peeHold=false; } // any other form: the xixi dries up at once
   // PEE DROPS in flight/falling: gravity pulls them down; a drop that
   // touches a bicho SOAKS it YELLOW; a drop that lands just splashes.
   for(var pei=peeDrops.length-1;pei>=0;pei--){ var pd2=peeDrops[pei];
