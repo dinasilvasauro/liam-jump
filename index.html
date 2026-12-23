@@ -70,6 +70,25 @@
   #poopBtn.autoing{transform:scale(1.15);box-shadow:0 3px 0 #000, inset 0 0 0 2px #f07d18, 0 0 22px rgba(240,125,24,.95);animation:narutoPulse .5s steps(2) infinite alternate;}
   @keyframes narutoPulse{from{filter:brightness(1)}to{filter:brightness(1.3)}}
   #poopBtn svg{width:36px;height:36px;overflow:visible;}
+  /* POOP-HOUSE BUTTON — right BELOW the poop button, ONLY while NARUTO
+     PEIDANDO is active: every tap builds a CASA DE COCÔ (poop house)
+     right in front of him, with a door he can WALK INTO and be inside!
+     Only ONE house stands at a time: building a second one makes the
+     first one MURCHAR (wilt/shrink away) and disappear. Brown button
+     with a little poop house and Naruto-orange trim. */
+  #houseBtn{position:absolute;top:148px;right:14px;z-index:20;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 50% 42%, #6b4423 0%, #3d2410 62%, #241305 100%);border:3px solid #000;box-shadow:0 3px 0 #000, inset 0 0 0 2px #f07d18, 0 0 12px rgba(240,125,24,.55);cursor:pointer;display:none;align-items:center;justify-content:center;padding:0;}
+  #houseBtn:active{transform:translateY(2px);box-shadow:0 1px 0 #000, inset 0 0 0 2px #f07d18;}
+  #houseBtn svg{width:38px;height:38px;overflow:visible;}
+  /* POOP-CAR BUTTON — right BELOW the poop-house button, ONLY while
+     NARUTO PEIDANDO is active: every tap builds a CARRO DE COCÔ (poop
+     car) in front of him. Walk up to it and Naruto hops ON TOP by
+     himself and RIDES it — the car drives with him standing on it!
+     Only ONE car at a time: building a second one makes the first
+     one DERRETER (melt) into a FEDOR cloud (stink cloud). Brown
+     button with a little poop car and Naruto-orange trim. */
+  #poopCarBtn{position:absolute;top:206px;right:14px;z-index:20;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 50% 42%, #6b4423 0%, #3d2410 62%, #241305 100%);border:3px solid #000;box-shadow:0 3px 0 #000, inset 0 0 0 2px #f07d18, 0 0 12px rgba(240,125,24,.55);cursor:pointer;display:none;align-items:center;justify-content:center;padding:0;}
+  #poopCarBtn:active{transform:translateY(2px);box-shadow:0 1px 0 #000, inset 0 0 0 2px #f07d18;}
+  #poopCarBtn svg{width:38px;height:38px;overflow:visible;}
   /* THROW-POOP BUTTON — right BELOW the poop button, ONLY while Liam is
      NORMAL (no power at all): he makes a poop, grabs it and THROWS it
      forward in an arc — it defeats a robot with a brown splash! */
@@ -109,6 +128,22 @@
   #spitBtn:active{transform:translateY(2px);box-shadow:0 1px 0 #000, inset 0 0 0 2px #a8ecff;}
   #spitBtn svg{width:38px;height:38px;overflow:visible;}
   #spitBtn.spitting{transform:scale(1.16);box-shadow:0 3px 0 #000, inset 0 0 0 2px #ffffff, 0 0 24px rgba(79,195,247,.95);animation:flyGlow .45s steps(2) infinite alternate;}
+  /* CALL-LIAM BUTTON — right BELOW Tio Mike's spit button, ONLY while
+     TIO MIKE is active: every tap CALLS the real little Liam, who
+     walks in from the corner of the screen, hops up, farts right in
+     Tio Mike's face and runs away. Teal Tio Mike button with a
+     little Liam face on it. */
+  #callLiamBtn{position:absolute;top:206px;right:14px;z-index:20;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 50% 42%, #2e8f76 0%, #1e6f5c 62%, #12473b 100%);border:3px solid #000;box-shadow:0 3px 0 #000, inset 0 0 0 2px #ffd9a0, 0 0 12px rgba(30,111,92,.6);cursor:pointer;display:none;align-items:center;justify-content:center;padding:0;}
+  #callLiamBtn:active{transform:translateY(2px);box-shadow:0 1px 0 #000, inset 0 0 0 2px #ffd9a0;}
+  #callLiamBtn svg{width:38px;height:38px;overflow:visible;}
+  /* BURP BUTTON — a FOURTH slot in NORMAL Liam's column (below the
+     burst button), ONLY while Liam is NORMAL: every tap he lets out
+     a huge ARROTÃO (belch) and a stink cloud puffs out of his mouth
+     that defeats any enemy it touches. Green stink button with a
+     burping face on it. */
+  #burpBtn{position:absolute;top:264px;right:14px;z-index:20;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 50% 42%, #8bc34a 0%, #558b2f 62%, #33691e 100%);border:3px solid #000;box-shadow:0 3px 0 #000, inset 0 0 0 2px #dcedc8, 0 0 12px rgba(124,179,66,.6);cursor:pointer;display:none;align-items:center;justify-content:center;padding:0;}
+  #burpBtn:active{transform:translateY(2px);box-shadow:0 1px 0 #000, inset 0 0 0 2px #dcedc8;}
+  #burpBtn svg{width:38px;height:38px;overflow:visible;}
   /* GIFT BUTTON — right below the poop button, ONLY while MAMA VIVIAN
      is active: every tap THROWS A PRESENT in an arc — it lands on the
      ground where it falls and STAYS there forever (never disappears). */
@@ -248,6 +283,8 @@
     <div class="pill"><small>RECORDE</small><span id="best">0</span></div>
   </div>
   <button id="atomBtn" aria-label="Abrir os poderes"><svg viewBox="0 0 44 44" aria-hidden="true"><g class="spin"><ellipse class="orbit o1" cx="22" cy="22" rx="19" ry="7.5"/><ellipse class="orbit o2" cx="22" cy="22" rx="19" ry="7.5" transform="rotate(60 22 22)"/><ellipse class="orbit o3" cx="22" cy="22" rx="19" ry="7.5" transform="rotate(120 22 22)"/></g><circle class="nucleus" cx="22" cy="22" r="5.2"/></svg></button>
+  <button id="houseBtn" aria-label="Fazer uma casa de cocô para entrar dentro"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 22 L24 6 L42 22 L38 22 L38 40 L28 40 L28 29 Q28 26 24 26 Q20 26 20 29 L20 40 L10 40 L10 22 Z" fill="#8d5524"/><path d="M6 22 L24 6 L42 22 L38 23 L24 11 L10 23 Z" fill="#a9713a"/><path d="M24 6 Q27 9 25.4 11.4 Q29 12 29.4 15 L19 15 Q19.4 12 22.6 11.4 Q21 9 24 6 Z" fill="#8d5524"/><path d="M20.6 12.4 Q24 11.2 27.4 12.4" stroke="#d29a55" stroke-width="1.6" fill="none" stroke-linecap="round"/><rect x="31" y="27" width="5" height="5" fill="#ffd23e"/><path d="M33.5 27 V32 M31 29.5 H36" stroke="#5d3a16" stroke-width="1.2"/><path d="M13 27 Q13.6 24 16 24.6" stroke="#5d3a16" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M4 14 Q1 10 4 7 M44 14 Q47 10 44 7" stroke="#7cb342" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button>
+  <button id="poopCarBtn" aria-label="Fazer um carro de cocô para andar montado"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 30 L8 19 Q9 15 14 14 L30 12 Q35 12 38 16 L42 24 Q44 26 44 30 L44 33 L4 33 L4 30 Z" fill="#8d5524"/><path d="M6 24 Q24 21 43 24" stroke="#5d3a16" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M15 14 L18 21 L31 21 L28 13 Z" fill="#90caf9"/><path d="M22 13.4 L23 21" stroke="#3d2410" stroke-width="1.6"/><path d="M24 5 Q26.6 7.6 25.2 9.8 Q28.4 10.4 28.8 13 L19.4 13 Q19.8 10.4 22.8 9.8 Q21.4 7.6 24 5 Z" fill="#8d5524"/><path d="M21 11 Q24 9.8 27 11" stroke="#d29a55" stroke-width="1.4" fill="none" stroke-linecap="round"/><circle cx="13" cy="34" r="5.4" fill="#263238"/><circle cx="13" cy="34" r="2.3" fill="#90a4ae"/><circle cx="35" cy="34" r="5.4" fill="#263238"/><circle cx="35" cy="34" r="2.3" fill="#90a4ae"/><rect x="41" y="27" width="3.4" height="3" fill="#ffd23e"/><path d="M2 12 Q0 9 2 6 M7 9 Q5 6 7 3" stroke="#7cb342" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button>
   <button id="poopBtn" aria-label="Fazer um cocozinho"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 Q29 9 25 13 Q33 14 34 20 Q41 23 40 31 Q39 41 24 41 Q9 41 8 31 Q7 23 14 20 Q15 14 23 13 Q19 9 24 4 Z" fill="#8d5524"/><path d="M15 14 Q24 11 31 14" stroke="#d29a55" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M14 21 Q24 17 34 21" stroke="#5d3a16" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M10 31 Q24 27 38 31" stroke="#5d3a16" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M6 13 Q3 9 6 6 M42 13 Q45 9 42 6" stroke="#7cb342" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
   <button id="giftBtn" aria-label="Jogar um presente"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 20 H40 V44 H8 Z" fill="#e53935"/><path d="M8 20 H40 V26 H8 Z" fill="#c62828"/><path d="M21 20 H27 V44 H21 Z" fill="#ffd23e"/><path d="M8 31 H40 V35 H8 Z" fill="#ffd23e"/><path d="M24 20 Q14 20 13 14 Q12 8 18 9 Q23 10 24 16 Q25 10 30 9 Q36 8 35 14 Q34 20 24 20 Z" fill="#ffd23e"/><path d="M24 20 Q19 19 18 15" stroke="#f2b81e" stroke-width="1.8" fill="none"/></svg></button>
   <button id="truckBtn" aria-label="Chamar a pickup branca"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M2 30 V20 H18 V30 Z" fill="#ffffff"/><path d="M4 22 H16 V27 H4 Z" fill="#b0bec5"/><path d="M18 30 V16 H30 L36 24 H46 V30 Z" fill="#f5f5f5"/><path d="M21 18 H29 L33 24 H21 Z" fill="#90caf9"/><path d="M36 24 H46 V28 H36 Z" fill="#eceff1"/><rect x="43" y="25" width="3" height="3.4" fill="#ffd23e"/><rect x="2" y="24" width="3" height="4" fill="#e53935"/><path d="M1 30 H47 V33 H1 Z" fill="#90a4ae"/><circle cx="12" cy="34" r="5.4" fill="#263238"/><circle cx="12" cy="34" r="2.4" fill="#90a4ae"/><circle cx="36" cy="34" r="5.4" fill="#263238"/><circle cx="36" cy="34" r="2.4" fill="#90a4ae"/></svg></button>
@@ -265,6 +302,8 @@
   <button id="throwBtn" aria-label="Jogar um cocô"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 15 H13 M1 23 H12 M3 31 H13" stroke="#7ecbff" stroke-width="2.6" stroke-linecap="round"/><path d="M8 38 Q20 44 33 41" stroke="#ffd23e" stroke-width="2.2" fill="none" stroke-dasharray="3.5 3" stroke-linecap="round"/><path d="M31 6 Q36 10 33 14 Q40 15 41 20 Q46 23 45 30 Q44 39 31 39 Q18 39 17 30 Q16 23 23 20 Q24 14 30 14 Q27 10 31 6 Z" fill="#8d5524"/><path d="M23 19 Q31 16 38 19" stroke="#5d3a16" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M19 29 Q31 25 43 29" stroke="#5d3a16" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M24 13 Q31 10 36 13" stroke="#d29a55" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></button>
   <button id="peeBtn" aria-label="Segure para o xixi lonjão, solte para o xixi pouquinho"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 8 Q24 12 34 22 Q42 30 40 40" stroke="#f9a825" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M6 8 Q24 12 34 22 Q42 30 40 40" stroke="#ffd23e" stroke-width="2.2" fill="none" stroke-linecap="round"/><ellipse cx="38" cy="42" rx="9" ry="3" fill="#f9a825"/><path d="M14 4 Q17 8 17 10.6 Q17 13.4 14.8 13.4 Q12.6 13.4 12.6 10.6 Q12.6 8 14 4 Z" fill="#ffd23e"/><circle cx="24" cy="16" r="1.6" fill="#ffea00"/><circle cx="31" cy="24" r="1.6" fill="#ffea00"/><circle cx="37" cy="33" r="1.6" fill="#ffea00"/></svg></button>
   <button id="spitBtn" aria-label="Segure para o Tio Mike cuspir água igual ao Squirtle"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M2 20 H13 M1 27 H12" stroke="#a8ecff" stroke-width="2.8" stroke-linecap="round"/><path d="M15 24 Q26 15 38 17 Q45 18 46 23 Q45 29 37 30 Q25 32 15 24 Z" fill="#039be5"/><path d="M17 23 Q27 18 37 19" stroke="#a8ecff" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M30 6 Q34 11 34 14.6 Q34 18 30.8 18 Q27.6 18 27.6 14.6 Q27.6 11 30 6 Z" fill="#4fc3f7"/><path d="M41 33 Q44 37 44 39.6 Q44 42.4 41.6 42.4 Q39.2 42.4 39.2 39.6 Q39.2 37 41 33 Z" fill="#29b6f6"/><circle cx="22" cy="38" r="1.8" fill="#a8ecff"/><circle cx="31" cy="41" r="1.5" fill="#4fc3f7"/></svg></button>
+  <button id="callLiamBtn" aria-label="Chamar o Liam para peidar na cara do Tio Mike"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 12 Q1 8 4 6 M7 9 Q5 5 8 3" stroke="#ffd9a0" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="25" cy="21" r="11" fill="#ffcf9e"/><path d="M14 20 Q14 9 25 9 Q36 9 36 20 Q36 14 30 13 Q33 17 31 18 Q29 13 24 13.6 Q18 14.4 18 19 Q15 17 14 20 Z" fill="#9c6b30"/><circle cx="21" cy="21" r="1.7" fill="#263238"/><circle cx="29" cy="21" r="1.7" fill="#263238"/><path d="M20 26 Q25 30 30 26" stroke="#263238" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M13 33 Q25 29 37 33 L39 44 L11 44 Z" fill="#f03030"/><path d="M40 30 Q45 24 43 18" stroke="#ffd9a0" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></button>
+  <button id="burpBtn" aria-label="Soltar um arrotão com fedor"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="17" cy="13" rx="8" ry="5.4" fill="#7cb342"/><ellipse cx="11" cy="10" rx="4.6" ry="3.4" fill="#aed581"/><ellipse cx="23" cy="9" rx="4" ry="3" fill="#aed581"/><circle cx="27" cy="27" r="12" fill="#ffcf9e"/><path d="M15 26 Q15 15 27 15 Q39 15 39 26 Q39 20 33 19 Q36 23 34 24 Q32 19 27 19.6 Q21 20.4 21 25 Q18 23 15 26 Z" fill="#9c6b30"/><circle cx="23" cy="26" r="1.6" fill="#263238"/><circle cx="31" cy="26" r="1.6" fill="#263238"/><ellipse cx="27" cy="33" rx="3.6" ry="2.8" fill="#5d2410"/><ellipse cx="27" cy="32.2" rx="2" ry="1.2" fill="#8d4a2f"/></svg></button>
   <button id="burstBtn" aria-label="Explosão de cocô para todos os lados"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 1 V8 M24 40 V47 M1 24 H8 M40 24 H47 M8 8 L13 13 M35 35 L40 40 M40 8 L35 13 M13 35 L8 40" stroke="#ff9800" stroke-width="3" stroke-linecap="round"/><path d="M24 14 Q27 17 25.4 20 Q30 21 30.6 24.6 Q34 26.4 33.4 30.4 Q32.8 35.4 24 35.4 Q15.2 35.4 14.6 30.4 Q14 26.4 17.4 24.6 Q18 21 22.6 20 Q21 17 24 14 Z" fill="#8d5524"/><path d="M19.4 25.4 Q24 23.4 28.6 25.4" stroke="#5d3a16" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M17.4 30.6 Q24 28.4 30.6 30.6" stroke="#5d3a16" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M20.6 19.6 Q24 18.2 27.4 19.6" stroke="#d29a55" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button>
   <div id="powerPanel" role="dialog" aria-label="Poderes">
     <button id="powerClose" aria-label="Fechar">✕</button>
@@ -429,6 +468,15 @@ function sFart(big){
     for(i=0;i<12;i++){ (function(k){ setTimeout(function(){ beep(128+((k*37)%72),.045,k%2? 'square':'sawtooth',vol,-14); }, k*38+((k*13)%16)); })(i); }
   }
   if(big) setTimeout(function(){ beep(58,.4,'sawtooth',.12,-20); }, 340);
+}
+function sBurp(){
+  // ARROTÃO (NORMAL LIAM's burp button): a BIG deep BELCH — a wobbling
+  // chain of low sawtooth growls stumbling down in pitch, finished by
+  // one last deep rumble. BUUUURP!
+  var seq=[132,108,142,98,124,88,112,80,100,72];
+  for(var i=0;i<seq.length;i++){ (function(k){ setTimeout(function(){ beep(seq[k],.075,'sawtooth',.13,-14); }, k*47); })(i); }
+  setTimeout(function(){ beep(64,.24,'square',.11,-16); }, seq.length*47);
+  setTimeout(function(){ beep(52,.2,'sawtooth',.09,-10); }, seq.length*47+110);
 }
 function sCocozao(){ sFart(true); setTimeout(function(){ beep(523,.1,'square',.06); },560); setTimeout(function(){ beep(659,.1,'square',.06); },660); setTimeout(function(){ beep(880,.18,'triangle',.07,220); },760); }
 function sCroak(){ beep(140,.16,'sawtooth',.09,60); setTimeout(function(){ beep(108,.2,'sawtooth',.09,40); },115); setTimeout(function(){ beep(175,.14,'square',.07,80); },255); }
@@ -835,7 +883,7 @@ var worldX=0, scrollNow=0;
 var stage=1, stageElapsed=0, STAGE_MS=60000;
 var power=null, powerUntil=0, powerTotal=10000; // zombie|vampire|hulk|spider|eagle|lion|ship
 var lasers=[], spiderT=0, spiderSwinging=false, laserT=0, shipShotT=0, shurikenT=0, fireT=0, jackpotT=0, danceNoteT=0, boneT=0, barkT=0, meowT=0, smokeT=0, whistleT=0, revT=0, repulsorT=0, iggyT=0, labubuT=0, inkT=0, gasT=0, fartT=0, bigFartT=3000, cheeseT=0, atomicT=0;
-var gasClouds=[]; // The fart clouds — they ARE the attack of every peidorreiro (COCOZÃO, SAPO AZUL, LUNA, DIDIZONA, NARUTO PEIDANDO) and of the two NEW fart buttons: MISS RACHEL's COLORFUL/RAINBOW gas (rainbow:true) and PÉ GRANDE's giant rising SMOKE cloud (bigfootSmoke:true) — all share them and all defeat robots on touch! HOMEM LOBO's poop stink joins them too (wolfStink:true — the green FEDORZÃO rising non-stop off his cocô, lethal to any enemy that touches it, even after he changes form, for as long as the poop lasts).
+var gasClouds=[]; // The fart clouds — they ARE the attack of every peidorreiro (COCOZÃO, SAPO AZUL, LUNA, DIDIZONA, NARUTO PEIDANDO) and of the two NEW fart buttons: MISS RACHEL's COLORFUL/RAINBOW gas (rainbow:true) and PÉ GRANDE's giant rising SMOKE cloud (bigfootSmoke:true) — all share them and all defeat robots on touch! HOMEM LOBO's poop stink joins them too (wolfStink:true — the green FEDORZÃO rising non-stop off his cocô, lethal to any enemy that touches it, even after he changes form, for as long as the poop lasts). And NORMAL LIAM's ARROTÃO stink joins them too (burpStink:true — the little stink cloud that puffs out of his mouth on the burp button, lethal to any enemy it touches).
 var enemyLasers=[]; // HOMEM LOBO ONLY: the laser bolts the ALIENS and FLYING SAUCERS shoot at the wolf while he is active. They NEVER hurt him — a bolt that reaches him just fizzles out with a spark (no stumble, no effect at all). Cleared the moment he changes form and the enemies turn back into robots.
 var saucerT=0; // HOMEM LOBO: countdown to the next AMBIENT FLYING SAUCER — extra saucers that CROSS THE SKY on their own (not transformed enemies!), flying over the scene and shooting lasers down at the wolf (see makeSaucer + the wolf block in update()).
 var atomicCloud=null, mosquitoes=[], stinkWaves=[]; // MAMÃE DARA's ATOMIC FART: one giant cloud that grows to cover the whole screen, then leaves stink waves + a mosquito swarm behind
@@ -844,9 +892,12 @@ var poops=[], poopT=0; // SAPO AZUL PEIDANDO's dropped COCOZINHOS: little brown 
 var dinoPoopHold=null; // DINOSSAURO's HOLD-TO-GROW poop: while his poop button is HELD, {x,y,s,ph} grows at his feet (s = pile scale, 1 = normal size) up to SCREEN SIZE; on release it lands in poops[] with that s and stays ~30s, never walks
 var narutoPoopHold=null; // NARUTO's HOLD-TO-REPEAT poop: while his poop button is HELD, {t} counts up and a NEW stacking poop drops automatically EVERY 0.5 SECONDS (see narutoPoopPress/Release + the update loop) — MANY poops in a row, NOT one growing poop like the dino's
 var narutoTouchEndAt=0; // timestamp of the last touchend on the poop button — used to ignore the emulated mousedown browsers fire right after a touch, so one touch-hold never double-fires
+var poopCar=null, poopCarRide=false, poopCarMount=null, meltingPoopCars=[], runawayPoopCars=[]; // NARUTO's CARRO DE COCÔ (the #poopCarBtn button): poopCar = THE one standing/driving poop car in the world {x (center), y (base/feet line), dir, ph, bornT} — only ONE car at a time! Building a second one moves the first into meltingPoopCars[]: it DERRETE — squashes down into a puddle while puffing out green FEDOR clouds (wolfStink gas) until nothing is left but the stink. poopCarRide = Naruto is ON TOP of the car, riding it (it drives under him); poopCarMount = the little automatic hop onto the car in progress (mirrors the pickup's mountAnim). runawayPoopCars[] = cars Naruto JUMPED OFF of (correção do dono): they KEEP DRIVING ON THEIR OWN, roll off the screen, and out at the edge they MURCHAM (wilt: wilting/wiltT) and VIRAM FEDOR — entries are poopCar objects plus {runaway:true, runT, wilting, wiltT, stinkT}.
+var poopHouses=[], insidePoopHouse=false, insidePoopHouseT=0; // NARUTO's CASA DE COCÔ (the #houseBtn button): poopHouses[] holds the poop houses in the world — but ONLY ONE ever STANDS at a time! Building a new one marks the old one wilting:true and it MURCHA (squashes down and fades) until it is gone, leaving only the newest standing. Entries: {x (center), y (base/feet line), ph, bornT, wilting, wiltT}. insidePoopHouse = Liam is INSIDE the standing house right now (walked in through the door!); insidePoopHouseT paces the "DENTRO DA CASA!" floaters while he stays in.
 var thrownPoops=[]; // THROW-POOP projectiles: poops Liam hurls forward in an arc (normal Liam only)
 var burstQueue=[]; // BURST (cocô pra todo lado): pending launches of the all-directions ring — {t, ang} entries, t = ms until THIS cocô flies, ang = its direction; one tap queues 8 of them, each 500ms after the previous (see throwBurst / the burst pass in update())
 var peeDrops=[], peeStreamT=0, peeFallT=0, peeShotT=0, peeHold=false, peeTouchEndAt=0; // CACHOEIRINHA DE XIXI PEIDANDO: peeDrops = every flying/falling drop of xixi in the world ({x,y,vx,vy}) — the constant little pee (xixi pouquinho) spilling FORWARD off the front of the little waterfall guy AND the held-button XIXI LONJÃO (a FAR forward stream that never stops while held, PLUS extra drops aimed at the nearest bicho); a drop that touches a bicho turns it YELLOW (r.yellowT). peeHold = the pee button is being HELD right now (lonjão flowing!); peeStreamT/peeFallT/peeShotT = timers; peeTouchEndAt guards against the emulated mousedown browsers fire right after a touch.
+var guestLiam=null; // TIO MIKE'S GUEST (the #callLiamBtn button, pedido do dono): while TIO MIKE is active, a tap CALLS THE REAL LITTLE LIAM — guestLiam = {side, phase:'walkin'|'hop'|'runoff', x, y (feet), vy, face, runPh, farted}: he walks in from the corner of the screen on the side Tio Mike faces, stops right in front of him, HOPS, turns his back and lets out a PEIDO NA CARA (fart in Tio Mike's face!), then RUNS back off the screen. Only ONE visit at a time; changing form ends the visit.
 var spitDrops=[], spitHold=false, spitShotT=0, spitTouchEndAt=0; // TIO MIKE'S WATER SPIT (pedido do dono): spitDrops = every drop of the WATER GUN jet in the world ({x,y,vx,vy}) — while the spit button is HELD (spitHold), drops blast non-stop out of Tio Mike's mouth like the Pokémon Squirtle, aimed at the nearest bicho; each hit SHOVES the bicho back and soaks it (r.wetHits), and a bicho soaked enough goes down in a splash. spitTouchEndAt = the same emulated-mousedown guard as the pee button's.
 var explosions=[], explosionFlash=0; // COCÔ EXPLOSIVO: ONLY normal Liam's THROWN cocô explodes — when it hits the GROUND or a platform, it EXPLODES: a cinematic fireball + shockwave + screen flash + big shake + sExplosion() — and EVERY bicho the blast touches is defeated, even the toughest (see explodePoop / the explosions pass in update()). Every OTHER character's thrown cocô (Vovó Eleuse's, say) just SPLASHES on the floor, no explosion. explosions[] entries: {x,y,t,dur,maxR}
 var homingBats=[]; // BATMAN's MORCEGUINHOS TELEGUIDADOS (the #batBtn button): little bats released by Batman that fly OFF BY THEMSELVES, steering (homing!) after the nearest enemy, defeating every bicho they touch — one after another — until their flight time (life) runs out and they poof away. Entries: {x,y,ang,life,ph}
@@ -913,7 +964,7 @@ var VAMP_FORM_MS=2300, BAT_FORM_MS=1900;
 
 function reset(){
   score=0; coinsCollected=0; dist=0; worldX=0; scrollNow=0;
-  stage=1; stageElapsed=0; power=null; menuOpen=false; currentThemeIdx=0; lasers=[]; spiderT=0; spiderSwinging=false; laserT=0; shipShotT=0; shurikenT=0; fireT=0; jackpotT=0; danceNoteT=0; boneT=0; barkT=0; meowT=0; smokeT=0; whistleT=0; revT=0; repulsorT=0; iggyT=0; labubuT=0; inkT=0; gasT=0; fartT=0; bigFartT=3000; gasClouds=[]; tongueT=0; tongueStrike=null; frogHopT=0; poops=[]; poopT=0; dinoPoopHold=null; narutoPoopHold=null; thrownPoops=[]; burstQueue=[]; peeDrops=[]; peeStreamT=0; peeFallT=0; peeShotT=0; peeHold=false; spitDrops=[]; spitHold=false; spitShotT=0; explosions=[]; explosionFlash=0; homingBats=[]; batSwing=null; ninjaWeapon='swords'; superFly=false; superHold=false; superHoverY=0; cheeseT=0; cheeses=[]; vovoPoopMode=false; slipperT=0; atomicT=0; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; camY=0; altZone=0; giftShots=[]; gifts=[]; smokePuffs=[]; pickup=null; truckRide=false; mountAnim=null; marioGrow=0; spinDash=null; poopAnim=null;
+  stage=1; stageElapsed=0; power=null; menuOpen=false; currentThemeIdx=0; lasers=[]; spiderT=0; spiderSwinging=false; laserT=0; shipShotT=0; shurikenT=0; fireT=0; jackpotT=0; danceNoteT=0; boneT=0; barkT=0; meowT=0; smokeT=0; whistleT=0; revT=0; repulsorT=0; iggyT=0; labubuT=0; inkT=0; gasT=0; fartT=0; bigFartT=3000; gasClouds=[]; tongueT=0; tongueStrike=null; frogHopT=0; poops=[]; poopT=0; dinoPoopHold=null; narutoPoopHold=null; poopHouses=[]; insidePoopHouse=false; insidePoopHouseT=0; poopCar=null; poopCarRide=false; poopCarMount=null; meltingPoopCars=[]; runawayPoopCars=[]; guestLiam=null; thrownPoops=[]; burstQueue=[]; peeDrops=[]; peeStreamT=0; peeFallT=0; peeShotT=0; peeHold=false; spitDrops=[]; spitHold=false; spitShotT=0; explosions=[]; explosionFlash=0; homingBats=[]; batSwing=null; ninjaWeapon='swords'; superFly=false; superHold=false; superHoverY=0; cheeseT=0; cheeses=[]; vovoPoopMode=false; slipperT=0; atomicT=0; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; camY=0; altZone=0; giftShots=[]; gifts=[]; smokePuffs=[]; pickup=null; truckRide=false; mountAnim=null; marioGrow=0; spinDash=null; poopAnim=null;
   var fbR=document.getElementById('flyBtn'); if(fbR){ fbR.classList.remove('flying'); fbR.classList.remove('holding'); }
   var pbR=document.getElementById('poopBtn'); if(pbR){ pbR.classList.remove('growing'); pbR.classList.remove('autoing'); }
   var vbR=document.getElementById('vovoBtn'); if(vbR){ vbR.classList.remove('poopMode'); }
@@ -1271,6 +1322,26 @@ for(var j=0;j<8;j++) trees.push({x:Math.random()*W, s:0.8+Math.random()*0.5});
 function doJump(){
   if(!running) return;
   if(mountAnim) return; // mid-hop onto the pickup: let him land on the bed first
+  if(poopCarMount) return; // mid-hop onto the poop car: let him land on it first
+  if(poopCarRide){
+    // JUMPING OFF THE POOP CAR (correção do dono): a jump tap while
+    // riding hops Naruto OFF the car — and the car does NOT stop:
+    // it KEEPS DRIVING ON ITS OWN (it moves to runawayPoopCars[]),
+    // rolls away and off the screen, and out at the edge it MURCHA
+    // (wilts) and VIRA FEDOR (turns into stink) — see the runaway
+    // pass in update(). Nobody hops back on a runaway car.
+    poopCarRide=false;
+    if(poopCar){
+      poopCar.runaway=true; poopCar.runT=0; poopCar.wilting=false; poopCar.wiltT=0; poopCar.stinkT=0;
+      if(!poopCar.dir) poopCar.dir=liam.face||1;
+      runawayPoopCars.push(poopCar);
+      poopCar=null;
+    }
+    liam.vy=-11.5; liam.onGround=false; liam.onPlatform=null; liam.onPoop=null; liam.vampDouble=false;
+    sJump(); burst(liam.x+17,liam.y-4,['#8d5524','#ffd23e'],8,2);
+    floater(liam.x+17, liam.y-72, 'SAIU DO CARRO! ELE FOI EMBORA! 🚗💨', '#ffb74d');
+    return;
+  }
   if(truckRide){
     // JUMPING OFF THE PICKUP (pedido do dono): a jump tap while riding
     // hops Liam OFF the truck — and the pickup STOPS right there,
@@ -1322,10 +1393,13 @@ function canvasScaleY(){ var r=cv.getBoundingClientRect(); return r.height>0 ? H
 // MANUAL JUMP (correção do dono): Liam ONLY jumps by hand when the player
 // taps/clicks ON LIAM HIMSELF — a quick tap that STARTS on his sprite.
 // Tapping anywhere else, flicking up, or pressing Space/Up/W does NOT
-// jump any more. The only other jumps in the game are the AUTOMATIC ones:
-// the auto-jump onto platforms (and Naruto's poop tower) while walking,
-// the frog's automatic hops and the automatic hop onto Mama Vivian's
-// pickup. Only real buttons are excluded, so they keep working.
+// jump any more. There is NO auto-jump onto platforms any more
+// (correção do dono: that rule was REMOVED — walking toward a platform
+// or Naruto's poop tower never makes him jump; he only gets up there
+// with this manual tap-jump). The only other jumps in the game are the
+// AUTOMATIC ones: the frog's automatic hops and the automatic hops
+// onto Mama Vivian's pickup and Naruto's poop car. Only real buttons
+// are excluded, so they keep working.
 var wrapEl=document.getElementById('wrap');
 function onControl(e){ var tg=e.target; return !(tg && tg.closest && tg.closest('button')); }
 // Does a screen tap/click land ON LIAM HIMSELF? Converts the client point
@@ -3100,6 +3174,142 @@ function drawGiftBox(cx, baseY, s, rot){
   px(-7*s,-11*s,2*s,2*s,'rgba(255,255,255,0.5)'); // little shine
   ctx.restore();
 }
+// NARUTO'S CASA DE COCÔ — the POOP HOUSE, drawn in TWO passes around
+// Liam: the BACK (interior) goes down BEFORE Liam is drawn, and the
+// FRONT (walls with the open door, the swirl roof, the window) goes
+// over him AFTER — so walking in the door puts him visibly INSIDE
+// the house, standing in the doorway/interior. While he is inside,
+// the front is drawn SEE-THROUGH (alpha) so he shows through the
+// walls, cozy in his poop house. A WILTING house (the old one, when
+// a second is built) squashes down flat and fades — MURCHOU!
+// Shared transform for both passes: pop-in growth (bornT), the wilt
+// squash (wiltT) and the wilt fade.
+function poopHouseXform(h){
+  var k=h.bornT>=280? 1 : h.bornT/280;
+  var bs=0.55+0.45*k+Math.sin(k*Math.PI)*0.07; // pop-in: swells up out of the ground
+  var sx=bs, sy=bs, al=1;
+  if(h.wilting){ var wk=Math.min(1,h.wiltT/800); sy=Math.max(0.1, bs*(1-wk*0.9)); sx=bs*(1+wk*0.3); al=1-wk*0.75; }
+  return {sx:sx, sy:sy, al:al};
+}
+// NARUTO'S CARRO DE COCÔ — the POOP CAR, drawn BEFORE Liam so he
+// stands ON TOP of it while riding. A melting car (meltT set — the
+// old one, when a second is built) squashes flatter and wider into a
+// puddle and fades, puffing FEDOR (the stink clouds themselves are
+// spawned in update() and drawn with the shared gas). The standing
+// car pops in when built (bornT) and its wheels spin while it drives
+// (poopCarRide).
+function drawPoopCar(c){
+  var meltK=(c.meltT!==undefined)? Math.min(1, c.meltT/900) : 0;
+  var wiltK=c.wilting? Math.min(1, (c.wiltT||0)/850) : 0; // MURCHO: a runaway car that rolled off the screen SHRIVELS — squashes down AND narrows while it fades into fedor (different from melting, which spreads into a puddle)
+  var bk=c.bornT>=240? 1 : (c.bornT||0)/240;
+  var bs=0.6+0.4*bk+Math.sin(bk*Math.PI)*0.06;
+  var sy=bs*Math.max(0.14, 1-meltK*0.86)*Math.max(0.12, 1-wiltK*0.88), sx=bs*(1+meltK*0.3)*(1-wiltK*0.45), al=(1-meltK*0.6)*(1-wiltK*0.7);
+  ctx.save(); ctx.globalAlpha=al; ctx.translate(Math.round(c.x), Math.round(c.y)); ctx.scale((c.dir||1)*sx, sy);
+  px(-46,3,92,3,'rgba(0,0,0,0.20)'); // ground shadow / melt puddle base
+  if(meltK>0){ ctx.fillStyle='#5d3a16'; ctx.beginPath(); ctx.ellipse(0,1,48,4.6,0,0,7); ctx.fill(); ctx.fillStyle='#8d5524'; ctx.beginPath(); ctx.ellipse(-6,0,30,3.2,0,0,7); ctx.fill(); } // the puddle it melts into!
+  // BODY: stacked poop layers — a long low car body with a hood front
+  ctx.fillStyle='#5d3a16'; ctx.beginPath(); ctx.ellipse(0,-6,45,7,0,0,7); ctx.fill();
+  ctx.fillStyle='#8d5524'; ctx.beginPath(); ctx.ellipse(0,-11,43,8,0,0,7); ctx.fill();
+  ctx.fillStyle='#a9713a'; ctx.beginPath(); ctx.ellipse(-3,-15,34,6,0,0,7); ctx.fill();
+  px(-43,-13,5,4,'#5d3a16'); px(39,-14,6,5,'#3d2410'); // rear + front snouts of the body
+  px(41,-12,3,3,'#ffd23e'); // headlight
+  px(-44,-12,2.4,3,'#e53935'); // taillight
+  // CABIN: open-top seat dip in the middle (Liam stands in it!) with
+  // a windshield at the front and a little backrest pile behind
+  ctx.fillStyle='#8d5524'; ctx.beginPath(); ctx.ellipse(-14,-19,11,6.4,0,0,7); ctx.fill(); // backrest pile
+  ctx.fillStyle='#a9713a'; ctx.beginPath(); ctx.ellipse(-15,-22,7,4,0,0,7); ctx.fill();
+  px(8,-27,3,10,'#3d2410'); // windshield post
+  ctx.fillStyle='rgba(144,202,249,0.85)'; ctx.beginPath(); ctx.moveTo(10,-27); ctx.lineTo(20,-24); ctx.lineTo(20,-18); ctx.lineTo(10,-18); ctx.closePath(); ctx.fill(); // windshield glass
+  px(-2,-19,9,2.4,'#3d2410'); // steering bar
+  // POOP SWIRL on the hood — the car's mascot pile!
+  ctx.fillStyle='#5d3a16'; ctx.beginPath(); ctx.ellipse(30,-17,7,3,0,0,7); ctx.fill();
+  ctx.fillStyle='#8d5524'; ctx.beginPath(); ctx.ellipse(30,-20,5,2.8,0,0,7); ctx.fill();
+  ctx.fillStyle='#a9713a'; ctx.beginPath(); ctx.arc(30,-23,2,0,7); ctx.fill();
+  // WHEELS: dark tires with hubs — they SPIN while the car drives!
+  var spin=((poopCarRide && c===poopCar) || c.runaway)? Math.floor(t/2)%2 : 0; // wheels spin while Naruto rides AND while the car runs away on its own
+  function wheel(wx){
+    ctx.fillStyle='#263238'; ctx.beginPath(); ctx.arc(wx,-7,8,0,7); ctx.fill();
+    ctx.fillStyle='#5d3a16'; ctx.beginPath(); ctx.arc(wx,-7,5.4,0,7); ctx.fill();
+    ctx.fillStyle='#90a4ae'; ctx.beginPath(); ctx.arc(wx,-7,2.6,0,7); ctx.fill();
+    ctx.fillStyle='#37474f';
+    if(spin===0) ctx.fillRect(wx-4,-8,8,2); else ctx.fillRect(wx-1,-11,2,8);
+  }
+  wheel(-27); wheel(27);
+  // wavy STINK lines off the body + flies orbiting (it IS made of poop)
+  ctx.strokeStyle='rgba(105,240,174,0.7)'; ctx.lineWidth=1.8;
+  for(var ck=0;ck<2;ck++){ var cx2=(ck? 18:-22), cy2=-26, cw2=Math.sin(t*0.09+ck*2.4+c.ph)*2.2;
+    ctx.beginPath(); ctx.moveTo(cx2,cy2);
+    ctx.quadraticCurveTo(cx2+cw2,cy2-4,cx2,cy2-8);
+    ctx.quadraticCurveTo(cx2-cw2,cy2-11,cx2,cy2-14);
+    ctx.stroke();
+  }
+  for(var cfl=0;cfl<3;cfl++){ var cfa=t*0.006+c.ph+cfl*2.1;
+    var cfx=Math.cos(cfa)*36, cfy=-16+Math.sin(cfa*1.3)*7;
+    px(cfx-1,cfy-1,2,2,'#37474f'); px(cfx-2,cfy-2,1,1,'rgba(255,255,255,0.85)'); px(cfx+1,cfy-2,1,1,'rgba(255,255,255,0.85)');
+  }
+  ctx.restore();
+}
+function drawPoopHouseBack(h){
+  var xf=poopHouseXform(h);
+  ctx.save(); ctx.globalAlpha=xf.al; ctx.translate(Math.round(h.x), Math.round(h.y)); ctx.scale(xf.sx, xf.sy);
+  px(-47,-62,94,62,'#4a2c12');            // back wall (outer)
+  px(-40,-58,80,58,'#33200d');            // inner back wall, darker
+  px(-34,-52,68,52,'#241305');            // the cozy dark interior
+  px(-34,-52,68,6,'#3a2410');             // interior top shade
+  if(insidePoopHouse && !h.wilting){ px(-30,-46,60,44,'rgba(255,170,60,0.10)'); } // warm glow while he is inside!
+  ctx.restore();
+}
+function drawPoopHouseFront(h){
+  var xf=poopHouseXform(h);
+  var inThis = insidePoopHouse && !h.wilting && Math.abs((liam.x+17)-h.x)<34;
+  ctx.save(); ctx.globalAlpha=xf.al*(inThis? 0.45 : 1); ctx.translate(Math.round(h.x), Math.round(h.y)); ctx.scale(xf.sx, xf.sy);
+  // WALLS: stacked poop-layer ellipses, LEFT and RIGHT of the open
+  // door (door gap: -14..+14). Rows climb from the base to the roof.
+  var rows=[['#5d3a16','#8d5524'],['#8d5524','#a9713a'],['#5d3a16','#8d5524'],['#8d5524','#a9713a'],['#5d3a16','#8d5524']];
+  for(var rw=0;rw<rows.length;rw++){ var wy=-6-rw*11;
+    ctx.fillStyle=rows[rw][0]; ctx.beginPath(); ctx.ellipse(-31,wy,18,6,0,0,7); ctx.fill(); ctx.beginPath(); ctx.ellipse(31,wy,18,6,0,0,7); ctx.fill();
+    ctx.fillStyle=rows[rw][1]; ctx.beginPath(); ctx.ellipse(-31,wy-2,15,4.4,0,0,7); ctx.fill(); ctx.beginPath(); ctx.ellipse(31,wy-2,15,4.4,0,0,7); ctx.fill();
+  }
+  // little poop step in front of the door
+  ctx.fillStyle='#5d3a16'; ctx.beginPath(); ctx.ellipse(0,-1,17,3.6,0,0,7); ctx.fill();
+  ctx.fillStyle='#8d5524'; ctx.beginPath(); ctx.ellipse(0,-3,13,3,0,0,7); ctx.fill();
+  // DOOR FRAME: two posts + a lintel around the open doorway
+  px(-17,-46,4,46,'#3d2410'); px(13,-46,4,46,'#3d2410');
+  px(-17,-50,34,5,'#3d2410');
+  px(-17,-46,2,46,'#a9713a'); px(15,-46,2,46,'#a9713a'); px(-17,-50,34,2,'#a9713a');
+  // WINDOW on the right wall: warm lit square with a cross frame
+  px(23,-42,15,15,'#3d2410'); px(25,-40,11,11,'#ffd23e'); px(29.6,-40,1.8,11,'#3d2410'); px(25,-35.4,11,1.8,'#3d2410');
+  px(26,-39,3,3,'rgba(255,255,255,0.55)');
+  // a tiny window on the left wall too, dark (no light in that one)
+  px(-38,-42,13,13,'#3d2410'); px(-36,-40,9,9,'#90caf9'); px(-32.4,-40,1.6,9,'#3d2410'); px(-36,-36.4,9,1.6,'#3d2410');
+  // ROOF: a big POOP SWIRL piled over the top — layer over layer,
+  // curling into the classic spiral tip, just like a giant cocô!
+  ctx.fillStyle='#5d3a16'; ctx.beginPath(); ctx.ellipse(0,-56,55,9,0,0,7); ctx.fill();
+  ctx.fillStyle='#8d5524'; ctx.beginPath(); ctx.ellipse(0,-61,48,8.4,0,0,7); ctx.fill();
+  ctx.fillStyle='#a9713a'; ctx.beginPath(); ctx.ellipse(-2,-66,38,7.4,0,0,7); ctx.fill();
+  ctx.fillStyle='#8d5524'; ctx.beginPath(); ctx.ellipse(0,-71,27,6.4,0,0,7); ctx.fill();
+  ctx.fillStyle='#a9713a'; ctx.beginPath(); ctx.ellipse(0,-76,16,5.2,0,0,7); ctx.fill();
+  ctx.fillStyle='#8d5524'; ctx.beginPath(); ctx.ellipse(1,-80,8,4.2,0,0,7); ctx.fill();
+  ctx.fillStyle='#a9713a'; ctx.beginPath(); ctx.arc(2,-84,3.2,0,7); ctx.fill(); // the swirl tip!
+  px(-30,-63,20,2,'rgba(210,154,85,0.8)'); px(12,-68,16,2,'rgba(210,154,85,0.7)'); // roof highlights
+  // CHIMNEY: a mini poop pile on the roof's right side, stinking away
+  ctx.fillStyle='#5d3a16'; ctx.beginPath(); ctx.ellipse(34,-72,7,3.4,0,0,7); ctx.fill();
+  ctx.fillStyle='#8d5524'; ctx.beginPath(); ctx.ellipse(34,-76,5,3,0,0,7); ctx.fill();
+  ctx.fillStyle='#a9713a'; ctx.beginPath(); ctx.arc(34,-79,2.2,0,7); ctx.fill();
+  // wavy STINK lines curling off the roof + flies orbiting the house
+  ctx.strokeStyle='rgba(105,240,174,0.75)'; ctx.lineWidth=2;
+  for(var hk=0;hk<3;hk++){ var hx2=(hk-1)*22, hy2=-88, hw2=Math.sin(t*0.09+hk*2.1+h.ph)*2.6;
+    ctx.beginPath(); ctx.moveTo(hx2,hy2);
+    ctx.quadraticCurveTo(hx2+hw2,hy2-5,hx2,hy2-9);
+    ctx.quadraticCurveTo(hx2-hw2,hy2-13,hx2,hy2-17);
+    ctx.stroke();
+  }
+  for(var hfl=0;hfl<4;hfl++){ var hfa=t*0.006+h.ph+hfl*1.7;
+    var hfx=Math.cos(hfa)*46, hfy=-34+Math.sin(hfa*1.3)*20;
+    px(hfx-1,hfy-1,2,2,'#37474f'); px(hfx-2,hfy-2,1,1,'rgba(255,255,255,0.85)'); px(hfx+1,hfy-2,1,1,'rgba(255,255,255,0.85)');
+  }
+  ctx.restore();
+}
 // MAMA VIVIAN's WHITE PICKUP truck: a pixel pickup ~86px wide, drawn
 // facing the way Liam faces (flipped with him). The bed (rear) top is
 // at GROUND-32 — that's the surface Liam stands on while riding.
@@ -3782,10 +3992,26 @@ function drawSpitStream(X, FEET, t){
   px(sx+2,sy+3,3,2,'#a8ecff');
   if(Math.floor(t/3)%2===0){ px(sx+reach-6,FEET-30,2,3,'#4fc3f7'); px(sx+reach+3,FEET-34,2,2,'#a8ecff'); } // splash ticks where the jet lands!
 }
+// TIO MIKE'S GUEST — the REAL little Liam, drawn with the very same
+// normal-Liam sprite (drawLiamSprite with no power flags): he walks
+// in, hops (air pose) and runs off, facing the way guestLiam.face
+// says (the same center-flip drawLiam uses). His shadow shrinks
+// while he is up in his hop.
+function drawGuestLiam(){
+  var gl=guestLiam; if(!gl) return;
+  var gx=Math.round(gl.x), gf2=Math.round(gl.y);
+  var gshS = gl.phase==='hop'? Math.max(0.4, 1-(GROUND-gf2)/170) : 1;
+  ctx.fillStyle='rgba(0,0,0,0.22)';
+  ctx.fillRect(Math.round(gx+17-15*gshS), GROUND+4, Math.round(30*gshS), 3);
+  ctx.save();
+  if(gl.face<0){ var gcxm=gx+18; ctx.translate(gcxm,0); ctx.scale(-1,1); ctx.translate(-gcxm,0); }
+  drawLiamSprite(ctx, gx, gf2, { air: gl.phase==='hop', moving: gl.phase!=='hop', runFrame: Math.floor(gl.runPh)%2, t: t });
+  ctx.restore();
+}
 function drawLiam(){
   var X=Math.round(liam.x), FEET=Math.round(liam.y);
-  var air=!liam.onGround && !liam.onPlatform && !liam.onPoop && !truckRide && !mountAnim;
-  var surfY = (truckRide||mountAnim)? GROUND-32 : (liam.onPlatform? Math.round(liam.onPlatform.y) : (liam.onPoop? Math.round(poopTopY(liam.onPoop)) : GROUND));
+  var air=!liam.onGround && !liam.onPlatform && !liam.onPoop && !truckRide && !mountAnim && !poopCarRide && !poopCarMount;
+  var surfY = (truckRide||mountAnim)? GROUND-32 : ((poopCarRide||poopCarMount)&&poopCar? Math.round(poopCar.y-POOP_CAR_TOP) : (liam.onPlatform? Math.round(liam.onPlatform.y) : (liam.onPoop? Math.round(poopTopY(liam.onPoop)) : GROUND)));
   var shScale = air? Math.max(0.35, 1-(surfY-FEET)/170) : 1;
   var mGrowS = power==='mario'? 1+marioGrow*0.12 : 1; // Mario's mushroom growth also widens his shadow
   ctx.fillStyle='rgba(0,0,0,0.22)';
@@ -4776,7 +5002,7 @@ function activatePower(kind){
   if(spitHold) spitRelease(); // switching forms stops Tio Mike's water spit too
   power=kind;
   powerTotal=0; powerUntil=Infinity;
-  vampIsBat=false; vampFormT=0; spiderT=0; spiderSwinging=false; laserT=0; shipShotT=0; shurikenT=0; fireT=0; danceNoteT=0; boneT=0; barkT=0; meowT=0; smokeT=0; whistleT=0; revT=0; repulsorT=0; iggyT=0; labubuT=0; inkT=0; lasers=[]; enemyLasers=[]; gasT=0; fartT=300; bigFartT=2400; gasClouds=[]; tongueT=0; tongueStrike=null; frogHopT=0; poopT=3500; cheeseT=250; cheeses=[]; vovoPoopMode=false; slipperT=0; atomicT=12000+Math.random()*6000; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; truckRide=false; mountAnim=null; pickup=null; marioGrow=0; spinDash=null; poopAnim=null; homingBats=[]; batSwing=null; ninjaWeapon='swords'; superFly=false; superHold=false; superHoverY=0; // changing character ALWAYS lands Super-Homem — no flying carries over to another form // changing character ALWAYS resets Mario's mushroom growth AND cancels Sonic's spin dash (and any pants-down squat in progress) — and Batman's homing bats vanish + his rope swing is cut. Enemy lasers vanish too: the aliens/UFOs only exist while HOMEM LOBO is active — any other form brings the normal robots (and no enemy fire) back.
+  vampIsBat=false; vampFormT=0; spiderT=0; spiderSwinging=false; laserT=0; shipShotT=0; shurikenT=0; fireT=0; danceNoteT=0; boneT=0; barkT=0; meowT=0; smokeT=0; whistleT=0; revT=0; repulsorT=0; iggyT=0; labubuT=0; inkT=0; lasers=[]; enemyLasers=[]; gasT=0; fartT=300; bigFartT=2400; gasClouds=[]; tongueT=0; tongueStrike=null; frogHopT=0; poopT=3500; cheeseT=250; cheeses=[]; vovoPoopMode=false; slipperT=0; atomicT=12000+Math.random()*6000; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; truckRide=false; mountAnim=null; pickup=null; poopCarRide=false; poopCarMount=null; marioGrow=0; spinDash=null; poopAnim=null; homingBats=[]; batSwing=null; ninjaWeapon='swords'; superFly=false; superHold=false; superHoverY=0; // changing character ALWAYS lands Super-Homem — no flying carries over to another form // changing character ALWAYS resets Mario's mushroom growth AND cancels Sonic's spin dash (and any pants-down squat in progress) — and Batman's homing bats vanish + his rope swing is cut. Enemy lasers vanish too: the aliens/UFOs only exist while HOMEM LOBO is active — any other form brings the normal robots (and no enemy fire) back.
   robots=robots.filter(function(r){ return !r.saucer; }); // ambient saucers belong to the WOLF only — any form change makes the discs vanish from the sky
   if(kind==='wolf'){ for(var wi=0;wi<robots.length;wi++){ robots[wi].shootT=500+Math.random()*1100; } saucerT=1500; robots.push(makeSaucer(Math.random()<0.5?-1:1)); burst(liam.x+17,liam.y-26,['#90a4ae','#607d8b','#ff5252','#2246c8'],10,2); }
   document.getElementById('powerBarWrap').classList.remove('on');
@@ -4788,7 +5014,7 @@ function endPower(silent){
   if(narutoPoopHold) narutoPoopRelease(); // turning back to normal stops Naruto's auto-poop stream
   if(peeHold) peeRelease(); // turning back to normal stops the xixi lonjão too
   if(spitHold) spitRelease(); // turning back to normal stops Tio Mike's water spit too
-  power=null; powerUntil=0; vampIsBat=false; vampFormT=0; spiderSwinging=false; lasers=[]; enemyLasers=[]; gasClouds=[]; tongueStrike=null; tongueT=0; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; truckRide=false; mountAnim=null; pickup=null; vovoPoopMode=false; cheeses=[]; slipperT=0; marioGrow=0; spinDash=null; poopAnim=null; homingBats=[]; batSwing=null; ninjaWeapon='swords'; superFly=false; superHold=false; superHoverY=0; // back to normal Liam: Super-Homem's flight is over too — he drops back to the ground (the y clamp right below puts him there) // back to normal Liam: Mario growth and spin dash reset too (and any pants-down squat in progress), Batman's bats vanish and his rope is cut — and the aliens turn back into the usual robots, enemy lasers gone
+  power=null; powerUntil=0; vampIsBat=false; vampFormT=0; spiderSwinging=false; lasers=[]; enemyLasers=[]; gasClouds=[]; tongueStrike=null; tongueT=0; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; truckRide=false; mountAnim=null; pickup=null; poopCarRide=false; poopCarMount=null; vovoPoopMode=false; cheeses=[]; slipperT=0; marioGrow=0; spinDash=null; poopAnim=null; homingBats=[]; batSwing=null; ninjaWeapon='swords'; superFly=false; superHold=false; superHoverY=0; // back to normal Liam: Super-Homem's flight is over too — he drops back to the ground (the y clamp right below puts him there) // back to normal Liam: Mario growth and spin dash reset too (and any pants-down squat in progress), Batman's bats vanish and his rope is cut — and the aliens turn back into the usual robots, enemy lasers gone
   robots=robots.filter(function(r){ return !r.saucer; }); saucerT=0; // the ambient flying saucers vanish too — they only exist while the wolf is out
   if(liam.y>GROUND) liam.y=GROUND;
   document.getElementById('powerBarWrap').classList.remove('on');
@@ -4901,6 +5127,14 @@ function refreshPowerMenu(){
   // Every other power hides it.
   var pb=document.getElementById('poopBtn');
   if(pb){ pb.style.display = (power && power!=='tiomike' && power!=='tiomikeiggy' && power!=='bigfoot' && power!=='hulk' && power!=='sonic' && power!=='vovo' && power!=='luna' && power!=='didizona' && power!=='dara' && power!=='vivian' && power!=='dino' && power!=='missrachel' && power!=='naruto' && power!=='labubu' && power!=='wolf') ? 'none' : 'flex'; }
+  // NARUTO'S POOP-HOUSE BUTTON: shows ONLY while Naruto Peidando is
+  // active — every other form (and normal Liam) hides it.
+  var hb=document.getElementById('houseBtn');
+  if(hb){ hb.style.display = power==='naruto' ? 'flex' : 'none'; }
+  // NARUTO'S POOP-CAR BUTTON: shows ONLY while Naruto Peidando is
+  // active — every other form (and normal Liam) hides it.
+  var pcb=document.getElementById('poopCarBtn');
+  if(pcb){ pcb.style.display = power==='naruto' ? 'flex' : 'none'; }
   // THROW-POOP BUTTON shows ONLY while Liam is NORMAL — any power hides it.
   var tb=document.getElementById('throwBtn');
   if(tb){ tb.style.display = power ? 'none' : 'flex'; }
@@ -4965,6 +5199,15 @@ function refreshPowerMenu(){
   // (the Squirtle water jet is pouring!).
   var spb=document.getElementById('spitBtn');
   if(spb){ spb.style.display = power==='tiomike' ? 'flex' : 'none'; if(spitHold) spb.classList.add('spitting'); else spb.classList.remove('spitting'); }
+  // TIO MIKE'S CALL-LIAM BUTTON: shows ONLY while Tio Mike is
+  // active — it calls the real little Liam for the fart-in-the-face
+  // visit (see callGuestLiam).
+  var clb=document.getElementById('callLiamBtn');
+  if(clb){ clb.style.display = power==='tiomike' ? 'flex' : 'none'; }
+  // NORMAL LIAM'S BURP BUTTON: shows ONLY while Liam is NORMAL —
+  // any power hides it (see liamBurp).
+  var bub=document.getElementById('burpBtn');
+  if(bub){ bub.style.display = power ? 'none' : 'flex'; }
   // TARTARUGA NINJA'S THREE WEAPON BUTTONS: they show ONLY while the
   // turtle is active, in a column right below the atom button, and
   // the one holding his CURRENT weapon glows (.active) — swords,
@@ -5376,7 +5619,8 @@ function drawPoopPants(X, FEET, pa){
 //  - NARUTO (naruto:true): STACKING poops! Each new poop dropped over
 //    an existing Naruto pile lands ON TOP of the highest one in that
 //    column, building a TOWER that works as a REAL PLATFORM — Naruto
-//    jumps/auto-jumps and lands on top of it (see the physics code),
+//    jumps (manually — there is no auto-jump any more) and lands on
+//    top of it (see the physics code),
 //    and pooping while standing at the pile pops him UP onto the new
 //    top, so he climbs his own tower poop by poop. His poops NEVER
 //    expire (no 30s fade) and have NO count cap — the stack can grow
@@ -5437,7 +5681,7 @@ function manualPoop(){
     // NARUTO STACKING (pedido do dono, 2026-12-20): his poops PILE UP!
     // A poop dropped over an existing Naruto pile lands ON TOP of the
     // highest one in that column — one over the other, a real TOWER.
-    // The tower is a REAL PLATFORM (see the landing + auto-jump code):
+    // The tower is a REAL PLATFORM (see the landing code):
     // Naruto jumps and lands on top of it. His poops NEVER expire (no
     // 30s fade) and there is NO count cap — the stack grows FOREVER.
     // A poop dropped where there is no pile starts a NEW pile there.
@@ -5539,6 +5783,89 @@ function narutoPoopRelease(){
   if(!narutoPoopHold) return;
   narutoPoopHold=null;
   var pb=document.getElementById('poopBtn'); if(pb) pb.classList.remove('autoing');
+}
+// NARUTO'S CASA DE COCÔ — POOP HOUSE (pedido do dono): while NARUTO
+// PEIDANDO is active, a HOUSE button (the #houseBtn button, right
+// below his poop button) appears. Every tap Naruto builds a little
+// HOUSE MADE OF POOP right in front of him, in the direction he
+// faces: brown poop walls, a poop-swirl roof, a window, and a real
+// open DOOR in the middle. The house stands on the exact surface he
+// is standing on (ground, platform or his own poop tower — its base
+// y is his feet line, poopMakeY) and scrolls with the world like
+// everything else placed in it. WALK INTO THE DOOR and Liam is
+// INSIDE the house (see the inside check in update() and the
+// see-through front in drawPoopHouseFront): he can walk around in
+// there and walk right back out whenever he wants.
+// SÓ UMA CASA POR VEZ (regra do dono): only ONE house ever stands.
+// Building a SECOND house makes the FIRST one MURCHAR — it wilts:
+// squashes down flat and fades away (wilting/wiltT in update()) —
+// and only the new house stays standing.
+var POOP_HOUSE_W=96, POOP_HOUSE_H=84; // the house's footprint: 96 wide, 84 tall (door 28 wide, 46 tall)
+function buildPoopHouse(){
+  ac();
+  if(power!=='naruto') return; // safety: the house button only exists for Naruto Peidando
+  if(mountAnim || truckRide || poopCarMount || poopCarRide) return; // not mid-hop, and not from on top of the poop car (the house needs his feet on a real surface)
+  // MURCHA A ANTIGA: every house still standing starts wilting NOW —
+  // it squashes down and disappears, and only the new one stands.
+  for(var hi=0;hi<poopHouses.length;hi++){ var hh=poopHouses[hi];
+    if(!hh.wilting){ hh.wilting=true; hh.wiltT=0; burst(hh.x, hh.y-14, ['#8d5524','#5d3a16','#7cb342'], 8, 2); }
+  }
+  if(insidePoopHouse){ insidePoopHouse=false; insidePoopHouseT=0; } // the house he was in is wilting away under him — he is outside now
+  startPoopAnim(); // he squats and MAKES the house, pants-down like every cocô!
+  var dir=liam.face||1;
+  var hx=liam.x+17+dir*62; // right in front of him, the way he faces — he walks a few steps and reaches the door
+  if(hx<POOP_HOUSE_W/2+4) hx=POOP_HOUSE_W/2+4;
+  if(hx>W-POOP_HOUSE_W/2-4) hx=W-POOP_HOUSE_W/2-4;
+  var nh={x:hx, y:poopMakeY(), ph:Math.random()*6, bornT:0, wilting:false, wiltT:0};
+  poopHouses.push(nh);
+  burst(hx, nh.y-10, ['#8d5524','#5d3a16','#a9713a','#f07d18'], 18, 3);
+  burst(hx, nh.y-58, ['#8d5524','#a9713a','#d29a55'], 10, 2.2);
+  floater(liam.x+17, liam.y-72, 'CASA DE COCÔ! 🏠💩', '#ffb74d');
+  sFart(true);
+  shake=Math.max(shake,3);
+}
+// NARUTO'S CARRO DE COCÔ — POOP CAR (pedido do dono): while NARUTO
+// PEIDANDO is active, a CAR button (the #poopCarBtn button, right
+// below the house button) appears. Every tap Naruto builds a little
+// CAR MADE OF POOP in front of him: brown poop body, a poop swirl on
+// the hood, windows and two wheels. Walk up to it and he hops ON TOP
+// BY HIMSELF (poopCarMount, the same automatic hop as the pickup's)
+// — then the car DRIVES with him standing on it (poopCarRide): it
+// rolls on its own the way he faces, holding a side steers/flips it,
+// and a jump tap hops him OFF (see doJump) — and the car KEEPS
+// DRIVING ON ITS OWN, rolls off the screen, MURCHA (wilts) at the
+// edge and VIRA FEDOR (runawayPoopCars, correção do dono).
+// SÓ UM CARRO POR VEZ (regra do dono): building a SECOND car makes
+// the FIRST one DERRETER — it melts down into a puddle while puffing
+// out green FEDOR clouds (wolfStink gas — the stink stays floating
+// there after the car is gone, and it even defeats bichos!).
+var POOP_CAR_TOP=26; // the car's roof/seat height: while riding, Liam's feet sit at car.y-26
+function buildPoopCar(){
+  ac();
+  if(power!=='naruto') return; // safety: the car button only exists for Naruto Peidando
+  if(mountAnim || truckRide || poopCarMount) return;
+  if(poopCarRide){ poopCarRide=false; } // building a new car while riding the old one: he hops off first (gravity takes him)
+  // DERRETE O ANTIGO: the old car moves to meltingPoopCars[] and
+  // starts MELTING right now — it squashes into a puddle and puffs
+  // out FEDOR until only the stink cloud is left (the melt runs in
+  // update()). Only the NEW car stays standing/driving.
+  if(poopCar){
+    poopCar.meltT=0; poopCar.stinkT=0;
+    meltingPoopCars.push(poopCar);
+    burst(poopCar.x, poopCar.y-12, ['#8d5524','#5d3a16','#7cb342','#aed581'], 14, 2.6);
+    floater(poopCar.x, poopCar.y-52, 'DERRETEU! VIROU FEDOR! 🤢💩', '#aed581');
+    sFart(true);
+  }
+  startPoopAnim(); // he squats and MAKES the car, pants-down like every cocô!
+  var dir=liam.face||1;
+  var cx=liam.x+17+dir*70; // right in front of him, the way he faces — a few steps and he can hop on
+  if(cx<48) cx=48;
+  if(cx>W-48) cx=W-48;
+  poopCar={x:cx, y:poopMakeY(), dir:dir, ph:Math.random()*6, bornT:0};
+  burst(cx, poopCar.y-8, ['#8d5524','#5d3a16','#a9713a','#f07d18'], 16, 2.8);
+  floater(liam.x+17, liam.y-72, 'CARRO DE COCÔ! 🚗💩', '#ffb74d');
+  sFart(false);
+  shake=Math.max(shake,3);
 }
 // COCÔ EXPLOSIVO (pedido do dono): when NORMAL LIAM's THROWN cocô hits
 // the GROUND (or a platform top) it does NOT just splash — it EXPLODES!
@@ -5677,6 +6004,50 @@ function spitRelease(){
   spitHold=false; // the jet stops NOW!
   refreshPowerMenu(); // button glow off
 }
+// NORMAL LIAM'S BURP BUTTON (pedido do dono): while Liam is NORMAL,
+// a BURP button (the #burpBtn button, a fourth slot under his burst
+// button) appears. Every tap he lets out a huge ARROTÃO — BUUUURP!
+// (sBurp) — and a FEDORZINHO (little stink cloud, burpStink gas)
+// puffs out of his MOUTH and drifts the way he faces: any bicho the
+// stink touches GOES DOWN, exactly like fart gas (see the gas pass
+// in update()).
+function liamBurp(){
+  ac();
+  if(power) return; // safety: the burp button only exists for NORMAL Liam
+  sBurp();
+  var bdir=liam.face||1;
+  var fx=liam.x+17+bdir*18, fy=liam.y-40; // right at his mouth!
+  for(var bi=0;bi<3;bi++){
+    gasClouds.push({x:fx+bdir*bi*11, y:fy-bi*3, r:5+bi*1.6, maxR:24+bi*5, life:1700, maxLife:1700, vx:bdir*(0.9-bi*0.18), vy:-0.3, burpStink:true});
+  }
+  if(gasClouds.length>44) gasClouds.splice(0, gasClouds.length-44);
+  burst(fx, fy, ['#7cb342','#aed581','#c0ca33'], 8, 2);
+  floater(liam.x+17, liam.y-74, 'ARROTÃO! 🤢💨', '#aed581');
+  shake=Math.max(shake,2.5);
+}
+// TIO MIKE'S CALL-LIAM BUTTON (pedido do dono): while TIO MIKE is
+// active, a CALL button (the #callLiamBtn button, right below the
+// spit button) appears. Every tap Tio Mike CALLS THE REAL LITTLE
+// LIAM: the boy walks in from the corner of the screen on the side
+// Tio Mike is facing, comes right up in front of him, HOPS, turns
+// his back and lets out a PEIDO NA CARA (a big fart right in Tio
+// Mike's face!) — and then RUNS AWAY back off the screen. The whole
+// visit is scripted in the guestLiam pass in update() and drawn by
+// drawGuestLiam(). One visit at a time.
+function callGuestLiam(){
+  ac();
+  if(power!=='tiomike') return; // safety: the call button only exists for Tio Mike
+  if(guestLiam) return; // he's already coming — one visit at a time!
+  var side=liam.face||1;
+  // he comes from the corner Tio Mike faces — unless there is no
+  // room on that side (Tio Mike right at the edge): then he comes
+  // from the other corner instead, so the whole visit stays visible.
+  if(side>0 && liam.x+54 > W-80) side=-1;
+  if(side<0 && liam.x-54 < 46) side=1;
+  guestLiam={ side:side, phase:'walkin', x:(side>0? W+26 : -60), y:GROUND, vy:0, face:-side, runPh:0, farted:false };
+  floater(liam.x+17, liam.y-86, 'LIAM! VEM CÁ! 👦', '#ffd9a0');
+  sTioMike(); // the call goes out with Tio Mike's whistle + chuckle!
+}
 // MAMA VIVIAN'S GIFT BUTTON (pedido do dono): every tap THROWS A
 // PRESENT forward — the way she is facing — in a nice arc. Where the
 // present LANDS (ground or platform), it STAYS: it never disappears,
@@ -5791,6 +6162,10 @@ function closePowerMenu(){
   window.addEventListener('pointerup',function(){ dinoPoopRelease(); narutoPoopRelease(); });
   window.addEventListener('pointercancel',function(){ dinoPoopRelease(); narutoPoopRelease(); });
   window.addEventListener('blur',function(){ dinoPoopRelease(); narutoPoopRelease(); });
+  document.getElementById('callLiamBtn').addEventListener('click',function(e){ e.stopPropagation(); callGuestLiam(); });
+  document.getElementById('burpBtn').addEventListener('click',function(e){ e.stopPropagation(); liamBurp(); });
+  document.getElementById('houseBtn').addEventListener('click',function(e){ e.stopPropagation(); buildPoopHouse(); });
+  document.getElementById('poopCarBtn').addEventListener('click',function(e){ e.stopPropagation(); buildPoopCar(); });
   document.getElementById('throwBtn').addEventListener('click',function(e){ e.stopPropagation(); throwPoop(); });
   document.getElementById('burstBtn').addEventListener('click',function(e){ e.stopPropagation(); throwBurst(); });
   // CACHOEIRINHA DE XIXI PEIDANDO PEE BUTTON wiring —
@@ -5874,6 +6249,10 @@ function update(dt){
   // the direction he faces (holding a side steers/flips it) and only
   // stops when he jumps off — exactly like the ship's auto-forward.
   if(truckRide && dir===0){ dir=liam.face; mag=1; }
+  // RIDING THE POOP CAR: same deal — once Naruto is on top, the
+  // carro de cocô rolls ON ITS OWN the way he faces (holding a side
+  // steers/flips it) until he jumps off.
+  if(poopCarRide && dir===0){ dir=liam.face; mag=1; }
   // SPIN DASH: while the dash lasts, Sonic's movement is the DASH
   // itself — curled in his ball, flying forward in the dash direction
   // no matter what the player holds.
@@ -5904,6 +6283,7 @@ function update(dt){
   else if(power==='tiomikeiggy') maxSp=3.9;
   else if(power==='tiomike') maxSp=3.6;
   else if(power==='mario'||power==='dancer'||power==='missrachel') maxSp=3.5;
+  if(poopCarRide) maxSp=4.9; // the poop car rolls a bit faster than walking — vroom, fedor edition!
   if(spinDash) maxSp=13.5; // SPIN DASH speed: a LONG launch across the ground — about 4x normal walking
   var step = dir*mag*maxSp*f;
   if(dir!==0) liam.face=dir;
@@ -6263,11 +6643,11 @@ function update(dt){
     gc.life-=dt; gc.x+=gc.vx*f - scroll; gc.y+=gc.vy*f;
     if(gc.r<gc.maxR) gc.r+=dt*(gc.bigfootSmoke? 0.055 : (gc.rainbow? 0.035 : 0.02))*f;
     if(gc.life<=0){ gasClouds.splice(gi,1); continue; }
-    if(!gc.rainbow && !gc.bigfootSmoke && !gc.wolfStink && power!=='cocozao' && power!=='sapo' && power!=='luna' && power!=='didizona' && power!=='naruto') continue; // wolfStink clouds stay lethal even after Liam changes form — they belong to the POOP, not to the form, and last as long as the poop does
+    if(!gc.rainbow && !gc.bigfootSmoke && !gc.wolfStink && !gc.burpStink && power!=='cocozao' && power!=='sapo' && power!=='luna' && power!=='didizona' && power!=='naruto') continue; // wolfStink clouds stay lethal even after Liam changes form — they belong to the POOP, not to the form, and last as long as the poop does. burpStink clouds (NORMAL Liam's ARROTÃO stink) are lethal for the same reason: they belong to the BURP, and normal Liam is not in the peidorreiro list above.
     var gcCols = gc.rainbow? RACHEL_FART_COLORS : (gc.bigfootSmoke? ['#8d5524','#a67c52','#7cb342','#90a4ae'] : ['#7cb342','#aed581','#c0ca33','#ffffff']);
     var gcCol = gc.rainbow? RACHEL_FART_COLORS[(gc.hue||0)%RACHEL_FART_COLORS.length] : (gc.bigfootSmoke? '#ffcc80' : '#aed581');
-    var gcHitTxt = gc.rainbow? 'PEIDO COLORIDO! 🌈💨' : (gc.bigfootSmoke? 'FUMAÇÂO! 💨🦶' : (gc.wolfStink? 'FEDORZÃO DO LOBO! 🐺💨' : 'PEIDO! 💨'));
-    var gcScoreTxt = gc.rainbow? '+40 PEIDO COLORIDO! 🌈💨' : (gc.bigfootSmoke? '+40 FUMAÇÂO! 💨🦶' : (gc.wolfStink? '+40 FEDORZÃO DO LOBO! 🐺💨' : '+40 PEIDO! 💨'));
+    var gcHitTxt = gc.rainbow? 'PEIDO COLORIDO! 🌈💨' : (gc.bigfootSmoke? 'FUMAÇÂO! 💨🦶' : (gc.burpStink? 'FEDOR DO ARROTO! 🤢💨' : (gc.wolfStink? 'FEDORZÃO DO LOBO! 🐺💨' : 'PEIDO! 💨')));
+    var gcScoreTxt = gc.rainbow? '+40 PEIDO COLORIDO! 🌈💨' : (gc.bigfootSmoke? '+40 FUMAÇÂO! 💨🦶' : (gc.burpStink? '+40 FEDOR DO ARROTO! 🤢💨' : (gc.wolfStink? '+40 FEDORZÃO DO LOBO! 🐺💨' : '+40 PEIDO! 💨')));
     for(var gr=robots.length-1;gr>=0;gr--){ var grr=robots[gr]; if(grr.squashed || grr.launched) continue;
       var gTop=robotTop(grr);
       var gdx=(grr.x+grr.w/2)-gc.x, gdy=(gTop+grr.h/2)-gc.y;
@@ -6398,6 +6778,42 @@ function update(dt){
     var pMarg=60+((pp2.s||1)-1)*16; // a screen-size dino poop only leaves once its CENTER is well past the edge
     if(pp2.life<=0 || pp2.x<-pMarg || pp2.x>W+10+pMarg){ poops.splice(pi,1); }
   }
+  // ---- NARUTO'S CASA DE COCÔ in the world: scrolls with the world,
+  // pops in when built (bornT), and a WILTING house MURCHA — its
+  // wiltT counts up, the draw squashes it flatter and flatter, and
+  // at 800ms it is GONE (só uma casa por vez: building the second
+  // wilts the first, see buildPoopHouse). A house that scrolls far
+  // off screen is removed like everything else placed in the world.
+  for(var phi=poopHouses.length-1;phi>=0;phi--){ var ph2=poopHouses[phi];
+    ph2.x-=scroll; ph2.bornT+=dt;
+    if(ph2.wilting){ ph2.wiltT+=dt; if(ph2.wiltT>=800){ poopHouses.splice(phi,1); continue; } }
+    if(ph2.x<-POOP_HOUSE_W-90 || ph2.x>W+POOP_HOUSE_W+90){ poopHouses.splice(phi,1); }
+  }
+  // ---- DENTRO DA CASA DE COCÔ: Liam is INSIDE when he stands at the
+  // standing house's base with his center inside its walls — he
+  // walked in through the door! (A wilting house has no inside: it is
+  // melting away.) Entering and leaving each get a shout-out, and
+  // while he stays in, a cozy floater pops up now and then. The
+  // front pass (drawPoopHouseFront) turns see-through for the house
+  // he is in, so he is VISIBLE inside his poop house.
+  var nowInside=false;
+  for(var nhi=0;nhi<poopHouses.length;nhi++){ var nh2=poopHouses[nhi];
+    if(nh2.wilting) continue;
+    if(Math.abs((liam.x+17)-nh2.x)<34 && liam.y>nh2.y-64 && liam.y<=nh2.y+4){ nowInside=true; break; }
+  }
+  if(nowInside && !insidePoopHouse){
+    floater(liam.x+17, liam.y-74, 'ENTROU NA CASA DE COCÔ! 🏠💩', '#ffb74d');
+    burst(liam.x+17, liam.y-20, ['#8d5524','#a9713a','#ffd23e'], 10, 2.2);
+    sStar();
+  }
+  if(!nowInside && insidePoopHouse){
+    floater(liam.x+17, liam.y-74, 'SAIU DA CASA DE COCÔ! 🏠', '#ffffff');
+  }
+  insidePoopHouse=nowInside;
+  if(insidePoopHouse){
+    insidePoopHouseT+=dt;
+    if(insidePoopHouseT>=2600){ insidePoopHouseT=0; floater(liam.x+17, liam.y-78, 'DENTRO DA CASA DE COCÔ! 💩🏠', '#ffb74d'); }
+  } else insidePoopHouseT=0;
   // ---- CACHOEIRINHA DE XIXI PEIDANDO: the little pee that never
   // stops (xixi pouquinho), the held-button XIXI LONJÃO, and every
   // drop of xixi flying/falling in the world. THE GOLDEN RULE
@@ -6733,6 +7149,129 @@ function update(dt){
       }
     }
   }
+  // ---- NARUTO'S CARRO DE COCÔ ----
+  // MELTING CARS (the old ones): DERRETENDO! Each one squashes down
+  // into its puddle (the draw does the squash from meltT) while
+  // puffing out green FEDOR clouds non-stop — and when the melt
+  // finishes, the car is GONE and only the fedor cloud is left
+  // floating there (wolfStink gas: it rises, lingers, and defeats
+  // any bicho that touches it, like all the game's fart gas).
+  for(var mci=meltingPoopCars.length-1;mci>=0;mci--){ var mc2=meltingPoopCars[mci];
+    mc2.x-=scroll; mc2.meltT+=dt;
+    mc2.stinkT-=dt;
+    if(mc2.stinkT<=0){
+      mc2.stinkT=130;
+      gasClouds.push({x:mc2.x+(Math.random()-0.5)*52, y:mc2.y-8-Math.random()*8, r:5, maxR:20+Math.random()*9, life:1700, maxLife:1700, vx:(Math.random()-0.5)*0.3, vy:-0.55-Math.random()*0.35, wolfStink:true});
+      if(gasClouds.length>44) gasClouds.splice(0, gasClouds.length-44);
+    }
+    if(mc2.meltT>=900){
+      // fully melted: one last big FEDOR burst and it's just stink!
+      for(var mcb=0;mcb<4;mcb++) gasClouds.push({x:mc2.x+(Math.random()-0.5)*56, y:mc2.y-6-Math.random()*10, r:6, maxR:24+Math.random()*8, life:1900, maxLife:1900, vx:(Math.random()-0.5)*0.35, vy:-0.6-Math.random()*0.3, wolfStink:true});
+      meltingPoopCars.splice(mci,1);
+    }
+  }
+  // ---- TIO MIKE'S GUEST: O LIAM DE VERDADE! (pedido do dono) ----
+  // The visit the #callLiamBtn button starts (see callGuestLiam):
+  // the little NORMAL Liam walks in from the corner of the screen,
+  // stops right in front of Tio Mike, HOPS and — turning his back —
+  // lets out a PEIDO NA CARA (a big fart right in Tio Mike's face,
+  // plain green gas + sFart(true) + Tio Mike blinking/wobbling with
+  // stumbleT), then RUNS back off the screen he came from. If Tio
+  // Mike's form ends mid-visit, the visit is over on the spot.
+  if(guestLiam){
+    if(power!=='tiomike'){ guestLiam=null; }
+    else { var gl=guestLiam;
+      if(gl.phase==='walkin'){
+        var gtx=liam.x + gl.side*54; // right in front of Tio Mike's face!
+        var gdx=gtx-gl.x;
+        var gstp=3.1*f;
+        gl.face = gdx>=0? 1 : -1;
+        if(Math.abs(gdx)<=gstp){ gl.x=gtx; gl.phase='hop'; gl.vy=-9.2; sJump(); }
+        else { gl.x += (gdx>0? gstp : -gstp); gl.runPh+=f*0.34; }
+      } else if(gl.phase==='hop'){
+        gl.vy+=0.55*f; gl.y+=gl.vy*f;
+        gl.face=gl.side; // mid-hop he TURNS HIS BACK to Tio Mike — butt aimed right at his face!
+        if(!gl.farted && gl.vy>-2){
+          gl.farted=true;
+          var gfx=gl.x+17 - gl.face*14, gfy=gl.y-16;
+          for(var gfi=0;gfi<4;gfi++) gasClouds.push({x:gfx - gl.face*gfi*7, y:gfy-gfi*2, r:5+gfi, maxR:17+Math.random()*8, life:1100, maxLife:1100, vx:-gl.face*(0.4+Math.random()*0.3), vy:-0.3-Math.random()*0.25});
+          if(gasClouds.length>44) gasClouds.splice(0, gasClouds.length-44);
+          burst(gfx, gfy, ['#7cb342','#aed581','#c0ca33'], 12, 2.6);
+          sFart(true);
+          floater(liam.x+17, liam.y-88, 'PEIDO NA CARA DO TIO MIKE! 💨😂', '#aed581');
+          floater(gl.x+17, gl.y-72, '😈💨', '#ffffff');
+          liam.stumbleT=Math.max(liam.stumbleT,650); // Tio Mike BLINKS and wobbles — QUE FEDOR!
+          shake=Math.max(shake,4);
+        }
+        if(gl.y>=GROUND){ gl.y=GROUND; gl.vy=0; gl.phase='runoff'; gl.face=gl.side; }
+      } else if(gl.phase==='runoff'){
+        gl.x += gl.side*5.4*f; gl.runPh+=f*0.5; // he RUNS away, back to his corner!
+        if(gl.x<-80 || gl.x>W+60) guestLiam=null;
+      }
+    }
+  }
+  // ---- RUNAWAY POOP CARS (correção do dono): when Naruto JUMPS OFF
+  // the poop car (a tap on him to jump, see doJump), the car KEEPS
+  // DRIVING ON ITS OWN in the direction it was going — nobody can
+  // hop back on it — until it rolls OFF THE SCREEN. The moment it
+  // leaves the screen it MURCHA (wilts: squashes down and shrivels,
+  // the draw reads wiltT) while puffing out FEDOR, and when the wilt
+  // finishes the car is GONE — only the stink clouds are left.
+  for(var rci=runawayPoopCars.length-1;rci>=0;rci--){ var rc2=runawayPoopCars[rci];
+    rc2.bornT+=dt; rc2.runT=(rc2.runT||0)+dt;
+    if(rc2.wilting){
+      rc2.wiltT+=dt;
+      rc2.x += (rc2.dir||1)*0.45*f - scroll; // one last slow creep while it wilts at the edge
+      rc2.stinkT-=dt;
+      if(rc2.stinkT<=0){
+        rc2.stinkT=130;
+        gasClouds.push({x:rc2.x+(Math.random()-0.5)*52, y:rc2.y-8-Math.random()*8, r:5, maxR:20+Math.random()*9, life:1700, maxLife:1700, vx:(Math.random()-0.5)*0.3, vy:-0.55-Math.random()*0.35, wolfStink:true});
+        if(gasClouds.length>44) gasClouds.splice(0, gasClouds.length-44);
+      }
+      if(rc2.wiltT>=850){
+        // fully wilted: one last big FEDOR burst and it's just stink!
+        for(var rcb=0;rcb<4;rcb++) gasClouds.push({x:rc2.x+(Math.random()-0.5)*56, y:rc2.y-6-Math.random()*10, r:6, maxR:24+Math.random()*8, life:1900, maxLife:1900, vx:(Math.random()-0.5)*0.35, vy:-0.6-Math.random()*0.3, wolfStink:true});
+        if(gasClouds.length>44) gasClouds.splice(0, gasClouds.length-44);
+        runawayPoopCars.splice(rci,1);
+      }
+      continue;
+    }
+    rc2.x += (rc2.dir||1)*4.9*f - scroll; // it drives ITSELF now, at riding speed!
+    if(frame%8===0){ // stinky exhaust puffs dribbling out the back as it rolls away!
+      gasClouds.push({x:rc2.x-(rc2.dir||1)*40, y:rc2.y-8, r:3.4, maxR:9+Math.random()*4, life:650, maxLife:650, vx:-(rc2.dir||1)*0.35, vy:-0.4, wolfStink:true});
+      if(gasClouds.length>44) gasClouds.splice(0, gasClouds.length-44);
+    }
+    if(rc2.x<-16 || rc2.x>W+16 || rc2.runT>14000){
+      // IT LEFT THE SCREEN (or has been rolling far too long): it
+      // MURCHA right at the edge and VIRA FEDOR!
+      rc2.wilting=true; rc2.wiltT=0; rc2.stinkT=0;
+      if(rc2.x<-16) rc2.x=-16; if(rc2.x>W+16) rc2.x=W+16;
+      floater(rc2.x, rc2.y-52, 'MURCHOU! VIROU FEDOR! 🤢💩', '#aed581');
+      burst(rc2.x, rc2.y-12, ['#8d5524','#5d3a16','#7cb342','#aed581'], 12, 2.4);
+      sFart(true);
+    }
+  }
+  if(poopCar){
+    poopCar.bornT+=dt;
+    if(poopCarRide){
+      poopCar.x=liam.x+17; // the car stays right under him — he rides standing on top of it
+      poopCar.dir=liam.face||poopCar.dir;
+      if(frame%8===0){ // stinky exhaust puffs dribbling out the back as it rolls!
+        gasClouds.push({x:poopCar.x-(poopCar.dir||1)*40, y:poopCar.y-8, r:3.4, maxR:9+Math.random()*4, life:650, maxLife:650, vx:-(poopCar.dir||1)*0.35, vy:-0.4, wolfStink:true});
+        if(gasClouds.length>44) gasClouds.splice(0, gasClouds.length-44);
+      }
+    } else {
+      poopCar.x-=scroll;
+      if(poopCar.x<-190 || poopCar.x>W+190){ poopCar=null; } // scrolled far away: gone
+      else if(!poopCarMount && (liam.onGround || liam.onPlatform || liam.onPoop) && Math.abs(liam.y-poopCar.y)<42 && Math.abs((liam.x+17)-poopCar.x)<52){
+        // HE'S CLOSE! Naruto hops ON TOP of the poop car BY HIMSELF —
+        // the little arc is animated in the physics section
+        // (poopCarMount), and when he lands the car starts driving.
+        poopCarMount={t:0, dur:300, fx:liam.x, fy:liam.y, tx:poopCar.x-17, ty:poopCar.y-POOP_CAR_TOP};
+        sJump();
+      }
+    }
+  }
   if(power==='labubu'){
     labubuT-=dt;
     if(labubuT<=0){ labubuT=1400+Math.random()*900; floater(liam.x+17,liam.y-58,'HI HI HI! 🧸','#ff9ec4'); }
@@ -6917,36 +7456,13 @@ function update(dt){
     }
   }
 
-  // ---- auto-jump onto a nearby platform (only while the player is walking toward it) ----
-  // Works from the GROUND and from ON TOP of a platform, so Liam can climb
-  // a tower floor by floor: ground -> floor 1 -> floor 2 -> floor 3.
-  // NEVER during Sonic's SPIN DASH (correção do dono): the dash rolls
-  // straight over/through platforms — auto-jumping onto one mid-dash
-  // was exactly what made him stop at every platform in his path.
-  if(!spinDash && (liam.onGround || liam.onPlatform || liam.onPoop) && liam.moving){
-    var surfY = liam.onPlatform? liam.onPlatform.y : (liam.onPoop? poopTopY(liam.onPoop) : GROUND);
-    for(i=0;i<platforms.length;i++){ p=platforms[i];
-      if(p===liam.onPlatform) continue;
-      if(p.y>=surfY-26) continue; // only platforms HIGHER than where he stands
-      var jumpV=-Math.sqrt(2*0.55*(surfY-p.y+6))-1.2;
-      if(dir>0){ var gapR=p.x-(liam.x+liam.w); if(gapR>-24 && gapR<48){ liam.vy=jumpV; liam.onGround=false; liam.onPlatform=null; liam.onPoop=null; liam.vampDouble=false; burst(liam.x+10,liam.y+2,['#fff'],4,1.4); break; } }
-      if(dir<0){ var gapL=liam.x-(p.x+p.w); if(gapL>-24 && gapL<48){ liam.vy=jumpV; liam.onGround=false; liam.onPlatform=null; liam.onPoop=null; liam.vampDouble=false; burst(liam.x+10,liam.y+2,['#fff'],4,1.4); break; } }
-    }
-    if(liam.onGround || liam.onPlatform || liam.onPoop){
-      // NARUTO'S POOP TOWER is a platform too: walking into the pile
-      // auto-jumps him onto the next poop up (one 15px step at a time),
-      // exactly like climbing a platform tower floor by floor.
-      var surfY2 = liam.onPlatform? liam.onPlatform.y : (liam.onPoop? poopTopY(liam.onPoop) : GROUND);
-      for(i=0;i<poops.length;i++){ var zp=poops[i];
-        if(!zp.naruto || zp===liam.onPoop) continue;
-        var zt=poopTopY(zp);
-        if(zt>=surfY2-8) continue; // only poop tops HIGHER than where he stands
-        var jv2=-Math.sqrt(2*0.55*(surfY2-zt+6))-1.2;
-        if(dir>0){ var gR2=(zp.x-15)-(liam.x+liam.w); if(gR2>-24 && gR2<48){ liam.vy=jv2; liam.onGround=false; liam.onPlatform=null; liam.onPoop=null; liam.vampDouble=false; burst(liam.x+10,liam.y+2,['#fff'],4,1.4); break; } }
-        if(dir<0){ var gL2=liam.x-(zp.x+15); if(gL2>-24 && gL2<48){ liam.vy=jv2; liam.onGround=false; liam.onPlatform=null; liam.onPoop=null; liam.vampDouble=false; burst(liam.x+10,liam.y+2,['#fff'],4,1.4); break; } }
-      }
-    }
-  }
+  // ---- NO AUTO-JUMP NEAR PLATFORMS (correção do dono): the old
+  // auto-jump rule is GONE — walking toward a platform (or into
+  // Naruto's poop tower) never makes Liam jump by itself any more.
+  // He only gets up there with a MANUAL jump (a tap on Liam himself,
+  // see doJump); walking just carries him under/past the platform,
+  // and FALLING onto a platform or the tower still lands him on top
+  // (the gravity/landing branch below is untouched).
 
   // ---- liam physics (gravity only — never sideways on its own; vampire floats, BAT FLIES!) ----
   var prevFeet=liam.y;
@@ -6964,6 +7480,20 @@ function update(dt){
     // RIDING: his feet stay planted on the truck bed while the pickup
     // (drawn under him, following his x) does the driving.
     liam.y=GROUND-32; liam.vy=0; liam.onPlatform=null; liam.onPoop=null; liam.onGround=false;
+  } else if(poopCarMount){
+    // THE AUTOMATIC HOP ONTO THE POOP CAR: the same little arc as the
+    // pickup hop — he climbs on BY HIMSELF when he gets close (see
+    // the poop-car code below), landing standing on the car.
+    poopCarMount.t+=dt;
+    var pk2=Math.min(1, poopCarMount.t/poopCarMount.dur);
+    liam.x=poopCarMount.fx+(poopCarMount.tx-poopCarMount.fx)*pk2;
+    liam.y=poopCarMount.fy+(poopCarMount.ty-poopCarMount.fy)*pk2 - Math.sin(pk2*Math.PI)*24;
+    liam.vy=0; liam.onPlatform=null; liam.onPoop=null; liam.onGround=false;
+    if(pk2>=1){ var pcTy=poopCarMount.ty; poopCarMount=null; poopCarRide=true; liam.y=pcTy; sJump(); burst(liam.x+17,liam.y-4,['#8d5524','#ffd23e'],8,2); floater(liam.x+17, liam.y-74, 'NO CARRO DE COCÔ! 🚗💩', '#ffb74d'); }
+  } else if(poopCarRide){
+    // RIDING THE POOP CAR: his feet stay planted on top of the car
+    // while it (drawn under him, following his x) does the driving.
+    liam.y=(poopCar? poopCar.y-POOP_CAR_TOP : GROUND-POOP_CAR_TOP); liam.vy=0; liam.onPlatform=null; liam.onPoop=null; liam.onGround=false;
   } else if(spinDash){
     // SPIN DASH STRAIGHT LINE (correção do dono): for the whole dash,
     // Sonic is PINNED to the exact height and footing he started from
@@ -7808,9 +8338,23 @@ function render(){
     ctx.beginPath(); ctx.arc(spp.x-spp.r*0.3,spp.y-spp.r*0.25,spp.r*0.6,0,7); ctx.fill();
     ctx.beginPath(); ctx.arc(spp.x+spp.r*0.35,spp.y+spp.r*0.2,spp.r*0.48,0,7); ctx.fill();
   }
+  // NARUTO'S CASA DE COCÔ — the BACK (interior) goes down BEFORE Liam,
+  // so walking in the door puts him INSIDE the house…
+  for(i=0;i<poopHouses.length;i++) drawPoopHouseBack(poopHouses[i]);
   // MAMA VIVIAN's WHITE PICKUP (drawn BEFORE Liam so he stands IN the bed)
   drawPickup();
+  // NARUTO'S CARRO DE COCÔ (drawn BEFORE Liam so he stands ON TOP of
+  // it while riding) — plus any old car still MELTING into fedor.
+  for(i=0;i<meltingPoopCars.length;i++) drawPoopCar(meltingPoopCars[i]);
+  for(i=0;i<runawayPoopCars.length;i++) drawPoopCar(runawayPoopCars[i]);
+  if(poopCar) drawPoopCar(poopCar);
   drawLiam();
+  // TIO MIKE'S GUEST: the real little Liam, drawn right AFTER (in
+  // front of) the main character during his fart-in-the-face visit.
+  if(guestLiam) drawGuestLiam();
+  // …and the poop house's FRONT (walls, open door, swirl roof) goes
+  // OVER him — see-through while he is inside that house.
+  for(i=0;i<poopHouses.length;i++) drawPoopHouseFront(poopHouses[i]);
   // SAPO AZUL's LONG TONGUE: a sticky pink line stretched out to the grabbed robot
   if(power==='sapo' && tongueStrike && robots.indexOf(tongueStrike.r)>=0){
     var trb=tongueStrike.r, trTop=robotTop(trb);
