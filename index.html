@@ -164,6 +164,18 @@
   #dinaDeadBtn{position:absolute;top:206px;right:14px;z-index:20;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 50% 42%, #6b4423 0%, #3d2410 62%, #1d0f02 100%);border:3px solid #000;box-shadow:0 3px 0 #000, inset 0 0 0 2px #aed581, 0 0 14px rgba(124,179,66,.7);cursor:pointer;display:none;align-items:center;justify-content:center;padding:0;}
   #dinaDeadBtn:active{transform:translateY(2px);box-shadow:0 1px 0 #000, inset 0 0 0 2px #aed581;}
   #dinaDeadBtn svg{width:38px;height:38px;overflow:visible;}
+  /* MEDIC BUTTON — right BELOW the fatal call-Dina button, ONLY while
+     OCTOPUS ALIEN is active AND Dina is lying FAINTED or DEAD on the
+     ground (pedido do Mike): the CALL-THE-DOCTOR button! Tap it and
+     an AMBULANCE comes with sirens wailing, the MEDICS hop out, lay
+     Dina on a STRETCHER (maca), carry her into the ambulance and
+     drive her away TO THE HOSPITAL. White-and-red hospital button
+     with a little ambulance and a red cross; while she is down and
+     no ambulance is coming yet it PULSES with a red glow — SOCORRO! */
+  #medicBtn{position:absolute;top:264px;right:14px;z-index:20;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 50% 42%, #ffffff 0%, #ffebee 55%, #ffcdd2 100%);border:3px solid #000;box-shadow:0 3px 0 #000, inset 0 0 0 2px #e53935, 0 0 14px rgba(229,57,53,.65);cursor:pointer;display:none;align-items:center;justify-content:center;padding:0;animation:medicPulse .8s steps(2) infinite alternate;}
+  #medicBtn:active{transform:translateY(2px);box-shadow:0 1px 0 #000, inset 0 0 0 2px #e53935;}
+  #medicBtn svg{width:38px;height:38px;overflow:visible;}
+  @keyframes medicPulse{from{filter:brightness(1)}to{filter:brightness(1.18)}}
   /* BURP BUTTON — a FOURTH slot in NORMAL Liam's column (below the
      burst button), ONLY while Liam is NORMAL: every tap he lets out
      a huge ARROTÃO (belch) and a stink cloud puffs out of his mouth
@@ -230,6 +242,19 @@
   #skateBtn:active{transform:translateY(2px);box-shadow:0 1px 0 #000, inset 0 0 0 2px #ff2e97;}
   #skateBtn svg{width:38px;height:38px;overflow:visible;}
   #skateBtn.riding{transform:scale(1.16);box-shadow:0 3px 0 #000, inset 0 0 0 3px #ffffff, 0 0 24px rgba(255,46,151,.95);animation:flyGlow .55s steps(2) infinite alternate;}
+  /* DINA-EAT BUTTON (OCTOPUS ALIEN) — right BELOW the medic button,
+     ONLY while OCTOPUS ALIEN is active (especificação final do
+     Liam): the CALL-DINA-TO-EAT-THE-ALIEN button! Tap it and Dina
+     comes (or GETS UP, if she is lying fainted/dead on the ground),
+     walks right up to the Octopus and EATS HIM in three bites —
+     cabeça com olho, corpinho, perninha — coin pops out, she burps…
+     and then THE PLAYER PLAYS AS DINA (the game switches to the
+     Dina Silva Sauro power, skate button and all!). Raptor-green
+     button with a purple Octopus ring, big chomping jaws and a
+     little green octopus head between the teeth. */
+  #dinaEatBtn{position:absolute;top:322px;right:14px;z-index:20;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 50% 42%, #7ed957 0%, #43a047 55%, #1e6b24 100%);border:3px solid #000;box-shadow:0 3px 0 #000, inset 0 0 0 2px #ce93d8, 0 0 14px rgba(126,217,87,.65);cursor:pointer;display:none;align-items:center;justify-content:center;padding:0;}
+  #dinaEatBtn:active{transform:translateY(2px);box-shadow:0 1px 0 #000, inset 0 0 0 2px #ce93d8;}
+  #dinaEatBtn svg{width:38px;height:38px;overflow:visible;}
   /* MISS RACHEL FART BUTTON — right below the poop button, ONLY while
      MISS RACHEL is active: every tap she lets out a COLORFUL / RAINBOW
      fart (colored gas, matching her rainbow poops) that defeats any
@@ -330,6 +355,7 @@
   <button id="vovoBtn" aria-label="Trocar: jogar cocô em vez de pão de queijo"><svg class="icoCheese" viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="27" rx="17" ry="12" fill="#d98e04"/><ellipse cx="24" cy="24" rx="16" ry="12" fill="#f7b733"/><ellipse cx="18" cy="19" rx="8" ry="4.6" fill="#ffd54f"/><circle cx="29" cy="23" r="2.4" fill="#c77800"/><circle cx="15" cy="27" r="2" fill="#c77800"/><circle cx="34" cy="29" r="1.8" fill="#c77800"/><circle cx="23" cy="30" r="1.6" fill="#c77800"/></svg><svg class="icoPoop" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 Q29 9 25 13 Q33 14 34 20 Q41 23 40 31 Q39 41 24 41 Q9 41 8 31 Q7 23 14 20 Q15 14 23 13 Q19 9 24 4 Z" fill="#8d5524"/><path d="M15 14 Q24 11 31 14" stroke="#d29a55" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M14 21 Q24 17 34 21" stroke="#5d3a16" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M10 31 Q24 27 38 31" stroke="#5d3a16" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M6 13 Q3 9 6 6 M42 13 Q45 9 42 6" stroke="#7cb342" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span class="swapBadge" aria-hidden="true">⇄</span></button>
   <button id="marioBtn" aria-label="Comer um cogumelo e crescer"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 22 Q4 6 24 6 Q44 6 44 22 Q44 27 38 27 L10 27 Q4 27 4 22 Z" fill="#e52521"/><circle cx="14" cy="15" r="4.4" fill="#ffffff"/><circle cx="30" cy="11" r="5" fill="#ffffff"/><circle cx="37" cy="19" r="3.4" fill="#ffffff"/><circle cx="8" cy="21" r="2.6" fill="#ffffff"/><path d="M15 27 H33 L31 40 Q30 44 24 44 Q18 44 17 40 Z" fill="#f3e2c7"/><circle cx="20" cy="34" r="2.4" fill="#263238"/><circle cx="28" cy="34" r="2.4" fill="#263238"/></svg><span class="growBadge" id="marioCount" aria-hidden="true">0</span></button>
   <button id="spinBtn" aria-label="Spin Dash do Sonic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M2 16 H12 M0 24 H11 M2 32 H12" stroke="#7ecbff" stroke-width="2.8" stroke-linecap="round"/><circle cx="29" cy="24" r="15" fill="#1e56e8"/><circle cx="29" cy="24" r="12" fill="#2f6bff"/><circle cx="26" cy="21" r="7" fill="#5b93ff"/><path d="M17 20 Q24 14 33 15 M38 27 Q34 35 25 36 M20 31 Q17 26 19 21" stroke="#dbeafe" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="27" cy="22" r="2.6" fill="#ffffff"/></svg></button>
+  <button id="dinaEatBtn" aria-label="Chamar a Dina para comer o alien: ela vem — ou levanta, se estiver caída no chão — come o Octopus Alien em três pedaços, cabeça com olho, corpinho e perninha, e depois você passa a jogar com a Dina"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 17 Q24 2 43 17 L40 21 Q24 10 8 21 Z" fill="#43a047"/><path d="M11 19.6 L14.5 25 L18 20.4 L21.5 25.6 L25 20.6 L28.5 25.6 L32 20.4 L35.5 25 L38 19.8 Q24 12.6 11 19.6 Z" fill="#ffffff"/><path d="M5 33 Q24 46 43 33 L40 29 Q24 40 8 29 Z" fill="#2e7d32"/><path d="M11 30.4 L14.5 25 L18 29.6 L21.5 24.6 L25 29.4 L28.5 24.6 L32 29.6 L35.5 25 L38 30.2 Q24 37.4 11 30.4 Z" fill="#ffffff"/><ellipse cx="24" cy="24.6" rx="6.6" ry="6.2" fill="#3ddc97"/><circle cx="21.2" cy="23.4" r="2.1" fill="#ffffff"/><circle cx="26.8" cy="23.4" r="2.1" fill="#ffffff"/><circle cx="21.2" cy="23.8" r="1.1" fill="#263238"/><circle cx="26.8" cy="23.8" r="1.1" fill="#263238"/><circle cx="19" cy="20.6" r="1.2" fill="#9c4de8"/><circle cx="29.4" cy="20.2" r="1" fill="#9c4de8"/><path d="M19.4 29.6 Q20 32 19 34 M24 30.4 Q24 33 23.4 34.6 M28.6 29.6 Q28 32 29 34" stroke="#3ddc97" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
   <button id="skateBtn" aria-label="Andar de skate: apertar para a Dina subir no skate rosa e ficar andando de skate; apertar de novo para ela sair do skate"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 26 Q1 22 6 21 L42 21 Q47 22 45 26 Q44 30 38 30 L10 30 Q4 30 3 26 Z" fill="#ff2e97"/><path d="M6 23.4 L42 23.4" stroke="#ff7eb0" stroke-width="2"/><path d="M5 28.6 L43 28.6" stroke="#d81b7e" stroke-width="1.6"/><rect x="11" y="30" width="4" height="3.4" fill="#90a4ae"/><rect x="33" y="30" width="4" height="3.4" fill="#90a4ae"/><circle cx="13" cy="38" r="5" fill="#263238"/><circle cx="13" cy="38" r="2" fill="#eceff1"/><circle cx="35" cy="38" r="5" fill="#263238"/><circle cx="35" cy="38" r="2" fill="#eceff1"/><path d="M8 12 L20 6 M14 14 L28 5" stroke="#ffd94a" stroke-width="2.4" stroke-linecap="round"/></svg></button>
   <button id="rachelFartBtn" aria-label="Fazer a Miss Rachel peidar colorido"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 14 H14 M4 22 H13" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="27" cy="30" rx="13" ry="9" fill="#42a5f5"/><ellipse cx="20" cy="26" rx="8" ry="6" fill="#ff5a9e"/><ellipse cx="33" cy="25" rx="8" ry="6" fill="#00c853"/><ellipse cx="27" cy="33" rx="9" ry="5" fill="#ffd23e"/><ellipse cx="22" cy="31" rx="5" ry="3.4" fill="#ab47bc"/><circle cx="18" cy="12" r="2.4" fill="#ff9800"/><circle cx="30" cy="9" r="2" fill="#26c6da"/><circle cx="38" cy="14" r="2.2" fill="#ff5a9e"/></svg></button>
   <button id="bigfootFartBtn" aria-label="Fazer o Pé Grande peidar um fumaçâo"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 44 Q20 36 24 30 Q28 24 24 18" stroke="#cfd8dc" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-dasharray="3 2.4"/><ellipse cx="24" cy="12" rx="13" ry="8" fill="#90a4ae"/><ellipse cx="17" cy="9" rx="7" ry="5" fill="#b0bec5"/><ellipse cx="31" cy="9" rx="7" ry="5" fill="#78909c"/><ellipse cx="24" cy="15" rx="9" ry="4.6" fill="#aed581"/><ellipse cx="24" cy="38" rx="11" ry="7" fill="#7cb342"/><ellipse cx="18" cy="36" rx="6" ry="4" fill="#8d5524"/><ellipse cx="31" cy="36" rx="6" ry="4" fill="#5d3a16"/></svg></button>
@@ -344,6 +370,7 @@
   <button id="spitBtn" aria-label="Segure para o Tio Mike cuspir água igual ao Squirtle"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M2 20 H13 M1 27 H12" stroke="#a8ecff" stroke-width="2.8" stroke-linecap="round"/><path d="M15 24 Q26 15 38 17 Q45 18 46 23 Q45 29 37 30 Q25 32 15 24 Z" fill="#039be5"/><path d="M17 23 Q27 18 37 19" stroke="#a8ecff" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M30 6 Q34 11 34 14.6 Q34 18 30.8 18 Q27.6 18 27.6 14.6 Q27.6 11 30 6 Z" fill="#4fc3f7"/><path d="M41 33 Q44 37 44 39.6 Q44 42.4 41.6 42.4 Q39.2 42.4 39.2 39.6 Q39.2 37 41 33 Z" fill="#29b6f6"/><circle cx="22" cy="38" r="1.8" fill="#a8ecff"/><circle cx="31" cy="41" r="1.5" fill="#4fc3f7"/></svg></button>
   <button id="callLiamBtn" aria-label="Chamar o Liam para peidar na cara do Tio Mike"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 12 Q1 8 4 6 M7 9 Q5 5 8 3" stroke="#ffd9a0" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="25" cy="21" r="11" fill="#ffcf9e"/><path d="M14 20 Q14 9 25 9 Q36 9 36 20 Q36 14 30 13 Q33 17 31 18 Q29 13 24 13.6 Q18 14.4 18 19 Q15 17 14 20 Z" fill="#9c6b30"/><circle cx="21" cy="21" r="1.7" fill="#263238"/><circle cx="29" cy="21" r="1.7" fill="#263238"/><path d="M20 26 Q25 30 30 26" stroke="#263238" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M13 33 Q25 29 37 33 L39 44 L11 44 Z" fill="#f03030"/><path d="M40 30 Q45 24 43 18" stroke="#ffd9a0" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></button>
   <button id="dinaBtn" aria-label="Chamar a Dina Silva Sauro; com ela desmaiada no chão, apertar de novo para acordá-la e mandá-la embora"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 30 Q2 28 3 23 L10 24 Q12 27 11 31 Z" fill="#3d8b4f"/><path d="M10 8 L13 2 L16 8 L20 3 L23 8 L27 4 L29 10 L12 12 Z" fill="#ffd94a"/><path d="M12 12 Q10 4 24 4 Q38 4 37 13 L37 20 Q30 15 24 15 Q17 15 12 19 Z" fill="#14141a"/><path d="M13 17 L35 17 L42 20 L35 21 L13 21 Z" fill="#101016"/><ellipse cx="24" cy="27" rx="12" ry="10" fill="#58b368"/><path d="M30 24 L44 26 L43 31 L30 31 Z" fill="#58b368"/><path d="M31 29 L42 30" stroke="#3d8b4f" stroke-width="1.6"/><circle cx="41" cy="26.4" r="1.1" fill="#2e6b3e"/><circle cx="21" cy="25" r="3.6" fill="#ffd9e0"/><circle cx="21" cy="25" r="2.2" fill="#e53935"/><circle cx="21" cy="25" r="1" fill="#4a0d0d"/><circle cx="20" cy="23.8" r="0.8" fill="#fff"/><path d="M4 12 Q1 9 4 6 M44 10 Q47 7 44 4" stroke="#7cb342" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button>
+  <button id="medicBtn" aria-label="Chamar o médico: vem a ambulância, os médicos pegam a Dina na maca, colocam ela na ambulância e levam ela embora para o hospital"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 9 L13 5 M15 10 L22 4" stroke="#ffd23e" stroke-width="2.4" stroke-linecap="round"/><path d="M3 15 H27 V35 H3 Z" fill="#ffffff"/><path d="M3 15 H27 V19 H3 Z" fill="#eceff1"/><path d="M27 21 H36 L43 28 V35 H27 Z" fill="#f5f5f5"/><path d="M30 23 H35.4 L39.6 28 H30 Z" fill="#90caf9"/><rect x="12" y="19" width="4.6" height="11" fill="#e53935"/><rect x="8.8" y="22.2" width="11" height="4.6" fill="#e53935"/><path d="M3 31.4 H43 V34 H3 Z" fill="#e53935"/><circle cx="11" cy="37" r="4.6" fill="#263238"/><circle cx="11" cy="37" r="1.9" fill="#90a4ae"/><circle cx="35" cy="37" r="4.6" fill="#263238"/><circle cx="35" cy="37" r="1.9" fill="#90a4ae"/><rect x="40.6" y="29" width="2.8" height="3" fill="#ffd23e"/></svg></button>
   <button id="dinaDeadBtn" aria-label="Chamar a Dina para o peidão fatal: peido longo, muito fedorento, com cocô, que faz a Dina morrer; com ela morta no chão, apertar de novo para ela sumir e poder chamar de novo"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 11 Q2 7 5 4 M43 11 Q46 7 43 4" stroke="#7cb342" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M24 1 Q27.4 4.4 25.6 7 Q29.4 7.8 29.8 11.4 Q32.6 13 31.8 16.6 L16.2 16.6 Q15.4 13 18.2 11.4 Q18.6 7.8 22.4 7 Q20.6 4.4 24 1 Z" fill="#8d5524"/><path d="M19.6 12.2 Q24 10.6 28.4 12.2" stroke="#d29a55" stroke-width="1.6" fill="none" stroke-linecap="round"/><ellipse cx="24" cy="31" rx="12" ry="10" fill="#58b368"/><path d="M31 28 L44 30 L43 35 L31 35 Z" fill="#58b368"/><circle cx="41" cy="30.6" r="1.1" fill="#2e6b3e"/><path d="M16 25 L22 31 M22 25 L16 31" stroke="#263238" stroke-width="2.2" stroke-linecap="round"/><path d="M31 36 L34 36 L34 40 Q32.5 41.4 31 40 Z" fill="#ff8a80"/><circle cx="9" cy="40" r="5.6" fill="#ffffff"/><circle cx="7.2" cy="39.4" r="1.5" fill="#263238"/><circle cx="10.8" cy="39.4" r="1.5" fill="#263238"/><path d="M6.8 43.4 H11.2 M7.8 43.4 V45 M9 43.4 V45.4 M10.2 43.4 V45" stroke="#263238" stroke-width="1.1"/></svg></button>
   <button id="burpBtn" aria-label="Soltar um arrotão com fedor"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="17" cy="13" rx="8" ry="5.4" fill="#7cb342"/><ellipse cx="11" cy="10" rx="4.6" ry="3.4" fill="#aed581"/><ellipse cx="23" cy="9" rx="4" ry="3" fill="#aed581"/><circle cx="27" cy="27" r="12" fill="#ffcf9e"/><path d="M15 26 Q15 15 27 15 Q39 15 39 26 Q39 20 33 19 Q36 23 34 24 Q32 19 27 19.6 Q21 20.4 21 25 Q18 23 15 26 Z" fill="#9c6b30"/><circle cx="23" cy="26" r="1.6" fill="#263238"/><circle cx="31" cy="26" r="1.6" fill="#263238"/><ellipse cx="27" cy="33" rx="3.6" ry="2.8" fill="#5d2410"/><ellipse cx="27" cy="32.2" rx="2" ry="1.2" fill="#8d4a2f"/></svg></button>
   <button id="burstBtn" aria-label="Explosão de cocô para todos os lados"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 1 V8 M24 40 V47 M1 24 H8 M40 24 H47 M8 8 L13 13 M35 35 L40 40 M40 8 L35 13 M13 35 L8 40" stroke="#ff9800" stroke-width="3" stroke-linecap="round"/><path d="M24 14 Q27 17 25.4 20 Q30 21 30.6 24.6 Q34 26.4 33.4 30.4 Q32.8 35.4 24 35.4 Q15.2 35.4 14.6 30.4 Q14 26.4 17.4 24.6 Q18 21 22.6 20 Q21 17 24 14 Z" fill="#8d5524"/><path d="M19.4 25.4 Q24 23.4 28.6 25.4" stroke="#5d3a16" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M17.4 30.6 Q24 28.4 30.6 30.6" stroke="#5d3a16" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M20.6 19.6 Q24 18.2 27.4 19.6" stroke="#d29a55" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button>
@@ -402,6 +429,22 @@ function sWolf(){ // HOMEM LOBO: a deep GROWL rolling up into a fierce HOWL — 
 function sBite(){ // MORDIDA DO LOBO: a growl-snap CHOMP — jaws slam shut!
   beep(140,.09,'sawtooth',.1,-60); setTimeout(function(){ beep(85,.13,'square',.11,-30); },55);
   setTimeout(function(){ beep(210,.06,'square',.07,120); },70); setTimeout(function(){ beep(65,.12,'sawtooth',.09,-20); },150);
+}
+function sDinaChomp(){ // DINA SILVA SAURO's BITE (pedido do dono): a big raptor CHOMP-CHOMP — two heavy jaw snaps and a crunchy munch, one per piece of the enemy she eats (cabeça com olho, corpinho, perninha)!
+  beep(120,.08,'sawtooth',.11,-50); setTimeout(function(){ beep(70,.12,'square',.11,-25); },50);
+  setTimeout(function(){ beep(180,.05,'square',.07,90); },120);
+  setTimeout(function(){ beep(105,.07,'sawtooth',.09,-40); },190); setTimeout(function(){ beep(66,.11,'square',.09,-20); },240);
+  setTimeout(function(){ beep(150,.05,'square',.06,60); },310);
+}
+function sGulp(){ // DINA SWALLOWING a piece: a quick wet GULP going down!
+  beep(340,.09,'sine',.08,-160); setTimeout(function(){ beep(210,.12,'sine',.08,-90); },70); setTimeout(function(){ beep(150,.1,'square',.05,-40); },150);
+}
+function sDinaBurp(){ // DINA's SATISFIED LITTLE BURP (arrotinho de satisfação, pedido do dono): after the third bite and the coins, a happy wobbling BELCH — shorter and cuter than Liam's ARROTÃO, ending on a content little hum. BUUURP!
+  var seq=[150,128,158,118,138,108];
+  for(var i=0;i<seq.length;i++){ (function(k){ setTimeout(function(){ beep(seq[k],.07,'sawtooth',.11,-12); }, k*46); })(i); }
+  setTimeout(function(){ beep(76,.2,'square',.1,-14); }, seq.length*46);
+  setTimeout(function(){ beep(392,.12,'triangle',.06,120); }, seq.length*46+170); // the satisfied hum — tava gostoso!
+  setTimeout(function(){ beep(523,.16,'triangle',.055,90); }, seq.length*46+290);
 }
 function sAlienLaser(){beep(1750,.11,'sawtooth',.035,-1150); setTimeout(function(){beep(1250,.07,'square',.025,-700);},25);}
 function sGu(){ // TIO GU: a DEEP strongman ROAR — all bass and muscle, rising into a mighty shout!
@@ -468,6 +511,9 @@ function sOctopus(){beep(500,.12,'sine',.07,700); setTimeout(function(){beep(750
 function sInk(){beep(340,.1,'sine',.055,-160); setTimeout(function(){beep(220,.12,'sine',.05,-120);},35); setTimeout(function(){beep(520,.07,'triangle',.04,300);},80);}
 function sDina(){ // DINA SILVA SAURO: a happy little raptor chirp — two quick bright yips and a trill, she's coming!
   beep(920,.07,'square',.06,240); setTimeout(function(){beep(1180,.07,'square',.06,200);},80); setTimeout(function(){beep(760,.06,'triangle',.06,300);},170); setTimeout(function(){beep(1320,.12,'triangle',.06,260);},240);
+}
+function sSiren(){ // AMBULÂNCIA! The classic two-tone WEE-WOO siren, wailing in (and out) — six swaps of the high/low tones!
+  for(var i=0;i<6;i++){ (function(k){ setTimeout(function(){ beep(k%2? 659:880, .17, 'square', .042); }, k*175); })(i); }
 }
 function sDizzy(){ // TONTA! A wobbly descending warble — the world is spinning for Dina!
   beep(660,.16,'sine',.07,-160); setTimeout(function(){beep(540,.16,'sine',.07,140);},130); setTimeout(function(){beep(430,.18,'sine',.07,-120);},270); setTimeout(function(){beep(300,.26,'triangle',.07,-80);},410);
@@ -964,6 +1010,7 @@ var poopHouses=[], insidePoopHouse=false, insidePoopHouseT=0; // NARUTO's CASA D
 var thrownPoops=[]; // THROW-POOP projectiles: poops Liam hurls forward in an arc (normal Liam only)
 var burstQueue=[]; // BURST (cocô pra todo lado): pending launches of the all-directions ring — {t, ang} entries, t = ms until THIS cocô flies, ang = its direction; one tap queues 8 of them, each 500ms after the previous (see throwBurst / the burst pass in update())
 var peeDrops=[], peeStreamT=0, peeFallT=0, peeShotT=0, peeHold=false, peeTouchEndAt=0; // CACHOEIRINHA DE XIXI PEIDANDO: peeDrops = every flying/falling drop of xixi in the world ({x,y,vx,vy}) — the constant little pee (xixi pouquinho) spilling FORWARD off the front of the little waterfall guy AND the held-button XIXI LONJÃO (a FAR forward stream that never stops while held, PLUS extra drops aimed at the nearest bicho); a drop that touches a bicho turns it YELLOW (r.yellowT). peeHold = the pee button is being HELD right now (lonjão flowing!); peeStreamT/peeFallT/peeShotT = timers; peeTouchEndAt guards against the emulated mousedown browsers fire right after a touch.
+var ambulance=null; // THE AMBULANCE (the #medicBtn button, pedido do Mike): while OCTOPUS ALIEN is active and Dina lies FAINTED or DEAD on the ground, a MEDIC button appears — tap it and ambulance = {dir, x (left edge), w:116, stopX, phase:'arrive'|'getout'|'go'|'load'|'carry'|'loadin'|'close'|'leave', phaseT, doorK (rear doors 0=shut, 1=open), sx (stretcher center x), sLift (0=stretcher on the ground, 1=carried up), mRun (medics' walk cycle), speed} runs the whole rescue: the ambulance DRIVES IN with the siren wailing and lights flashing, parks near Dina, the rear doors OPEN, two MEDICS hop out carrying a STRETCHER (maca), walk to Dina, lay her ON the stretcher (guestDina.phase 'stretcher'), carry her back, slide her INTO the ambulance ('inside'), close the doors and DRIVE HER AWAY TO THE HOSPITAL — visit over (guestDina=null), so she can be called again. While the rescue runs, guestDina wears the 'rescue' phase on the ground (drawn fainted/dead as she lies). Changing form cancels the rescue with the visit.
 var guestDina=null; // OCTOPUS ALIEN'S GUEST (the #dinaBtn button, pedido do dono): while OCTOPUS ALIEN is active, a tap CALLS DINA SILVA SAURO — guestDina = {side, phase:'walkin'|'wait'|'pants'|'fart'|'dizzy'|'fall'|'fainted'|'wakeup'|'leave', x, y (feet), face, runPh, phaseT, farted, octoPants (0=Octopus's jeans UP, 1=fully DOWN at his tentacles), octoBack (true while the Octopus has his BACK — and butt! — turned to her), fallK (0→1 as she tips over backwards, and 1→0 again as she WAKES UP and gets back on her feet)}: she walks in from the corner of the screen on the side the Octopus faces, comes right up CLOSE to him, he PULLS HIS PANTS DOWN (arria a calça!), TURNS HIS BACK to her and lets out a PEIDÃO right in her face — and she wobbles DIZZY, falls over and STAYS FAINTED on the ground (tonta desmaiada, little stars circling her head) until she scrolls off the world or the form changes — OR until the dono taps the call button AGAIN while she is fainted: then she WAKES UP ('wakeup': fallK eases back to 0), gets up and WALKS AWAY ('leave'), ending the visit so she can be called again as many times as he wants. Only ONE visit at a time; changing form ends the visit.
 var guestLiam=null; // TIO MIKE'S GUEST (the #callLiamBtn button, pedido do dono): while TIO MIKE is active, a tap CALLS THE REAL LITTLE LIAM — guestLiam = {side, phase:'walkin'|'turn'|'hop'|'pullup'|'runoff', x, y (feet), vy, face, runPh, farted, pants (0=up, 1=fully down at his ankles), phaseT}: he walks in from the corner of the screen on the side Tio Mike faces, stops right in front of him, TURNS HIS BUTT to Tio Mike, PULLS HIS PANTS DOWN (arria as calças — white cueca, bare legs, pants bunched at his ankles!), HOPS and lets out a PEIDO NA CARA (fart in Tio Mike's face!) that flings a COCÔ onto Tio Mike's face, pulls his pants back up and RUNS back off the screen. Only ONE visit at a time; changing form ends the visit.
 var facePoopT=0, facePoopFly=null; // O COCÔ NA CARA DO TIO MIKE (pedido do dono; NOVA REGRA do dono, 2026-12-22): facePoopFly = the cocô FLYING from guest Liam's butt to Tio Mike's face {x,y,sx,sy,tx,ty,t,dur}; when it lands it GRUDA (sticks) PARA SEMPRE: facePoopT is just the STUCK flag now (1 = cocô na cara) — it NEVER melts away and NEVER times out, not even when the form changes. The ONLY thing that takes it off is Tio Mike's WATER: pressing the SPIT-WATER button (spitPress) washes his face clean (see spitPress and drawFacePoop).
@@ -1061,7 +1108,7 @@ var VAMP_FORM_MS=2300, BAT_FORM_MS=1900;
 
 function reset(){
   score=0; coinsCollected=0; dist=0; worldX=0; scrollNow=0;
-  stage=1; stageElapsed=0; power=null; menuOpen=false; currentThemeIdx=0; lasers=[]; spiderT=0; spiderSwinging=false; laserT=0; shipShotT=0; shurikenT=0; fireT=0; jackpotT=0; danceNoteT=0; boneT=0; barkT=0; meowT=0; smokeT=0; whistleT=0; revT=0; repulsorT=0; iggyT=0; labubuT=0; inkT=0; gasT=0; fartT=0; bigFartT=3000; gasClouds=[]; tongueT=0; tongueStrike=null; frogHopT=0; poops=[]; poopT=0; dinoPoopHold=null; narutoPoopHold=null; poopHouses=[]; insidePoopHouse=false; insidePoopHouseT=0; poopCar=null; poopCarRide=false; poopCarMount=null; meltingPoopCars=[]; runawayPoopCars=[]; guestLiam=null; guestDina=null; facePoopT=0; facePoopFly=null; thrownPoops=[]; burstQueue=[]; peeDrops=[]; peeStreamT=0; peeFallT=0; peeShotT=0; peeHold=false; spitDrops=[]; spitHold=false; spitShotT=0; explosions=[]; explosionFlash=0; homingBats=[]; batSwing=null; ninjaWeapon='swords'; dinaOnSkate=false; superFly=false; superHold=false; superHoverY=0; cheeseT=0; cheeses=[]; vovoPoopMode=false; slipperT=0; atomicT=0; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; camY=0; altZone=0; giftShots=[]; gifts=[]; smokePuffs=[]; pickup=null; truckRide=false; mountAnim=null; marioGrow=0; spinDash=null; poopAnim=null;
+  stage=1; stageElapsed=0; power=null; menuOpen=false; currentThemeIdx=0; lasers=[]; spiderT=0; spiderSwinging=false; laserT=0; shipShotT=0; shurikenT=0; fireT=0; jackpotT=0; danceNoteT=0; boneT=0; barkT=0; meowT=0; smokeT=0; whistleT=0; revT=0; repulsorT=0; iggyT=0; labubuT=0; inkT=0; gasT=0; fartT=0; bigFartT=3000; gasClouds=[]; tongueT=0; tongueStrike=null; frogHopT=0; poops=[]; poopT=0; dinoPoopHold=null; narutoPoopHold=null; poopHouses=[]; insidePoopHouse=false; insidePoopHouseT=0; poopCar=null; poopCarRide=false; poopCarMount=null; meltingPoopCars=[]; runawayPoopCars=[]; guestLiam=null; guestDina=null; ambulance=null; facePoopT=0; facePoopFly=null; thrownPoops=[]; burstQueue=[]; peeDrops=[]; peeStreamT=0; peeFallT=0; peeShotT=0; peeHold=false; spitDrops=[]; spitHold=false; spitShotT=0; explosions=[]; explosionFlash=0; homingBats=[]; batSwing=null; ninjaWeapon='swords'; dinaOnSkate=false; superFly=false; superHold=false; superHoverY=0; cheeseT=0; cheeses=[]; vovoPoopMode=false; slipperT=0; atomicT=0; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; camY=0; altZone=0; giftShots=[]; gifts=[]; smokePuffs=[]; pickup=null; truckRide=false; mountAnim=null; marioGrow=0; spinDash=null; poopAnim=null;
   var fbR=document.getElementById('flyBtn'); if(fbR){ fbR.classList.remove('flying'); fbR.classList.remove('holding'); }
   var pbR=document.getElementById('poopBtn'); if(pbR){ pbR.classList.remove('growing'); pbR.classList.remove('autoing'); }
   var vbR=document.getElementById('vovoBtn'); if(vbR){ vbR.classList.remove('poopMode'); }
@@ -4183,8 +4230,27 @@ function drawDinaSprite(g, X, FEET, o){
   P(hx+22,hy+8,15,8,SKIN); P(hx+22,hy+14,15,2,SKIND); // the long snout!
   P(hx+34,hy+9,3,3,SKINL); // snout tip shine
   P(hx+33,hy+10,2,2,'#2e6b3e'); // nostril
-  P(hx+24,hy+15,11,1,'#2e6b3e'); // mouth line
-  P(hx+27,hy+16,2,2,'#ffffff'); P(hx+32,hy+16,2,2,'#ffffff'); // two tiny teeth!
+  if(o.eat){
+    // COMENDO O INIMIGO (pedido do dono): her raptor mouth gapes WIDE
+    // OPEN on the snout, chomping up and down (the jaw height beats
+    // with t) — dark red mouth, big white fangs top and bottom and
+    // her tongue inside. CHOMP, CHOMP, CHOMP — três pedaços!
+    var jawOpen=(Math.floor(o.t/4)%2===0)? 8:4; // chomping!
+    P(hx+22,hy+20,13,2,SKIND); // the dropped lower jaw
+    P(hx+23,hy+12,14,3+ jawOpen,'#7a1020'); // the wide-open mouth!
+    P(hx+25,hy+12,3,3,'#ffffff'); P(hx+31,hy+12,3,3,'#ffffff'); // upper fangs hanging down!
+    P(hx+26,hy+13+jawOpen,3,2,'#ffffff'); P(hx+32,hy+13+jawOpen,2,2,'#ffffff'); // lower teeth!
+    P(hx+27,hy+14+jawOpen,6,2,'#e75480'); // her tongue!
+  } else if(o.burp){
+    // ARROTINHO DE SATISFAÇÃO (pedido do dono): a round little "O"
+    // mouth on the snout while the satisfied burp comes out!
+    P(hx+28,hy+13,7,7,'#7a1020'); P(hx+29,hy+13,5,2,'#ffffff'); // round open mouth + top teeth
+    P(hx+30,hy+18,4,2,'#e75480'); // tongue at the bottom of the O!
+    P(hx+35,hy+14,2,2,'#aed581'); // a tiny green burp wisp escaping!
+  } else {
+    P(hx+24,hy+15,11,1,'#2e6b3e'); // mouth line
+    P(hx+27,hy+16,2,2,'#ffffff'); P(hx+32,hy+16,2,2,'#ffffff'); // two tiny teeth!
+  }
   if(o.fainted){ P(hx+30,hy+17,3,4,'#ff8a80'); P(hx+30,hy+17,3,1,'#e75480'); } // tongue lolling out — DESMAIADA!
   P(hx+4,hy+13,4,3,'#7ed491'); // cheek blush (green, raptor-style)
   // ----- THE EYE: pinkish white, RUBY-RED iris -----
@@ -4227,7 +4293,7 @@ function drawDinaSprite(g, X, FEET, o){
 function drawDinaSkateLiam(g, X, FEET, o){
   function P(x,y,w,h,c){ gpx(g,x,y,w,h,c); }
   if(!o.skate){
-    drawDinaSprite(g, X, FEET, { moving:o.moving, runFrame:o.runFrame, t:o.t });
+    drawDinaSprite(g, X, FEET, { moving:o.moving, runFrame:o.runFrame, t:o.t, eat:o.eat, burp:o.burp });
     return;
   }
   var spin=Math.floor(o.t/3)%2; // the wheels are SPINNING!
@@ -4240,7 +4306,7 @@ function drawDinaSkateLiam(g, X, FEET, o){
   P(X-7,FEET-12,6,3,'#d81b7e'); P(X+41,FEET-12,6,3,'#d81b7e'); // kicktails!
   P(X-4,FEET-10,48,4,'#ff2e97'); P(X-4,FEET-10,48,1,'#ff7eb0'); P(X-4,FEET-7,48,1,'#d81b7e');
   // ----- DINA HERSELF, standing on the deck (feet line = the deck top) -----
-  drawDinaSprite(g, X, FEET-10, { moving:false, runFrame:0, t:o.t });
+  drawDinaSprite(g, X, FEET-10, { moving:false, runFrame:0, t:o.t, eat:o.eat, burp:o.burp });
   // a wind streak off her tail while she rolls!
   if(o.moving && Math.floor(o.t/4)%2===0){ P(X-14,FEET-26,5,2,'#ffffff'); P(X-18,FEET-18,4,2,'#ff7eb0'); }
 }
@@ -4254,20 +4320,22 @@ function drawDinaSkateLiam(g, X, FEET, o){
 // feet, and then she walks away ('leave', legs moving).
 function drawGuestDina(){
   var gd=guestDina; if(!gd) return;
+  if(gd.phase==='inside') return; // she is INSIDE the ambulance now — the ambulance pass/drawing owns her!
+  if(gd.phase==='stretcher') return; // she is lying ON the medics' stretcher — drawAmbulance draws her there!
   var gx=Math.round(gd.x), gf2=Math.round(gd.y);
   ctx.fillStyle='rgba(0,0,0,0.22)';
   ctx.fillRect(gx+3, GROUND+4, 32, 3);
-  var faint=gd.phase==='fainted' || gd.phase==='dead' || (gd.phase==='wakeup' && (gd.fallK||0)>0.55); // waking up: X X eyes until she is mostly back on her feet! (dead: X X eyes for good!)
-  var fallK=(gd.phase==='fainted'||gd.phase==='dead')? 1 : (gd.fallK||0);
+  var faint=gd.phase==='fainted' || gd.phase==='dead' || gd.phase==='rescue' || (gd.phase==='wakeup' && (gd.fallK||0)>0.55) || (gd.phase==='eatgetup' && (gd.fallK||0)>0.55); // waking up (or getting up HUNGRY for the eat scene): X X eyes until she is mostly back on her feet! (dead: X X eyes for good!) (rescue: still out cold on the ground, waiting for the medics!)
+  var fallK=(gd.phase==='fainted'||gd.phase==='dead'||gd.phase==='rescue')? 1 : (gd.fallK||0);
   ctx.save();
   if(gd.face<0){ var dcxm=gx+18; ctx.translate(dcxm,0); ctx.scale(-1,1); ctx.translate(-dcxm,0); }
   if(gd.phase==='dizzy'){ ctx.translate(gx+18,gf2); ctx.rotate(Math.sin(t*0.35)*0.08); ctx.translate(-(gx+18),-gf2); } // wobbling, TONTA!
   if(fallK>0){ ctx.translate(gx+18,gf2); ctx.rotate(-fallK*1.42); ctx.translate(-(gx+18),-gf2); } // tipping over BACKWARD, away from the Octopus! (and un-tipping as she WAKES UP — fallK runs back to 0)
-  drawDinaSprite(ctx, gx, gf2, { moving: gd.phase==='walkin' || gd.phase==='leave', runFrame: Math.floor(gd.runPh)%2, t: t, dizzy: gd.phase==='dizzy', fainted: faint });
+  drawDinaSprite(ctx, gx, gf2, { moving: gd.phase==='walkin' || gd.phase==='leave' || gd.phase==='eatwalk', runFrame: Math.floor(gd.runPh)%2, t: t, dizzy: gd.phase==='dizzy', fainted: faint, eat: gd.phase==='eatbite', burp: gd.phase==='eatburp' }); // eat visit: she CHOMPS with her mouth wide open while eating the Octopus — and shows the round BURP mouth in the arrotinho moment!
   ctx.restore();
   // ----- little DIZZY STARS circling her head: over her head while
   // she wobbles, over her lying head once she is down -----
-  if(gd.phase==='dizzy' || gd.phase==='fall' || gd.phase==='fainted' || (gd.phase==='wakeup' && (gd.fallK||0)>0.3)){
+  if(gd.phase==='dizzy' || gd.phase==='fall' || gd.phase==='fainted' || (gd.phase==='rescue' && !gd.fatal) || (gd.phase==='wakeup' && (gd.fallK||0)>0.3) || (gd.phase==='eatgetup' && (gd.fallK||0)>0.3)){
     var shx=gx+18 + gd.side*Math.round(44*fallK), shy=gf2-58+Math.round(46*fallK);
     for(var si=0;si<3;si++){
       var sang=t*0.14 + si*(Math.PI*2/3);
@@ -4301,6 +4369,111 @@ function drawGuestDina(){
     px(ghx-3,ghy-7,2,3,'#263238'); px(ghx+2,ghy-7,2,3,'#263238'); // soul eyes
     px(ghx+11,ghy-6,1,1,'#263238'); // nostril
     px(ghx-11,ghy-4,3,5,'rgba(255,255,255,0.75)'); // a tiny waving wing/arm!
+    ctx.restore();
+  }
+}
+// THE MEDICS (the ambulance rescue, pedido do Mike): little pixel
+// doctors in WHITE COATS with a red cross on the chest and a white
+// cap with a red cross — dark pants, black shoes, one arm reaching
+// FORWARD to hold the stretcher handle. mx = center, feet = ground
+// line; they step while walking (runPh).
+function drawMedic(mx, feet, face, walking, runPh){
+  function P(x,y,w,h,c){ gpx(ctx,x,y,w,h,c); }
+  var x=Math.round(mx)-8;
+  var step=walking? Math.floor(runPh)%2 : 0;
+  var bob=walking? (step? 0:1) : 0;
+  var top=feet-38+bob;
+  // ----- legs + shoes (stepping while they carry her!) -----
+  if(walking && step===0){ P(x+2,feet-12,5,10,'#274060'); P(x+10,feet-11,5,9,'#274060'); P(x+1,feet-2,7,2,'#14161c'); P(x+10,feet-2,7,2,'#14161c'); }
+  else if(walking){ P(x+3,feet-11,5,9,'#274060'); P(x+9,feet-12,5,10,'#274060'); P(x+2,feet-2,7,2,'#14161c'); P(x+11,feet-2,7,2,'#14161c'); }
+  else { P(x+2,feet-12,5,12,'#274060'); P(x+10,feet-12,5,12,'#274060'); P(x+1,feet-2,7,2,'#14161c'); P(x+10,feet-2,7,2,'#14161c'); }
+  // ----- WHITE COAT torso, with the little RED CROSS on the chest -----
+  P(x+1,top+11,15,15,'#ffffff'); P(x+1,top+11,15,2,'#eceff1'); P(x+1,top+24,15,2,'#cfd8dc');
+  P(x+8,top+13,1,11,'#cfd8dc'); // coat opening
+  P(x+3,top+15,2,6,'#e53935'); P(x+1,top+17,6,2,'#e53935'); // the red cross!
+  // ----- arms: the front one reaches out to the stretcher handle -----
+  if(face>0){ P(x+13,top+13,8,4,'#ffffff'); P(x+20,top+13,3,3,'#ffcf9e'); }
+  else { P(x-5,top+13,8,4,'#ffffff'); P(x-7,top+13,3,3,'#ffcf9e'); }
+  P(x-1,top+13,4,10,'#f5f5f5'); P(x-1,top+22,3,3,'#ffcf9e'); // back arm + hand
+  // ----- head: skin, with a WHITE CAP and its red cross -----
+  P(x+3,top+1,10,9,'#ffcf9e');
+  P(x+2,top-3,12,4,'#ffffff'); P(x+2,top-3,12,1,'#eceff1'); // the cap!
+  P(x+7,top-3,2,3,'#e53935'); P(x+6,top-2,4,1,'#e53935'); // cap cross!
+  P(x+(face>0?10:4),top+5,2,2,'#263238'); // eye
+  P(x+5,top+8,6,1,'#e0a070'); // mouth line
+}
+// THE AMBULANCE (pedido do Mike): a big white van with a red stripe
+// and a red cross, a flashing RED/BLUE light bar, spinning wheels
+// while it rolls — and REAR DOORS that swing open for the rescue.
+// While the stretcher is out, the two MEDICS stand at its ends
+// holding the handles; once Dina is ON it (guestDina 'stretcher'),
+// she rides it lying down (the same tipped-over pose as on the
+// ground), and during 'loadin' the whole stretcher fades as it
+// slides INTO the back. Drawn after drawGuestDina in the render.
+function drawAmbulance(){
+  var amb=ambulance; if(!amb) return;
+  function P(x,y,w,h,c){ gpx(ctx,x,y,w,h,c); }
+  var x=Math.round(amb.x), w=amb.w, dir=amb.dir, top=GROUND-56;
+  ctx.fillStyle='rgba(0,0,0,0.22)';
+  ctx.fillRect(x+4, GROUND+4, w-8, 3); // shadow
+  var moving=(amb.phase==='arrive' || amb.phase==='leave');
+  var spin=Math.floor(t/3)%2;
+  // ----- rear interior + OPEN DOORS (at the rear edge) -----
+  if(amb.doorK>0){
+    var inX = dir>0? x : x+w-14;
+    P(inX, top+10, 14, 36, '#263238'); P(inX, top+10, 14, 3, '#14181c'); // the dark inside!
+    if(dir>0){ P(x-4-Math.round(5*amb.doorK), top+8, 3, 19, '#eceff1'); P(x-4-Math.round(5*amb.doorK), top+29, 3, 17, '#ffffff'); P(x-4-Math.round(5*amb.doorK), top+17, 3, 3, '#e53935'); }
+    else { P(x+w+1+Math.round(5*amb.doorK), top+8, 3, 19, '#eceff1'); P(x+w+1+Math.round(5*amb.doorK), top+29, 3, 17, '#ffffff'); P(x+w+1+Math.round(5*amb.doorK), top+17, 3, 3, '#e53935'); }
+  }
+  // ----- the white body -----
+  P(x, top+8, w, 38, '#ffffff');
+  P(x, top+8, w, 4, '#eceff1');
+  P(x, top+42, w, 4, '#cfd8dc'); // lower trim
+  P(x, top+31, w, 4, '#e53935'); // the RED STRIPE!
+  // windshield + side window (front = the side she drives toward)
+  if(dir>0){ P(x+w-27, top+13, 17, 11, '#90caf9'); P(x+w-27, top+13, 17, 3, '#cfeeff'); P(x+w-44, top+14, 12, 9, '#b3e5fc'); }
+  else { P(x+10, top+13, 17, 11, '#90caf9'); P(x+10, top+13, 17, 3, '#cfeeff'); P(x+32, top+14, 12, 9, '#b3e5fc'); }
+  // the big RED CROSS on the side!
+  var ccx=x+Math.round(w/2);
+  P(ccx-2, top+14, 5, 14, '#e53935'); P(ccx-6, top+18, 13, 5, '#e53935');
+  // headlight + bumper at the front
+  if(dir>0){ P(x+w-3, top+37, 3, 4, '#ffd23e'); P(x+w-2, top+43, 2, 3, '#78909c'); }
+  else { P(x, top+37, 3, 4, '#ffd23e'); P(x, top+43, 2, 3, '#78909c'); }
+  // ----- the LIGHT BAR: RED and BLUE flashing, swapping with t! -----
+  P(ccx-13, top+4, 26, 4, '#263238');
+  var flashA=Math.floor(t/4)%2===0;
+  P(ccx-12, top+1, 11, 4, flashA? '#ff1744':'#2979ff'); P(ccx+1, top+1, 11, 4, flashA? '#2979ff':'#ff1744'); // WEE-WOO lights!
+  if(Math.floor(t/4)%2===0){ P(ccx-10, top-2, 3, 2, 'rgba(255,23,68,0.8)'); P(ccx+7, top-2, 3, 2, 'rgba(41,121,255,0.8)'); }
+  // ----- wheels (spokes flash while she rolls!) -----
+  function wheel(wx){ P(wx-6, GROUND-11, 12, 11, '#263238'); P(wx-2, GROUND-8, 4, 4, '#90a4ae'); if(moving){ P(wx+(spin? -3:1), GROUND-9, 2, 2, '#eceff1'); P(wx+(spin? 1:-3), GROUND-4, 2, 2, '#eceff1'); } }
+  wheel(x+17); wheel(x+w-17);
+  // ----- the STRETCHER + MEDICS (while they are out of the van) -----
+  var stOut=(amb.phase==='getout' || amb.phase==='go' || amb.phase==='load' || amb.phase==='carry' || amb.phase==='loadin');
+  if(stOut){
+    var sx=Math.round(amb.sx);
+    var boardY=GROUND-6-Math.round(amb.sLift*13); // board top: on the ground low, in their hands high!
+    var walking=(amb.phase==='go' || amb.phase==='carry' || amb.phase==='getout');
+    var mFace = amb.phase==='loadin'? amb.dir : (amb.phase==='carry'? ((amb.dir>0? amb.x-40 : amb.x+amb.w+40)>=sx? 1:-1) : (guestDina? (guestDina.x+17>=sx? 1:-1) : 1));
+    drawMedic(sx-41, GROUND, mFace, walking, amb.mRun);
+    drawMedic(sx+41, GROUND, mFace, walking, amb.mRun+1);
+    var stAlpha = amb.phase==='loadin'? Math.max(0.12, 1-amb.phaseT/700) : 1; // sliding INTO the van — fading inside!
+    ctx.save(); ctx.globalAlpha=stAlpha;
+    P(sx-36, boardY, 72, 4, '#ff7043'); // the orange board!
+    P(sx-36, boardY-3, 72, 3, '#ffffff'); // the white mattress!
+    P(sx-43, boardY, 7, 3, '#90a4ae'); P(sx+36, boardY, 7, 3, '#90a4ae'); // handles the medics hold!
+    if(amb.sLift<0.4){ P(sx-28, boardY+4, 3, 5, '#78909c'); P(sx+25, boardY+4, 3, 5, '#78909c'); P(sx-29, boardY+9, 5, 3, '#263238'); P(sx+24, boardY+9, 5, 3, '#263238'); } // little wheels, down on the ground!
+    // ----- DINA LYING ON THE STRETCHER: the same tipped-over pose
+    // as on the ground (fallK rotation around her feet), with her
+    // feet line set so her body rests right on the mattress -----
+    if(guestDina && guestDina.phase==='stretcher'){
+      var gd2=guestDina;
+      var dgx=Math.round(sx-18-gd2.side*20), dgf=boardY+13;
+      ctx.save();
+      if(gd2.face<0){ var dcx2=dgx+18; ctx.translate(dcx2,0); ctx.scale(-1,1); ctx.translate(-dcx2,0); }
+      ctx.translate(dgx+18,dgf); ctx.rotate(-1.42); ctx.translate(-(dgx+18),-dgf);
+      drawDinaSprite(ctx, dgx, dgf, { moving:false, runFrame:0, t:t, fainted:true });
+      ctx.restore();
+    }
     ctx.restore();
   }
 }
@@ -4423,7 +4596,17 @@ function drawLiam(){
   } else if(power==='iggy'){
     drawIggyLiam(ctx, X, FEET, { t:t, punch:liam.punchT>0||iggyT>300, moving:liam.moving });
   } else if(power==='octopus'){
-    drawOctopusLiam(ctx, X, FEET, { t:t, punch:liam.punchT>0, moving:liam.moving, back:!!(guestDina && guestDina.octoBack), showPants:!!guestDina, pants:guestDina? guestDina.octoPants : 0 });
+    // SENDO COMIDO PELA DINA (the eat visit — see callGuestDinaEat):
+    // each of her bites CLIPS a piece of him away: eatStage 1 = the
+    // CABEÇA COM OLHO is gone, eatStage 2 = the CORPINHO is gone too
+    // and only the little tentacle PERNINHAS are left — and in the
+    // burp moment (eatStage 3) he is ALL eaten: nothing left to draw!
+    var octoEat = (guestDina && guestDina.mode==='eat' && (guestDina.phase==='eatbite' || guestDina.phase==='eatburp'))? (guestDina.phase==='eatburp'? 3 : (guestDina.eatStage||0)) : 0;
+    if(octoEat<3){
+      if(octoEat>0){ ctx.save(); ctx.beginPath(); ctx.rect(X-70, FEET-56 + (octoEat===1? 25:41), 180, 62); ctx.clip(); }
+      drawOctopusLiam(ctx, X, FEET, { t:t, punch:liam.punchT>0, moving:liam.moving, back:!!(guestDina && guestDina.octoBack), showPants:!!guestDina, pants:guestDina? guestDina.octoPants : 0 });
+      if(octoEat>0) ctx.restore();
+    }
   } else if(power==='cocozao'){
     drawCocoLiam(ctx, X, FEET, { t:t, punch:liam.punchT>0, moving:liam.moving });
   } else if(power==='sapo'){
@@ -4470,7 +4653,7 @@ function drawLiam(){
     drawXixiWaterfallLiam(ctx, X, FEET, { t:t, punch:liam.punchT>0, moving:liam.moving }); // NOT Liam — a little YELLOW WATERFALL GUY made of pee, with arms, legs and a face (like the Cocozão, but xixi)!
     drawXixiFall(X, FEET, t); // his pee, drawn right on him, always flowing FORWARD: pouquinho normally, LONJÃO while the pee button is held!
   } else if(power==='dinaskate'){
-    drawDinaSkateLiam(ctx, X, FEET, { t:t, moving:liam.moving, runFrame:Math.floor(liam.runPh)%2, skate:dinaOnSkate }); // DINA SILVA SAURO herself — and, while dinaOnSkate, standing on her VIVID-PINK skateboard!
+    drawDinaSkateLiam(ctx, X, FEET, { t:t, moving:liam.moving, runFrame:Math.floor(liam.runPh)%2, skate:dinaOnSkate, eat:false, burp:false }); // DINA SILVA SAURO herself — and, while dinaOnSkate, standing on her VIVID-PINK skateboard! (Correção do Liam: as the playable power she does NOT eat anybody — she punches like everyone else. Her three-bite eating scene lives ONLY in the Octopus Alien visit, eating HIM — see callGuestDinaEat.)
   } else if(power==='batman'){
     if(batSwing){ // THE ROPE: from the hook stuck at the TOP of the screen down to his raised hand, swinging with him!
       // NOTE: this runs inside drawLiam's face-flip transform — when he
@@ -5576,6 +5759,13 @@ function refreshPowerMenu(){
   // and wears the .riding glow while she is ON the skate (dinaOnSkate).
   var skb=document.getElementById('skateBtn');
   if(skb){ skb.style.display = power==='dinaskate' ? 'flex' : 'none'; if(dinaOnSkate) skb.classList.add('riding'); else skb.classList.remove('riding'); }
+  // OCTOPUS ALIEN'S CALL-DINA-TO-EAT-THE-ALIEN BUTTON (especificação
+  // final do Liam): shows ONLY while Octopus Alien is active, below
+  // the medic button — tap it and Dina comes (or gets up!) and eats
+  // HIM in three bites, then the player plays as Dina (see
+  // callGuestDinaEat).
+  var deb=document.getElementById('dinaEatBtn');
+  if(deb){ deb.style.display = power==='octopus' ? 'flex' : 'none'; }
   // TIO MIKE'S SPIT-WATER BUTTON: shows ONLY while Tio Mike is
   // active, and wears the .spitting glow while the button is HELD
   // (the Squirtle water jet is pouring!).
@@ -5597,6 +5787,14 @@ function refreshPowerMenu(){
   // her (see callGuestDinaFatal).
   var ddb=document.getElementById('dinaDeadBtn');
   if(ddb){ ddb.style.display = power==='octopus' ? 'flex' : 'none'; }
+  // OCTOPUS ALIEN'S MEDIC BUTTON (pedido do Mike): shows ONLY while
+  // Octopus Alien is active AND Dina is lying FAINTED or DEAD on the
+  // ground AND no ambulance is already coming — tap it and the
+  // ambulance takes her to the hospital (see callMedic). The guest
+  // pass in update() also re-syncs this every frame, because she
+  // faints/dies mid-play, not on a power change.
+  var mdb=document.getElementById('medicBtn');
+  if(mdb){ mdb.style.display = (power==='octopus' && guestDina && (guestDina.phase==='fainted' || guestDina.phase==='dead') && !ambulance) ? 'flex' : 'none'; }
   // NORMAL LIAM'S BURP BUTTON: shows ONLY while Liam is NORMAL —
   // any power hides it (see liamBurp).
   var bub=document.getElementById('burpBtn');
@@ -6535,6 +6733,86 @@ function callGuestDinaFatal(){
   floater(liam.x+17, liam.y-86, 'DINA! VEM CÁ! 🦖💩', '#8ee06a');
   sDina(); // her happy little raptor chirp answers the call — she has NO idea what's coming!
 }
+// OCTOPUS ALIEN'S EAT BUTTON — CALL DINA TO EAT THE ALIEN!
+// (especificação final do Liam): the #dinaEatBtn button, right
+// below the medic button, ONLY while OCTOPUS ALIEN is active. It is
+// a button of DINA'S VISIT, a THIRD scene beside the faint one
+// (#dinaBtn) and the fatal one (#dinaDeadBtn) — those two stay
+// exactly as they are. Tapping THIS button:
+//  (1) if Dina is lying on the ground (FAINTED or DEAD from the
+//      other scenes) she GETS UP (the 'eatgetup' phase: fallK eases
+//      back to 0 — even dead, a hungry raptor gets up!) and comes
+//      to eat the alien;
+//  (2) if she is not in the scene, she WALKS IN and eats him too
+//      (the 'eatwalk' phase, same arrival as the normal visit);
+//  then, up close, she EATS THE OCTOPUS in THREE BITES all on her
+//  own (the 'eatbite' phase: cabeça com olho, corpinho, perninha —
+//  the render clips him away piece by piece), his COIN pops out and
+//  she lets out her ARROTINHO (the 'eatburp' phase);
+//  (3) and then THE PLAYER PLAYS AS DINA: the game switches to the
+//  DINA SILVA SAURO power with her in control, skate button and
+//  all (activatePower('dinaskate')).
+// One scene at a time: a tap while any other visit moment is
+// running (or while the ambulance is out) does nothing.
+function callGuestDinaEat(){
+  ac();
+  if(power!=='octopus') return; // safety: the eat button only exists for the Octopus Alien
+  if(ambulance) return; // the medics are busy with her — not now!
+  if(guestDina){
+    var gd=guestDina;
+    if(gd.phase==='fainted' || gd.phase==='dead'){
+      // ELA LEVANTA COM FOME! From lying on the ground (desmaiada ou
+      // morta!) straight into the eat scene: she gets up on the side
+      // she is already lying, the cocô of the fatal scene shakes
+      // off, and off she goes to eat the alien!
+      gd.mode='eat'; gd.fatal=false; gd.poopSplat=0;
+      gd.side = (gd.x+17 >= liam.x+liam.w/2)? 1 : -1; // she will stand on the side she is already on
+      gd.phase='eatgetup'; gd.phaseT=0; gd.eatStage=0;
+      floater(gd.x+17, gd.y-84, 'DINA LEVANTOU COM FOME! 🦖🍽️', '#8dff6a');
+      sDina(); // her chirp — she's BACK, and she's HUNGRY!
+    }
+    return; // any other moment of a visit: one scene at a time
+  }
+  var side=liam.face||1;
+  // same arrival rule as the other calls: from the corner the
+  // Octopus faces, flipping sides if there is no room there.
+  if(side>0 && liam.x+58 > W-80) side=-1;
+  if(side<0 && liam.x-58 < 46) side=1;
+  guestDina={ side:side, phase:'eatwalk', x:(side>0? W+26 : -62), y:GROUND, face:-side, runPh:0, phaseT:0, farted:false, octoPants:0, octoBack:false, fallK:0, mode:'eat', eatStage:0 };
+  floater(liam.x+17, liam.y-86, 'DINA! VEM COMER O ALIEN! 🦖🐙', '#8dff6a');
+  sDina(); // her happy little raptor chirp answers the call!
+}
+// OCTOPUS ALIEN'S MEDIC BUTTON — CALL THE DOCTOR! (pedido do Mike):
+// the #medicBtn button appears ONLY while Octopus Alien is active
+// AND Dina is lying FAINTED (desmaiada) or DEAD (morta) on the
+// ground. Tap it and the AMBULANCE comes: siren wailing (sSiren),
+// lights flashing, it drives in and parks near her, the rear doors
+// open, two MEDICS hop out with a STRETCHER (maca), walk to her,
+// lay her on the stretcher, carry her back, slide her inside,
+// close the doors and DRIVE AWAY WITH HER TO THE HOSPITAL — the
+// visit ends (guestDina=null in the ambulance pass in update()),
+// so the call buttons can bring her again afterwards. The whole
+// rescue is scripted in the ambulance pass in update() and drawn
+// by drawAmbulance(). One rescue at a time.
+function callMedic(){
+  ac();
+  if(power!=='octopus') return; // safety: the medic button only exists for the Octopus Alien
+  if(ambulance) return; // the ambulance is already coming — one rescue at a time!
+  if(!guestDina) return;
+  if(guestDina.phase!=='fainted' && guestDina.phase!=='dead') return; // só com ela DESMAIADA ou MORTA no chão!
+  var gd=guestDina;
+  gd.phase='rescue'; gd.phaseT=0; // she stays lying right there (drawn fainted/dead) while help comes!
+  var dir = gd.x > W-200 ? -1 : 1; // the ambulance comes from the nearest edge with room to park
+  var amb={ dir:dir, w:116, phase:'arrive', phaseT:0, doorK:0, sx:0, sLift:1, mRun:0, speed:0, stopX:0 };
+  var stopX = dir>0? gd.x-176 : gd.x+88; // park with the rear doors a short stretcher-walk from her
+  amb.stopX=Math.max(6, Math.min(W-amb.w-6, stopX));
+  amb.x = dir>0? -amb.w-30 : W+30; // it rolls in from off-screen!
+  amb.sx = amb.x + amb.w/2; // the stretcher starts inside, with the medics
+  ambulance=amb;
+  sSiren(); // WEE-WOO, WEE-WOO!
+  floater(liam.x+17, liam.y-88, 'CHAMANDO O MÉDICO! 🚑', '#ff5252');
+  refreshPowerMenu(); // the medic button hides while the rescue runs
+}
 // MAMA VIVIAN'S GIFT BUTTON (pedido do dono): every tap THROWS A
 // PRESENT forward — the way she is facing — in a nice arc. Where the
 // present LANDS (ground or platform), it STAYS: it never disappears,
@@ -6652,6 +6930,8 @@ function closePowerMenu(){
   document.getElementById('callLiamBtn').addEventListener('click',function(e){ e.stopPropagation(); callGuestLiam(); });
   document.getElementById('dinaBtn').addEventListener('click',function(e){ e.stopPropagation(); callGuestDina(); });
   document.getElementById('dinaDeadBtn').addEventListener('click',function(e){ e.stopPropagation(); callGuestDinaFatal(); });
+  document.getElementById('dinaEatBtn').addEventListener('click',function(e){ e.stopPropagation(); callGuestDinaEat(); });
+  document.getElementById('medicBtn').addEventListener('click',function(e){ e.stopPropagation(); callMedic(); });
   document.getElementById('burpBtn').addEventListener('click',function(e){ e.stopPropagation(); liamBurp(); });
   document.getElementById('houseBtn').addEventListener('click',function(e){ e.stopPropagation(); buildPoopHouse(); });
   document.getElementById('poopCarBtn').addEventListener('click',function(e){ e.stopPropagation(); buildPoopCar(); });
@@ -6752,6 +7032,11 @@ function update(dt){
   // itself — curled in his ball, flying forward in the dash direction
   // no matter what the player holds.
   if(spinDash){ dir=spinDash.dir; mag=1; }
+  // SENDO COMIDO PELA DINA (the Octopus eat visit): while she is
+  // chomping him — and burping right after — the Octopus CAN'T walk
+  // away: he stays right there in front of her until the meal ends
+  // and the player becomes Dina!
+  if(guestDina && guestDina.mode==='eat' && (guestDina.phase==='eatbite' || guestDina.phase==='eatburp')){ dir=0; mag=0; }
   var maxSp=3.3;
   if(truckRide) maxSp=4.6;
   else if(power==='car') maxSp=6.2;
@@ -7878,6 +8163,160 @@ function update(dt){
         gd.face=gd.side;
         gd.x += gd.side*3.6*f - scroll; gd.runPh+=f*0.34;
         if(gd.x<-90 || gd.x>W+50) guestDina=null;
+      } else if(gd.phase==='eatgetup'){
+        // LEVANTOU COM FOME! (the eat button tapped while she was
+        // FAINTED or DEAD): fallK eases 1→0 as she gets back on her
+        // feet — nem a morte segura uma raptor faminta! — and then
+        // she walks over to the Octopus (the 'eatwalk' phase).
+        gd.phaseT+=dt; gd.face=-gd.side;
+        gd.fallK=Math.max(0, 1-gd.phaseT/450);
+        if(gd.phaseT>=450){ gd.fallK=0; gd.phase='eatwalk'; gd.phaseT=0; floater(gd.x+17, gd.y-84, 'DINA COM FOME! 🦖', '#8dff6a'); }
+      } else if(gd.phase==='eatwalk'){
+        // ELA VEM! Dina walks right up close in front of the Octopus
+        // (the same arrival as the normal visit) — but this time SHE
+        // has plans for HIM: when she arrives, the first bite lands
+        // at once — CABEÇA COM OLHO!
+        var etx=liam.x + gd.side*56;
+        var edx=etx-gd.x;
+        var estp=3.1*f;
+        gd.face = edx>=0? 1 : -1;
+        if(Math.abs(edx)<=estp){
+          gd.x=etx; gd.face=-gd.side; gd.phase='eatbite'; gd.phaseT=0; gd.eatStage=0;
+          sDinaChomp(); shake=Math.max(shake,3);
+          burst(liam.x+liam.w/2, liam.y-52, ['#ffffff','#3ddc97','#9c4de8','#ffd23e'],10,2.4); // crumbs + the EYE going in with the head!
+          floater(liam.x, liam.y-96, 'CHOMP! CABEÇA + OLHO! 👁️', '#ff8ac2');
+        }
+        else { gd.x += (edx>0? estp : -estp); gd.runPh+=f*0.34; }
+      } else if(gd.phase==='eatbite'){
+        // COMENDO O ALIEN EM TRÊS MORDIDAS! (especificação do Liam):
+        // bite 1 = CABEÇA COM OLHO (it landed as she arrived), bite
+        // 2 = CORPINHO, bite 3 = PERNINHA — one bite every ~0.5s.
+        // gd.eatStage counts the swallowed pieces and the render
+        // pass CLIPS the Octopus away piece by piece; drawGuestDina
+        // draws her CHOMPING (the eat pose). The Octopus is frozen
+        // in front of her (the input pass holds him still while
+        // eatbite/eatburp run) and turns to face his fate!
+        gd.face=-gd.side; liam.face=gd.side; gd.phaseT+=dt;
+        if(gd.phaseT>=500){
+          gd.phaseT=0; gd.eatStage++;
+          var ocx=liam.x+liam.w/2, ocy=liam.y-28;
+          if(gd.eatStage>=3){
+            // PERNINHA COMIDA — O ALIEN ACABOU! His COINS pop out
+            // (a moedinha de sempre!) and Dina BURPS with
+            // satisfaction — the arrotinho!
+            burst(ocx, ocy, ['#3ddc97','#8affd1','#9c4de8','#ffd23e','#ffffff'],18,3.4);
+            score+=30; floater(liam.x, liam.y-96, '+30 DINA COMEU O ALIEN! 🦖🐙', '#8dff6a'); updateHUD();
+            var ec2=3+Math.floor(Math.random()*3);
+            for(var ei2=0;ei2<ec2;ei2++){ coinsArr.push({x:ocx,y:ocy,vx:(Math.random()-0.2)*3.4,vy:-3.5-Math.random()*2.6,ph:Math.random()*6,landed:false}); }
+            gd.phase='eatburp'; gd.phaseT=0;
+            sDinaBurp(); sGulp();
+            floater(gd.x+17, gd.y-92, 'BUUURP! 😋', '#aed581');
+            shake=Math.max(shake,3);
+          } else {
+            sGulp(); sDinaChomp(); shake=Math.max(shake,3);
+            burst(ocx, gd.eatStage===1? liam.y-30 : liam.y-10, ['#ffffff','#3ddc97','#9c4de8','#ffd23e'],10,2.4);
+            floater(liam.x, liam.y-96, gd.eatStage===1? 'CHOMP! CORPINHO! 🦖' : 'CHOMP! PERNINHA! 🦖', '#ff8ac2');
+          }
+        }
+      } else if(gd.phase==='eatburp'){
+        // ARROTINHO DE SATISFAÇÃO — little green burp wisps off her
+        // snout while the burp mouth shows (drawGuestDina passes
+        // burp:true) — and then the best part (pedido do Liam): O
+        // JOGADOR PASSA A JOGAR COM A DINA! The game switches to the
+        // DINA SILVA SAURO power, with her in control (her skate
+        // button included), standing right where she had her meal,
+        // and her power voice announces her!
+        gd.face=-gd.side; gd.phaseT+=dt;
+        if(frame%7===0) burst(gd.x+17+gd.face*24, gd.y-38, ['#aed581','#7cb342','#dcedc8'], 3, 1.1);
+        if(gd.phaseT>=900){
+          var newX=Math.max(4, Math.min(W-liam.w-4, Math.round(gd.x)));
+          guestDina=null;
+          liam.x=newX; liam.y=GROUND; liam.vy=0; liam.face=(newX+liam.w/2 < W/2)? 1 : -1;
+          activatePower('dinaskate');
+          sPowerVoice('dinaskate');
+          floater(liam.x+17, liam.y-92, 'AGORA VOCÊ É A DINA! 🦖💚', '#8dff6a');
+          burst(liam.x+17, liam.y-30, ['#58b368','#8ee06a','#ff2e97','#ffd23e','#ffffff'],18,3.2);
+        }
+      }
+    }
+  }
+  // ---- THE AMBULANCE RESCUE (pedido do Mike) ----
+  // The #medicBtn button (see callMedic) starts it: the ambulance
+  // DRIVES IN (siren, flashing lights), parks near the fainted/dead
+  // Dina, the rear doors OPEN, two MEDICS hop out with a STRETCHER,
+  // walk to her, lay her ON it, carry her back, slide her INSIDE,
+  // close the doors and DRIVE HER AWAY TO THE HOSPITAL — then the
+  // visit is over (guestDina=null) and she can be called again.
+  // The medic button's visibility is re-synced HERE every frame,
+  // because Dina faints/dies mid-play (refreshPowerMenu alone only
+  // runs on power changes).
+  { var mdb2=document.getElementById('medicBtn');
+    if(mdb2){ var mShow=(power==='octopus' && guestDina && (guestDina.phase==='fainted' || guestDina.phase==='dead') && !ambulance)? 'flex':'none'; if(mdb2.style.display!==mShow) mdb2.style.display=mShow; } }
+  if(ambulance){
+    if(power!=='octopus'){ ambulance=null; } // the form changed mid-rescue — the visit (and the rescue) is over on the spot
+    else { var amb=ambulance, agd=guestDina;
+      amb.x-=scroll; amb.stopX-=scroll; amb.sx-=scroll; // the ambulance belongs to the world — it scrolls with it
+      if(agd && agd.phase==='rescue') agd.x-=scroll; // she stays lying in the world while help comes (her fainted/dead branches no longer run)
+      var rearOutX = amb.dir>0? amb.x-40 : amb.x+amb.w+40; // the spot right behind the rear doors, where the medics work
+      if(amb.phase==='arrive'){
+        amb.x += amb.dir*4.6*f; amb.mRun+=f*0.4; // rolling in, WEE-WOO!
+        if((amb.dir>0 && amb.x>=amb.stopX) || (amb.dir<0 && amb.x<=amb.stopX)){
+          amb.x=amb.stopX; amb.phase='getout'; amb.phaseT=0;
+          floater(amb.x+amb.w/2-34, GROUND-98, 'AMBULÂNCIA CHEGOU! 🚑', '#ff5252');
+        }
+      } else if(amb.phase==='getout'){
+        amb.phaseT+=dt;
+        amb.doorK=Math.min(1, amb.phaseT/380); // the rear doors swing OPEN…
+        var goK=Math.min(1, amb.phaseT/620); // …and the medics step out the back, carrying the empty stretcher!
+        amb.sx=(amb.x+amb.w/2) + (rearOutX-(amb.x+amb.w/2))*goK;
+        amb.mRun+=f*0.3;
+        if(amb.phaseT>=700){ amb.phase='go'; amb.phaseT=0; }
+      } else if(amb.phase==='go'){
+        if(!agd){ amb.phase='close'; amb.phaseT=0; } // she vanished somehow — close up and go
+        else {
+          var goTarget=agd.x+17, gdx=goTarget-amb.sx, gstp=2.3*f;
+          amb.mRun+=f*0.42; // the medics hurry to her, stretcher in hands!
+          if(Math.abs(gdx)<=gstp){ amb.sx=goTarget; amb.phase='load'; amb.phaseT=0; }
+          else amb.sx += gdx>0? gstp : -gstp;
+        }
+      } else if(amb.phase==='load'){
+        amb.phaseT+=dt;
+        amb.sLift = amb.phaseT<300? 1-amb.phaseT/300 : 0; // the stretcher lowers to the ground beside her…
+        if(amb.phaseT>=950 && agd){
+          agd.phase='stretcher'; // …and they lay her ON the maca!
+          amb.phase='carry'; amb.phaseT=0;
+          floater(agd.x+17, agd.y-84, 'DINA NA MACA! 🩺🚑', '#ff8a80');
+          sDina(); // a tiny weak chirp from the stretcher!
+        }
+      } else if(amb.phase==='carry'){
+        amb.phaseT+=dt;
+        amb.sLift=Math.min(1, amb.phaseT/300); // stretcher LIFTED — off they go!
+        var cdx=rearOutX-amb.sx, cstp=2.3*f;
+        amb.mRun+=f*0.42;
+        if(Math.abs(cdx)>cstp) amb.sx += cdx>0? cstp : -cstp;
+        else if(amb.sLift>=1){ amb.sx=rearOutX; amb.phase='loadin'; amb.phaseT=0; }
+        if(agd && agd.phase==='stretcher') agd.x=amb.sx-17; // she rides the stretcher!
+      } else if(amb.phase==='loadin'){
+        amb.phaseT+=dt;
+        var inK=Math.min(1, amb.phaseT/700);
+        amb.sx=rearOutX + ((amb.x+amb.w/2)-rearOutX)*inK; // the stretcher SLIDES INTO the ambulance!
+        if(agd && agd.phase==='stretcher') agd.x=amb.sx-17;
+        if(amb.phaseT>=760 && agd){ agd.phase='inside'; amb.phase='close'; amb.phaseT=0; }
+      } else if(amb.phase==='close'){
+        amb.phaseT+=dt;
+        amb.doorK=1-Math.min(1, amb.phaseT/380); // doors shut — she's safely inside!
+        if(amb.phaseT>=560){
+          amb.phase='leave'; amb.phaseT=0; amb.speed=1.6;
+          sSiren(); // WEE-WOO — pro hospital!
+          floater(amb.x+amb.w/2-38, GROUND-98, 'DINA FOI PRO HOSPITAL! 🏥🚑', '#ff5252');
+        }
+      } else if(amb.phase==='leave'){
+        amb.speed=Math.min(6.4, amb.speed+0.09*f); // it speeds away with her!
+        amb.x += amb.dir*amb.speed*f; amb.mRun+=f*0.5;
+        if((amb.dir>0 && amb.x>W+50) || (amb.dir<0 && amb.x+amb.w<-50)){
+          ambulance=null; guestDina=null; // visit over — the call buttons can bring her again!
+          refreshPowerMenu();
+        }
       }
     }
   }
@@ -8532,6 +8971,11 @@ function update(dt){
     var nearY = Math.abs((lyTop+liam.h/2)-(rTop+r.h/2))<(((power==='vampire'&&vampIsBat)||power==='eagle'||power==='ironman'||power==='ship'||power==='sonic'||(power==='spider'&&spiderSwinging)||!!batSwing||(power==='superman'&&superFly))?76:46);
     if(nearX && nearY && liam.punchT<=0){
       liam.punchT = (power==='tartaruganinja' && ninjaWeapon==='nunchucks')? 140 : 240; // the CHACOS hit FAST — a flurry! his next hit can come much sooner than any other weapon's
+      // DINA SILVA SAURO (correção do Liam): she does NOT eat anybody
+      // in her own power — she PUNCHES like everyone else (the generic
+      // flow below). Her three-bite eating scene lives ONLY in the
+      // OCTOPUS ALIEN visit (the #dinaEatBtn button — see
+      // callGuestDinaEat), where the meal is the Octopus himself!
       if(power==='wolf') sBite(); else if(power==='tartaruganinja'){ if(ninjaWeapon==='swords') sSwordSlash(); else if(ninjaWeapon==='nunchucks') sNunchuckHit(); else sStaffHit(); } else if(power!=='vovo') sPunch(); // HOMEM LOBO doesn't punch — he BITES (jaws snap in drawWolfLiam via punchT)! VOVÓ ELEUSE doesn't punch either — she CHINELA (her slap sound is in her own branch, right below)! TARTARUGA NINJA doesn't punch either — he SLASHES, CLACKS or BONKS with the chosen weapon!
       if(power==='vovo'){ // CHINELADA DA VOVÓ ELEUSE (pedido do dono): her CLOSE attack on the baratas — when she gets PERTO of one, she slaps it with her CHINELO ("PÁ!", sChinelada) and the barata fica ESPREMIDA — squashed FLAT on the floor for a moment (r.squashed, handled at the top of this loop), then the normal coin flow takes over. ONE slap squashes ANY barata, even the toughest — chinelo de vó não falha! Her pão de queijo / cocô throw (the toggle) stays her FAR attack.
         r.squashed=true; r.squashT=900; slipperT=280;
@@ -9050,6 +9494,7 @@ function render(){
   // front of) the main character during her peidão visit — walking
   // in, wobbling dizzy, and lying fainted on the ground.
   if(guestDina) drawGuestDina();
+  if(ambulance) drawAmbulance(); // the rescue: ambulance, medics and the stretcher with Dina on it!
   if(facePoopFly) drawFacePoopFly(); // the cocô sailing through the air toward Tio Mike's face!
   // …and the poop house's FRONT (walls, open door, swirl roof) goes
   // OVER him — see-through while he is inside that house.
