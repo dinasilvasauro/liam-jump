@@ -897,7 +897,8 @@ var poopHouses=[], insidePoopHouse=false, insidePoopHouseT=0; // NARUTO's CASA D
 var thrownPoops=[]; // THROW-POOP projectiles: poops Liam hurls forward in an arc (normal Liam only)
 var burstQueue=[]; // BURST (cocô pra todo lado): pending launches of the all-directions ring — {t, ang} entries, t = ms until THIS cocô flies, ang = its direction; one tap queues 8 of them, each 500ms after the previous (see throwBurst / the burst pass in update())
 var peeDrops=[], peeStreamT=0, peeFallT=0, peeShotT=0, peeHold=false, peeTouchEndAt=0; // CACHOEIRINHA DE XIXI PEIDANDO: peeDrops = every flying/falling drop of xixi in the world ({x,y,vx,vy}) — the constant little pee (xixi pouquinho) spilling FORWARD off the front of the little waterfall guy AND the held-button XIXI LONJÃO (a FAR forward stream that never stops while held, PLUS extra drops aimed at the nearest bicho); a drop that touches a bicho turns it YELLOW (r.yellowT). peeHold = the pee button is being HELD right now (lonjão flowing!); peeStreamT/peeFallT/peeShotT = timers; peeTouchEndAt guards against the emulated mousedown browsers fire right after a touch.
-var guestLiam=null; // TIO MIKE'S GUEST (the #callLiamBtn button, pedido do dono): while TIO MIKE is active, a tap CALLS THE REAL LITTLE LIAM — guestLiam = {side, phase:'walkin'|'hop'|'runoff', x, y (feet), vy, face, runPh, farted}: he walks in from the corner of the screen on the side Tio Mike faces, stops right in front of him, HOPS, turns his back and lets out a PEIDO NA CARA (fart in Tio Mike's face!), then RUNS back off the screen. Only ONE visit at a time; changing form ends the visit.
+var guestLiam=null; // TIO MIKE'S GUEST (the #callLiamBtn button, pedido do dono): while TIO MIKE is active, a tap CALLS THE REAL LITTLE LIAM — guestLiam = {side, phase:'walkin'|'turn'|'hop'|'pullup'|'runoff', x, y (feet), vy, face, runPh, farted, pants (0=up, 1=fully down at his ankles), phaseT}: he walks in from the corner of the screen on the side Tio Mike faces, stops right in front of him, TURNS HIS BUTT to Tio Mike, PULLS HIS PANTS DOWN (arria as calças — white cueca, bare legs, pants bunched at his ankles!), HOPS and lets out a PEIDO NA CARA (fart in Tio Mike's face!) that flings a COCÔ onto Tio Mike's face, pulls his pants back up and RUNS back off the screen. Only ONE visit at a time; changing form ends the visit.
+var facePoopT=0, facePoopFly=null; // O COCÔ NA CARA DO TIO MIKE (pedido do dono): facePoopFly = the cocô FLYING from guest Liam's butt to Tio Mike's face {x,y,sx,sy,tx,ty,t,dur}; when it lands it GRUDA (sticks): facePoopT counts down from EXACTLY 5000ms while drawFacePoop() melts it — the pile flattens, spreads and DRIPS down his face until nothing is left. Changing form wipes it off at once.
 var spitDrops=[], spitHold=false, spitShotT=0, spitTouchEndAt=0; // TIO MIKE'S WATER SPIT (pedido do dono): spitDrops = every drop of the WATER GUN jet in the world ({x,y,vx,vy}) — while the spit button is HELD (spitHold), drops blast non-stop out of Tio Mike's mouth like the Pokémon Squirtle, aimed at the nearest bicho; each hit SHOVES the bicho back and soaks it (r.wetHits), and a bicho soaked enough goes down in a splash. spitTouchEndAt = the same emulated-mousedown guard as the pee button's.
 var explosions=[], explosionFlash=0; // COCÔ EXPLOSIVO: ONLY normal Liam's THROWN cocô explodes — when it hits the GROUND or a platform, it EXPLODES: a cinematic fireball + shockwave + screen flash + big shake + sExplosion() — and EVERY bicho the blast touches is defeated, even the toughest (see explodePoop / the explosions pass in update()). Every OTHER character's thrown cocô (Vovó Eleuse's, say) just SPLASHES on the floor, no explosion. explosions[] entries: {x,y,t,dur,maxR}
 var homingBats=[]; // BATMAN's MORCEGUINHOS TELEGUIDADOS (the #batBtn button): little bats released by Batman that fly OFF BY THEMSELVES, steering (homing!) after the nearest enemy, defeating every bicho they touch — one after another — until their flight time (life) runs out and they poof away. Entries: {x,y,ang,life,ph}
@@ -964,7 +965,7 @@ var VAMP_FORM_MS=2300, BAT_FORM_MS=1900;
 
 function reset(){
   score=0; coinsCollected=0; dist=0; worldX=0; scrollNow=0;
-  stage=1; stageElapsed=0; power=null; menuOpen=false; currentThemeIdx=0; lasers=[]; spiderT=0; spiderSwinging=false; laserT=0; shipShotT=0; shurikenT=0; fireT=0; jackpotT=0; danceNoteT=0; boneT=0; barkT=0; meowT=0; smokeT=0; whistleT=0; revT=0; repulsorT=0; iggyT=0; labubuT=0; inkT=0; gasT=0; fartT=0; bigFartT=3000; gasClouds=[]; tongueT=0; tongueStrike=null; frogHopT=0; poops=[]; poopT=0; dinoPoopHold=null; narutoPoopHold=null; poopHouses=[]; insidePoopHouse=false; insidePoopHouseT=0; poopCar=null; poopCarRide=false; poopCarMount=null; meltingPoopCars=[]; runawayPoopCars=[]; guestLiam=null; thrownPoops=[]; burstQueue=[]; peeDrops=[]; peeStreamT=0; peeFallT=0; peeShotT=0; peeHold=false; spitDrops=[]; spitHold=false; spitShotT=0; explosions=[]; explosionFlash=0; homingBats=[]; batSwing=null; ninjaWeapon='swords'; superFly=false; superHold=false; superHoverY=0; cheeseT=0; cheeses=[]; vovoPoopMode=false; slipperT=0; atomicT=0; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; camY=0; altZone=0; giftShots=[]; gifts=[]; smokePuffs=[]; pickup=null; truckRide=false; mountAnim=null; marioGrow=0; spinDash=null; poopAnim=null;
+  stage=1; stageElapsed=0; power=null; menuOpen=false; currentThemeIdx=0; lasers=[]; spiderT=0; spiderSwinging=false; laserT=0; shipShotT=0; shurikenT=0; fireT=0; jackpotT=0; danceNoteT=0; boneT=0; barkT=0; meowT=0; smokeT=0; whistleT=0; revT=0; repulsorT=0; iggyT=0; labubuT=0; inkT=0; gasT=0; fartT=0; bigFartT=3000; gasClouds=[]; tongueT=0; tongueStrike=null; frogHopT=0; poops=[]; poopT=0; dinoPoopHold=null; narutoPoopHold=null; poopHouses=[]; insidePoopHouse=false; insidePoopHouseT=0; poopCar=null; poopCarRide=false; poopCarMount=null; meltingPoopCars=[]; runawayPoopCars=[]; guestLiam=null; facePoopT=0; facePoopFly=null; thrownPoops=[]; burstQueue=[]; peeDrops=[]; peeStreamT=0; peeFallT=0; peeShotT=0; peeHold=false; spitDrops=[]; spitHold=false; spitShotT=0; explosions=[]; explosionFlash=0; homingBats=[]; batSwing=null; ninjaWeapon='swords'; superFly=false; superHold=false; superHoverY=0; cheeseT=0; cheeses=[]; vovoPoopMode=false; slipperT=0; atomicT=0; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; camY=0; altZone=0; giftShots=[]; gifts=[]; smokePuffs=[]; pickup=null; truckRide=false; mountAnim=null; marioGrow=0; spinDash=null; poopAnim=null;
   var fbR=document.getElementById('flyBtn'); if(fbR){ fbR.classList.remove('flying'); fbR.classList.remove('holding'); }
   var pbR=document.getElementById('poopBtn'); if(pbR){ pbR.classList.remove('growing'); pbR.classList.remove('autoing'); }
   var vbR=document.getElementById('vovoBtn'); if(vbR){ vbR.classList.remove('poopMode'); }
@@ -4005,8 +4006,64 @@ function drawGuestLiam(){
   ctx.fillRect(Math.round(gx+17-15*gshS), GROUND+4, Math.round(30*gshS), 3);
   ctx.save();
   if(gl.face<0){ var gcxm=gx+18; ctx.translate(gcxm,0); ctx.scale(-1,1); ctx.translate(-gcxm,0); }
-  drawLiamSprite(ctx, gx, gf2, { air: gl.phase==='hop', moving: gl.phase!=='hop', runFrame: Math.floor(gl.runPh)%2, t: t });
+  drawLiamSprite(ctx, gx, gf2, { air: gl.phase==='hop', moving: gl.phase==='walkin'||gl.phase==='runoff', runFrame: Math.floor(gl.runPh)%2, t: t });
+  // CALÇAS ARRIADAS (pedido do dono): while gl.pants > 0 his shorts
+  // are DOWN — white CUECA with the red waistband over his shorts,
+  // BARE LEGS below it, his BUTT cheeks peeking out the back, and
+  // the shorts themselves BUNCHED around his ankles, sliding down
+  // (and back up) with gl.pants. Drawn in sprite-local coords, so
+  // the flip above aims his butt at Tio Mike all by itself.
+  var gpa=gl.pants||0;
+  if(gpa>0.02){
+    px(gx+8, gf2-7, 6, 4, '#ffcf9e'); px(gx+22, gf2-7, 6, 4, '#ffcf9e'); // bare legs
+    var gpy=Math.round(gf2-13 + gpa*6); // the bunched shorts, travelling hips → ankles
+    px(gx+3, gpy, 30, 6, '#232f66'); px(gx+3, gpy, 30, 2, '#141d42');
+    px(gx+8, gpy+3, 20, 1, '#141d42'); // bunched folds
+    px(gx+5, gpy+4, 7, 2, '#10131f'); px(gx+24, gpy+4, 7, 2, '#10131f'); // leg holes at his ankles
+    px(gx+5, gf2-14, 26, 8, '#ffffff'); // the white cueca
+    px(gx+5, gf2-14, 26, 2, '#e53935'); // red waistband
+    px(gx+5, gf2-8, 26, 2, '#d9d9d9'); // cueca shading
+    px(gx+10, gf2-11, 2, 2, '#e53935'); px(gx+24, gf2-11, 2, 2, '#e53935'); // tiny hearts
+    px(gx+1, gf2-9, 6, 5, '#ffcf9e'); px(gx+2, gf2-5, 4, 2, '#f0a868'); // BUNDINHA: bare butt cheeks out the back!
+  }
   ctx.restore();
+}
+// O COCÔ VOANDO pra cara do Tio Mike (between the fart and the stick):
+// a little spiral pile sailing through the air, drawn at facePoopFly.x/y.
+function drawFacePoopFly(){
+  var fp=facePoopFly; if(!fp) return;
+  var cx=Math.round(fp.x), cy=Math.round(fp.y);
+  px(cx-6, cy-2, 12, 5, '#8d5524'); px(cx-4, cy-5, 8, 4, '#8d5524'); px(cx-1, cy-8, 3, 4, '#8d5524');
+  px(cx-4, cy-2, 3, 2, '#d29a55'); px(cx+8, cy-4, 2, 2, '#5d3a16'); // a crumb flying off!
+}
+// O COCÔ GRUDADO NA CARA DO TIO MIKE, DERRETENDO (pedido do dono):
+// drawn over Tio Mike's face (local coords of drawLiam, so it rides
+// his face wherever he goes). facePoopT runs 5000 → 0: melt goes
+// 0 → 1 and the pile FLATTENS, SPREADS a little and DRIPS longer
+// and longer streaks down his chin and neck, fading out at the end
+// — after exactly 5 seconds nothing is left but the memory. 💩
+function drawFacePoop(X, FEET){
+  if(facePoopT<=0) return;
+  var melt=1-facePoopT/5000;
+  var cx=X+19, topY=FEET-66;
+  var wdt=Math.round(22*(1+melt*0.25)), hgt=Math.max(3, Math.round(19*(1-melt*0.72)));
+  ctx.save();
+  if(melt>0.82) ctx.globalAlpha=Math.max(0,(1-melt)/0.18);
+  var dripL=Math.round(3+melt*20); // the drips GROW as it melts!
+  px(cx-8, topY+hgt-2, 3, Math.max(2,dripL-5), '#8d5524');
+  px(cx-1, topY+hgt-2, 3, dripL+3, '#8d5524'); px(cx, topY+hgt-2, 1, dripL+3, '#5d3a16');
+  px(cx+7, topY+hgt-2, 3, Math.max(2,dripL-4), '#8d5524');
+  if(melt>0.35){ var dgY=topY+hgt+dripL+4+((t*0.85)%7); px(cx, dgY, 3, 4, '#8d5524'); } // a drop sliding off the longest drip!
+  var y0=topY+hgt;
+  px(cx-Math.round(wdt/2), y0-Math.round(hgt*0.45), wdt, Math.round(hgt*0.45), '#8d5524'); // the pile's base, smeared over his face
+  px(cx-Math.round(wdt/2), y0-Math.round(hgt*0.45), wdt, 2, '#5d3a16');
+  var w2=Math.round(wdt*0.68);
+  px(cx-Math.round(w2/2), y0-Math.round(hgt*0.78), w2, Math.max(2,Math.round(hgt*0.36)), '#8d5524');
+  px(cx-Math.round(w2/2), y0-Math.round(hgt*0.78), w2, 2, '#a9713a');
+  if(hgt>7){ var w3=Math.round(wdt*0.36); px(cx-Math.round(w3/2), y0-hgt, w3, Math.round(hgt*0.24)+1, '#8d5524'); px(cx-1, y0-hgt-2, 3, 3, '#8d5524'); } // the spiral tip (gone once it's mostly melted)
+  px(cx-Math.round(wdt/2)+3, y0-Math.round(hgt*0.45)+2, 4, 2, '#d29a55'); // a shiny bit
+  ctx.restore();
+  if(melt<0.55 && Math.floor(t/6)%2===0){ px(cx-14, topY-6, 2, 3, '#7cb342'); px(cx+12, topY-9, 2, 3, '#aed581'); } // fresh stink wisps!
 }
 function drawLiam(){
   var X=Math.round(liam.x), FEET=Math.round(liam.y);
@@ -4060,6 +4117,7 @@ function drawLiam(){
     drawFrogLiam(ctx, X, FEET, { t:t, punch:liam.punchT>0, moving:liam.moving, air:air });
   } else if(power==='tiomike'){
     drawTioMikeLiam(ctx, X, FEET, { t:t, punch:liam.punchT>0, moving:liam.moving, air:air });
+    drawFacePoop(X, FEET); // if guest Liam's cocô is STUCK to his face, it sits there MELTING over 5 seconds!
     drawSpitStream(X, FEET, t); // while the spit button is held, the WATER GUN jet pours out of his mouth — Squirtle style!
   } else if(power==='tiomikeiggy'){
     drawTioMikeIggyLiam(ctx, X, FEET, { t:t, punch:liam.punchT>0||iggyT>300, moving:liam.moving, air:air });
@@ -6029,11 +6087,13 @@ function liamBurp(){
 // active, a CALL button (the #callLiamBtn button, right below the
 // spit button) appears. Every tap Tio Mike CALLS THE REAL LITTLE
 // LIAM: the boy walks in from the corner of the screen on the side
-// Tio Mike is facing, comes right up in front of him, HOPS, turns
-// his back and lets out a PEIDO NA CARA (a big fart right in Tio
-// Mike's face!) — and then RUNS AWAY back off the screen. The whole
-// visit is scripted in the guestLiam pass in update() and drawn by
-// drawGuestLiam(). One visit at a time.
+// Tio Mike is facing, comes right up in front of him, TURNS HIS
+// BUTT to him, PULLS HIS PANTS DOWN, HOPS and lets out a PEIDO NA
+// CARA (a big fart right in Tio Mike's face!) that flings a COCÔ
+// onto Tio Mike's face — it STICKS there and MELTS over exactly 5
+// seconds — then Liam pulls his pants up and RUNS AWAY back off
+// the screen. The whole visit is scripted in the guestLiam pass in
+// update() and drawn by drawGuestLiam(). One visit at a time.
 function callGuestLiam(){
   ac();
   if(power!=='tiomike') return; // safety: the call button only exists for Tio Mike
@@ -6044,7 +6104,7 @@ function callGuestLiam(){
   // from the other corner instead, so the whole visit stays visible.
   if(side>0 && liam.x+54 > W-80) side=-1;
   if(side<0 && liam.x-54 < 46) side=1;
-  guestLiam={ side:side, phase:'walkin', x:(side>0? W+26 : -60), y:GROUND, vy:0, face:-side, runPh:0, farted:false };
+  guestLiam={ side:side, phase:'walkin', x:(side>0? W+26 : -60), y:GROUND, vy:0, face:-side, runPh:0, farted:false, pants:0, phaseT:0 };
   floater(liam.x+17, liam.y-86, 'LIAM! VEM CÁ! 👦', '#ffd9a0');
   sTioMike(); // the call goes out with Tio Mike's whistle + chuckle!
 }
@@ -7173,11 +7233,15 @@ function update(dt){
   // ---- TIO MIKE'S GUEST: O LIAM DE VERDADE! (pedido do dono) ----
   // The visit the #callLiamBtn button starts (see callGuestLiam):
   // the little NORMAL Liam walks in from the corner of the screen,
-  // stops right in front of Tio Mike, HOPS and — turning his back —
-  // lets out a PEIDO NA CARA (a big fart right in Tio Mike's face,
-  // plain green gas + sFart(true) + Tio Mike blinking/wobbling with
-  // stumbleT), then RUNS back off the screen he came from. If Tio
-  // Mike's form ends mid-visit, the visit is over on the spot.
+  // stops right in front of Tio Mike, TURNS HIS BUTT to him and
+  // PULLS HIS PANTS DOWN (arria as calças!), HOPS and lets out a
+  // PEIDO NA CARA (a big fart right in Tio Mike's face, plain green
+  // gas + sFart(true) + Tio Mike blinking/wobbling with stumbleT) —
+  // and the fart FLINGS A COCÔ that lands SPLAT on Tio Mike's face,
+  // STICKS there and MELTS over exactly 5 seconds (facePoopT, drawn
+  // by drawFacePoop). Then Liam pulls his pants back up and RUNS
+  // back off the screen he came from. If Tio Mike's form ends
+  // mid-visit, the visit is over on the spot.
   if(guestLiam){
     if(power!=='tiomike'){ guestLiam=null; }
     else { var gl=guestLiam;
@@ -7186,11 +7250,17 @@ function update(dt){
         var gdx=gtx-gl.x;
         var gstp=3.1*f;
         gl.face = gdx>=0? 1 : -1;
-        if(Math.abs(gdx)<=gstp){ gl.x=gtx; gl.phase='hop'; gl.vy=-9.2; sJump(); }
+        if(Math.abs(gdx)<=gstp){ gl.x=gtx; gl.phase='turn'; gl.phaseT=0; }
         else { gl.x += (gdx>0? gstp : -gstp); gl.runPh+=f*0.34; }
+      } else if(gl.phase==='turn'){
+        gl.phaseT+=dt;
+        gl.face=gl.side; // he TURNS HIS BUTT to Tio Mike…
+        gl.pants=Math.min(1, gl.phaseT/420); // …and PULLS HIS PANTS DOWN to his ankles!
+        if(gl.phaseT>=500){ gl.phase='hop'; gl.vy=-9.2; sJump(); }
       } else if(gl.phase==='hop'){
         gl.vy+=0.55*f; gl.y+=gl.vy*f;
-        gl.face=gl.side; // mid-hop he TURNS HIS BACK to Tio Mike — butt aimed right at his face!
+        gl.face=gl.side; // mid-hop his BUTT (pants still down!) is aimed right at Tio Mike's face!
+        gl.pants=1;
         if(!gl.farted && gl.vy>-2){
           gl.farted=true;
           var gfx=gl.x+17 - gl.face*14, gfy=gl.y-16;
@@ -7198,18 +7268,45 @@ function update(dt){
           if(gasClouds.length>44) gasClouds.splice(0, gasClouds.length-44);
           burst(gfx, gfy, ['#7cb342','#aed581','#c0ca33'], 12, 2.6);
           sFart(true);
+          // O COCÔ SAI JUNTO! (pedido do dono): a little pile flies
+          // out of his butt in an arc, straight onto Tio Mike's face!
+          facePoopFly={ x:gfx, y:gfy, sx:gfx, sy:gfy, tx:liam.x+19, ty:liam.y-54, t:0, dur:240 };
           floater(liam.x+17, liam.y-88, 'PEIDO NA CARA DO TIO MIKE! 💨😂', '#aed581');
           floater(gl.x+17, gl.y-72, '😈💨', '#ffffff');
           liam.stumbleT=Math.max(liam.stumbleT,650); // Tio Mike BLINKS and wobbles — QUE FEDOR!
           shake=Math.max(shake,4);
         }
-        if(gl.y>=GROUND){ gl.y=GROUND; gl.vy=0; gl.phase='runoff'; gl.face=gl.side; }
+        if(gl.y>=GROUND){ gl.y=GROUND; gl.vy=0; gl.phase='pullup'; gl.phaseT=0; }
+      } else if(gl.phase==='pullup'){
+        gl.phaseT+=dt;
+        gl.face=gl.side;
+        gl.pants=Math.max(0, 1-gl.phaseT/280); // pulling his pants back UP!
+        if(gl.phaseT>=300){ gl.phase='runoff'; gl.face=gl.side; }
       } else if(gl.phase==='runoff'){
         gl.x += gl.side*5.4*f; gl.runPh+=f*0.5; // he RUNS away, back to his corner!
         if(gl.x<-80 || gl.x>W+60) guestLiam=null;
       }
     }
   }
+  // ---- O COCÔ NA CARA DO TIO MIKE: flying, then STUCK + MELTING ----
+  // The flying cocô arcs from guest Liam's butt to Tio Mike's face;
+  // the moment it lands it GRUDA: facePoopT starts at EXACTLY
+  // 5000ms and drawFacePoop() melts the pile away over those 5
+  // seconds — flatter, wider, drippier — until nothing is left.
+  if(power!=='tiomike'){ facePoopT=0; facePoopFly=null; } // form changed? face wiped clean!
+  if(facePoopFly){
+    var fpf=facePoopFly; fpf.t+=dt;
+    var fpk=Math.min(1, fpf.t/fpf.dur);
+    fpf.x=fpf.sx+(fpf.tx-fpf.sx)*fpk;
+    fpf.y=fpf.sy+(fpf.ty-fpf.sy)*fpk - Math.sin(fpk*Math.PI)*12; // a nice little arc!
+    if(fpk>=1){
+      facePoopFly=null; facePoopT=5000; // GRUDOU! The 5-second melt starts NOW.
+      burst(fpf.tx, fpf.ty, ['#8d5524','#5d3a16','#a9713a'], 8, 2);
+      floater(liam.x+17, liam.y-96, 'COCÔ NA CARA! 💩😂', '#d29a55');
+      shake=Math.max(shake,3);
+    }
+  }
+  if(facePoopT>0){ facePoopT-=dt; if(facePoopT<0) facePoopT=0; }
   // ---- RUNAWAY POOP CARS (correção do dono): when Naruto JUMPS OFF
   // the poop car (a tap on him to jump, see doJump), the car KEEPS
   // DRIVING ON ITS OWN in the direction it was going — nobody can
@@ -8352,6 +8449,7 @@ function render(){
   // TIO MIKE'S GUEST: the real little Liam, drawn right AFTER (in
   // front of) the main character during his fart-in-the-face visit.
   if(guestLiam) drawGuestLiam();
+  if(facePoopFly) drawFacePoopFly(); // the cocô sailing through the air toward Tio Mike's face!
   // …and the poop house's FRONT (walls, open door, swirl roof) goes
   // OVER him — see-through while he is inside that house.
   for(i=0;i<poopHouses.length;i++) drawPoopHouseFront(poopHouses[i]);
