@@ -219,6 +219,17 @@
   #spinBtn{position:absolute;top:148px;right:14px;z-index:20;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 50% 42%, #2f6bff 0%, #1e56e8 62%, #123a8a 100%);border:3px solid #000;box-shadow:0 3px 0 #000, inset 0 0 0 2px #7ecbff, 0 0 14px rgba(47,107,255,.7);cursor:pointer;display:none;align-items:center;justify-content:center;padding:0;}
   #spinBtn:active{transform:translateY(2px);box-shadow:0 1px 0 #000, inset 0 0 0 2px #7ecbff;}
   #spinBtn svg{width:38px;height:38px;overflow:visible;}
+  /* DINA SKATE BUTTON — right below the poop button slot, ONLY while
+     DINA SILVA SAURO is active: tap it and she hops ON her skateboard
+     (the vivid-pink deck!) and KEEPS skateboarding — she rolls on her
+     own in the direction she faces, faster than walking. Tap it AGAIN
+     and she hops OFF the skate and walks on her own two feet again.
+     While she is riding, the button swells and glows pink (.riding).
+     Black hoodie-dark button with a pink ring, like her outfit. */
+  #skateBtn{position:absolute;top:148px;right:14px;z-index:20;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 50% 42%, #2b2b35 0%, #17171f 62%, #0c0c12 100%);border:3px solid #000;box-shadow:0 3px 0 #000, inset 0 0 0 2px #ff2e97, 0 0 12px rgba(255,46,151,.55);cursor:pointer;display:none;align-items:center;justify-content:center;padding:0;}
+  #skateBtn:active{transform:translateY(2px);box-shadow:0 1px 0 #000, inset 0 0 0 2px #ff2e97;}
+  #skateBtn svg{width:38px;height:38px;overflow:visible;}
+  #skateBtn.riding{transform:scale(1.16);box-shadow:0 3px 0 #000, inset 0 0 0 3px #ffffff, 0 0 24px rgba(255,46,151,.95);animation:flyGlow .55s steps(2) infinite alternate;}
   /* MISS RACHEL FART BUTTON — right below the poop button, ONLY while
      MISS RACHEL is active: every tap she lets out a COLORFUL / RAINBOW
      fart (colored gas, matching her rainbow poops) that defeats any
@@ -319,6 +330,7 @@
   <button id="vovoBtn" aria-label="Trocar: jogar cocô em vez de pão de queijo"><svg class="icoCheese" viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="27" rx="17" ry="12" fill="#d98e04"/><ellipse cx="24" cy="24" rx="16" ry="12" fill="#f7b733"/><ellipse cx="18" cy="19" rx="8" ry="4.6" fill="#ffd54f"/><circle cx="29" cy="23" r="2.4" fill="#c77800"/><circle cx="15" cy="27" r="2" fill="#c77800"/><circle cx="34" cy="29" r="1.8" fill="#c77800"/><circle cx="23" cy="30" r="1.6" fill="#c77800"/></svg><svg class="icoPoop" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 Q29 9 25 13 Q33 14 34 20 Q41 23 40 31 Q39 41 24 41 Q9 41 8 31 Q7 23 14 20 Q15 14 23 13 Q19 9 24 4 Z" fill="#8d5524"/><path d="M15 14 Q24 11 31 14" stroke="#d29a55" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M14 21 Q24 17 34 21" stroke="#5d3a16" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M10 31 Q24 27 38 31" stroke="#5d3a16" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M6 13 Q3 9 6 6 M42 13 Q45 9 42 6" stroke="#7cb342" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span class="swapBadge" aria-hidden="true">⇄</span></button>
   <button id="marioBtn" aria-label="Comer um cogumelo e crescer"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 22 Q4 6 24 6 Q44 6 44 22 Q44 27 38 27 L10 27 Q4 27 4 22 Z" fill="#e52521"/><circle cx="14" cy="15" r="4.4" fill="#ffffff"/><circle cx="30" cy="11" r="5" fill="#ffffff"/><circle cx="37" cy="19" r="3.4" fill="#ffffff"/><circle cx="8" cy="21" r="2.6" fill="#ffffff"/><path d="M15 27 H33 L31 40 Q30 44 24 44 Q18 44 17 40 Z" fill="#f3e2c7"/><circle cx="20" cy="34" r="2.4" fill="#263238"/><circle cx="28" cy="34" r="2.4" fill="#263238"/></svg><span class="growBadge" id="marioCount" aria-hidden="true">0</span></button>
   <button id="spinBtn" aria-label="Spin Dash do Sonic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M2 16 H12 M0 24 H11 M2 32 H12" stroke="#7ecbff" stroke-width="2.8" stroke-linecap="round"/><circle cx="29" cy="24" r="15" fill="#1e56e8"/><circle cx="29" cy="24" r="12" fill="#2f6bff"/><circle cx="26" cy="21" r="7" fill="#5b93ff"/><path d="M17 20 Q24 14 33 15 M38 27 Q34 35 25 36 M20 31 Q17 26 19 21" stroke="#dbeafe" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="27" cy="22" r="2.6" fill="#ffffff"/></svg></button>
+  <button id="skateBtn" aria-label="Andar de skate: apertar para a Dina subir no skate rosa e ficar andando de skate; apertar de novo para ela sair do skate"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 26 Q1 22 6 21 L42 21 Q47 22 45 26 Q44 30 38 30 L10 30 Q4 30 3 26 Z" fill="#ff2e97"/><path d="M6 23.4 L42 23.4" stroke="#ff7eb0" stroke-width="2"/><path d="M5 28.6 L43 28.6" stroke="#d81b7e" stroke-width="1.6"/><rect x="11" y="30" width="4" height="3.4" fill="#90a4ae"/><rect x="33" y="30" width="4" height="3.4" fill="#90a4ae"/><circle cx="13" cy="38" r="5" fill="#263238"/><circle cx="13" cy="38" r="2" fill="#eceff1"/><circle cx="35" cy="38" r="5" fill="#263238"/><circle cx="35" cy="38" r="2" fill="#eceff1"/><path d="M8 12 L20 6 M14 14 L28 5" stroke="#ffd94a" stroke-width="2.4" stroke-linecap="round"/></svg></button>
   <button id="rachelFartBtn" aria-label="Fazer a Miss Rachel peidar colorido"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 14 H14 M4 22 H13" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="27" cy="30" rx="13" ry="9" fill="#42a5f5"/><ellipse cx="20" cy="26" rx="8" ry="6" fill="#ff5a9e"/><ellipse cx="33" cy="25" rx="8" ry="6" fill="#00c853"/><ellipse cx="27" cy="33" rx="9" ry="5" fill="#ffd23e"/><ellipse cx="22" cy="31" rx="5" ry="3.4" fill="#ab47bc"/><circle cx="18" cy="12" r="2.4" fill="#ff9800"/><circle cx="30" cy="9" r="2" fill="#26c6da"/><circle cx="38" cy="14" r="2.2" fill="#ff5a9e"/></svg></button>
   <button id="bigfootFartBtn" aria-label="Fazer o Pé Grande peidar um fumaçâo"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 44 Q20 36 24 30 Q28 24 24 18" stroke="#cfd8dc" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-dasharray="3 2.4"/><ellipse cx="24" cy="12" rx="13" ry="8" fill="#90a4ae"/><ellipse cx="17" cy="9" rx="7" ry="5" fill="#b0bec5"/><ellipse cx="31" cy="9" rx="7" ry="5" fill="#78909c"/><ellipse cx="24" cy="15" rx="9" ry="4.6" fill="#aed581"/><ellipse cx="24" cy="38" rx="11" ry="7" fill="#7cb342"/><ellipse cx="18" cy="36" rx="6" ry="4" fill="#8d5524"/><ellipse cx="31" cy="36" rx="6" ry="4" fill="#5d3a16"/></svg></button>
   <button id="batBtn" aria-label="Soltar o morceguinho teleguiado"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="26" rx="17" ry="11" fill="#ffd23e"/><path d="M7 24 Q11 14 16 21 Q18 12 22 19 Q24 13 26 19 Q30 12 32 21 Q37 14 41 24 Q37 22 34 26 Q31 22 28 27 L24 24 L20 27 Q17 22 14 26 Q11 22 7 24 Z" fill="#11131c"/><circle cx="21" cy="21" r="1.4" fill="#ffd23e"/><circle cx="27" cy="21" r="1.4" fill="#ffd23e"/></svg></button>
@@ -606,6 +618,21 @@ function sXixi(){ // XIXI PEIDANDO transformation: a bubbly little water arpeggi
   setTimeout(function(){ beep(760,.1,'sine',.06,340); },160); setTimeout(function(){ beep(1050,.14,'sine',.06,420); },240);
   setTimeout(function(){ sFart(false); },330); // ele PEIDA também!
 }
+function sDinaSkate(){ // DINA SILVA SAURO transformation: a cool little skate riff — three rising notes, the CLACK of her pink board hitting the ground, and a sparkly raptor flourish on top!
+  beep(523,.09,'square',.06,120); setTimeout(function(){ beep(659,.09,'square',.06,120); },70);
+  setTimeout(function(){ beep(784,.11,'square',.065,140); },140);
+  setTimeout(function(){ beep(210,.06,'square',.08,-70); },215); // CLACK! o shape rosa no chão!
+  setTimeout(function(){ beep(1318,.16,'triangle',.055,260); },300);
+}
+function sSkateOn(){ // HOPPING ON THE SKATE: the board CLACKS down and the wheels spin up into a happy roll!
+  beep(240,.06,'square',.08,-70); setTimeout(function(){ beep(160,.07,'square',.06,-40); },55);
+  setTimeout(function(){ beep(420,.2,'sawtooth',.04,560); },120); // as rodinhas girando!
+  setTimeout(function(){ beep(880,.12,'triangle',.05,240); },300);
+}
+function sSkateOff(){ // HOPPING OFF THE SKATE: the roll winds down and the board CLACKS to a stop under her arm!
+  beep(520,.18,'sawtooth',.04,-320); setTimeout(function(){ beep(200,.07,'square',.07,-60); },170);
+  setTimeout(function(){ beep(150,.08,'square',.06,-40); },240);
+}
 function sPeeStream(){ // THE PEE STREAM: a happy TRICKLE — quick watery blips running downhill while the jet flies!
   for(var psi=0;psi<7;psi++){ (function(n){ setTimeout(function(){ beep(1250-n*110,.06,'sine',.045,-260); }, n*55); })(psi); }
   setTimeout(function(){ sSplash(); },420);
@@ -750,7 +777,8 @@ var POWER_VOICE_FILES={
   batman:'poder-batman.mp3',
   superman:'poder-super-homem.mp3',
   tartaruganinja:'poder-tartaruga-ninja.mp3',
-  xixi:'poder-xixi-peidando.mp3'
+  xixi:'poder-xixi-peidando.mp3',
+  dinaskate:'poder-dina-silva-sauro.mp3'
 };
 var powerVoiceBufs={}, powerVoiceLoading={}, powerVoiceEls={}, powerVoicesUnlocked=false;
 function powerVoiceEl(kind){
@@ -943,6 +971,7 @@ var spitDrops=[], spitHold=false, spitShotT=0, spitTouchEndAt=0; // TIO MIKE'S W
 var explosions=[], explosionFlash=0; // COCÔ EXPLOSIVO: ONLY normal Liam's THROWN cocô explodes — when it hits the GROUND or a platform, it EXPLODES: a cinematic fireball + shockwave + screen flash + big shake + sExplosion() — and EVERY bicho the blast touches is defeated, even the toughest (see explodePoop / the explosions pass in update()). Every OTHER character's thrown cocô (Vovó Eleuse's, say) just SPLASHES on the floor, no explosion. explosions[] entries: {x,y,t,dur,maxR}
 var homingBats=[]; // BATMAN's MORCEGUINHOS TELEGUIDADOS (the #batBtn button): little bats released by Batman that fly OFF BY THEMSELVES, steering (homing!) after the nearest enemy, defeating every bicho they touch — one after another — until their flight time (life) runs out and they poof away. Entries: {x,y,ang,life,ph}
 var superFly=false, superHold=false, superHoverY=0, superPressAt=0, superPressY=0, superWasFlying=false, superTouchEndAt=0; // SUPER-HOMEM's FLIGHT (the #flyBtn button): superFly = he is UP IN THE AIR (flying/hovering); superHold = the fly button is being HELD right now (while held he RISES); superHoverY = the EXACT height he stays at when the button is released — he hovers there and can fly forward/backward at that height; superPressAt/superPressY/superWasFlying remember the current press so a quick TAP while already flying reads as "fall back down" while a real HOLD reads as "rise, then stay" (see superFlyPress/superFlyRelease)
+var dinaOnSkate=false; // DINA SILVA SAURO's SKATE (the #skateBtn button, pedido do dono): while the DINA SILVA SAURO power is active, tapping the skate button puts her ON her vivid-pink skateboard — dinaOnSkate=true: she stands on the deck and KEEPS SKATEBOARDING, rolling on her own in the direction she faces, faster than walking (see the auto-roll in update()). Tapping the button AGAIN takes her OFF the skate (dinaOnSkate=false) and she walks on her own two feet again. Changing form (or turning the power off) always starts her OFF the skate.
 var ninjaWeapon='swords'; // TARTARUGA NINJA's WEAPON (the three buttons below the atom button): 'swords' = TWO KATANAS, one in each hand (blue mask); 'nunchucks' = TWO NUNCHUCKS (chacos), one in each hand (orange mask); 'staff' = ONE long BŌ STAFF held in both hands (purple mask). Transforming always starts on the swords; tapping a weapon button swaps at once (see setNinjaWeapon).
 var batSwing=null; // BATMAN's ROPE SWING (the #ropeBtn button): while active, {anchorX} — the rope is stuck to the top of the screen at anchorX and Batman SWINGS on it (Spider-Man style hover physics in update()), smashing through every enemy he touches (the robot loop's nearY window widens while swinging, and his hits read BAT-SWING). He STAYS on the rope — there is NO timer letting go for him: pressing the rope button AGAIN swaps him onto a NEW rope fired ahead (cordinha em cordinha, Spider-Man style). A jump tap lets go (he drops back to the ground), and any character change cuts the rope.
 var giftShots=[], gifts=[]; // MAMA VIVIAN's PRESENTS: giftShots fly in an arc; when one lands it becomes a gifts[] entry that STAYS on the ground where it fell — it never disappears (only scrolls away with the world, like everything else)
@@ -956,7 +985,34 @@ var vovoPoopMode=false; // VOVÓ ELEUSE's TOGGLE (the #vovoBtn button): false = 
 var slipperT=0; // VOVÓ ELEUSE's CHINELADA pose timer: while >0 her front arm is swung DOWN with the red CHINELO in hand, mid-SLAP (set by the chinelada in the robot loop; the slap pose in drawVovoLiam). Decremented inside her update block.
 var marioGrow=0; // MARIO's MUSHROOM GROWTH (the #marioBtn button): 0 = original size. Every mushroom tap grows him one step (marioGrow 1..10, drawn bigger and bigger around his feet) with the classic growing sound; the tap AFTER 10 shrinks him back to 0. ANY character change (activatePower / endPower / reset) resets marioGrow to 0.
 var spinDash=null; // SONIC's SPIN DASH (the #spinBtn button): while active, {dir, t, dur, y, onGround, onPlatform, onPoop} — Sonic is curled in his spinning ball, launched FAR forward in dir at the FIXED height y he started from, rolling through robots (they go down on contact) AND straight over/through platforms (never stopping, landing or auto-jumping onto them) until t runs out, then he uncurls and normal physics returns. Cancelled by jumping or by any character change.
-var poopAnim=null; // PANTS-DOWN SQUAT ANIMATION (pedido do dono): EVERY time a character with a poop power makes a cocô, he first PULLS HIS PANTS DOWN and SQUATS — {t, dur} counts up through the phases (pants slide down → deep squat with a little effort shake → pants pulled back up). While the DINOSSAURO's poop button is HELD he stays squatted with his pants down the whole time (see drawLiam). Cancelled by any character change.
+var poopAnim=null; // DINA SILVA SAURO'S SKATE BUTTON (pedido do dono): while DINA
+// SILVA SAURO is active, the #skateBtn button appears below the
+// atom button. The rule is exactly the dono's:
+//  • APERTA (tap): she hops ON her vivid-pink skateboard and FICA
+//    ANDANDO DE SKATE — she keeps rolling on her own in the
+//    direction she faces (the auto-roll in update()), faster than
+//    her walking speed, wheels spinning, pink streaks flying.
+//  • APERTA DE NOVO (tap again): she hops OFF the skate and walks
+//    on her own two feet again — and the button can put her back
+//    on as many times as the dono wants.
+// Changing form always starts her OFF the skate (activatePower /
+// endPower / reset clear dinaOnSkate).
+function toggleDinaSkate(){
+  ac();
+  if(power!=='dinaskate') return; // safety: the skate button only exists for Dina
+  dinaOnSkate=!dinaOnSkate;
+  if(dinaOnSkate){
+    sSkateOn();
+    burst(liam.x+17, liam.y-8, ['#ff2e97','#ff7eb0','#ffd94a','#58b368','#ffffff'],16,3.2);
+    floater(liam.x+17, liam.y-88, 'DINA NO SKATE! 🛹', '#ff5a9e');
+  } else {
+    sSkateOff();
+    burst(liam.x+17, liam.y-8, ['#58b368','#8ee06a','#ffd94a','#ffffff'],12,2.6);
+    floater(liam.x+17, liam.y-88, 'DINA SAIU DO SKATE! 🦖', '#8ee06a');
+  }
+  refreshPowerMenu();
+}
+// PANTS-DOWN SQUAT ANIMATION (pedido do dono): EVERY time a character with a poop power makes a cocô, he first PULLS HIS PANTS DOWN and SQUATS — {t, dur} counts up through the phases (pants slide down → deep squat with a little effort shake → pants pulled back up). While the DINOSSAURO's poop button is HELD he stays squatted with his pants down the whole time (see drawLiam). Cancelled by any character change.
 var menuOpen=false;
 var particles=[], floaters=[], coinsArr=[], items=[], robots=[], obstacles=[], platforms=[], clouds=[], trees=[], confetti=[];
 var shake=0;
@@ -1005,7 +1061,7 @@ var VAMP_FORM_MS=2300, BAT_FORM_MS=1900;
 
 function reset(){
   score=0; coinsCollected=0; dist=0; worldX=0; scrollNow=0;
-  stage=1; stageElapsed=0; power=null; menuOpen=false; currentThemeIdx=0; lasers=[]; spiderT=0; spiderSwinging=false; laserT=0; shipShotT=0; shurikenT=0; fireT=0; jackpotT=0; danceNoteT=0; boneT=0; barkT=0; meowT=0; smokeT=0; whistleT=0; revT=0; repulsorT=0; iggyT=0; labubuT=0; inkT=0; gasT=0; fartT=0; bigFartT=3000; gasClouds=[]; tongueT=0; tongueStrike=null; frogHopT=0; poops=[]; poopT=0; dinoPoopHold=null; narutoPoopHold=null; poopHouses=[]; insidePoopHouse=false; insidePoopHouseT=0; poopCar=null; poopCarRide=false; poopCarMount=null; meltingPoopCars=[]; runawayPoopCars=[]; guestLiam=null; guestDina=null; facePoopT=0; facePoopFly=null; thrownPoops=[]; burstQueue=[]; peeDrops=[]; peeStreamT=0; peeFallT=0; peeShotT=0; peeHold=false; spitDrops=[]; spitHold=false; spitShotT=0; explosions=[]; explosionFlash=0; homingBats=[]; batSwing=null; ninjaWeapon='swords'; superFly=false; superHold=false; superHoverY=0; cheeseT=0; cheeses=[]; vovoPoopMode=false; slipperT=0; atomicT=0; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; camY=0; altZone=0; giftShots=[]; gifts=[]; smokePuffs=[]; pickup=null; truckRide=false; mountAnim=null; marioGrow=0; spinDash=null; poopAnim=null;
+  stage=1; stageElapsed=0; power=null; menuOpen=false; currentThemeIdx=0; lasers=[]; spiderT=0; spiderSwinging=false; laserT=0; shipShotT=0; shurikenT=0; fireT=0; jackpotT=0; danceNoteT=0; boneT=0; barkT=0; meowT=0; smokeT=0; whistleT=0; revT=0; repulsorT=0; iggyT=0; labubuT=0; inkT=0; gasT=0; fartT=0; bigFartT=3000; gasClouds=[]; tongueT=0; tongueStrike=null; frogHopT=0; poops=[]; poopT=0; dinoPoopHold=null; narutoPoopHold=null; poopHouses=[]; insidePoopHouse=false; insidePoopHouseT=0; poopCar=null; poopCarRide=false; poopCarMount=null; meltingPoopCars=[]; runawayPoopCars=[]; guestLiam=null; guestDina=null; facePoopT=0; facePoopFly=null; thrownPoops=[]; burstQueue=[]; peeDrops=[]; peeStreamT=0; peeFallT=0; peeShotT=0; peeHold=false; spitDrops=[]; spitHold=false; spitShotT=0; explosions=[]; explosionFlash=0; homingBats=[]; batSwing=null; ninjaWeapon='swords'; dinaOnSkate=false; superFly=false; superHold=false; superHoverY=0; cheeseT=0; cheeses=[]; vovoPoopMode=false; slipperT=0; atomicT=0; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; camY=0; altZone=0; giftShots=[]; gifts=[]; smokePuffs=[]; pickup=null; truckRide=false; mountAnim=null; marioGrow=0; spinDash=null; poopAnim=null;
   var fbR=document.getElementById('flyBtn'); if(fbR){ fbR.classList.remove('flying'); fbR.classList.remove('holding'); }
   var pbR=document.getElementById('poopBtn'); if(pbR){ pbR.classList.remove('growing'); pbR.classList.remove('autoing'); }
   var vbR=document.getElementById('vovoBtn'); if(vbR){ vbR.classList.remove('poopMode'); }
@@ -1412,7 +1468,7 @@ function doJump(){
   }
   if(power==='sapo'){ if(liam.onGround || liam.onPlatform){ liam.vy=-15.2; liam.onGround=false; liam.onPlatform=null; liam.vampDouble=false; sCroak(); burst(liam.x+17,liam.y+2,['#2196f3','#7ecbff','#aed581'],10,2.2); } return; }
   if(liam.onGround || liam.onPlatform || liam.onPoop){
-    liam.vy = power==='vampire'? -12.4 : (power==='mario'? -13.6 : (power==='labubu'? -12.2 : (power==='octopus'? -12.3 : (power==='tartaruganinja'? -12.4 : (power==='cocozao'? -11.9 : (power==='iggy'||power==='tiomikeiggy'? -11.8 : (power==='hulk'? -11.6 : -10.8)))))));
+    liam.vy = power==='vampire'? -12.4 : (power==='mario'? -13.6 : (power==='labubu'? -12.2 : (power==='octopus'? -12.3 : (power==='dinaskate'? -12.2 : (power==='tartaruganinja'? -12.4 : (power==='cocozao'? -11.9 : (power==='iggy'||power==='tiomikeiggy'? -11.8 : (power==='hulk'? -11.6 : -10.8))))))));
     liam.onGround=false; liam.onPlatform=null; liam.onPoop=null; liam.vampDouble=false; sJump();
     burst(liam.x+12,liam.y+2,['#ffffff','#cfe3ff'],5,1.6);
   } else if(power==='vampire' && !liam.vampDouble){
@@ -4158,6 +4214,36 @@ function drawDinaSprite(g, X, FEET, o){
   P(hx+8,hy-9,1,3,'#fff3b0'); P(hx+16,hy-10,1,4,'#fff3b0'); // feather shines
   P(hx-3,hy-4,4,5,HAIR); P(hx-4,hy+1,3,4,HAIRD); // back feathers over the hood
 }
+// DINA SILVA SAURO AS THE PLAYER (the dinaskate power, pedido do
+// dono): Liam BECOMES Dina — the very same established sprite the
+// Octopus visit uses (drawDinaSprite: green raptor, blonde feather
+// hair on her head only, ruby-red eyes, black hoodie with the flat-
+// brim cap under the hood, jeans, black-and-white sneakers, long
+// green tail). OFF the skate she walks/runs on her own two feet
+// like any other form. ON the skate (o.skate, the #skateBtn button)
+// she stands on her VIVID-PINK skateboard: pink deck with kicked-up
+// ends, grey trucks and dark wheels whose hubs spin as she rolls —
+// her sneakers planted right on the deck.
+function drawDinaSkateLiam(g, X, FEET, o){
+  function P(x,y,w,h,c){ gpx(g,x,y,w,h,c); }
+  if(!o.skate){
+    drawDinaSprite(g, X, FEET, { moving:o.moving, runFrame:o.runFrame, t:o.t });
+    return;
+  }
+  var spin=Math.floor(o.t/3)%2; // the wheels are SPINNING!
+  // ----- WHEELS (behind the deck): dark, with hubs that flash as they spin -----
+  P(X+3,FEET-6,7,6,'#263238'); P(X+30,FEET-6,7,6,'#263238');
+  P(X+5,FEET-4,3,2, spin? '#eceff1':'#78909c'); P(X+32,FEET-4,3,2, spin? '#78909c':'#eceff1');
+  // ----- TRUCKS: the little metal axles under the deck -----
+  P(X+5,FEET-8,3,2,'#90a4ae'); P(X+32,FEET-8,3,2,'#90a4ae');
+  // ----- THE DECK: VIVID PINK, with both ends kicked up -----
+  P(X-7,FEET-12,6,3,'#d81b7e'); P(X+41,FEET-12,6,3,'#d81b7e'); // kicktails!
+  P(X-4,FEET-10,48,4,'#ff2e97'); P(X-4,FEET-10,48,1,'#ff7eb0'); P(X-4,FEET-7,48,1,'#d81b7e');
+  // ----- DINA HERSELF, standing on the deck (feet line = the deck top) -----
+  drawDinaSprite(g, X, FEET-10, { moving:false, runFrame:0, t:o.t });
+  // a wind streak off her tail while she rolls!
+  if(o.moving && Math.floor(o.t/4)%2===0){ P(X-14,FEET-26,5,2,'#ffffff'); P(X-18,FEET-18,4,2,'#ff7eb0'); }
+}
 // OCTOPUS ALIEN'S GUEST — DINA SILVA SAURO herself (drawDinaSprite
 // above): she walks in facing the Octopus, wobbles DIZZY with little
 // stars circling her head when the peidão hits, tips over BACKWARD
@@ -4383,6 +4469,8 @@ function drawLiam(){
   } else if(power==='xixi'){
     drawXixiWaterfallLiam(ctx, X, FEET, { t:t, punch:liam.punchT>0, moving:liam.moving }); // NOT Liam — a little YELLOW WATERFALL GUY made of pee, with arms, legs and a face (like the Cocozão, but xixi)!
     drawXixiFall(X, FEET, t); // his pee, drawn right on him, always flowing FORWARD: pouquinho normally, LONJÃO while the pee button is held!
+  } else if(power==='dinaskate'){
+    drawDinaSkateLiam(ctx, X, FEET, { t:t, moving:liam.moving, runFrame:Math.floor(liam.runPh)%2, skate:dinaOnSkate }); // DINA SILVA SAURO herself — and, while dinaOnSkate, standing on her VIVID-PINK skateboard!
   } else if(power==='batman'){
     if(batSwing){ // THE ROPE: from the hook stuck at the TOP of the screen down to his raised hand, swinging with him!
       // NOTE: this runs inside drawLiam's face-flip transform — when he
@@ -4440,6 +4528,7 @@ function drawLiam(){
   if(power==='wolf' && Math.floor(t/6)%2===0){ px(X-6,FEET-44,2,2,'#ff5252'); px(X+44,FEET-28,2,2,'#90a4ae'); px(X+16,FEET-50,2,2,'#2246c8'); }
   if(power==='batman' && Math.floor(t/6)%2===0){ px(X-6,FEET-52,2,2,'#ffd23e'); px(X+42,FEET-34,2,2,'#171a24'); px(X+16,FEET-58,2,2,'#ffffff'); }
   if(power==='xixi' && Math.floor(t/5)%2===0){ px(X-6,FEET-30,2,2,'#aed581'); px(X+44,FEET-16,2,3,'#ffd23e'); px(X+16,FEET-44,2,2,'#ffea00'); }
+  if(power==='dinaskate' && Math.floor(t/6)%2===0){ px(X-8,FEET-52,2,2,'#ff2e97'); px(X+44,FEET-34,2,2,'#ffd94a'); px(X+16,FEET-64,2,2,'#8ee06a'); if(dinaOnSkate){ px(X-12,FEET-10,3,2,'#ff7eb0'); px(X+46,FEET-22,2,2,'#ffffff'); } }
   if(power==='tartaruganinja' && Math.floor(t/6)%2===0){ px(X-8,FEET-44,2,2,'#69f0ae'); px(X+44,FEET-30,2,2,'#fb8c00'); px(X+16,FEET-58,2,2,'#2e9e4f'); if(ninjaWeapon==='swords'){ px(X+52,FEET-40,3,2,'#eceff1'); } else if(ninjaWeapon==='nunchucks'){ px(X+46,FEET-44,2,2,'#ffb74d'); } else { px(X+50,FEET-36,3,2,'#ce93d8'); } }
   if(power==='superman' && Math.floor(t/5)%2===0){ px(X-8,FEET-40,2,2,'#2f6bff'); px(X+42,FEET-30,2,2,'#d32f2f'); px(X+16,FEET-58,2,2,'#ffd23e'); if(superFly){ px(X-12,FEET-14,3,2,'#ffffff'); px(X+40,FEET-18,3,2,'#a8ecff'); } }
   if(power==='tiogu' && Math.floor(t/6)%2===0){ px(X-6,FEET-58,2,2,'#f2b183'); px(X+44,FEET-40,2,2,'#e07f1e'); px(X+16,FEET-66,2,2,'#ffd23e'); }
@@ -5274,7 +5363,8 @@ var POWER_INFO={
   batman:{ label:'🦇 LIAM BATMAN!', color:'#ffd23e', fill:'repeating-linear-gradient(90deg,#2b2f3a 0 14px,#ffd23e 14px 28px)' },
   superman:{ label:'🦸 LIAM SUPER-HOMEM!', color:'#7ecbff', fill:'repeating-linear-gradient(90deg,#1e56e8 0 14px,#d32f2f 14px 28px)' },
   tartaruganinja:{ label:'🐢 LIAM TARTARUGA NINJA!', color:'#69f0ae', fill:'repeating-linear-gradient(90deg,#2e9e4f 0 14px,#fb8c00 14px 28px)' },
-  xixi:{ label:'💦 CACHOEIRINHA DE XIXI PEIDANDO!', color:'#ffee58', fill:'repeating-linear-gradient(90deg,#ffd23e 0 14px,#f9a825 14px 28px)' }
+  xixi:{ label:'💦 CACHOEIRINHA DE XIXI PEIDANDO!', color:'#ffee58', fill:'repeating-linear-gradient(90deg,#ffd23e 0 14px,#f9a825 14px 28px)' },
+  dinaskate:{ label:'🦖 DINA SILVA SAURO!', color:'#ff5a9e', fill:'repeating-linear-gradient(90deg,#58b368 0 14px,#ff2e97 14px 28px)' }
 };
 // PERMANENT POWERS (pedido do Liam, 2026-12-20): a transformation chosen
 // on the powers screen NEVER expires — no timer, no countdown. It stays
@@ -5287,7 +5377,7 @@ function activatePower(kind){
   if(spitHold) spitRelease(); // switching forms stops Tio Mike's water spit too
   power=kind;
   powerTotal=0; powerUntil=Infinity;
-  vampIsBat=false; vampFormT=0; spiderT=0; spiderSwinging=false; laserT=0; shipShotT=0; shurikenT=0; fireT=0; danceNoteT=0; boneT=0; barkT=0; meowT=0; smokeT=0; whistleT=0; revT=0; repulsorT=0; iggyT=0; labubuT=0; inkT=0; lasers=[]; enemyLasers=[]; gasT=0; fartT=300; bigFartT=2400; gasClouds=[]; tongueT=0; tongueStrike=null; frogHopT=0; poopT=3500; cheeseT=250; cheeses=[]; vovoPoopMode=false; slipperT=0; atomicT=12000+Math.random()*6000; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; truckRide=false; mountAnim=null; pickup=null; poopCarRide=false; poopCarMount=null; marioGrow=0; spinDash=null; poopAnim=null; homingBats=[]; batSwing=null; ninjaWeapon='swords'; superFly=false; superHold=false; superHoverY=0; // changing character ALWAYS lands Super-Homem — no flying carries over to another form // changing character ALWAYS resets Mario's mushroom growth AND cancels Sonic's spin dash (and any pants-down squat in progress) — and Batman's homing bats vanish + his rope swing is cut. Enemy lasers vanish too: the aliens/UFOs only exist while HOMEM LOBO is active — any other form brings the normal robots (and no enemy fire) back.
+  vampIsBat=false; vampFormT=0; spiderT=0; spiderSwinging=false; laserT=0; shipShotT=0; shurikenT=0; fireT=0; danceNoteT=0; boneT=0; barkT=0; meowT=0; smokeT=0; whistleT=0; revT=0; repulsorT=0; iggyT=0; labubuT=0; inkT=0; lasers=[]; enemyLasers=[]; gasT=0; fartT=300; bigFartT=2400; gasClouds=[]; tongueT=0; tongueStrike=null; frogHopT=0; poopT=3500; cheeseT=250; cheeses=[]; vovoPoopMode=false; slipperT=0; atomicT=12000+Math.random()*6000; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; truckRide=false; mountAnim=null; pickup=null; poopCarRide=false; poopCarMount=null; marioGrow=0; spinDash=null; poopAnim=null; homingBats=[]; batSwing=null; ninjaWeapon='swords'; dinaOnSkate=false; superFly=false; superHold=false; superHoverY=0; // changing character ALWAYS lands Super-Homem — no flying carries over to another form // changing character ALWAYS resets Mario's mushroom growth AND cancels Sonic's spin dash (and any pants-down squat in progress) — and Batman's homing bats vanish + his rope swing is cut. Enemy lasers vanish too: the aliens/UFOs only exist while HOMEM LOBO is active — any other form brings the normal robots (and no enemy fire) back.
   robots=robots.filter(function(r){ return !r.saucer; }); // ambient saucers belong to the WOLF only — any form change makes the discs vanish from the sky
   if(kind==='wolf'){ for(var wi=0;wi<robots.length;wi++){ robots[wi].shootT=500+Math.random()*1100; } saucerT=1500; robots.push(makeSaucer(Math.random()<0.5?-1:1)); burst(liam.x+17,liam.y-26,['#90a4ae','#607d8b','#ff5252','#2246c8'],10,2); }
   document.getElementById('powerBarWrap').classList.remove('on');
@@ -5299,7 +5389,7 @@ function endPower(silent){
   if(narutoPoopHold) narutoPoopRelease(); // turning back to normal stops Naruto's auto-poop stream
   if(peeHold) peeRelease(); // turning back to normal stops the xixi lonjão too
   if(spitHold) spitRelease(); // turning back to normal stops Tio Mike's water spit too
-  power=null; powerUntil=0; vampIsBat=false; vampFormT=0; spiderSwinging=false; lasers=[]; enemyLasers=[]; gasClouds=[]; tongueStrike=null; tongueT=0; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; truckRide=false; mountAnim=null; pickup=null; poopCarRide=false; poopCarMount=null; vovoPoopMode=false; cheeses=[]; slipperT=0; marioGrow=0; spinDash=null; poopAnim=null; homingBats=[]; batSwing=null; ninjaWeapon='swords'; superFly=false; superHold=false; superHoverY=0; // back to normal Liam: Super-Homem's flight is over too — he drops back to the ground (the y clamp right below puts him there) // back to normal Liam: Mario growth and spin dash reset too (and any pants-down squat in progress), Batman's bats vanish and his rope is cut — and the aliens turn back into the usual robots, enemy lasers gone
+  power=null; powerUntil=0; vampIsBat=false; vampFormT=0; spiderSwinging=false; lasers=[]; enemyLasers=[]; gasClouds=[]; tongueStrike=null; tongueT=0; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; truckRide=false; mountAnim=null; pickup=null; poopCarRide=false; poopCarMount=null; vovoPoopMode=false; cheeses=[]; slipperT=0; marioGrow=0; spinDash=null; poopAnim=null; homingBats=[]; batSwing=null; ninjaWeapon='swords'; dinaOnSkate=false; superFly=false; superHold=false; superHoverY=0; // back to normal Liam: Super-Homem's flight is over too — he drops back to the ground (the y clamp right below puts him there) // back to normal Liam: Mario growth and spin dash reset too (and any pants-down squat in progress), Batman's bats vanish and his rope is cut — and the aliens turn back into the usual robots, enemy lasers gone
   robots=robots.filter(function(r){ return !r.saucer; }); saucerT=0; // the ambient flying saucers vanish too — they only exist while the wolf is out
   if(liam.y>GROUND) liam.y=GROUND;
   document.getElementById('powerBarWrap').classList.remove('on');
@@ -5335,6 +5425,7 @@ var BATMAN_ICON='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 4 L18 
 var SUPERMAN_ICON='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 34 Q2 40 5 45 L14 40 L12 30 Z" fill="#d32f2f"/><path d="M42 34 Q46 40 43 45 L34 40 L36 30 Z" fill="#d32f2f"/><path d="M9 6 H39 L39 22 L24 43 L9 22 Z" fill="#ffd23e"/><path d="M12.5 9.5 H35.5 L35.5 20.5 L24 38 L12.5 20.5 Z" fill="#d32f2f"/><text x="24" y="27" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#ffd23e" text-anchor="middle">S</text></svg>';
 var TURTLE_ICON='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M40 30 Q46 36 42 43 Q36 46 33 40 Q38 38 37 33 Q35 29 40 30 Z" fill="#fb8c00"/><ellipse cx="22" cy="27" rx="17" ry="15" fill="#2e9e4f"/><ellipse cx="22" cy="27" rx="17" ry="15" fill="none"/><path d="M8 20 Q22 12 36 20 L36 24 Q22 17 8 24 Z" fill="#1e7a35"/><ellipse cx="22" cy="31" rx="11" ry="9" fill="#f3e2b3"/><path d="M13 29 h18 M14 35 h16" stroke="#d9bc72" stroke-width="1.8"/><rect x="5" y="14" width="34" height="8" rx="4" fill="#fb8c00"/><circle cx="15" cy="18" r="3" fill="#ffffff"/><circle cx="29" cy="18" r="3" fill="#ffffff"/><circle cx="15.6" cy="18.4" r="1.5" fill="#12240f"/><circle cx="29.6" cy="18.4" r="1.5" fill="#12240f"/><path d="M17 26 Q22 29 27 26" stroke="#14532a" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 var XIXI_ICON='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 38 v5 M31 38 v5" stroke="#f9a825" stroke-width="3.6" stroke-linecap="round"/><path d="M9 22 Q3 25 4 30 M39 22 Q45 25 44 30" stroke="#f9a825" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M19 3 h10 l2 7 H17 Z" fill="#ffd23e"/><path d="M15 10 h18 l3 9 H12 Z" fill="#ffea00"/><path d="M11 19 h26 l3 13 H8 Z" fill="#ffd23e"/><path d="M20 12 v18 M28 12 v18" stroke="#fff59d" stroke-width="2.2" stroke-linecap="round"/><circle cx="19.5" cy="16.5" r="2.8" fill="#fff"/><circle cx="28.5" cy="16.5" r="2.8" fill="#fff"/><circle cx="19.5" cy="17.1" r="1.4" fill="#5d4300"/><circle cx="28.5" cy="17.1" r="1.4" fill="#5d4300"/><path d="M19 25 Q24 29 29 25" stroke="#7a5200" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="24" cy="35" rx="14" ry="3.2" fill="#fff9c4"/><ellipse cx="41" cy="9" rx="4.6" ry="3.2" fill="#aed581"/><ellipse cx="44" cy="7" rx="3.6" ry="2.6" fill="#7cb342"/></svg>';
+var DINA_ICON='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 28 Q2 26 3 21 L10 22 Q12 25 11 29 Z" fill="#3d8b4f"/><path d="M10 7 L13 1 L16 7 L20 2 L23 7 L27 3 L29 9 L12 11 Z" fill="#ffd94a"/><path d="M12 11 Q10 3 24 3 Q38 3 37 12 L37 18 Q30 13 24 13 Q17 13 12 17 Z" fill="#14141a"/><path d="M13 15 L35 15 L42 18 L35 19 L13 19 Z" fill="#101016"/><ellipse cx="24" cy="25" rx="12" ry="10" fill="#58b368"/><path d="M30 22 L44 24 L43 29 L30 29 Z" fill="#58b368"/><path d="M31 27 L42 28" stroke="#3d8b4f" stroke-width="1.6"/><circle cx="41" cy="24.4" r="1.1" fill="#2e6b3e"/><circle cx="21" cy="23" r="3.6" fill="#ffd9e0"/><circle cx="21" cy="23" r="2.2" fill="#e53935"/><circle cx="21" cy="23" r="1" fill="#4a0d0d"/><circle cx="20" cy="21.8" r="0.8" fill="#fff"/><rect x="5" y="38" width="38" height="4.4" rx="2.2" fill="#ff2e97"/><rect x="5" y="38" width="38" height="1.6" rx="0.8" fill="#ff7eb0"/><circle cx="13" cy="45" r="2.4" fill="#263238"/><circle cx="13" cy="45" r="1" fill="#eceff1"/><circle cx="35" cy="45" r="2.4" fill="#263238"/><circle cx="35" cy="45" r="1" fill="#eceff1"/></svg>';
 var POWER_MENU=[
   ['zombie','🧟'],['vampire','🧛'],['hulk','💪'],['spider','🕷️'],['eagle','🦅'],
   ['lion','🦁'],['ship','🚀'],['bigfoot','🦶'],['mario','🍄'],['naruto','🍜'],
@@ -5342,7 +5433,7 @@ var POWER_MENU=[
   ['cat','🐱'],['missrachel','👩‍🏫'],['train','🚂'],['car','🏎️'],
   ['ironman',IRONMAN_ICON],['sonic',SONIC_ICON],['labubu',LABUBU_ICON],['shrek',SHREK_ICON],['iggy',IGGY_ICON],
   ['octopus',OCTOPUS_ICON],['cocozao',COCO_ICON],['sapo',FROG_ICON],['tiomike',TIOMIKE_ICON],['tiomikeiggy',TIOMIKEIGGY_ICON],['vovo',VOVO_ICON],
-  ['luna',LUNA_ICON],['didizona',DIDIZONA_ICON],['dara',DARA_ICON],['vivian',VIVIAN_ICON],['wolf',WOLF_ICON],['tiogu',GU_ICON],['batman',BATMAN_ICON],['superman',SUPERMAN_ICON],['tartaruganinja',TURTLE_ICON],['xixi',XIXI_ICON]
+  ['luna',LUNA_ICON],['didizona',DIDIZONA_ICON],['dara',DARA_ICON],['vivian',VIVIAN_ICON],['wolf',WOLF_ICON],['tiogu',GU_ICON],['batman',BATMAN_ICON],['superman',SUPERMAN_ICON],['tartaruganinja',TURTLE_ICON],['xixi',XIXI_ICON],['dinaskate',DINA_ICON]
 ];
 var POWER_SOUNDS={
   zombie:function(){ sBurger(); }, vampire:function(){ sVampire(); }, hulk:function(){ sHulk(); },
@@ -5362,7 +5453,8 @@ var POWER_SOUNDS={
   batman:function(){ sBatman(); },
   superman:function(){ sSuperman(); },
   tartaruganinja:function(){ sNinjaTurtle(); },
-  xixi:function(){ sXixi(); }
+  xixi:function(){ sXixi(); },
+  dinaskate:function(){ sDinaSkate(); }
 };
 var POWER_BURSTS={
   zombie:['#69c24a','#8dff6a','#2e5b23'], vampire:['#b39ddb','#7a2e9e','#ff5252','#fff'],
@@ -5392,7 +5484,8 @@ var POWER_BURSTS={
   batman:['#171a24','#2b2f3a','#ffd23e','#9e9e9e','#ffffff'],
   superman:['#1e56e8','#2f6bff','#d32f2f','#ffd23e','#ffffff'],
   tartaruganinja:['#2e9e4f','#69f0ae','#fb8c00','#f3e2b3','#ffffff'],
-  xixi:['#ffd23e','#ffea00','#f9a825','#aed581','#ffffff']
+  xixi:['#ffd23e','#ffea00','#f9a825','#aed581','#ffffff'],
+  dinaskate:['#58b368','#8ee06a','#ff2e97','#ffd94a','#ffffff']
 };
 function refreshPowerMenu(){
   var btns=document.querySelectorAll('#powerGrid .powerBtn');
@@ -5479,6 +5572,10 @@ function refreshPowerMenu(){
   // HELD (the xixi lonjão is flowing).
   var peb=document.getElementById('peeBtn');
   if(peb){ peb.style.display = power==='xixi' ? 'flex' : 'none'; if(peeHold) peb.classList.add('streaming'); else peb.classList.remove('streaming'); }
+  // DINA SILVA SAURO'S SKATE BUTTON: shows ONLY while she is active,
+  // and wears the .riding glow while she is ON the skate (dinaOnSkate).
+  var skb=document.getElementById('skateBtn');
+  if(skb){ skb.style.display = power==='dinaskate' ? 'flex' : 'none'; if(dinaOnSkate) skb.classList.add('riding'); else skb.classList.remove('riding'); }
   // TIO MIKE'S SPIT-WATER BUTTON: shows ONLY while Tio Mike is
   // active, and wears the .spitting glow while the button is HELD
   // (the Squirtle water jet is pouring!).
@@ -6599,6 +6696,7 @@ function closePowerMenu(){
   document.getElementById('bigfootFartBtn').addEventListener('click',function(e){ e.stopPropagation(); bigfootFart(); });
   document.getElementById('batBtn').addEventListener('click',function(e){ e.stopPropagation(); launchHomingBat(); });
   document.getElementById('ropeBtn').addEventListener('click',function(e){ e.stopPropagation(); startBatSwing(); });
+  document.getElementById('skateBtn').addEventListener('click',function(e){ e.stopPropagation(); toggleDinaSkate(); });
   document.getElementById('swordBtn').addEventListener('click',function(e){ e.stopPropagation(); setNinjaWeapon('swords'); });
   document.getElementById('nunchuckBtn').addEventListener('click',function(e){ e.stopPropagation(); setNinjaWeapon('nunchucks'); });
   document.getElementById('staffBtn').addEventListener('click',function(e){ e.stopPropagation(); setNinjaWeapon('staff'); });
@@ -6645,6 +6743,11 @@ function update(dt){
   // carro de cocô rolls ON ITS OWN the way he faces (holding a side
   // steers/flips it) until he jumps off.
   if(poopCarRide && dir===0){ dir=liam.face; mag=1; }
+  // ON DINA'S SKATE: once she is ON the skateboard she FICA ANDANDO
+  // DE SKATE — she keeps rolling ON HER OWN in the direction she
+  // faces (holding a side steers/flips her) until the skate button
+  // is tapped again and she hops off.
+  if(power==='dinaskate' && dinaOnSkate && dir===0){ dir=liam.face; mag=1; }
   // SPIN DASH: while the dash lasts, Sonic's movement is the DASH
   // itself — curled in his ball, flying forward in the dash direction
   // no matter what the player holds.
@@ -6658,6 +6761,7 @@ function update(dt){
   else if(power==='ship') maxSp=4.6;
   else if(power==='superman') maxSp= superFly? 5.4 : 4.2; // SUPER-HOMEM: fast on foot — and even FASTER in the air, flying forward/backward at his locked height!
   else if(power==='tartaruganinja') maxSp=4.5; // TARTARUGA NINJA: quick and agile — ninja-fast on his little turtle feet!
+  else if(power==='dinaskate') maxSp= dinaOnSkate? 5.8 : 4.4; // DINA SILVA SAURO: quick on her raptor feet — and FAST on her pink skateboard, rolling way quicker than walking!
   else if(power==='naruto') maxSp=4.5;
   else if(power==='cat') maxSp=4.2;
   else if(power==='wolf') maxSp=4.6; // HOMEM LOBO: a fast, fierce predator — quicker than the cat!
@@ -6699,6 +6803,10 @@ function update(dt){
 
   if(liam.moving && (liam.onGround||liam.onPlatform)) liam.runPh+=f*0.38*(0.4+mag);
   // BIGFOOT STOMP: giant feet thud as he walks — dust puffs + a little shake
+  // SKATE STREAKS: while Dina rolls on her pink board, little pink-and-white speed streaks puff off the wheels behind her
+  if(power==='dinaskate' && dinaOnSkate && liam.moving && (liam.onGround||liam.onPlatform||liam.onPoop) && frame%5===0){
+    particles.push({x:liam.x+17-liam.face*20, y:liam.y-3, vx:-liam.face*(0.6+Math.random()*0.8), vy:-0.25-Math.random()*0.4, g:0.02, life:11+Math.random()*7, c:Math.random()<0.5?'#ff5a9e':'#ffffff', s:2});
+  }
   if((power==='bigfoot') && liam.moving && (liam.onGround||liam.onPlatform) && frame%16===0){
     shake=Math.max(shake,2.5);
     burst(liam.x+17,liam.y+2,['#c9a06a','#8a5a2b','#7a4a21'],6,2);
