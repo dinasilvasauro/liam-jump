@@ -300,6 +300,17 @@
   #flyBtn.flying{box-shadow:0 3px 0 #000, inset 0 0 0 2px #ffffff, 0 0 20px rgba(255,210,62,.95);animation:flyGlow .7s steps(2) infinite alternate;}
   @keyframes flyGlow{from{filter:brightness(1)}to{filter:brightness(1.28)}}
   #flyBtn.holding{transform:scale(1.2);box-shadow:0 3px 0 #000, inset 0 0 0 2px #ffd23e, 0 0 24px rgba(255,210,62,1);}
+  /* SKELETON JACK'S SLEIGH BUTTON — in the poop-button slot (top
+     slot), ONLY while SKELETON JACK is active: APERTA (tap) and
+     Santa's sleigh flies in, picks him up and he rides it a little
+     above the ground, throwing presentinhos non-stop; APERTA DE
+     NOVO (tap again) and he jumps OFF the sleigh and lands back on
+     the ground while the sleigh flies away. While the sleigh is out
+     (coming, riding or leaving) the button wears the .riding glow. */
+  #sleighBtn{position:absolute;top:90px;right:14px;z-index:20;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 50% 42%, #e53935 0%, #b71c1c 55%, #5d0d0d 100%);border:3px solid #000;box-shadow:0 3px 0 #000, inset 0 0 0 2px #ffd23e, 0 0 14px rgba(229,57,53,.7);cursor:pointer;display:none;align-items:center;justify-content:center;padding:0;}
+  #sleighBtn:active{transform:translateY(2px);box-shadow:0 1px 0 #000, inset 0 0 0 2px #ffd23e;}
+  #sleighBtn svg{width:38px;height:38px;overflow:visible;}
+  #sleighBtn.riding{transform:scale(1.16);box-shadow:0 3px 0 #000, inset 0 0 0 3px #ffffff, 0 0 24px rgba(255,210,62,.95);animation:flyGlow .55s steps(2) infinite alternate;}
   /* TARTARUGA NINJA WEAPON BUTTONS — THREE buttons in a column right
      BELOW the atom (power) button, ONLY while TARTARUGA NINJA is
      active: ESPADAS (two katanas, one in each hand), CHACOS (two
@@ -361,6 +372,7 @@
   <button id="bigfootFartBtn" aria-label="Fazer o Pé Grande peidar um fumaçâo"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 44 Q20 36 24 30 Q28 24 24 18" stroke="#cfd8dc" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-dasharray="3 2.4"/><ellipse cx="24" cy="12" rx="13" ry="8" fill="#90a4ae"/><ellipse cx="17" cy="9" rx="7" ry="5" fill="#b0bec5"/><ellipse cx="31" cy="9" rx="7" ry="5" fill="#78909c"/><ellipse cx="24" cy="15" rx="9" ry="4.6" fill="#aed581"/><ellipse cx="24" cy="38" rx="11" ry="7" fill="#7cb342"/><ellipse cx="18" cy="36" rx="6" ry="4" fill="#8d5524"/><ellipse cx="31" cy="36" rx="6" ry="4" fill="#5d3a16"/></svg></button>
   <button id="batBtn" aria-label="Soltar o morceguinho teleguiado"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="26" rx="17" ry="11" fill="#ffd23e"/><path d="M7 24 Q11 14 16 21 Q18 12 22 19 Q24 13 26 19 Q30 12 32 21 Q37 14 41 24 Q37 22 34 26 Q31 22 28 27 L24 24 L20 27 Q17 22 14 26 Q11 22 7 24 Z" fill="#11131c"/><circle cx="21" cy="21" r="1.4" fill="#ffd23e"/><circle cx="27" cy="21" r="1.4" fill="#ffd23e"/></svg></button>
   <button id="flyBtn" aria-label="Voar: segure para subir, solte para ficar na altura, toque de novo para cair"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 6 L16 2 L18 8 M40 6 L32 2 L30 8" stroke="#ffffff" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M10 12 H38 L38 24 L24 43 L10 24 Z" fill="#ffd23e"/><path d="M13 15 H35 L35 23 L24 38 L13 23 Z" fill="#d32f2f"/><text x="24" y="29" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#ffd23e" text-anchor="middle">S</text><path d="M6 34 Q2 40 6 44 M42 34 Q46 40 42 44" stroke="#e53935" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></button>
+  <button id="sleighBtn" aria-label="Chamar o trenó do Papai Noel: apertar para o trenó vir voando, pegar o Skeleton Jack e sair voando baixinho jogando presentinhos; apertar de novo para ele pular do trenó e voltar para o chão"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 40 Q24 44 42 40" stroke="#f2b81e" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M38 40 Q44 40 43 34" stroke="#f2b81e" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M12 36 L14 31 M34 36 L32 31" stroke="#b8860b" stroke-width="2.6"/><path d="M7 24 L41 24 L37 33 L10 33 Z" fill="#c62828"/><path d="M7 24 L41 24 L40 27 L8 27 Z" fill="#e53935"/><path d="M7 23 H41" stroke="#ffd23e" stroke-width="2"/><path d="M38 24 Q43 24 42 19" stroke="#c62828" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="10" y="12" width="10" height="9" fill="#2e7d32"/><rect x="10" y="12" width="10" height="3" fill="#43a047"/><rect x="14" y="12" width="2.4" height="9" fill="#ffd23e"/><rect x="23" y="9" width="9" height="8" fill="#e53935"/><rect x="26.4" y="9" width="2.2" height="8" fill="#ffd23e"/><rect x="23" y="12" width="9" height="2.2" fill="#ffd23e"/><circle cx="5" cy="8" r="1.6" fill="#ffffff"/><circle cx="44" cy="6" r="1.6" fill="#ffffff"/><circle cx="36" cy="3" r="1.3" fill="#ffffff"/></svg></button>
   <button id="ropeBtn" aria-label="Jogar a corda e balançar"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 44 Q16 30 22 22" stroke="#cfd8dc" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-dasharray="4 2.6"/><path d="M22 22 L30 12" stroke="#ffd23e" stroke-width="3" stroke-linecap="round"/><path d="M30 12 Q29 5 35 5 Q41 5 40 11 Q39 16 34 15" stroke="#ffd23e" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="13" cy="45" r="2.6" fill="#90a4ae"/></svg></button>
   <button id="swordBtn" class="ninjaWeaponBtn" aria-label="Escolher as espadas: duas espadas, uma em cada mão"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 6 L30 30" stroke="#eceff1" stroke-width="4" stroke-linecap="round"/><path d="M10 6 L30 30" stroke="#90a4ae" stroke-width="1.4" stroke-linecap="round"/><path d="M38 6 L18 30" stroke="#eceff1" stroke-width="4" stroke-linecap="round"/><path d="M38 6 L18 30" stroke="#90a4ae" stroke-width="1.4" stroke-linecap="round"/><path d="M27 27 L35 35" stroke="#ffd23e" stroke-width="3.4" stroke-linecap="round"/><path d="M21 27 L13 35" stroke="#ffd23e" stroke-width="3.4" stroke-linecap="round"/><path d="M33 33 L40 40" stroke="#5d3a16" stroke-width="4.4" stroke-linecap="round"/><path d="M15 33 L8 40" stroke="#5d3a16" stroke-width="4.4" stroke-linecap="round"/><circle cx="42" cy="42" r="2.4" fill="#ffd23e"/><circle cx="6" cy="42" r="2.4" fill="#ffd23e"/></svg></button>
   <button id="nunchuckBtn" class="ninjaWeaponBtn" aria-label="Escolher os chacos: dois chacos, um em cada mão"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 8 L16 20" stroke="#8d5524" stroke-width="5" stroke-linecap="round"/><path d="M16 20 L28 24" stroke="#cfd8dc" stroke-width="1.8" stroke-dasharray="3 2.4" fill="none"/><path d="M28 24 L24 38" stroke="#8d5524" stroke-width="5" stroke-linecap="round"/><path d="M40 8 L32 20" stroke="#8d5524" stroke-width="5" stroke-linecap="round"/><path d="M32 20 L20 24" stroke="#cfd8dc" stroke-width="1.8" stroke-dasharray="3 2.4" fill="none"/><path d="M20 24 L24 10" stroke="#a9713a" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="24" r="2" fill="#ffd23e"/></svg></button>
@@ -490,6 +502,15 @@ function sDance(){
 function sSwing(){beep(700,.18,'sine',.05,700);}
 function sMonster(){beep(70,.4,'sawtooth',.12,30); setTimeout(function(){beep(55,.45,'sawtooth',.12,-15);},150); setTimeout(function(){beep(110,.3,'sawtooth',.1,60);},330); setTimeout(function(){beep(160,.22,'square',.08,120);},520);}
 function sSkeleton(){var seq=[[1318,0],[1174,80],[1046,160],[1318,240],[1568,320]]; for(var i=0;i<seq.length;i++) noteAt(seq[i][0],seq[i][1],.09,'triangle',.07); setTimeout(function(){beep(880,.14,'triangle',.06,-200);},420);}
+function sSkeletonJack(){ // SKELETON JACK transformation: a spooky music-box waltz — three eerie high notes, a rattling bone slide, then two jingle bells on top (Halloween meets Christmas!)
+  var seq=[[1568,0],[1318,110],[1046,220],[1174,330]]; for(var i=0;i<seq.length;i++) noteAt(seq[i][0],seq[i][1],.11,'triangle',.07);
+  setTimeout(function(){beep(392,.16,'sawtooth',.045,-160);},430);
+  setTimeout(function(){beep(2637,.1,'sine',.06);},560); setTimeout(function(){beep(2637,.14,'sine',.06);},660);
+}
+function sSleighBells(){ // JINGLE BELLS: a bright little shake of sleigh bells — ding-ding, ding-ding!
+  var seq=[[2637,0],[2637,70],[2637,140],[2349,230],[2637,300],[2637,370]]; for(var i=0;i<seq.length;i++) noteAt(seq[i][0],seq[i][1],.07,'sine',.05);
+}
+function sJingle(){ beep(2637,.06,'sine',.035); setTimeout(function(){beep(2349,.07,'sine',.03);},55); } // one soft bell shake as a presentinho leaves Jack's hand
 function sBoneThrow(){beep(500,.08,'sine',.045,700); setTimeout(function(){beep(750,.06,'sine',.035,500);},40);}
 function sDogPickup(){beep(300,.1,'square',.07,300); setTimeout(function(){beep(200,.12,'square',.08,-60);},90); setTimeout(function(){beep(200,.12,'square',.08,-60);},240);}
 function sBark(){beep(210,.09,'square',.085,-70); setTimeout(function(){beep(190,.1,'square',.085,-60);},130);}
@@ -824,7 +845,8 @@ var POWER_VOICE_FILES={
   superman:'poder-super-homem.mp3',
   tartaruganinja:'poder-tartaruga-ninja.mp3',
   xixi:'poder-xixi-peidando.mp3',
-  dinaskate:'poder-dina-silva-sauro.mp3'
+  dinaskate:'poder-dina-silva-sauro.mp3',
+  skeletonjack:'poder-skeleton-jack.mp3'
 };
 var powerVoiceBufs={}, powerVoiceLoading={}, powerVoiceEls={}, powerVoicesUnlocked=false;
 function powerVoiceEl(kind){
@@ -1019,6 +1041,7 @@ var explosions=[], explosionFlash=0; // COCÔ EXPLOSIVO: ONLY normal Liam's THRO
 var homingBats=[]; // BATMAN's MORCEGUINHOS TELEGUIDADOS (the #batBtn button): little bats released by Batman that fly OFF BY THEMSELVES, steering (homing!) after the nearest enemy, defeating every bicho they touch — one after another — until their flight time (life) runs out and they poof away. Entries: {x,y,ang,life,ph}
 var superFly=false, superHold=false, superHoverY=0, superPressAt=0, superPressY=0, superWasFlying=false, superTouchEndAt=0; // SUPER-HOMEM's FLIGHT (the #flyBtn button): superFly = he is UP IN THE AIR (flying/hovering); superHold = the fly button is being HELD right now (while held he RISES); superHoverY = the EXACT height he stays at when the button is released — he hovers there and can fly forward/backward at that height; superPressAt/superPressY/superWasFlying remember the current press so a quick TAP while already flying reads as "fall back down" while a real HOLD reads as "rise, then stay" (see superFlyPress/superFlyRelease)
 var dinaOnSkate=false; // DINA SILVA SAURO's SKATE (the #skateBtn button, pedido do dono): while the DINA SILVA SAURO power is active, tapping the skate button puts her ON her vivid-pink skateboard — dinaOnSkate=true: she stands on the deck and KEEPS SKATEBOARDING, rolling on her own in the direction she faces, faster than walking (see the auto-roll in update()). Tapping the button AGAIN takes her OFF the skate (dinaOnSkate=false) and she walks on her own two feet again. Changing form (or turning the power off) always starts her OFF the skate.
+var sleigh=null, sleighRide=false, jackGiftT=0, jackGifts=[]; // SKELETON JACK's SANTA SLEIGH (the #sleighBtn button, pedido do dono): while SKELETON JACK is active, tapping the sleigh button calls Santa's sleigh — sleigh = {phase:'in'|'ride'|'out', x (center), y (the deck line his feet stand on), dir, vx}: it FLIES IN from the side of the screen, picks Jack up (phase 'ride', sleighRide=true: the physics branch in update() holds him flying A LITTLE ABOVE THE GROUND, free to ride forward/backward) and while he rides he THROWS LITTLE PRESENTS (presentinhos) non-stop — jackGifts[] are the falling presentinhos, his attack: each one that bonks a bicho defeats/dents it like Vovó's pães de queijo. Tapping the button AGAIN (or a jump tap) makes him JUMP OFF: sleighRide=false, normal gravity takes him back to the ground, and the sleigh FLIES AWAY on its own (phase 'out') until it leaves the screen. Changing form (or turning the power off) cancels the ride cleanly — sleigh, sleighRide and jackGifts all cleared in activatePower / endPower / reset.
 var ninjaWeapon='swords'; // TARTARUGA NINJA's WEAPON (the three buttons below the atom button): 'swords' = TWO KATANAS, one in each hand (blue mask); 'nunchucks' = TWO NUNCHUCKS (chacos), one in each hand (orange mask); 'staff' = ONE long BŌ STAFF held in both hands (purple mask). Transforming always starts on the swords; tapping a weapon button swaps at once (see setNinjaWeapon).
 var batSwing=null; // BATMAN's ROPE SWING (the #ropeBtn button): while active, {anchorX} — the rope is stuck to the top of the screen at anchorX and Batman SWINGS on it (Spider-Man style hover physics in update()), smashing through every enemy he touches (the robot loop's nearY window widens while swinging, and his hits read BAT-SWING). He STAYS on the rope — there is NO timer letting go for him: pressing the rope button AGAIN swaps him onto a NEW rope fired ahead (cordinha em cordinha, Spider-Man style). A jump tap lets go (he drops back to the ground), and any character change cuts the rope.
 var giftShots=[], gifts=[]; // MAMA VIVIAN's PRESENTS: giftShots fly in an arc; when one lands it becomes a gifts[] entry that STAYS on the ground where it fell — it never disappears (only scrolls away with the world, like everything else)
@@ -1057,6 +1080,42 @@ function toggleDinaSkate(){
     burst(liam.x+17, liam.y-8, ['#58b368','#8ee06a','#ffd94a','#ffffff'],12,2.6);
     floater(liam.x+17, liam.y-88, 'DINA SAIU DO SKATE! 🦖', '#8ee06a');
   }
+  refreshPowerMenu();
+}
+// SKELETON JACK'S SLEIGH BUTTON (pedido do dono): while SKELETON
+// JACK is active, a SLEIGH button (the trenó) appears in the top
+// button slot. The rule is exactly the dono's:
+//  • APERTA (tap): SANTA'S SLEIGH comes FLYING IN from the side of
+//    the screen, picks Skeleton Jack up and he RIDES it — flying a
+//    LITTLE ABOVE THE GROUND (the sleighRide physics branch in
+//    update()), free to ride PARA FRENTE E PARA TRÁS — and the whole
+//    time he rides he keeps THROWING LITTLE PRESENTS (presentinhos)
+//    that rain down as his attack (jackGifts, in update()).
+//  • APERTA DE NOVO (tap again — or a jump tap on Jack himself):
+//    he JUMPS OFF the sleigh, falls back to the ground and lands
+//    normally, and the sleigh FLIES AWAY on its own.
+// Changing form always cancels the ride cleanly (activatePower /
+// endPower / reset clear sleigh + sleighRide + jackGifts).
+function toggleSleigh(){
+  ac();
+  if(power!=='skeletonjack') return; // safety: the sleigh button only exists for Skeleton Jack
+  if(sleighRide){ dismountSleigh(); return; } // tap again = JUMP OFF!
+  if(sleigh) return; // the sleigh is already coming in (or flying away) — one sleigh at a time!
+  var dirIn = liam.face>0? 1 : -1;
+  sleigh={ phase:'in', x: dirIn>0? -90 : W+90, y: GROUND-160, dir: dirIn, vx:0 };
+  sSleighBells();
+  burst(liam.x+17, liam.y-50, ['#e53935','#ffd23e','#ffffff','#43a047'],12,2.6);
+  floater(liam.x+17, liam.y-88, 'O TRENÓ ESTÁ VINDO! 🛷', '#ffd23e');
+  refreshPowerMenu();
+}
+function dismountSleigh(){
+  if(!sleighRide) return;
+  sleighRide=false;
+  if(sleigh){ sleigh.phase='out'; sleigh.dir=liam.face||1; sleigh.vx=sleigh.dir*2.8; } // the sleigh flies AWAY on its own, up and off the screen
+  liam.vy=-8.5; liam.onGround=false; liam.onPlatform=null; liam.onPoop=null; liam.vampDouble=false; // the little JUMP off — then gravity lands him normally
+  sJump(); sSleighBells();
+  burst(liam.x+17, liam.y-12, ['#e53935','#ffd23e','#ffffff'],12,2.6);
+  floater(liam.x+17, liam.y-88, 'PULOU DO TRENÓ! 🛷', '#ff8a80');
   refreshPowerMenu();
 }
 // PANTS-DOWN SQUAT ANIMATION (pedido do dono): EVERY time a character with a poop power makes a cocô, he first PULLS HIS PANTS DOWN and SQUATS — {t, dur} counts up through the phases (pants slide down → deep squat with a little effort shake → pants pulled back up). While the DINOSSAURO's poop button is HELD he stays squatted with his pants down the whole time (see drawLiam). Cancelled by any character change.
@@ -1108,7 +1167,7 @@ var VAMP_FORM_MS=2300, BAT_FORM_MS=1900;
 
 function reset(){
   score=0; coinsCollected=0; dist=0; worldX=0; scrollNow=0;
-  stage=1; stageElapsed=0; power=null; menuOpen=false; currentThemeIdx=0; lasers=[]; spiderT=0; spiderSwinging=false; laserT=0; shipShotT=0; shurikenT=0; fireT=0; jackpotT=0; danceNoteT=0; boneT=0; barkT=0; meowT=0; smokeT=0; whistleT=0; revT=0; repulsorT=0; iggyT=0; labubuT=0; inkT=0; gasT=0; fartT=0; bigFartT=3000; gasClouds=[]; tongueT=0; tongueStrike=null; frogHopT=0; poops=[]; poopT=0; dinoPoopHold=null; narutoPoopHold=null; poopHouses=[]; insidePoopHouse=false; insidePoopHouseT=0; poopCar=null; poopCarRide=false; poopCarMount=null; meltingPoopCars=[]; runawayPoopCars=[]; guestLiam=null; guestDina=null; ambulance=null; facePoopT=0; facePoopFly=null; thrownPoops=[]; burstQueue=[]; peeDrops=[]; peeStreamT=0; peeFallT=0; peeShotT=0; peeHold=false; spitDrops=[]; spitHold=false; spitShotT=0; explosions=[]; explosionFlash=0; homingBats=[]; batSwing=null; ninjaWeapon='swords'; dinaOnSkate=false; superFly=false; superHold=false; superHoverY=0; cheeseT=0; cheeses=[]; vovoPoopMode=false; slipperT=0; atomicT=0; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; camY=0; altZone=0; giftShots=[]; gifts=[]; smokePuffs=[]; pickup=null; truckRide=false; mountAnim=null; marioGrow=0; spinDash=null; poopAnim=null;
+  stage=1; stageElapsed=0; power=null; menuOpen=false; currentThemeIdx=0; lasers=[]; spiderT=0; spiderSwinging=false; laserT=0; shipShotT=0; shurikenT=0; fireT=0; jackpotT=0; danceNoteT=0; boneT=0; barkT=0; meowT=0; smokeT=0; whistleT=0; revT=0; repulsorT=0; iggyT=0; labubuT=0; inkT=0; gasT=0; fartT=0; bigFartT=3000; gasClouds=[]; tongueT=0; tongueStrike=null; frogHopT=0; poops=[]; poopT=0; dinoPoopHold=null; narutoPoopHold=null; poopHouses=[]; insidePoopHouse=false; insidePoopHouseT=0; poopCar=null; poopCarRide=false; poopCarMount=null; meltingPoopCars=[]; runawayPoopCars=[]; guestLiam=null; guestDina=null; ambulance=null; facePoopT=0; facePoopFly=null; thrownPoops=[]; burstQueue=[]; peeDrops=[]; peeStreamT=0; peeFallT=0; peeShotT=0; peeHold=false; spitDrops=[]; spitHold=false; spitShotT=0; explosions=[]; explosionFlash=0; homingBats=[]; batSwing=null; ninjaWeapon='swords'; dinaOnSkate=false; superFly=false; superHold=false; superHoverY=0; sleigh=null; sleighRide=false; jackGifts=[]; jackGiftT=0; cheeseT=0; cheeses=[]; vovoPoopMode=false; slipperT=0; atomicT=0; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; camY=0; altZone=0; giftShots=[]; gifts=[]; smokePuffs=[]; pickup=null; truckRide=false; mountAnim=null; marioGrow=0; spinDash=null; poopAnim=null;
   var fbR=document.getElementById('flyBtn'); if(fbR){ fbR.classList.remove('flying'); fbR.classList.remove('holding'); }
   var pbR=document.getElementById('poopBtn'); if(pbR){ pbR.classList.remove('growing'); pbR.classList.remove('autoing'); }
   var vbR=document.getElementById('vovoBtn'); if(vbR){ vbR.classList.remove('poopMode'); }
@@ -1494,6 +1553,14 @@ function doJump(){
     liam.vy=-11.5; liam.onGround=false; liam.onPlatform=null; liam.onPoop=null; liam.vampDouble=false;
     sJump(); burst(liam.x+17,liam.y-4,['#ffffff','#ffd23e'],8,2);
     floater(liam.x+17, liam.y-72, 'SAIU DA PICKUP! 🚙', '#ffffff');
+    return;
+  }
+  if(sleighRide){
+    // JUMPING OFF THE SLEIGH (pedido do dono): a jump tap while
+    // riding is the same as tapping the sleigh button again — Jack
+    // JUMPS OFF the trenó, falls back to the ground and lands
+    // normally, and the empty sleigh flies away on its own.
+    dismountSleigh();
     return;
   }
   if(power==='sonic'){ if(liam.onGround || liam.onPlatform){ spinDash=null; liam.vy=-13.2; liam.onGround=false; liam.onPlatform=null; sSpin(); burst(liam.x+17,liam.y-10,['#2f6bff','#7ecbff','#ffffff'],12,2.6); } return; }
@@ -2084,6 +2151,93 @@ function drawSkeletonLiam(g, X, FEET, o){
   P(hx+5,hy+15,16,6,B); P(hx+5,hy+15,16,2,BD); // jaw
   P(hx+6,hy+16,2,4,BK); P(hx+10,hy+16,2,4,BK); P(hx+14,hy+16,2,4,BK); P(hx+18,hy+16,2,4,BK); // teeth gaps
   P(hx-1,hy+6,3,5,B); P(hx+24,hy+6,3,5,B); // cheek bones
+}
+// SKELETON JACK form (poder novo do dono): Liam becomes SKELETON
+// JACK — a TALL, THIN skeleton in a black PINSTRIPE suit with a BAT
+// BOW TIE and a big white SKULL face with a stitched grin. He is
+// taller than normal Liam (66px): long thin pinstripe legs, a slim
+// pinstripe jacket with coat tails, bone-white arms and that huge
+// hollow-eyed skull. While he RIDES the sleigh (o.ride) his legs
+// stand together on the deck; while he THROWS a presentinho
+// (o.toss) his front arm is up, mid-toss, with a little wrapped
+// present in his bone hand.
+function drawSkeletonJackLiam(g, X, FEET, o){
+  function P(x,y,w,h,c){ gpx(g,x,y,w,h,c); }
+  var moving=o.moving, punch=o.punch;
+  var step=moving? (Math.floor(o.t/6)%2) : 0;
+  var bob=(moving||o.ride)? 0 : (Math.floor(o.t/16)%2===0?0:1);
+  var top=FEET-66+bob;
+  var B='#f7f7f2', BD='#cfd8dc', BK='#101016', SUIT='#191922', PIN='#4a5064';
+  // long thin PINSTRIPE legs + black shoes
+  if(o.ride){ P(X+13,top+46,4,17,SUIT); P(X+13,top+46,1,17,PIN); P(X+21,top+46,4,17,SUIT); P(X+21,top+46,1,17,PIN); P(X+11,FEET-3,8,3,BK); P(X+20,FEET-3,8,3,BK); }
+  else if(moving && step===0){ P(X+12,top+46,4,16,SUIT); P(X+12,top+46,1,16,PIN); P(X+10,FEET-4,9,3,BK); P(X+22,top+46,4,15,SUIT); P(X+22,top+46,1,15,PIN); P(X+21,FEET-5,8,3,BK); }
+  else if(moving){ P(X+22,top+46,4,16,SUIT); P(X+22,top+46,1,16,PIN); P(X+20,FEET-4,9,3,BK); P(X+12,top+46,4,15,SUIT); P(X+12,top+46,1,15,PIN); P(X+11,FEET-5,8,3,BK); }
+  else { P(X+13,top+46,4,17,SUIT); P(X+13,top+46,1,17,PIN); P(X+11,FEET-3,8,3,BK); P(X+21,top+46,4,17,SUIT); P(X+21,top+46,1,17,PIN); P(X+20,FEET-3,8,3,BK); }
+  // coat tails fluttering behind the jacket
+  var tailFlap = moving? (step===0?1:0) : (Math.floor(o.t/10)%2);
+  P(X+8,top+44,3,10+tailFlap,SUIT); P(X+26,top+44,3,9-tailFlap,SUIT);
+  // slim PINSTRIPE jacket torso + white shirt front
+  P(X+10,top+27,17,20,SUIT);
+  P(X+13,top+27,1,20,PIN); P(X+17,top+27,1,20,PIN); P(X+21,top+27,1,20,PIN); P(X+25,top+27,1,20,PIN);
+  P(X+15,top+28,7,4,'#ffffff'); P(X+16,top+32,5,4,'#ffffff'); P(X+17,top+36,3,4,'#eceff1'); // the white shirt V
+  P(X+10,top+27,17,2,'#23232f'); // jacket shoulder shade
+  // bone arms (front arm tosses the presentinhos while he rides!)
+  if(o.toss){ P(X+26,top+18,4,12,B); P(X+25,top+16,6,5,B); P(X+29,top+7,10,9,'#e53935'); P(X+33,top+7,2,9,'#ffd23e'); P(X+29,top+11,10,2,'#ffd23e'); P(X+31,top+4,2,3,'#ffd23e'); P(X+35,top+4,2,3,'#ffd23e'); }
+  else if(punch){ P(X+27,top+30,12,4,B); P(X+38,top+29,6,6,B); P(X+42,top+27,5,3,B); }
+  else if(moving){ var sw3=(step===0)?2:-2; P(X+27,top+29+sw3,4,13,B); P(X+26,top+41+sw3,6,5,B); }
+  else { P(X+27,top+29,4,13,B); P(X+26,top+41,6,5,B); }
+  P(X+6,top+29,4,13,B); P(X+5,top+41,6,5,B); // back arm hangs long and thin
+  // BAT BOW TIE at the neck: two black bat wings + the bat head knot
+  P(X+4,top+25,8,3,'#111118'); P(X+5,top+28,5,2,'#111118');
+  P(X+25,top+25,8,3,'#111118'); P(X+27,top+28,5,2,'#111118');
+  P(X+16,top+24,5,5,'#111118'); P(X+17,top+21,3,3,'#111118'); P(X+17,top+20,1,2,'#111118'); P(X+19,top+20,1,2,'#111118');
+  P(X+17,top+25,2,2,'#c62828'); // a drop of Christmas red at the knot
+  // bone neck
+  P(X+16,top+21,5,4,B);
+  // BIG WHITE SKULL: hollow black eyes with pin pupils, nose hole, STITCHED grin
+  var hx=X+5, hy=top;
+  P(hx+2,hy,22,4,B); P(hx+2,hy,22,2,'#ffffff');
+  P(hx,hy+3,26,16,B); P(hx,hy+3,26,2,'#ffffff');
+  P(hx+17,hy+1,2,5,BD); // the skull crack
+  P(hx,hy+10,2,6,BD); P(hx+24,hy+10,2,6,BD); // cheek shading
+  P(hx+4,hy+7,8,9,BK); P(hx+15,hy+7,8,9,BK); // hollow eyes
+  P(hx+7,hy+10,2,2,'#ffffff'); P(hx+18,hy+10,2,2,'#ffffff'); // pin pupils
+  P(hx+12,hy+12,3,5,BK); // nose hole
+  P(hx+3,hy+19,20,6,B); P(hx+3,hy+19,20,2,BD); // jaw
+  P(hx+4,hy+20,18,2,BK); // the stitched mouth line…
+  P(hx+6,hy+19,2,4,BK); P(hx+10,hy+19,2,4,BK); P(hx+14,hy+19,2,4,BK); P(hx+18,hy+19,2,4,BK); P(hx+21,hy+19,2,4,BK); // …and its stitches!
+}
+// SANTA'S SLEIGH (Skeleton Jack's trenó): drawn BEFORE Liam in
+// render() so Jack stands IN it. sleigh.x = center, sleigh.y = the
+// deck line his feet stand on; it faces sleigh.dir (the draw flips
+// with it). Santa-red hull with gold trim and a curled prow, a big
+// green gift sack stuffed with presents at the back, a glowing
+// lantern on the prow, and long gold runners underneath.
+function drawSleigh(){
+  if(!sleigh) return;
+  var cx=Math.round(sleigh.x), fy=Math.round(sleigh.y);
+  ctx.save();
+  ctx.translate(cx,0); ctx.scale(sleigh.dir||1,1); ctx.translate(-cx,0);
+  // gold runners with the curled-up front tip + struts
+  px(cx-38,fy+15,76,3,'#f2b81e'); px(cx-38,fy+15,76,1,'#ffe082');
+  px(cx+33,fy+8,4,8,'#f2b81e'); px(cx+35,fy+5,4,5,'#f2b81e');
+  px(cx-29,fy+11,4,5,'#b8860b'); px(cx+19,fy+11,4,5,'#b8860b');
+  // the gift sack at the BACK: green sack with presents poking out
+  px(cx-46,fy-11,15,13,'#2e7d32'); px(cx-46,fy-11,15,3,'#43a047'); px(cx-38,fy-13,3,3,'#1b5e20');
+  drawGiftBox(cx-38, fy-11, 0.62, 0.18);
+  drawGiftBox(cx-31, fy-15, 0.5, -0.14);
+  // seat back behind Jack
+  px(cx-35,fy-15,7,17,'#8e1414'); px(cx-35,fy-15,7,2,'#ffd23e');
+  // Santa-red hull with gold trim + curled prow
+  px(cx-35,fy+1,68,11,'#c62828'); px(cx-35,fy+1,68,3,'#e53935'); px(cx-35,fy+10,68,2,'#8e1414');
+  px(cx-35,fy,68,2,'#ffd23e');
+  px(cx+29,fy-6,6,8,'#c62828'); px(cx+31,fy-9,5,4,'#e53935'); px(cx+32,fy-10,3,2,'#ffd23e');
+  // the lantern on the prow, glowing on and off
+  px(cx+30,fy-17,4,5,'#ffd23e'); px(cx+31,fy-18,2,2,'#b8860b');
+  if(Math.floor(t/6)%2===0){ px(cx+28,fy-18,8,2,'rgba(255,210,62,0.45)'); px(cx+30,fy-20,4,2,'rgba(255,210,62,0.3)'); }
+  // snow sparkle under the runners while it flies
+  if(Math.floor(t/4)%2===0){ px(cx-30,fy+20,3,2,'#ffffff'); px(cx+6,fy+21,2,2,'#e3f2fd'); px(cx+26,fy+20,3,2,'#ffffff'); }
+  ctx.restore();
 }
 // DIDIZONA PEIDORREIRA form: Liam becomes DIDIZONA, a happy BROWN dog —
 // warm brown fur, two long FLOPPY EARS, a wagging tail and a green
@@ -4652,6 +4806,8 @@ function drawLiam(){
   } else if(power==='xixi'){
     drawXixiWaterfallLiam(ctx, X, FEET, { t:t, punch:liam.punchT>0, moving:liam.moving }); // NOT Liam — a little YELLOW WATERFALL GUY made of pee, with arms, legs and a face (like the Cocozão, but xixi)!
     drawXixiFall(X, FEET, t); // his pee, drawn right on him, always flowing FORWARD: pouquinho normally, LONJÃO while the pee button is held!
+  } else if(power==='skeletonjack'){
+    drawSkeletonJackLiam(ctx, X, FEET, { t:t, punch:liam.punchT>0, moving:liam.moving, ride:sleighRide, toss:(sleighRide && jackGiftT>340) }); // SKELETON JACK: tall thin skeleton in the pinstripe suit — and while he RIDES the trenó his arm keeps coming up, tossing presentinho after presentinho!
   } else if(power==='dinaskate'){
     drawDinaSkateLiam(ctx, X, FEET, { t:t, moving:liam.moving, runFrame:Math.floor(liam.runPh)%2, skate:dinaOnSkate, eat:false, burp:false }); // DINA SILVA SAURO herself — and, while dinaOnSkate, standing on her VIVID-PINK skateboard! (Correção do Liam: as the playable power she does NOT eat anybody — she punches like everyone else. Her three-bite eating scene lives ONLY in the Octopus Alien visit, eating HIM — see callGuestDinaEat.)
   } else if(power==='batman'){
@@ -4706,6 +4862,7 @@ function drawLiam(){
   if(power==='dancer' && Math.floor(t/6)%2===0){ px(X-8,FEET-54,2,2,'#ff2e97'); px(X+42,FEET-38,2,2,'#ffd23e'); }
   if(power==='monster' && Math.floor(t/6)%2===0){ px(X-8,FEET-52,2,2,'#ce93d8'); px(X+44,FEET-30,2,2,'#8bc34a'); }
   if(power==='skeleton' && Math.floor(t/7)%2===0){ px(X-6,FEET-50,2,2,'#ffffff'); px(X+40,FEET-28,2,2,'#b0bec5'); }
+  if(power==='skeletonjack' && Math.floor(t/6)%2===0){ px(X-6,FEET-62,2,2,'#ffffff'); px(X+42,FEET-40,2,2,'#e53935'); px(X+16,FEET-72,2,2,'#ffd23e'); if(sleighRide){ px(X-12,FEET-16,3,2,'#ffffff'); px(X+44,FEET-24,2,2,'#a8ecff'); } }
   if(power==='didizona' && Math.floor(t/5)%2===0){ px(X-6,FEET-30,2,2,'#aed581'); px(X+42,FEET-22,2,2,'#7cb342'); px(X+14,FEET-38,2,2,'#ffcc80'); }
   if(power==='cat' && Math.floor(t/6)%2===0){ px(X-8,FEET-34,2,2,'#ff9a3d'); px(X+44,FEET-22,2,2,'#69f0ae'); }
   if(power==='wolf' && Math.floor(t/6)%2===0){ px(X-6,FEET-44,2,2,'#ff5252'); px(X+44,FEET-28,2,2,'#90a4ae'); px(X+16,FEET-50,2,2,'#2246c8'); }
@@ -5427,6 +5584,7 @@ function drawBG(){
   if(power==='dara'){ ctx.fillStyle='rgba(255,46,126,0.08)'; ctx.fillRect(0,0,W,H); }
   if(power==='batman'){ ctx.fillStyle='rgba(8,10,24,0.16)'; ctx.fillRect(0,0,W,H); } // Gotham night falls while Batman is out!
   if(power==='superman'){ ctx.fillStyle='rgba(30,86,232,0.09)'; ctx.fillRect(0,0,W,H); if(superFly){ ctx.fillStyle='rgba(126,203,255,0.07)'; ctx.fillRect(0,0,W,H); } } // a heroic blue sky glow while Super-Homem is out — brighter while he flies!
+  if(power==='skeletonjack'){ ctx.fillStyle='rgba(16,16,34,0.13)'; ctx.fillRect(0,0,W,H); if(sleighRide){ ctx.fillStyle='rgba(229,57,53,0.05)'; ctx.fillRect(0,0,W,H); } } // a spooky Halloween-night shade while Skeleton Jack is out — with a warm Christmas-red glow while the trenó flies!
   if(power==='tartaruganinja'){ ctx.fillStyle='rgba(46,158,79,0.10)'; ctx.fillRect(0,0,W,H); } // a fresh turtle-green glow while the Tartaruga Ninja is out!
 }
 
@@ -5547,7 +5705,8 @@ var POWER_INFO={
   superman:{ label:'🦸 LIAM SUPER-HOMEM!', color:'#7ecbff', fill:'repeating-linear-gradient(90deg,#1e56e8 0 14px,#d32f2f 14px 28px)' },
   tartaruganinja:{ label:'🐢 LIAM TARTARUGA NINJA!', color:'#69f0ae', fill:'repeating-linear-gradient(90deg,#2e9e4f 0 14px,#fb8c00 14px 28px)' },
   xixi:{ label:'💦 CACHOEIRINHA DE XIXI PEIDANDO!', color:'#ffee58', fill:'repeating-linear-gradient(90deg,#ffd23e 0 14px,#f9a825 14px 28px)' },
-  dinaskate:{ label:'🦖 DINA SILVA SAURO!', color:'#ff5a9e', fill:'repeating-linear-gradient(90deg,#58b368 0 14px,#ff2e97 14px 28px)' }
+  dinaskate:{ label:'🦖 DINA SILVA SAURO!', color:'#ff5a9e', fill:'repeating-linear-gradient(90deg,#58b368 0 14px,#ff2e97 14px 28px)' },
+  skeletonjack:{ label:'🎃💀 SKELETON JACK!', color:'#f5f5f5', fill:'repeating-linear-gradient(90deg,#191922 0 14px,#c62828 14px 28px)' }
 };
 // PERMANENT POWERS (pedido do Liam, 2026-12-20): a transformation chosen
 // on the powers screen NEVER expires — no timer, no countdown. It stays
@@ -5560,7 +5719,7 @@ function activatePower(kind){
   if(spitHold) spitRelease(); // switching forms stops Tio Mike's water spit too
   power=kind;
   powerTotal=0; powerUntil=Infinity;
-  vampIsBat=false; vampFormT=0; spiderT=0; spiderSwinging=false; laserT=0; shipShotT=0; shurikenT=0; fireT=0; danceNoteT=0; boneT=0; barkT=0; meowT=0; smokeT=0; whistleT=0; revT=0; repulsorT=0; iggyT=0; labubuT=0; inkT=0; lasers=[]; enemyLasers=[]; gasT=0; fartT=300; bigFartT=2400; gasClouds=[]; tongueT=0; tongueStrike=null; frogHopT=0; poopT=3500; cheeseT=250; cheeses=[]; vovoPoopMode=false; slipperT=0; atomicT=12000+Math.random()*6000; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; truckRide=false; mountAnim=null; pickup=null; poopCarRide=false; poopCarMount=null; marioGrow=0; spinDash=null; poopAnim=null; homingBats=[]; batSwing=null; ninjaWeapon='swords'; dinaOnSkate=false; superFly=false; superHold=false; superHoverY=0; // changing character ALWAYS lands Super-Homem — no flying carries over to another form // changing character ALWAYS resets Mario's mushroom growth AND cancels Sonic's spin dash (and any pants-down squat in progress) — and Batman's homing bats vanish + his rope swing is cut. Enemy lasers vanish too: the aliens/UFOs only exist while HOMEM LOBO is active — any other form brings the normal robots (and no enemy fire) back.
+  vampIsBat=false; vampFormT=0; spiderT=0; spiderSwinging=false; laserT=0; shipShotT=0; shurikenT=0; fireT=0; danceNoteT=0; boneT=0; barkT=0; meowT=0; smokeT=0; whistleT=0; revT=0; repulsorT=0; iggyT=0; labubuT=0; inkT=0; lasers=[]; enemyLasers=[]; gasT=0; fartT=300; bigFartT=2400; gasClouds=[]; tongueT=0; tongueStrike=null; frogHopT=0; poopT=3500; cheeseT=250; cheeses=[]; vovoPoopMode=false; slipperT=0; atomicT=12000+Math.random()*6000; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; truckRide=false; mountAnim=null; pickup=null; poopCarRide=false; poopCarMount=null; marioGrow=0; spinDash=null; poopAnim=null; homingBats=[]; batSwing=null; ninjaWeapon='swords'; dinaOnSkate=false; superFly=false; superHold=false; superHoverY=0; sleigh=null; sleighRide=false; jackGifts=[]; jackGiftT=0; // changing character ALWAYS cancels Skeleton Jack's sleigh ride cleanly — the trenó vanishes and he drops back to the ground // changing character ALWAYS lands Super-Homem — no flying carries over to another form // changing character ALWAYS resets Mario's mushroom growth AND cancels Sonic's spin dash (and any pants-down squat in progress) — and Batman's homing bats vanish + his rope swing is cut. Enemy lasers vanish too: the aliens/UFOs only exist while HOMEM LOBO is active — any other form brings the normal robots (and no enemy fire) back.
   robots=robots.filter(function(r){ return !r.saucer; }); // ambient saucers belong to the WOLF only — any form change makes the discs vanish from the sky
   if(kind==='wolf'){ for(var wi=0;wi<robots.length;wi++){ robots[wi].shootT=500+Math.random()*1100; } saucerT=1500; robots.push(makeSaucer(Math.random()<0.5?-1:1)); burst(liam.x+17,liam.y-26,['#90a4ae','#607d8b','#ff5252','#2246c8'],10,2); }
   document.getElementById('powerBarWrap').classList.remove('on');
@@ -5572,7 +5731,7 @@ function endPower(silent){
   if(narutoPoopHold) narutoPoopRelease(); // turning back to normal stops Naruto's auto-poop stream
   if(peeHold) peeRelease(); // turning back to normal stops the xixi lonjão too
   if(spitHold) spitRelease(); // turning back to normal stops Tio Mike's water spit too
-  power=null; powerUntil=0; vampIsBat=false; vampFormT=0; spiderSwinging=false; lasers=[]; enemyLasers=[]; gasClouds=[]; tongueStrike=null; tongueT=0; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; truckRide=false; mountAnim=null; pickup=null; poopCarRide=false; poopCarMount=null; vovoPoopMode=false; cheeses=[]; slipperT=0; marioGrow=0; spinDash=null; poopAnim=null; homingBats=[]; batSwing=null; ninjaWeapon='swords'; dinaOnSkate=false; superFly=false; superHold=false; superHoverY=0; // back to normal Liam: Super-Homem's flight is over too — he drops back to the ground (the y clamp right below puts him there) // back to normal Liam: Mario growth and spin dash reset too (and any pants-down squat in progress), Batman's bats vanish and his rope is cut — and the aliens turn back into the usual robots, enemy lasers gone
+  power=null; powerUntil=0; vampIsBat=false; vampFormT=0; spiderSwinging=false; lasers=[]; enemyLasers=[]; gasClouds=[]; tongueStrike=null; tongueT=0; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; truckRide=false; mountAnim=null; pickup=null; poopCarRide=false; poopCarMount=null; vovoPoopMode=false; cheeses=[]; slipperT=0; marioGrow=0; spinDash=null; poopAnim=null; homingBats=[]; batSwing=null; ninjaWeapon='swords'; dinaOnSkate=false; superFly=false; superHold=false; superHoverY=0; sleigh=null; sleighRide=false; jackGifts=[]; jackGiftT=0; // back to normal Liam: Skeleton Jack's sleigh ride is cancelled cleanly too — trenó gone, presentinhos gone // back to normal Liam: Super-Homem's flight is over too — he drops back to the ground (the y clamp right below puts him there) // back to normal Liam: Mario growth and spin dash reset too (and any pants-down squat in progress), Batman's bats vanish and his rope is cut — and the aliens turn back into the usual robots, enemy lasers gone
   robots=robots.filter(function(r){ return !r.saucer; }); saucerT=0; // the ambient flying saucers vanish too — they only exist while the wolf is out
   if(liam.y>GROUND) liam.y=GROUND;
   document.getElementById('powerBarWrap').classList.remove('on');
@@ -5609,6 +5768,7 @@ var SUPERMAN_ICON='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 34 Q2
 var TURTLE_ICON='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M40 30 Q46 36 42 43 Q36 46 33 40 Q38 38 37 33 Q35 29 40 30 Z" fill="#fb8c00"/><ellipse cx="22" cy="27" rx="17" ry="15" fill="#2e9e4f"/><ellipse cx="22" cy="27" rx="17" ry="15" fill="none"/><path d="M8 20 Q22 12 36 20 L36 24 Q22 17 8 24 Z" fill="#1e7a35"/><ellipse cx="22" cy="31" rx="11" ry="9" fill="#f3e2b3"/><path d="M13 29 h18 M14 35 h16" stroke="#d9bc72" stroke-width="1.8"/><rect x="5" y="14" width="34" height="8" rx="4" fill="#fb8c00"/><circle cx="15" cy="18" r="3" fill="#ffffff"/><circle cx="29" cy="18" r="3" fill="#ffffff"/><circle cx="15.6" cy="18.4" r="1.5" fill="#12240f"/><circle cx="29.6" cy="18.4" r="1.5" fill="#12240f"/><path d="M17 26 Q22 29 27 26" stroke="#14532a" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 var XIXI_ICON='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 38 v5 M31 38 v5" stroke="#f9a825" stroke-width="3.6" stroke-linecap="round"/><path d="M9 22 Q3 25 4 30 M39 22 Q45 25 44 30" stroke="#f9a825" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M19 3 h10 l2 7 H17 Z" fill="#ffd23e"/><path d="M15 10 h18 l3 9 H12 Z" fill="#ffea00"/><path d="M11 19 h26 l3 13 H8 Z" fill="#ffd23e"/><path d="M20 12 v18 M28 12 v18" stroke="#fff59d" stroke-width="2.2" stroke-linecap="round"/><circle cx="19.5" cy="16.5" r="2.8" fill="#fff"/><circle cx="28.5" cy="16.5" r="2.8" fill="#fff"/><circle cx="19.5" cy="17.1" r="1.4" fill="#5d4300"/><circle cx="28.5" cy="17.1" r="1.4" fill="#5d4300"/><path d="M19 25 Q24 29 29 25" stroke="#7a5200" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="24" cy="35" rx="14" ry="3.2" fill="#fff9c4"/><ellipse cx="41" cy="9" rx="4.6" ry="3.2" fill="#aed581"/><ellipse cx="44" cy="7" rx="3.6" ry="2.6" fill="#7cb342"/></svg>';
 var DINA_ICON='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 28 Q2 26 3 21 L10 22 Q12 25 11 29 Z" fill="#3d8b4f"/><path d="M10 7 L13 1 L16 7 L20 2 L23 7 L27 3 L29 9 L12 11 Z" fill="#ffd94a"/><path d="M12 11 Q10 3 24 3 Q38 3 37 12 L37 18 Q30 13 24 13 Q17 13 12 17 Z" fill="#14141a"/><path d="M13 15 L35 15 L42 18 L35 19 L13 19 Z" fill="#101016"/><ellipse cx="24" cy="25" rx="12" ry="10" fill="#58b368"/><path d="M30 22 L44 24 L43 29 L30 29 Z" fill="#58b368"/><path d="M31 27 L42 28" stroke="#3d8b4f" stroke-width="1.6"/><circle cx="41" cy="24.4" r="1.1" fill="#2e6b3e"/><circle cx="21" cy="23" r="3.6" fill="#ffd9e0"/><circle cx="21" cy="23" r="2.2" fill="#e53935"/><circle cx="21" cy="23" r="1" fill="#4a0d0d"/><circle cx="20" cy="21.8" r="0.8" fill="#fff"/><rect x="5" y="38" width="38" height="4.4" rx="2.2" fill="#ff2e97"/><rect x="5" y="38" width="38" height="1.6" rx="0.8" fill="#ff7eb0"/><circle cx="13" cy="45" r="2.4" fill="#263238"/><circle cx="13" cy="45" r="1" fill="#eceff1"/><circle cx="35" cy="45" r="2.4" fill="#263238"/><circle cx="35" cy="45" r="1" fill="#eceff1"/></svg>';
+var JACK_ICON='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 48 L17 34 H31 L33 48 Z" fill="#191922"/><path d="M19 34 V48 M24 34 V48 M29 34 V48" stroke="#5a5f73" stroke-width="1.2"/><path d="M14 33 L20 29 L24 32 L28 29 L34 33 L31 36 L24 34 L17 36 Z" fill="#111118"/><circle cx="24" cy="35" r="2" fill="#c62828"/><circle cx="24" cy="16" r="13" fill="#f7f7f2"/><path d="M13 22 Q13 29 17 30 L31 30 Q35 29 35 22 L33 27 L15 27 Z" fill="#f7f7f2"/><circle cx="18.6" cy="16" r="3.6" fill="#101016"/><circle cx="29.4" cy="16" r="3.6" fill="#101016"/><circle cx="18.6" cy="15.4" r="1" fill="#ffffff"/><circle cx="29.4" cy="15.4" r="1" fill="#ffffff"/><path d="M24 19 L22.4 22.6 H25.6 Z" fill="#101016"/><path d="M17 26.4 H31 M19 24.6 V28 M22.4 24.6 V28 M25.6 24.6 V28 M28.8 24.6 V28" stroke="#101016" stroke-width="1.3" fill="none"/><path d="M30 4.6 L31.6 7.4" stroke="#cfd8dc" stroke-width="1.2"/></svg>';
 var POWER_MENU=[
   ['zombie','🧟'],['vampire','🧛'],['hulk','💪'],['spider','🕷️'],['eagle','🦅'],
   ['lion','🦁'],['ship','🚀'],['bigfoot','🦶'],['mario','🍄'],['naruto','🍜'],
@@ -5616,7 +5776,7 @@ var POWER_MENU=[
   ['cat','🐱'],['missrachel','👩‍🏫'],['train','🚂'],['car','🏎️'],
   ['ironman',IRONMAN_ICON],['sonic',SONIC_ICON],['labubu',LABUBU_ICON],['shrek',SHREK_ICON],['iggy',IGGY_ICON],
   ['octopus',OCTOPUS_ICON],['cocozao',COCO_ICON],['sapo',FROG_ICON],['tiomike',TIOMIKE_ICON],['tiomikeiggy',TIOMIKEIGGY_ICON],['vovo',VOVO_ICON],
-  ['luna',LUNA_ICON],['didizona',DIDIZONA_ICON],['dara',DARA_ICON],['vivian',VIVIAN_ICON],['wolf',WOLF_ICON],['tiogu',GU_ICON],['batman',BATMAN_ICON],['superman',SUPERMAN_ICON],['tartaruganinja',TURTLE_ICON],['xixi',XIXI_ICON],['dinaskate',DINA_ICON]
+  ['luna',LUNA_ICON],['didizona',DIDIZONA_ICON],['dara',DARA_ICON],['vivian',VIVIAN_ICON],['wolf',WOLF_ICON],['tiogu',GU_ICON],['batman',BATMAN_ICON],['superman',SUPERMAN_ICON],['tartaruganinja',TURTLE_ICON],['xixi',XIXI_ICON],['dinaskate',DINA_ICON],['skeletonjack',JACK_ICON]
 ];
 var POWER_SOUNDS={
   zombie:function(){ sBurger(); }, vampire:function(){ sVampire(); }, hulk:function(){ sHulk(); },
@@ -5637,7 +5797,8 @@ var POWER_SOUNDS={
   superman:function(){ sSuperman(); },
   tartaruganinja:function(){ sNinjaTurtle(); },
   xixi:function(){ sXixi(); },
-  dinaskate:function(){ sDinaSkate(); }
+  dinaskate:function(){ sDinaSkate(); },
+  skeletonjack:function(){ sSkeletonJack(); }
 };
 var POWER_BURSTS={
   zombie:['#69c24a','#8dff6a','#2e5b23'], vampire:['#b39ddb','#7a2e9e','#ff5252','#fff'],
@@ -5668,7 +5829,8 @@ var POWER_BURSTS={
   superman:['#1e56e8','#2f6bff','#d32f2f','#ffd23e','#ffffff'],
   tartaruganinja:['#2e9e4f','#69f0ae','#fb8c00','#f3e2b3','#ffffff'],
   xixi:['#ffd23e','#ffea00','#f9a825','#aed581','#ffffff'],
-  dinaskate:['#58b368','#8ee06a','#ff2e97','#ffd94a','#ffffff']
+  dinaskate:['#58b368','#8ee06a','#ff2e97','#ffd94a','#ffffff'],
+  skeletonjack:['#f5f5f5','#191922','#c62828','#ffd23e','#43a047','#ffffff']
 };
 function refreshPowerMenu(){
   var btns=document.querySelectorAll('#powerGrid .powerBtn');
@@ -5759,6 +5921,11 @@ function refreshPowerMenu(){
   // and wears the .riding glow while she is ON the skate (dinaOnSkate).
   var skb=document.getElementById('skateBtn');
   if(skb){ skb.style.display = power==='dinaskate' ? 'flex' : 'none'; if(dinaOnSkate) skb.classList.add('riding'); else skb.classList.remove('riding'); }
+  // SKELETON JACK'S SLEIGH BUTTON: shows ONLY while Skeleton Jack is
+  // active, and wears the .riding glow while the sleigh is out —
+  // flying in, being ridden, or flying away (sleigh !== null).
+  var slb=document.getElementById('sleighBtn');
+  if(slb){ slb.style.display = power==='skeletonjack' ? 'flex' : 'none'; if(sleigh) slb.classList.add('riding'); else slb.classList.remove('riding'); }
   // OCTOPUS ALIEN'S CALL-DINA-TO-EAT-THE-ALIEN BUTTON (especificação
   // final do Liam): shows ONLY while Octopus Alien is active, below
   // the medic button — tap it and Dina comes (or gets up!) and eats
@@ -6977,6 +7144,7 @@ function closePowerMenu(){
   document.getElementById('batBtn').addEventListener('click',function(e){ e.stopPropagation(); launchHomingBat(); });
   document.getElementById('ropeBtn').addEventListener('click',function(e){ e.stopPropagation(); startBatSwing(); });
   document.getElementById('skateBtn').addEventListener('click',function(e){ e.stopPropagation(); toggleDinaSkate(); });
+  document.getElementById('sleighBtn').addEventListener('click',function(e){ e.stopPropagation(); toggleSleigh(); });
   document.getElementById('swordBtn').addEventListener('click',function(e){ e.stopPropagation(); setNinjaWeapon('swords'); });
   document.getElementById('nunchuckBtn').addEventListener('click',function(e){ e.stopPropagation(); setNinjaWeapon('nunchucks'); });
   document.getElementById('staffBtn').addEventListener('click',function(e){ e.stopPropagation(); setNinjaWeapon('staff'); });
@@ -7046,6 +7214,7 @@ function update(dt){
   else if(power==='ship') maxSp=4.6;
   else if(power==='superman') maxSp= superFly? 5.4 : 4.2; // SUPER-HOMEM: fast on foot — and even FASTER in the air, flying forward/backward at his locked height!
   else if(power==='tartaruganinja') maxSp=4.5; // TARTARUGA NINJA: quick and agile — ninja-fast on his little turtle feet!
+  else if(power==='skeletonjack') maxSp= sleighRide? 4.9 : 3.7; // SKELETON JACK: long thin strides on foot — and the TRENÓ flies him forward/backward nice and fast while he rides!
   else if(power==='dinaskate') maxSp= dinaOnSkate? 5.8 : 4.4; // DINA SILVA SAURO: quick on her raptor feet — and FAST on her pink skateboard, rolling way quicker than walking!
   else if(power==='naruto') maxSp=4.5;
   else if(power==='cat') maxSp=4.2;
@@ -7911,6 +8080,79 @@ function update(dt){
   // landed presents: they just sit there FOREVER, scrolling with the
   // world — only leaving when scrolled far off the screen.
   for(var gj=gifts.length-1;gj>=0;gj--){ gifts[gj].x-=scroll; if(gifts[gj].x<-90 || gifts[gj].x>W+110) gifts.splice(gj,1); }
+  // ---- SKELETON JACK'S SANTA SLEIGH (the #sleighBtn button) ----
+  // 'in': the trenó FLIES IN from the side of the screen, easing
+  // right up to Jack and settling at ride height beside him; the
+  // moment it reaches him the ride begins (sleighRide — the physics
+  // branch above lifts him onto it). 'ride': the sleigh stays glued
+  // under his feet and he THROWS PRESENTINHOS non-stop (one every
+  // ~0.48s, tossed up-back so they rain down around him as his
+  // attack). 'out': after he jumps off, the empty sleigh FLIES AWAY
+  // on its own — speeding up, climbing, gone off the screen.
+  if(power!=='skeletonjack'){ if(sleigh){ sleigh=null; sleighRide=false; } if(jackGifts.length) jackGifts.length=0; } // safety net: no trenó without Jack (form changes already clear it in activatePower/endPower)
+  else if(sleigh){
+    if(sleigh.phase==='in'){
+      var stx=liam.x+17, sty=GROUND-44+Math.sin(t*0.12)*3;
+      sleigh.x += (stx-sleigh.x)*Math.min(1,0.085*f);
+      sleigh.y += (sty-sleigh.y)*Math.min(1,0.085*f);
+      if(frame%3===0) particles.push({x:sleigh.x-sleigh.dir*30, y:sleigh.y+12, vx:-sleigh.dir*(1+Math.random()), vy:0.4, g:0, life:9+Math.random()*5, c:Math.random()<0.6?'#ffffff':'#ffd23e', s:2}); // snow streaming off the flying trenó!
+      if(Math.abs(stx-sleigh.x)<9 && Math.abs(sty-sleigh.y)<7){
+        sleigh.phase='ride'; sleighRide=true; jackGiftT=200;
+        liam.onGround=false; liam.onPlatform=null; liam.onPoop=null; if(liam.vy>0) liam.vy=0;
+        sSleighBells();
+        burst(liam.x+17, liam.y-20, ['#e53935','#ffd23e','#ffffff','#43a047'],16,3.2);
+        floater(liam.x+17, liam.y-88, 'NO TRENÓ! 🛷🎁', '#ffd23e');
+        refreshPowerMenu();
+      }
+    } else if(sleigh.phase==='ride'){
+      sleigh.x=liam.x+17; sleigh.y=liam.y; sleigh.dir=liam.face||1;
+      // THE PRESENTINHOS: while he rides, Jack keeps throwing little
+      // wrapped presents — tossed up and forward from his raised
+      // hand, so they arc and RAIN DOWN ahead of him as his attack!
+      jackGiftT-=dt;
+      if(jackGiftT<=0){
+        jackGiftT=480;
+        jackGifts.push({x:liam.x+17+liam.face*20, y:liam.y-58, vx:liam.face*(0.7+Math.random()*0.9), vy:-2.6-Math.random()*0.8, rot:0});
+        if(jackGifts.length>12) jackGifts.shift();
+        sJingle();
+      }
+    } else if(sleigh.phase==='out'){
+      sleigh.x+=sleigh.vx*f; sleigh.vx+=sleigh.dir*0.22*f; sleigh.y-=1.5*f;
+      if(frame%3===0) particles.push({x:sleigh.x-sleigh.dir*30, y:sleigh.y+12, vx:-sleigh.dir*(1+Math.random()), vy:0.4, g:0, life:9+Math.random()*5, c:Math.random()<0.6?'#ffffff':'#ffd23e', s:2});
+      if(sleigh.x<-120 || sleigh.x>W+120){ sleigh=null; refreshPowerMenu(); }
+    }
+  }
+  // ---- SKELETON JACK'S PRESENTINHOS in flight: they arc and FALL —
+  // and a presentinho that BONKS a bicho is his attack: tough bichos
+  // get dented and knocked back, the rest go down in a burst of
+  // ribbon (+50). One that lands just pops in a little sparkle.
+  for(var jgi=jackGifts.length-1;jgi>=0;jgi--){ var jg=jackGifts[jgi];
+    jg.vy+=0.30*f; jg.x+=jg.vx*f - scroll; jg.y+=jg.vy*f; jg.rot+=0.16*f*(jg.vx<0?-1:1);
+    var jgDone=false;
+    for(var jr=robots.length-1;jr>=0;jr--){ var jrr=robots[jr]; if(jrr.squashed || jrr.launched) continue; var jrTop=robotTop(jrr);
+      if(rectsOverlap(jg.x-8,jg.y-8,16,16, jrr.x,jrTop,jrr.w,jrr.h)){
+        burst(jg.x,jg.y,['#e53935','#ffd23e','#ffffff','#43a047'],14,3);
+        if(jrr.hp>1){ // tough robot: the presentinho dents it and knocks it back
+          jrr.hp--; jrr.flashT=170; jrr.x += (jrr.x+jrr.w/2 < jg.x? -14:14);
+          floater(jrr.x, jrTop-10, 'PRESENTINHO NA CARA! 🎁','#ffd23e');
+          shake=Math.max(shake,4); sPunch();
+        } else {
+          score+=50; floater(jrr.x, jrTop-10, '+50 PRESENTINHO! 🎁','#ffd23e');
+          var jnc=2+Math.floor(Math.random()*3);
+          for(var jcc=0;jcc<jnc;jcc++){ coinsArr.push({x:jrr.x+jrr.w/2,y:jrTop+jrr.h/2,vx:(Math.random()-0.2)*3.2,vy:-3.4-Math.random()*2.4,ph:Math.random()*6,landed:false}); }
+          robots.splice(jr,1); shake=Math.max(shake,5); sPunch();
+        }
+        jgDone=true; break;
+      }
+    }
+    if(!jgDone){
+      var jgLand=null;
+      if(jg.y>=GROUND-7) jgLand=GROUND;
+      else if(jg.vy>0){ for(var jpi=0;jpi<platforms.length;jpi++){ var jpl=platforms[jpi]; if(jg.x>=jpl.x-4 && jg.x<=jpl.x+jpl.w+4 && jg.y>=jpl.y-7 && jg.y-jg.vy*f<=jpl.y+2){ jgLand=jpl.y; break; } } }
+      if(jgLand!==null){ burst(jg.x, jgLand-10, ['#ffd23e','#e53935','#ffffff'],7,1.8); sGiftLand(); jgDone=true; }
+    }
+    if(jgDone || jg.x<-60 || jg.x>W+60 || jg.y>H+50) jackGifts.splice(jgi,1);
+  }
   // ---- SMOKE PUFFS: rise, swell and fade (summon poof + exhaust) ----
   for(var si2=smokePuffs.length-1;si2>=0;si2--){ var sp2=smokePuffs[si2];
     sp2.life-=dt; sp2.x-=scroll; sp2.x+=sp2.vx*f; sp2.y+=sp2.vy*f; sp2.r+=dt*0.02;
@@ -8627,6 +8869,23 @@ function update(dt){
     // RIDING THE POOP CAR: his feet stay planted on top of the car
     // while it (drawn under him, following his x) does the driving.
     liam.y=(poopCar? poopCar.y-POOP_CAR_TOP : GROUND-POOP_CAR_TOP); liam.vy=0; liam.onPlatform=null; liam.onPoop=null; liam.onGround=false;
+  } else if(sleighRide){
+    // RIDING SANTA'S SLEIGH (Skeleton Jack): NO gravity while he
+    // rides! The trenó holds him flying A LITTLE ABOVE THE GROUND —
+    // his feet ease to the sleigh height (GROUND-44, with a gentle
+    // flying bob) and stay there while the normal sideways movement
+    // (holding a side of the screen) rides him PARA FRENTE E PARA
+    // TRÁS at that same height. Pressing the sleigh button again
+    // (or a jump tap) turns sleighRide off and the normal gravity
+    // branch below takes over: ele pula do trenó e cai de novo!
+    var jackHover = GROUND - 44 + Math.sin(t*0.12)*3;
+    liam.vy=0;
+    liam.y += (jackHover-liam.y)*Math.min(1,0.30*f);
+    if(Math.abs(jackHover-liam.y)<0.7) liam.y=jackHover;
+    if(frame%4===0){ // snow sparkles streaming off the runners as he flies!
+      particles.push({x:liam.x+17-liam.face*26, y:liam.y+14+Math.random()*5, vx:-liam.face*(0.8+Math.random()*0.8), vy:0.5+Math.random()*0.5, g:0, life:10+Math.random()*6, c:Math.random()<0.6?'#ffffff':'#a8ecff', s:2});
+    }
+    liam.onGround=false; liam.onPlatform=null; liam.onPoop=null;
   } else if(spinDash){
     // SPIN DASH STRAIGHT LINE (correção do dono): for the whole dash,
     // Sonic is PINNED to the exact height and footing he started from
@@ -8968,7 +9227,7 @@ function update(dt){
     var rTop = robotTop(r);
     var aheadGap = liam.face>0 ? (r.x-(lx+liam.w)) : (lx-(r.x+r.w));
     var nearX = aheadGap<punchRange && aheadGap>-12;
-    var nearY = Math.abs((lyTop+liam.h/2)-(rTop+r.h/2))<(((power==='vampire'&&vampIsBat)||power==='eagle'||power==='ironman'||power==='ship'||power==='sonic'||(power==='spider'&&spiderSwinging)||!!batSwing||(power==='superman'&&superFly))?76:46);
+    var nearY = Math.abs((lyTop+liam.h/2)-(rTop+r.h/2))<(((power==='vampire'&&vampIsBat)||power==='eagle'||power==='ironman'||power==='ship'||power==='sonic'||(power==='spider'&&spiderSwinging)||!!batSwing||(power==='superman'&&superFly)||(power==='skeletonjack'&&sleighRide))?76:46);
     if(nearX && nearY && liam.punchT<=0){
       liam.punchT = (power==='tartaruganinja' && ninjaWeapon==='nunchucks')? 140 : 240; // the CHACOS hit FAST — a flurry! his next hit can come much sooner than any other weapon's
       // DINA SILVA SAURO (correção do Liam): she does NOT eat anybody
@@ -9466,6 +9725,9 @@ function render(){
   for(i=0;i<gifts.length;i++){ drawGiftBox(gifts[i].x, gifts[i].y, 1, 0); }
   // MAMA VIVIAN's PRESENTS mid-flight: spinning gift boxes arcing overhead
   for(i=0;i<giftShots.length;i++){ var gsh=giftShots[i]; drawGiftBox(gsh.x, gsh.y+8, 1, gsh.rot); }
+  // SKELETON JACK's PRESENTINHOS mid-flight: little wrapped presents
+  // raining down from the sleigh as his attack
+  for(i=0;i<jackGifts.length;i++){ var jg2=jackGifts[i]; drawGiftBox(jg2.x, jg2.y+8, 0.85, jg2.rot); }
   // SMOKE PUFFS (the pickup's summon poof + its exhaust): soft gray
   // clouds swelling and fading
   for(i=0;i<smokePuffs.length;i++){ var spp=smokePuffs[i];
@@ -9486,6 +9748,9 @@ function render(){
   for(i=0;i<meltingPoopCars.length;i++) drawPoopCar(meltingPoopCars[i]);
   for(i=0;i<runawayPoopCars.length;i++) drawPoopCar(runawayPoopCars[i]);
   if(poopCar) drawPoopCar(poopCar);
+  // SKELETON JACK'S SANTA SLEIGH (drawn BEFORE Liam so he stands IN
+  // it while he rides — and it flies in/out on its own without him)
+  if(sleigh) drawSleigh();
   drawLiam();
   // TIO MIKE'S GUEST: the real little Liam, drawn right AFTER (in
   // front of) the main character during his fart-in-the-face visit.
@@ -9732,6 +9997,7 @@ function render(){
   if(power==='tiogu'){ ctx.strokeStyle='rgba(255,145,0,0.6)'; ctx.lineWidth=6; ctx.strokeRect(0,0,W,H); }
   if(power==='batman'){ ctx.strokeStyle='rgba(23,26,36,0.7)'; ctx.lineWidth=6; ctx.strokeRect(0,0,W,H); }
   if(power==='superman'){ ctx.strokeStyle= superFly? 'rgba(255,210,62,0.7)' : 'rgba(30,86,232,0.6)'; ctx.lineWidth=6; ctx.strokeRect(0,0,W,H); }
+  if(power==='skeletonjack'){ ctx.strokeStyle= sleighRide? 'rgba(255,210,62,0.7)' : 'rgba(245,245,245,0.55)'; ctx.lineWidth=6; ctx.strokeRect(0,0,W,H); } // bone-white frame for Jack — Christmas gold while he rides the trenó!
   if(power==='tartaruganinja'){ ctx.strokeStyle= ninjaWeapon==='swords'? 'rgba(30,136,229,0.6)' : (ninjaWeapon==='nunchucks'? 'rgba(251,140,0,0.6)' : 'rgba(186,104,200,0.6)'); ctx.lineWidth=6; ctx.strokeRect(0,0,W,H); } // the frame wears the current weapon's color!
   // COCÔ EXPLOSIVO FLASH: a blinding white-orange flash right after a blast, fading fast (drawn in screen space, over everything)
   if(explosionFlash>0.02){ ctx.fillStyle='rgba(255,214,120,'+(explosionFlash*0.38)+')'; ctx.fillRect(0,0,W,H); ctx.fillStyle='rgba(255,255,255,'+(explosionFlash*0.30)+')'; ctx.fillRect(0,0,W,H); }
