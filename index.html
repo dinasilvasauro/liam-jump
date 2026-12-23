@@ -136,6 +136,17 @@
   #callLiamBtn{position:absolute;top:206px;right:14px;z-index:20;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 50% 42%, #2e8f76 0%, #1e6f5c 62%, #12473b 100%);border:3px solid #000;box-shadow:0 3px 0 #000, inset 0 0 0 2px #ffd9a0, 0 0 12px rgba(30,111,92,.6);cursor:pointer;display:none;align-items:center;justify-content:center;padding:0;}
   #callLiamBtn:active{transform:translateY(2px);box-shadow:0 1px 0 #000, inset 0 0 0 2px #ffd9a0;}
   #callLiamBtn svg{width:38px;height:38px;overflow:visible;}
+  /* CALL-DINA BUTTON — in the slot below the poop button, ONLY while
+     OCTOPUS ALIEN is active (his poop button is hidden, so it sits in
+     the first free slot): every tap CALLS DINA SILVA SAURO — she walks
+     in from the corner of the screen, comes right up close to the
+     Octopus, he PULLS HIS PANTS DOWN, TURNS HIS BACK to her and lets
+     out a PEIDÃO right in her face — and she falls DIZZY to the
+     ground and STAYS fainted there. Purple Octopus button with a
+     little green raptor Dina face on it. */
+  #dinaBtn{position:absolute;top:148px;right:14px;z-index:20;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 50% 42%, #7b1fa2 0%, #5a1478 62%, #38094d 100%);border:3px solid #000;box-shadow:0 3px 0 #000, inset 0 0 0 2px #3ddc97, 0 0 12px rgba(156,77,232,.6);cursor:pointer;display:none;align-items:center;justify-content:center;padding:0;}
+  #dinaBtn:active{transform:translateY(2px);box-shadow:0 1px 0 #000, inset 0 0 0 2px #3ddc97;}
+  #dinaBtn svg{width:38px;height:38px;overflow:visible;}
   /* BURP BUTTON — a FOURTH slot in NORMAL Liam's column (below the
      burst button), ONLY while Liam is NORMAL: every tap he lets out
      a huge ARROTÃO (belch) and a stink cloud puffs out of his mouth
@@ -303,6 +314,7 @@
   <button id="peeBtn" aria-label="Segure para o xixi lonjão, solte para o xixi pouquinho"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 8 Q24 12 34 22 Q42 30 40 40" stroke="#f9a825" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M6 8 Q24 12 34 22 Q42 30 40 40" stroke="#ffd23e" stroke-width="2.2" fill="none" stroke-linecap="round"/><ellipse cx="38" cy="42" rx="9" ry="3" fill="#f9a825"/><path d="M14 4 Q17 8 17 10.6 Q17 13.4 14.8 13.4 Q12.6 13.4 12.6 10.6 Q12.6 8 14 4 Z" fill="#ffd23e"/><circle cx="24" cy="16" r="1.6" fill="#ffea00"/><circle cx="31" cy="24" r="1.6" fill="#ffea00"/><circle cx="37" cy="33" r="1.6" fill="#ffea00"/></svg></button>
   <button id="spitBtn" aria-label="Segure para o Tio Mike cuspir água igual ao Squirtle"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M2 20 H13 M1 27 H12" stroke="#a8ecff" stroke-width="2.8" stroke-linecap="round"/><path d="M15 24 Q26 15 38 17 Q45 18 46 23 Q45 29 37 30 Q25 32 15 24 Z" fill="#039be5"/><path d="M17 23 Q27 18 37 19" stroke="#a8ecff" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M30 6 Q34 11 34 14.6 Q34 18 30.8 18 Q27.6 18 27.6 14.6 Q27.6 11 30 6 Z" fill="#4fc3f7"/><path d="M41 33 Q44 37 44 39.6 Q44 42.4 41.6 42.4 Q39.2 42.4 39.2 39.6 Q39.2 37 41 33 Z" fill="#29b6f6"/><circle cx="22" cy="38" r="1.8" fill="#a8ecff"/><circle cx="31" cy="41" r="1.5" fill="#4fc3f7"/></svg></button>
   <button id="callLiamBtn" aria-label="Chamar o Liam para peidar na cara do Tio Mike"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 12 Q1 8 4 6 M7 9 Q5 5 8 3" stroke="#ffd9a0" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="25" cy="21" r="11" fill="#ffcf9e"/><path d="M14 20 Q14 9 25 9 Q36 9 36 20 Q36 14 30 13 Q33 17 31 18 Q29 13 24 13.6 Q18 14.4 18 19 Q15 17 14 20 Z" fill="#9c6b30"/><circle cx="21" cy="21" r="1.7" fill="#263238"/><circle cx="29" cy="21" r="1.7" fill="#263238"/><path d="M20 26 Q25 30 30 26" stroke="#263238" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M13 33 Q25 29 37 33 L39 44 L11 44 Z" fill="#f03030"/><path d="M40 30 Q45 24 43 18" stroke="#ffd9a0" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></button>
+  <button id="dinaBtn" aria-label="Chamar a Dina Silva Sauro para o Octopus peidar na cara dela"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 30 Q2 28 3 23 L10 24 Q12 27 11 31 Z" fill="#3d8b4f"/><path d="M10 8 L13 2 L16 8 L20 3 L23 8 L27 4 L29 10 L12 12 Z" fill="#ffd94a"/><path d="M12 12 Q10 4 24 4 Q38 4 37 13 L37 20 Q30 15 24 15 Q17 15 12 19 Z" fill="#14141a"/><path d="M13 17 L35 17 L42 20 L35 21 L13 21 Z" fill="#101016"/><ellipse cx="24" cy="27" rx="12" ry="10" fill="#58b368"/><path d="M30 24 L44 26 L43 31 L30 31 Z" fill="#58b368"/><path d="M31 29 L42 30" stroke="#3d8b4f" stroke-width="1.6"/><circle cx="41" cy="26.4" r="1.1" fill="#2e6b3e"/><circle cx="21" cy="25" r="3.6" fill="#ffd9e0"/><circle cx="21" cy="25" r="2.2" fill="#e53935"/><circle cx="21" cy="25" r="1" fill="#4a0d0d"/><circle cx="20" cy="23.8" r="0.8" fill="#fff"/><path d="M4 12 Q1 9 4 6 M44 10 Q47 7 44 4" stroke="#7cb342" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button>
   <button id="burpBtn" aria-label="Soltar um arrotão com fedor"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="17" cy="13" rx="8" ry="5.4" fill="#7cb342"/><ellipse cx="11" cy="10" rx="4.6" ry="3.4" fill="#aed581"/><ellipse cx="23" cy="9" rx="4" ry="3" fill="#aed581"/><circle cx="27" cy="27" r="12" fill="#ffcf9e"/><path d="M15 26 Q15 15 27 15 Q39 15 39 26 Q39 20 33 19 Q36 23 34 24 Q32 19 27 19.6 Q21 20.4 21 25 Q18 23 15 26 Z" fill="#9c6b30"/><circle cx="23" cy="26" r="1.6" fill="#263238"/><circle cx="31" cy="26" r="1.6" fill="#263238"/><ellipse cx="27" cy="33" rx="3.6" ry="2.8" fill="#5d2410"/><ellipse cx="27" cy="32.2" rx="2" ry="1.2" fill="#8d4a2f"/></svg></button>
   <button id="burstBtn" aria-label="Explosão de cocô para todos os lados"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 1 V8 M24 40 V47 M1 24 H8 M40 24 H47 M8 8 L13 13 M35 35 L40 40 M40 8 L35 13 M13 35 L8 40" stroke="#ff9800" stroke-width="3" stroke-linecap="round"/><path d="M24 14 Q27 17 25.4 20 Q30 21 30.6 24.6 Q34 26.4 33.4 30.4 Q32.8 35.4 24 35.4 Q15.2 35.4 14.6 30.4 Q14 26.4 17.4 24.6 Q18 21 22.6 20 Q21 17 24 14 Z" fill="#8d5524"/><path d="M19.4 25.4 Q24 23.4 28.6 25.4" stroke="#5d3a16" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M17.4 30.6 Q24 28.4 30.6 30.6" stroke="#5d3a16" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M20.6 19.6 Q24 18.2 27.4 19.6" stroke="#d29a55" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button>
   <div id="powerPanel" role="dialog" aria-label="Poderes">
@@ -424,6 +436,12 @@ function sIggy(){beep(700,.08,'square',.06,600); setTimeout(function(){beep(950,
 function sWand(){beep(1200,.12,'triangle',.055,600); setTimeout(function(){beep(1600,.09,'sine',.045,400);},40); setTimeout(function(){beep(900,.08,'triangle',.04,500);},90);}
 function sOctopus(){beep(500,.12,'sine',.07,700); setTimeout(function(){beep(750,.1,'sine',.07,600);},70); setTimeout(function(){beep(420,.12,'sine',.07,900);},150); setTimeout(function(){beep(950,.16,'triangle',.07,500);},240); setTimeout(function(){beep(300,.14,'sine',.06,800);},340); setTimeout(function(){beep(1200,.2,'triangle',.06,400);},430);}
 function sInk(){beep(340,.1,'sine',.055,-160); setTimeout(function(){beep(220,.12,'sine',.05,-120);},35); setTimeout(function(){beep(520,.07,'triangle',.04,300);},80);}
+function sDina(){ // DINA SILVA SAURO: a happy little raptor chirp — two quick bright yips and a trill, she's coming!
+  beep(920,.07,'square',.06,240); setTimeout(function(){beep(1180,.07,'square',.06,200);},80); setTimeout(function(){beep(760,.06,'triangle',.06,300);},170); setTimeout(function(){beep(1320,.12,'triangle',.06,260);},240);
+}
+function sDizzy(){ // TONTA! A wobbly descending warble — the world is spinning for Dina!
+  beep(660,.16,'sine',.07,-160); setTimeout(function(){beep(540,.16,'sine',.07,140);},130); setTimeout(function(){beep(430,.18,'sine',.07,-120);},270); setTimeout(function(){beep(300,.26,'triangle',.07,-80);},410);
+}
 var lastFartIdx=-1;
 function pickFartIdx(n){
   // Pick a random fart variation, NEVER repeating the one just played.
@@ -897,6 +915,7 @@ var poopHouses=[], insidePoopHouse=false, insidePoopHouseT=0; // NARUTO's CASA D
 var thrownPoops=[]; // THROW-POOP projectiles: poops Liam hurls forward in an arc (normal Liam only)
 var burstQueue=[]; // BURST (cocô pra todo lado): pending launches of the all-directions ring — {t, ang} entries, t = ms until THIS cocô flies, ang = its direction; one tap queues 8 of them, each 500ms after the previous (see throwBurst / the burst pass in update())
 var peeDrops=[], peeStreamT=0, peeFallT=0, peeShotT=0, peeHold=false, peeTouchEndAt=0; // CACHOEIRINHA DE XIXI PEIDANDO: peeDrops = every flying/falling drop of xixi in the world ({x,y,vx,vy}) — the constant little pee (xixi pouquinho) spilling FORWARD off the front of the little waterfall guy AND the held-button XIXI LONJÃO (a FAR forward stream that never stops while held, PLUS extra drops aimed at the nearest bicho); a drop that touches a bicho turns it YELLOW (r.yellowT). peeHold = the pee button is being HELD right now (lonjão flowing!); peeStreamT/peeFallT/peeShotT = timers; peeTouchEndAt guards against the emulated mousedown browsers fire right after a touch.
+var guestDina=null; // OCTOPUS ALIEN'S GUEST (the #dinaBtn button, pedido do dono): while OCTOPUS ALIEN is active, a tap CALLS DINA SILVA SAURO — guestDina = {side, phase:'walkin'|'wait'|'pants'|'fart'|'dizzy'|'fall'|'fainted', x, y (feet), face, runPh, phaseT, farted, octoPants (0=Octopus's jeans UP, 1=fully DOWN at his tentacles), octoBack (true while the Octopus has his BACK — and butt! — turned to her), fallK (0→1 as she tips over backwards)}: she walks in from the corner of the screen on the side the Octopus faces, comes right up CLOSE to him, he PULLS HIS PANTS DOWN (arria a calça!), TURNS HIS BACK to her and lets out a PEIDÃO right in her face — and she wobbles DIZZY, falls over and STAYS FAINTED on the ground (tonta desmaiada, little stars circling her head) until she scrolls off the world or the form changes. Only ONE visit at a time; changing form ends the visit.
 var guestLiam=null; // TIO MIKE'S GUEST (the #callLiamBtn button, pedido do dono): while TIO MIKE is active, a tap CALLS THE REAL LITTLE LIAM — guestLiam = {side, phase:'walkin'|'turn'|'hop'|'pullup'|'runoff', x, y (feet), vy, face, runPh, farted, pants (0=up, 1=fully down at his ankles), phaseT}: he walks in from the corner of the screen on the side Tio Mike faces, stops right in front of him, TURNS HIS BUTT to Tio Mike, PULLS HIS PANTS DOWN (arria as calças — white cueca, bare legs, pants bunched at his ankles!), HOPS and lets out a PEIDO NA CARA (fart in Tio Mike's face!) that flings a COCÔ onto Tio Mike's face, pulls his pants back up and RUNS back off the screen. Only ONE visit at a time; changing form ends the visit.
 var facePoopT=0, facePoopFly=null; // O COCÔ NA CARA DO TIO MIKE (pedido do dono): facePoopFly = the cocô FLYING from guest Liam's butt to Tio Mike's face {x,y,sx,sy,tx,ty,t,dur}; when it lands it GRUDA (sticks): facePoopT counts down from EXACTLY 5000ms while drawFacePoop() melts it — the pile flattens, spreads and DRIPS down his face until nothing is left. Changing form wipes it off at once.
 var spitDrops=[], spitHold=false, spitShotT=0, spitTouchEndAt=0; // TIO MIKE'S WATER SPIT (pedido do dono): spitDrops = every drop of the WATER GUN jet in the world ({x,y,vx,vy}) — while the spit button is HELD (spitHold), drops blast non-stop out of Tio Mike's mouth like the Pokémon Squirtle, aimed at the nearest bicho; each hit SHOVES the bicho back and soaks it (r.wetHits), and a bicho soaked enough goes down in a splash. spitTouchEndAt = the same emulated-mousedown guard as the pee button's.
@@ -965,7 +984,7 @@ var VAMP_FORM_MS=2300, BAT_FORM_MS=1900;
 
 function reset(){
   score=0; coinsCollected=0; dist=0; worldX=0; scrollNow=0;
-  stage=1; stageElapsed=0; power=null; menuOpen=false; currentThemeIdx=0; lasers=[]; spiderT=0; spiderSwinging=false; laserT=0; shipShotT=0; shurikenT=0; fireT=0; jackpotT=0; danceNoteT=0; boneT=0; barkT=0; meowT=0; smokeT=0; whistleT=0; revT=0; repulsorT=0; iggyT=0; labubuT=0; inkT=0; gasT=0; fartT=0; bigFartT=3000; gasClouds=[]; tongueT=0; tongueStrike=null; frogHopT=0; poops=[]; poopT=0; dinoPoopHold=null; narutoPoopHold=null; poopHouses=[]; insidePoopHouse=false; insidePoopHouseT=0; poopCar=null; poopCarRide=false; poopCarMount=null; meltingPoopCars=[]; runawayPoopCars=[]; guestLiam=null; facePoopT=0; facePoopFly=null; thrownPoops=[]; burstQueue=[]; peeDrops=[]; peeStreamT=0; peeFallT=0; peeShotT=0; peeHold=false; spitDrops=[]; spitHold=false; spitShotT=0; explosions=[]; explosionFlash=0; homingBats=[]; batSwing=null; ninjaWeapon='swords'; superFly=false; superHold=false; superHoverY=0; cheeseT=0; cheeses=[]; vovoPoopMode=false; slipperT=0; atomicT=0; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; camY=0; altZone=0; giftShots=[]; gifts=[]; smokePuffs=[]; pickup=null; truckRide=false; mountAnim=null; marioGrow=0; spinDash=null; poopAnim=null;
+  stage=1; stageElapsed=0; power=null; menuOpen=false; currentThemeIdx=0; lasers=[]; spiderT=0; spiderSwinging=false; laserT=0; shipShotT=0; shurikenT=0; fireT=0; jackpotT=0; danceNoteT=0; boneT=0; barkT=0; meowT=0; smokeT=0; whistleT=0; revT=0; repulsorT=0; iggyT=0; labubuT=0; inkT=0; gasT=0; fartT=0; bigFartT=3000; gasClouds=[]; tongueT=0; tongueStrike=null; frogHopT=0; poops=[]; poopT=0; dinoPoopHold=null; narutoPoopHold=null; poopHouses=[]; insidePoopHouse=false; insidePoopHouseT=0; poopCar=null; poopCarRide=false; poopCarMount=null; meltingPoopCars=[]; runawayPoopCars=[]; guestLiam=null; guestDina=null; facePoopT=0; facePoopFly=null; thrownPoops=[]; burstQueue=[]; peeDrops=[]; peeStreamT=0; peeFallT=0; peeShotT=0; peeHold=false; spitDrops=[]; spitHold=false; spitShotT=0; explosions=[]; explosionFlash=0; homingBats=[]; batSwing=null; ninjaWeapon='swords'; superFly=false; superHold=false; superHoverY=0; cheeseT=0; cheeses=[]; vovoPoopMode=false; slipperT=0; atomicT=0; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; camY=0; altZone=0; giftShots=[]; gifts=[]; smokePuffs=[]; pickup=null; truckRide=false; mountAnim=null; marioGrow=0; spinDash=null; poopAnim=null;
   var fbR=document.getElementById('flyBtn'); if(fbR){ fbR.classList.remove('flying'); fbR.classList.remove('holding'); }
   var pbR=document.getElementById('poopBtn'); if(pbR){ pbR.classList.remove('growing'); pbR.classList.remove('autoing'); }
   var vbR=document.getElementById('vovoBtn'); if(vbR){ vbR.classList.remove('poopMode'); }
@@ -2653,6 +2672,17 @@ function drawOctopusLiam(g, X, FEET, o){
   P(X+3,by,30,20,SKIN); P(X+3,by,30,5,SKINL); P(X+3,by+15,30,5,SKIND);
   P(X+10,by+6,16,11,'#d8fff0'); P(X+10,by+6,16,3,'#ffffff');
   P(X+5,by+8,4,4,PURP); P(X+27,by+11,3,3,PURPD); P(X+24,by+4,3,3,PURP);
+  // ----- BACK VIEW (the Dina gag, pedido do dono): while o.back is
+  // on he has TURNED HIS BACK to Dina — no belly, just his BACK and
+  // his BUNDINHA: two round green butt cheeks at the bottom of his
+  // body, with the little crack between them. The jeans (below)
+  // cover them while they are up and REVEAL them as they slide down!
+  if(o.back){
+    P(X+3,by+4,30,16,SKIN); P(X+3,by+4,30,4,SKINL);
+    P(X+6,by+13,11,8,SKIND); P(X+19,by+13,11,8,SKIND); // the two butt cheeks!
+    P(X+17,by+14,2,6,'#14663f'); // the crack
+    P(X+8,by+15,3,2,SKINL); P(X+25,by+15,3,2,SKINL); // cheek shines
+  }
   // ----- MANY TENTACLE ARMS (three on each side, always waving!) -----
   // left arms (behind)
   P(X-4,by+2+wv,8,4,SKIND); P(X-7,by+5+wv,5,4,SKIN); P(X-8,by+9+wv,4,3,SKINL);
@@ -2668,6 +2698,21 @@ function drawOctopusLiam(g, X, FEET, o){
     P(X+32,by+9+wv,7,4,SKIN); P(X+37,by+12+wv,5,3,SKIND); P(X+39,by+15+wv,4,3,SKINL);
     P(X+31,by+15-wv,6,3,SKIN);
   }
+  // ----- THE JEANS (the Dina gag): while o.showPants is on he is
+  // WEARING blue jeans over his lower body and upper tentacles.
+  // o.pants 0 → the jeans are UP at his hips; as o.pants goes 0 → 1
+  // they SLIDE DOWN and bunch up at his tentacle tips (arriou a
+  // calça!), uncovering the butt cheeks drawn above.
+  if(o.showPants){
+    var pAmt=o.pants||0;
+    var pTop=FEET-27 + Math.round(pAmt*17);
+    var pH=13 - Math.round(pAmt*6);
+    P(X+1,pTop,34,pH,'#2e4470'); // the jeans
+    P(X+1,pTop,34,3,'#1c2a47'); // waistband / the top of the bunch
+    P(X+1,pTop+pH-2,34,2,'#1c2a47'); // hem / bunch folds
+    if(pAmt<0.5){ P(X+6,pTop+5,6,5,'#24365c'); P(X+24,pTop+5,6,5,'#24365c'); P(X+16,pTop+4,4,3,'#ffd23e'); } // pockets + button, only while up
+    else { P(X+6,pTop+3,22,1,'#24365c'); } // a bunched fold line once they're down
+  }
   // ----- BIG ALIEN HEAD: wide dome, HUGE eyes, purple spots, antennae -----
   var hx=X+1, hy=top;
   P(hx+8,hy-3,2,5,SKIND); P(hx+7,hy-6,4,4,PURP); P(hx+8,hy-5,2,2,'#ce93d8'); // antenna L
@@ -2676,6 +2721,12 @@ function drawOctopusLiam(g, X, FEET, o){
   P(hx,hy+6,34,20,SKIN); P(hx,hy+6,34,6,SKINL); P(hx,hy+21,34,5,SKIND);
   P(hx-1,hy+10,3,10,SKIN); P(hx+32,hy+10,3,10,SKIN); // wide ET cheeks
   P(hx+5,hy+4,4,3,PURP); P(hx+25,hy+3,3,3,PURPD); P(hx+15,hy+1,3,2,PURP); // head spots
+  if(o.back){
+    // BACK OF THE HEAD (the Dina gag): no face at all — just the
+    // plain green back of his big dome, with spots and shading.
+    P(hx+2,hy+9,30,13,SKIN); P(hx+2,hy+9,30,4,SKINL); P(hx+2,hy+19,30,3,SKIND);
+    P(hx+8,hy+12,4,3,PURP); P(hx+22,hy+14,3,3,PURPD); P(hx+15,hy+16,3,2,PURP);
+  } else {
   // HUGE alien eyes — big black ovals with bright glints
   P(hx+4,hy+10,11,12,'#0b1f16'); P(hx+19,hy+10,11,12,'#0b1f16');
   P(hx+6,hy+12,4,5,'#ffffff'); P(hx+21,hy+12,4,5,'#ffffff');
@@ -2684,6 +2735,7 @@ function drawOctopusLiam(g, X, FEET, o){
   P(hx+15,hy+19,1,1,SKIND); P(hx+18,hy+19,1,1,SKIND);
   P(hx+13,hy+22,8,2,SKIND); P(hx+14,hy+23,6,1,'#0e5c40');
   P(hx+1,hy+18,4,3,'#8affd1'); P(hx+29,hy+18,4,3,'#8affd1');
+  }
 }
 // COCOZÃO form: a GIANT poop — a big brown mound swirled in a spiral,
 // poop-emoji style, with cute little eyes and a happy smile. He FARTS
@@ -3993,6 +4045,129 @@ function drawSpitStream(X, FEET, t){
   px(sx+2,sy+3,3,2,'#a8ecff');
   if(Math.floor(t/3)%2===0){ px(sx+reach-6,FEET-30,2,3,'#4fc3f7'); px(sx+reach+3,FEET-34,2,2,'#a8ecff'); } // splash ticks where the jet lands!
 }
+// DINA SILVA SAURO — the guest of the OCTOPUS ALIEN (pedido do dono,
+// referência do dono): a FEMALE VELOCIRAPTOR, drawn from her
+// established look: green raptor skin and a long green TAIL, BLONDE-
+// YELLOW FEATHER HAIR on her HEAD only (feather tufts sticking up),
+// RUBY-RED eyes with pinkish whites, a BLACK HOODIE (hood up, resting
+// behind her head) with a FLAT-BRIM CAP underneath (the flat brim
+// pokes out in front, over her snout), blue JEANS and BLACK-AND-WHITE
+// SNEAKERS, green hands. Drawn facing RIGHT in local coords — the
+// caller flips her with the same center-flip drawLiam uses.
+// o.dizzy swaps her eyes for red SPIRALS; o.fainted swaps them for
+// X X eyes with her little tongue lolling out of her snout.
+function drawDinaSprite(g, X, FEET, o){
+  function P(x,y,w,h,c){ gpx(g,x,y,w,h,c); }
+  var moving=o.moving, runF=o.runFrame||0;
+  var step=moving? runF : 0;
+  var bob=moving? 0 : (Math.floor(o.t/13)%2===0?0:1);
+  var wv=(Math.floor(o.t/6)%2===0)?0:1; // tail-wag / arm-sway beat
+  var SKIN='#58b368', SKIND='#3d8b4f', SKINL='#8ee06a';
+  var HAIR='#ffd94a', HAIRD='#f2b81e';
+  var HOOD='#1e1e26', HOODD='#101016';
+  var JEANS='#2e4470', JEANSD='#1c2a47';
+  var top=FEET-56+bob;
+  // ----- LONG GREEN TAIL (behind everything): thick at the hip,
+  // tapering back and down, the tip flicking with the wag beat -----
+  P(X-1,FEET-21,11,6,SKIND); P(X-9,FEET-19+wv,10,5,SKIN); P(X-17,FEET-17+wv,9,4,SKIN);
+  P(X-24,FEET-16+wv,7,3,SKIND); P(X-28,FEET-17+wv,4,2,SKINL); // the tip!
+  P(X+1,FEET-20,6,2,SKINL); // tail-base shine
+  // ----- JEANS LEGS + BLACK-AND-WHITE SNEAKERS -----
+  function shoe(sx,sy){ P(sx,sy,12,5,'#14161c'); P(sx,sy+4,12,2,'#ffffff'); P(sx+8,sy,4,3,'#ffffff'); P(sx+1,sy+1,4,2,'#2b2f3a'); } // black sneaker, white sole + white toe cap!
+  if(moving){
+    if(step===0){ P(X+21,FEET-14,7,9,JEANS); P(X+21,FEET-7,7,2,JEANSD); shoe(X+23,FEET-6); P(X+8,FEET-12,7,7,JEANS); P(X+8,FEET-7,7,2,JEANSD); shoe(X+2,FEET-7); }
+    else { P(X+9,FEET-14,7,9,JEANS); P(X+9,FEET-7,7,2,JEANSD); shoe(X+6,FEET-6); P(X+22,FEET-12,7,7,JEANS); P(X+22,FEET-7,7,2,JEANSD); shoe(X+21,FEET-7); }
+  } else {
+    P(X+9,FEET-14,7,9,JEANS); P(X+9,FEET-7,7,2,JEANSD); shoe(X+6,FEET-6);
+    P(X+21,FEET-14,7,9,JEANS); P(X+21,FEET-7,7,2,JEANSD); shoe(X+20,FEET-6);
+  }
+  // ----- BLACK HOODIE TORSO: zipper, kangaroo pocket, hem -----
+  var ty=top+18;
+  P(X+6,ty,26,21,HOOD); P(X+6,ty+18,26,3,HOODD);
+  P(X+18,ty+2,2,16,'#34343f'); // zipper
+  P(X+11,ty+12,16,6,HOODD); P(X+12,ty+13,14,2,'#2b2b35'); // kangaroo pocket
+  P(X+6,ty,26,2,'#2b2b35'); // shoulder shine
+  // ----- ARMS: black hoodie sleeves, GREEN hands -----
+  if(moving){
+    if(step===0){ P(X+28,ty+2,7,8,HOOD); P(X+30,ty+10,5,7,HOOD); P(X+30,ty+16,5,4,SKIN); P(X+1,ty+3,7,8,HOOD); P(X+0,ty+11,5,7,HOODD); P(X+0,ty+17,5,4,SKIND); }
+    else { P(X+29,ty+3,7,8,HOOD); P(X+31,ty+11,5,7,HOODD); P(X+31,ty+17,5,4,SKIND); P(X+0,ty+2,7,8,HOOD); P(X+1,ty+10,5,7,HOOD); P(X+1,ty+16,5,4,SKIN); }
+  } else {
+    P(X+0,ty+2,7,9,HOOD); P(X+0,ty+11,5,7,HOOD); P(X+0,ty+17,5,4,SKIN); // back hand
+    P(X+29,ty+2,7,9,HOOD); P(X+31,ty+11,5,7,HOOD); P(X+31,ty+17,5,4,SKIN); // front hand
+  }
+  // ----- THE HOOD (behind the head): the black hoodie hood, up and
+  // resting around the back of her head -----
+  var hx=X+7, hy=top;
+  P(hx-2,hy-3,30,24,HOODD); P(hx-2,hy-3,30,4,HOOD);
+  P(hx-3,hy+6,4,13,HOODD); P(hx+27,hy+4,4,10,HOODD); // hood sides framing her face
+  // ----- RAPTOR HEAD: green skull + a long snout pointing forward -----
+  P(hx+2,hy+2,24,17,SKIN); P(hx+2,hy+16,24,3,SKIND);
+  P(hx+1,hy+7,3,7,SKIN); // back of the jaw
+  P(hx+22,hy+8,15,8,SKIN); P(hx+22,hy+14,15,2,SKIND); // the long snout!
+  P(hx+34,hy+9,3,3,SKINL); // snout tip shine
+  P(hx+33,hy+10,2,2,'#2e6b3e'); // nostril
+  P(hx+24,hy+15,11,1,'#2e6b3e'); // mouth line
+  P(hx+27,hy+16,2,2,'#ffffff'); P(hx+32,hy+16,2,2,'#ffffff'); // two tiny teeth!
+  if(o.fainted){ P(hx+30,hy+17,3,4,'#ff8a80'); P(hx+30,hy+17,3,1,'#e75480'); } // tongue lolling out — DESMAIADA!
+  P(hx+4,hy+13,4,3,'#7ed491'); // cheek blush (green, raptor-style)
+  // ----- THE EYE: pinkish white, RUBY-RED iris -----
+  if(o.fainted){
+    // X X eye — she's OUT!
+    P(hx+13,hy+6,2,2,'#263238'); P(hx+17,hy+6,2,2,'#263238'); P(hx+15,hy+8,2,2,'#263238'); P(hx+13,hy+10,2,2,'#263238'); P(hx+17,hy+10,2,2,'#263238');
+  } else if(o.dizzy){
+    // SPIRAL eye — the world is spinning!
+    P(hx+12,hy+5,9,9,'#ffd9e0');
+    P(hx+13,hy+6,7,2,'#e53935'); P(hx+18,hy+6,2,6,'#e53935'); P(hx+13,hy+10,7,2,'#e53935'); P(hx+13,hy+8,2,4,'#b71c1c'); P(hx+15,hy+8,3,2,'#4a0d0d');
+  } else {
+    P(hx+12,hy+5,8,9,'#ffd9e0'); // pinkish white
+    P(hx+14,hy+6,5,7,'#e53935'); // ruby-red iris
+    P(hx+15,hy+8,3,3,'#4a0d0d'); // pupil
+    P(hx+14,hy+6,2,2,'#ffffff'); // glint
+    P(hx+12,hy+4,8,1,SKIND); // brow line
+  }
+  // ----- FLAT-BRIM CAP under the hood: a sliver of dark crown and
+  // the FLAT BRIM poking straight out over her snout -----
+  P(hx+6,hy-1,20,4,'#23232b'); P(hx+6,hy-1,20,1,'#34343f');
+  P(hx+20,hy+1,19,3,'#101016'); P(hx+20,hy+1,19,1,'#23232b'); // the flat brim!
+  // ----- BLONDE FEATHER HAIR (head only!): feathery tufts sticking
+  // UP through the hood and back off the cap — never on the tail,
+  // hands or feet, those stay green -----
+  P(hx+3,hy-8,3,7,HAIR); P(hx+7,hy-10,3,9,HAIR); P(hx+11,hy-9,3,8,HAIRD);
+  P(hx+15,hy-11,3,10,HAIR); P(hx+19,hy-8,3,7,HAIRD); P(hx+23,hy-6,3,5,HAIR);
+  P(hx+8,hy-9,1,3,'#fff3b0'); P(hx+16,hy-10,1,4,'#fff3b0'); // feather shines
+  P(hx-3,hy-4,4,5,HAIR); P(hx-4,hy+1,3,4,HAIRD); // back feathers over the hood
+}
+// OCTOPUS ALIEN'S GUEST — DINA SILVA SAURO herself (drawDinaSprite
+// above): she walks in facing the Octopus, wobbles DIZZY with little
+// stars circling her head when the peidão hits, tips over BACKWARD
+// (the fallK rotation around her feet) and then LIES FAINTED on the
+// ground — X X eyes, tongue out, stars still circling — for as long
+// as she stays in the world.
+function drawGuestDina(){
+  var gd=guestDina; if(!gd) return;
+  var gx=Math.round(gd.x), gf2=Math.round(gd.y);
+  ctx.fillStyle='rgba(0,0,0,0.22)';
+  ctx.fillRect(gx+3, GROUND+4, 32, 3);
+  var faint=gd.phase==='fainted';
+  var fallK=faint? 1 : (gd.fallK||0);
+  ctx.save();
+  if(gd.face<0){ var dcxm=gx+18; ctx.translate(dcxm,0); ctx.scale(-1,1); ctx.translate(-dcxm,0); }
+  if(gd.phase==='dizzy'){ ctx.translate(gx+18,gf2); ctx.rotate(Math.sin(t*0.35)*0.08); ctx.translate(-(gx+18),-gf2); } // wobbling, TONTA!
+  if(fallK>0){ ctx.translate(gx+18,gf2); ctx.rotate(-fallK*1.42); ctx.translate(-(gx+18),-gf2); } // tipping over BACKWARD, away from the Octopus!
+  drawDinaSprite(ctx, gx, gf2, { moving: gd.phase==='walkin', runFrame: Math.floor(gd.runPh)%2, t: t, dizzy: gd.phase==='dizzy', fainted: faint });
+  ctx.restore();
+  // ----- little DIZZY STARS circling her head: over her head while
+  // she wobbles, over her lying head once she is down -----
+  if(gd.phase==='dizzy' || gd.phase==='fall' || faint){
+    var shx=gx+18 + gd.side*Math.round(44*fallK), shy=gf2-58+Math.round(46*fallK);
+    for(var si=0;si<3;si++){
+      var sang=t*0.14 + si*(Math.PI*2/3);
+      var stx=Math.round(shx+Math.cos(sang)*13), sty=Math.round(shy+Math.sin(sang)*4.5);
+      px(stx-2,sty,5,2,'#ffd23e'); px(stx-1,sty-1,3,4,'#ffd23e'); px(stx,sty-2,1,1,'#fff3b0'); // a tiny star!
+    }
+    if(Math.floor(t/6)%2===0) px(shx-16,shy-8,2,2,'#69f0ae'); // a green swirl wisp!
+  }
+}
 // TIO MIKE'S GUEST — the REAL little Liam, drawn with the very same
 // normal-Liam sprite (drawLiamSprite with no power flags): he walks
 // in, hops (air pose) and runs off, facing the way guestLiam.face
@@ -4110,7 +4285,7 @@ function drawLiam(){
   } else if(power==='iggy'){
     drawIggyLiam(ctx, X, FEET, { t:t, punch:liam.punchT>0||iggyT>300, moving:liam.moving });
   } else if(power==='octopus'){
-    drawOctopusLiam(ctx, X, FEET, { t:t, punch:liam.punchT>0, moving:liam.moving });
+    drawOctopusLiam(ctx, X, FEET, { t:t, punch:liam.punchT>0, moving:liam.moving, back:!!(guestDina && guestDina.octoBack), showPants:!!guestDina, pants:guestDina? guestDina.octoPants : 0 });
   } else if(power==='cocozao'){
     drawCocoLiam(ctx, X, FEET, { t:t, punch:liam.punchT>0, moving:liam.moving });
   } else if(power==='sapo'){
@@ -5262,6 +5437,11 @@ function refreshPowerMenu(){
   // visit (see callGuestLiam).
   var clb=document.getElementById('callLiamBtn');
   if(clb){ clb.style.display = power==='tiomike' ? 'flex' : 'none'; }
+  // OCTOPUS ALIEN'S CALL-DINA BUTTON: shows ONLY while Octopus Alien
+  // is active — it calls Dina Silva Sauro for the peidão visit (see
+  // callGuestDina).
+  var dnb=document.getElementById('dinaBtn');
+  if(dnb){ dnb.style.display = power==='octopus' ? 'flex' : 'none'; }
   // NORMAL LIAM'S BURP BUTTON: shows ONLY while Liam is NORMAL —
   // any power hides it (see liamBurp).
   var bub=document.getElementById('burpBtn');
@@ -6108,6 +6288,30 @@ function callGuestLiam(){
   floater(liam.x+17, liam.y-86, 'LIAM! VEM CÁ! 👦', '#ffd9a0');
   sTioMike(); // the call goes out with Tio Mike's whistle + chuckle!
 }
+// OCTOPUS ALIEN'S CALL-DINA BUTTON (pedido do dono): while OCTOPUS
+// ALIEN is active, a CALL button (the #dinaBtn button, right below
+// the poop-button slot) appears. Every tap the Octopus CALLS DINA
+// SILVA SAURO: she walks in from the corner of the screen on the
+// side he is facing, comes right up CLOSE in front of him — and
+// then HE pulls his pants down, turns his BACK to her and lets out
+// a PEIDÃO right in her face! She wobbles dizzy, falls over and
+// STAYS FAINTED on the ground. The whole visit is scripted in the
+// guestDina pass in update() and drawn by drawGuestDina(). One
+// visit at a time.
+function callGuestDina(){
+  ac();
+  if(power!=='octopus') return; // safety: the call button only exists for the Octopus Alien
+  if(guestDina) return; // she's already here — one visit at a time!
+  var side=liam.face||1;
+  // she comes from the corner the Octopus faces — unless there is no
+  // room on that side (Octopus right at the edge): then she comes
+  // from the other corner instead, so the whole visit stays visible.
+  if(side>0 && liam.x+58 > W-80) side=-1;
+  if(side<0 && liam.x-58 < 46) side=1;
+  guestDina={ side:side, phase:'walkin', x:(side>0? W+26 : -62), y:GROUND, face:-side, runPh:0, phaseT:0, farted:false, octoPants:0, octoBack:false, fallK:0 };
+  floater(liam.x+17, liam.y-86, 'DINA! VEM CÁ! 🦖', '#8ee06a');
+  sDina(); // her happy little raptor chirp answers the call!
+}
 // MAMA VIVIAN'S GIFT BUTTON (pedido do dono): every tap THROWS A
 // PRESENT forward — the way she is facing — in a nice arc. Where the
 // present LANDS (ground or platform), it STAYS: it never disappears,
@@ -6223,6 +6427,7 @@ function closePowerMenu(){
   window.addEventListener('pointercancel',function(){ dinoPoopRelease(); narutoPoopRelease(); });
   window.addEventListener('blur',function(){ dinoPoopRelease(); narutoPoopRelease(); });
   document.getElementById('callLiamBtn').addEventListener('click',function(e){ e.stopPropagation(); callGuestLiam(); });
+  document.getElementById('dinaBtn').addEventListener('click',function(e){ e.stopPropagation(); callGuestDina(); });
   document.getElementById('burpBtn').addEventListener('click',function(e){ e.stopPropagation(); liamBurp(); });
   document.getElementById('houseBtn').addEventListener('click',function(e){ e.stopPropagation(); buildPoopHouse(); });
   document.getElementById('poopCarBtn').addEventListener('click',function(e){ e.stopPropagation(); buildPoopCar(); });
@@ -7285,6 +7490,79 @@ function update(dt){
       } else if(gl.phase==='runoff'){
         gl.x += gl.side*5.4*f; gl.runPh+=f*0.5; // he RUNS away, back to his corner!
         if(gl.x<-80 || gl.x>W+60) guestLiam=null;
+      }
+    }
+  }
+  // ---- OCTOPUS ALIEN'S GUEST: A DINA SILVA SAURO! (pedido do dono) ----
+  // The visit the #dinaBtn button starts (see callGuestDina): Dina
+  // walks in from the corner of the screen, stops right up CLOSE in
+  // front of the Octopus — then HE turns his BACK to her, PULLS HIS
+  // PANTS DOWN (arria a calça — guestDina.octoPants slides his jeans
+  // to his tentacle tips, uncovering his butt!) and lets out a
+  // PEIDÃO right in her face (big green gas blasting toward her,
+  // sFart(true), screen shake). She wobbles DIZZY (spiral eyes,
+  // circling stars), tips over backward and STAYS FAINTED on the
+  // ground (tonta desmaiada!) — while she is down, the Octopus
+  // quietly pulls his pants back up and turns around again. Once
+  // fainted she belongs to the WORLD: she scrolls with it and only
+  // leaves when she drifts far off the screen. If the Octopus form
+  // ends mid-visit, the visit is over on the spot.
+  if(guestDina){
+    if(power!=='octopus'){ guestDina=null; }
+    else { var gd=guestDina;
+      if(gd.phase==='walkin'){
+        var dtx=liam.x + gd.side*56; // right up close, in front of the Octopus!
+        var ddx=dtx-gd.x;
+        var dstp=3.1*f;
+        gd.face = ddx>=0? 1 : -1;
+        if(Math.abs(ddx)<=dstp){ gd.x=dtx; gd.face=-gd.side; gd.phase='wait'; gd.phaseT=0; floater(gd.x+17, gd.y-78, 'DINA CHEGOU! 🦖💚', '#8ee06a'); }
+        else { gd.x += (ddx>0? dstp : -dstp); gd.runPh+=f*0.34; }
+      } else if(gd.phase==='wait'){
+        gd.phaseT+=dt; gd.face=-gd.side; // she stands close, looking at him…
+        if(gd.phaseT>=450){ gd.phase='pants'; gd.phaseT=0; floater(liam.x+17, liam.y-84, '😈', '#ce93d8'); }
+      } else if(gd.phase==='pants'){
+        gd.phaseT+=dt; gd.face=-gd.side;
+        gd.octoBack=true; // he TURNS HIS BACK — and his BUTT — to her…
+        gd.octoPants=Math.min(1, gd.phaseT/420); // …and PULLS HIS PANTS DOWN to his tentacles!
+        if(gd.phaseT>=520){ gd.phase='fart'; gd.phaseT=0; }
+      } else if(gd.phase==='fart'){
+        gd.face=-gd.side; gd.octoBack=true; gd.octoPants=1;
+        if(!gd.farted){
+          gd.farted=true;
+          var dfx=liam.x+17 + gd.side*15, dfy=liam.y-15; // right out of his butt, aimed at her face!
+          for(var dfi=0;dfi<5;dfi++) gasClouds.push({x:dfx + gd.side*dfi*8, y:dfy-dfi*2+(Math.random()-0.5)*5, r:6+dfi, maxR:20+Math.random()*9, life:1300, maxLife:1300, vx:gd.side*(0.85+Math.random()*0.35), vy:-0.25-Math.random()*0.25});
+          if(gasClouds.length>44) gasClouds.splice(0, gasClouds.length-44);
+          burst(dfx, dfy, ['#7cb342','#aed581','#c0ca33'], 14, 2.8);
+          sFart(true); // O PEIDÃO!
+          floater(liam.x+17, liam.y-88, 'PEIDÃO NA CARA DA DINA! 💨😂', '#aed581');
+          floater(gd.x+17, gd.y-80, '😵💨', '#ffffff');
+          shake=Math.max(shake,4.5);
+        }
+        gd.phaseT+=dt;
+        if(gd.phaseT>=550){ gd.phase='dizzy'; gd.phaseT=0; sDizzy(); }
+      } else if(gd.phase==='dizzy'){
+        gd.face=-gd.side; gd.phaseT+=dt;
+        // she wobbles, TONTA — and behind her the Octopus pulls his
+        // pants back up and turns around again, job done!
+        gd.octoPants=Math.max(0, 1-gd.phaseT/400);
+        if(gd.phaseT>450) gd.octoBack=false;
+        if(gd.phaseT>=1150){ gd.phase='fall'; gd.phaseT=0; }
+      } else if(gd.phase==='fall'){
+        gd.face=-gd.side; gd.phaseT+=dt;
+        gd.fallK=Math.min(1, gd.phaseT/330); // tipping over backward…
+        if(gd.phaseT>=330){
+          gd.phase='fainted'; gd.fallK=1; // CAIU! Tonta desmaiada no chão!
+          burst(gd.x+17+gd.side*30, GROUND-2, ['#c9a06a','#8a5a2b','#ffffff'], 10, 2.2); // dust where she lands!
+          floater(gd.x+17, gd.y-84, 'DINA CAIU TONTA! 😵💫', '#ffd23e');
+          sStumble();
+          shake=Math.max(shake,2.5);
+        }
+      } else if(gd.phase==='fainted'){
+        // TONTA DESMAIADA — she STAYS down on the ground, stars
+        // circling her head, scrolling along with the world until
+        // she drifts far off the screen.
+        gd.x-=scroll;
+        if(gd.x<-150 || gd.x>W+120) guestDina=null;
       }
     }
   }
@@ -8449,6 +8727,10 @@ function render(){
   // TIO MIKE'S GUEST: the real little Liam, drawn right AFTER (in
   // front of) the main character during his fart-in-the-face visit.
   if(guestLiam) drawGuestLiam();
+  // OCTOPUS ALIEN'S GUEST: Dina Silva Sauro, drawn right AFTER (in
+  // front of) the main character during her peidão visit — walking
+  // in, wobbling dizzy, and lying fainted on the ground.
+  if(guestDina) drawGuestDina();
   if(facePoopFly) drawFacePoopFly(); // the cocô sailing through the air toward Tio Mike's face!
   // …and the poop house's FRONT (walls, open door, swirl roof) goes
   // OVER him — see-through while he is inside that house.
