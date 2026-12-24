@@ -184,6 +184,14 @@
   #burpBtn{position:absolute;top:264px;right:14px;z-index:20;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 50% 42%, #8bc34a 0%, #558b2f 62%, #33691e 100%);border:3px solid #000;box-shadow:0 3px 0 #000, inset 0 0 0 2px #dcedc8, 0 0 12px rgba(124,179,66,.6);cursor:pointer;display:none;align-items:center;justify-content:center;padding:0;}
   #burpBtn:active{transform:translateY(2px);box-shadow:0 1px 0 #000, inset 0 0 0 2px #dcedc8;}
   #burpBtn svg{width:38px;height:38px;overflow:visible;}
+  /* TOILET BUTTON — a FIFTH slot in NORMAL Liam's column (below the
+     burp button), ONLY while Liam is NORMAL: every tap a cute little
+     porcelain TOILET appears in front of him — he walks to it, pulls
+     his pants down, SITS, makes a cocozinho in the bowl, stands up
+     and FLUSHES (see startToiletSeq). White porcelain button with a
+     blue water trim and the 🚽 on it. */
+  #toiletBtn{position:absolute;top:322px;right:14px;z-index:20;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 50% 42%, #ffffff 0%, #e3f2fd 62%, #bbdefb 100%);border:3px solid #000;box-shadow:0 3px 0 #000, inset 0 0 0 2px #42a5f5, 0 0 12px rgba(66,165,245,.55);cursor:pointer;display:none;align-items:center;justify-content:center;padding:0;font-size:25px;line-height:1;}
+  #toiletBtn:active{transform:translateY(2px);box-shadow:0 1px 0 #000, inset 0 0 0 2px #42a5f5;}
   /* GIFT BUTTON — right below the poop button, ONLY while MAMA VIVIAN
      is active: every tap THROWS A PRESENT in an arc — it lands on the
      ground where it falls and STAYS there forever (never disappears). */
@@ -385,6 +393,7 @@
   <button id="medicBtn" aria-label="Chamar o médico: vem a ambulância, os médicos pegam a Dina na maca, colocam ela na ambulância e levam ela embora para o hospital"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 9 L13 5 M15 10 L22 4" stroke="#ffd23e" stroke-width="2.4" stroke-linecap="round"/><path d="M3 15 H27 V35 H3 Z" fill="#ffffff"/><path d="M3 15 H27 V19 H3 Z" fill="#eceff1"/><path d="M27 21 H36 L43 28 V35 H27 Z" fill="#f5f5f5"/><path d="M30 23 H35.4 L39.6 28 H30 Z" fill="#90caf9"/><rect x="12" y="19" width="4.6" height="11" fill="#e53935"/><rect x="8.8" y="22.2" width="11" height="4.6" fill="#e53935"/><path d="M3 31.4 H43 V34 H3 Z" fill="#e53935"/><circle cx="11" cy="37" r="4.6" fill="#263238"/><circle cx="11" cy="37" r="1.9" fill="#90a4ae"/><circle cx="35" cy="37" r="4.6" fill="#263238"/><circle cx="35" cy="37" r="1.9" fill="#90a4ae"/><rect x="40.6" y="29" width="2.8" height="3" fill="#ffd23e"/></svg></button>
   <button id="dinaDeadBtn" aria-label="Chamar a Dina para o peidão fatal: peido longo, muito fedorento, com cocô, que faz a Dina morrer; com ela morta no chão, apertar de novo para ela sumir e poder chamar de novo"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 11 Q2 7 5 4 M43 11 Q46 7 43 4" stroke="#7cb342" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M24 1 Q27.4 4.4 25.6 7 Q29.4 7.8 29.8 11.4 Q32.6 13 31.8 16.6 L16.2 16.6 Q15.4 13 18.2 11.4 Q18.6 7.8 22.4 7 Q20.6 4.4 24 1 Z" fill="#8d5524"/><path d="M19.6 12.2 Q24 10.6 28.4 12.2" stroke="#d29a55" stroke-width="1.6" fill="none" stroke-linecap="round"/><ellipse cx="24" cy="31" rx="12" ry="10" fill="#58b368"/><path d="M31 28 L44 30 L43 35 L31 35 Z" fill="#58b368"/><circle cx="41" cy="30.6" r="1.1" fill="#2e6b3e"/><path d="M16 25 L22 31 M22 25 L16 31" stroke="#263238" stroke-width="2.2" stroke-linecap="round"/><path d="M31 36 L34 36 L34 40 Q32.5 41.4 31 40 Z" fill="#ff8a80"/><circle cx="9" cy="40" r="5.6" fill="#ffffff"/><circle cx="7.2" cy="39.4" r="1.5" fill="#263238"/><circle cx="10.8" cy="39.4" r="1.5" fill="#263238"/><path d="M6.8 43.4 H11.2 M7.8 43.4 V45 M9 43.4 V45.4 M10.2 43.4 V45" stroke="#263238" stroke-width="1.1"/></svg></button>
   <button id="burpBtn" aria-label="Soltar um arrotão com fedor"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="17" cy="13" rx="8" ry="5.4" fill="#7cb342"/><ellipse cx="11" cy="10" rx="4.6" ry="3.4" fill="#aed581"/><ellipse cx="23" cy="9" rx="4" ry="3" fill="#aed581"/><circle cx="27" cy="27" r="12" fill="#ffcf9e"/><path d="M15 26 Q15 15 27 15 Q39 15 39 26 Q39 20 33 19 Q36 23 34 24 Q32 19 27 19.6 Q21 20.4 21 25 Q18 23 15 26 Z" fill="#9c6b30"/><circle cx="23" cy="26" r="1.6" fill="#263238"/><circle cx="31" cy="26" r="1.6" fill="#263238"/><ellipse cx="27" cy="33" rx="3.6" ry="2.8" fill="#5d2410"/><ellipse cx="27" cy="32.2" rx="2" ry="1.2" fill="#8d4a2f"/></svg></button>
+  <button id="toiletBtn" aria-label="Sentar na privada, fazer um cocozinho e dar descarga">🚽</button>
   <button id="burstBtn" aria-label="Explosão de cocô para todos os lados"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 1 V8 M24 40 V47 M1 24 H8 M40 24 H47 M8 8 L13 13 M35 35 L40 40 M40 8 L35 13 M13 35 L8 40" stroke="#ff9800" stroke-width="3" stroke-linecap="round"/><path d="M24 14 Q27 17 25.4 20 Q30 21 30.6 24.6 Q34 26.4 33.4 30.4 Q32.8 35.4 24 35.4 Q15.2 35.4 14.6 30.4 Q14 26.4 17.4 24.6 Q18 21 22.6 20 Q21 17 24 14 Z" fill="#8d5524"/><path d="M19.4 25.4 Q24 23.4 28.6 25.4" stroke="#5d3a16" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M17.4 30.6 Q24 28.4 30.6 30.6" stroke="#5d3a16" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M20.6 19.6 Q24 18.2 27.4 19.6" stroke="#d29a55" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button>
   <div id="powerPanel" role="dialog" aria-label="Poderes">
     <button id="powerClose" aria-label="Fechar">✕</button>
@@ -1167,7 +1176,7 @@ var VAMP_FORM_MS=2300, BAT_FORM_MS=1900;
 
 function reset(){
   score=0; coinsCollected=0; dist=0; worldX=0; scrollNow=0;
-  stage=1; stageElapsed=0; power=null; menuOpen=false; currentThemeIdx=0; lasers=[]; spiderT=0; spiderSwinging=false; laserT=0; shipShotT=0; shurikenT=0; fireT=0; jackpotT=0; danceNoteT=0; boneT=0; barkT=0; meowT=0; smokeT=0; whistleT=0; revT=0; repulsorT=0; iggyT=0; labubuT=0; inkT=0; gasT=0; fartT=0; bigFartT=3000; gasClouds=[]; tongueT=0; tongueStrike=null; frogHopT=0; poops=[]; poopT=0; dinoPoopHold=null; narutoPoopHold=null; poopHouses=[]; insidePoopHouse=false; insidePoopHouseT=0; poopCar=null; poopCarRide=false; poopCarMount=null; meltingPoopCars=[]; runawayPoopCars=[]; guestLiam=null; guestDina=null; ambulance=null; facePoopT=0; facePoopFly=null; thrownPoops=[]; burstQueue=[]; peeDrops=[]; peeStreamT=0; peeFallT=0; peeShotT=0; peeHold=false; spitDrops=[]; spitHold=false; spitShotT=0; explosions=[]; explosionFlash=0; homingBats=[]; batSwing=null; ninjaWeapon='swords'; dinaOnSkate=false; superFly=false; superHold=false; superHoverY=0; sleigh=null; sleighRide=false; jackGifts=[]; jackGiftT=0; cheeseT=0; cheeses=[]; vovoPoopMode=false; slipperT=0; atomicT=0; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; camY=0; altZone=0; giftShots=[]; gifts=[]; smokePuffs=[]; pickup=null; truckRide=false; mountAnim=null; marioGrow=0; spinDash=null; poopAnim=null;
+  stage=1; stageElapsed=0; power=null; menuOpen=false; currentThemeIdx=0; lasers=[]; spiderT=0; spiderSwinging=false; laserT=0; shipShotT=0; shurikenT=0; fireT=0; jackpotT=0; danceNoteT=0; boneT=0; barkT=0; meowT=0; smokeT=0; whistleT=0; revT=0; repulsorT=0; iggyT=0; labubuT=0; inkT=0; gasT=0; fartT=0; bigFartT=3000; gasClouds=[]; tongueT=0; tongueStrike=null; frogHopT=0; poops=[]; poopT=0; dinoPoopHold=null; narutoPoopHold=null; poopHouses=[]; insidePoopHouse=false; insidePoopHouseT=0; poopCar=null; poopCarRide=false; poopCarMount=null; meltingPoopCars=[]; runawayPoopCars=[]; guestLiam=null; guestDina=null; ambulance=null; facePoopT=0; facePoopFly=null; thrownPoops=[]; burstQueue=[]; peeDrops=[]; peeStreamT=0; peeFallT=0; peeShotT=0; peeHold=false; spitDrops=[]; spitHold=false; spitShotT=0; explosions=[]; explosionFlash=0; homingBats=[]; batSwing=null; ninjaWeapon='swords'; dinaOnSkate=false; superFly=false; superHold=false; superHoverY=0; sleigh=null; sleighRide=false; jackGifts=[]; jackGiftT=0; toiletSeq=null; cheeseT=0; cheeses=[]; vovoPoopMode=false; slipperT=0; atomicT=0; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; camY=0; altZone=0; giftShots=[]; gifts=[]; smokePuffs=[]; pickup=null; truckRide=false; mountAnim=null; marioGrow=0; spinDash=null; poopAnim=null;
   var fbR=document.getElementById('flyBtn'); if(fbR){ fbR.classList.remove('flying'); fbR.classList.remove('holding'); }
   var pbR=document.getElementById('poopBtn'); if(pbR){ pbR.classList.remove('growing'); pbR.classList.remove('autoing'); }
   var vbR=document.getElementById('vovoBtn'); if(vbR){ vbR.classList.remove('poopMode'); }
@@ -1526,6 +1535,7 @@ function doJump(){
   if(!running) return;
   if(mountAnim) return; // mid-hop onto the pickup: let him land on the bed first
   if(poopCarMount) return; // mid-hop onto the poop car: let him land on it first
+  if(toiletSeq) return; // busy on the toilet: no jumping in the middle of the privada sequence
   if(poopCarRide){
     // JUMPING OFF THE POOP CAR (correção do dono): a jump tap while
     // riding hops Naruto OFF the car — and the car does NOT stop:
@@ -4741,7 +4751,14 @@ function drawLiam(){
     ctx.translate(mcx,FEET); ctx.scale(ms,ms); ctx.translate(-mcx,-FEET);
   }
   if(power==='dancer' && (liam.onGround||liam.onPlatform)){ FEET-=(Math.floor(t/5)%2)*3; } // dance bounce!
-  if(power==='sonic'){
+  var tPose=toiletPose();
+  if(tPose){
+    // ON THE TOILET (normal Liam's privada sequence): his BACK is
+    // turned to the player — a dedicated back-view drawing (pants
+    // down, cueca showing, seated on the porcelain) replaces the
+    // normal sprite for as long as he sits (see drawToiletLiamBack).
+    drawToiletLiamBack(X, tPose);
+  } else if(power==='sonic'){
     drawSonicLiam(ctx, X, FEET, { t:t, punch:liam.punchT>0, moving:liam.moving, air:air, dash:!!spinDash });
   } else if(power==='labubu'){
     drawLabubuLiam(ctx, X, FEET, { t:t, punch:liam.punchT>0, moving:liam.moving });
@@ -5719,7 +5736,7 @@ function activatePower(kind){
   if(spitHold) spitRelease(); // switching forms stops Tio Mike's water spit too
   power=kind;
   powerTotal=0; powerUntil=Infinity;
-  vampIsBat=false; vampFormT=0; spiderT=0; spiderSwinging=false; laserT=0; shipShotT=0; shurikenT=0; fireT=0; danceNoteT=0; boneT=0; barkT=0; meowT=0; smokeT=0; whistleT=0; revT=0; repulsorT=0; iggyT=0; labubuT=0; inkT=0; lasers=[]; enemyLasers=[]; gasT=0; fartT=300; bigFartT=2400; gasClouds=[]; tongueT=0; tongueStrike=null; frogHopT=0; poopT=3500; cheeseT=250; cheeses=[]; vovoPoopMode=false; slipperT=0; atomicT=12000+Math.random()*6000; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; truckRide=false; mountAnim=null; pickup=null; poopCarRide=false; poopCarMount=null; marioGrow=0; spinDash=null; poopAnim=null; homingBats=[]; batSwing=null; ninjaWeapon='swords'; dinaOnSkate=false; superFly=false; superHold=false; superHoverY=0; sleigh=null; sleighRide=false; jackGifts=[]; jackGiftT=0; // changing character ALWAYS cancels Skeleton Jack's sleigh ride cleanly — the trenó vanishes and he drops back to the ground // changing character ALWAYS lands Super-Homem — no flying carries over to another form // changing character ALWAYS resets Mario's mushroom growth AND cancels Sonic's spin dash (and any pants-down squat in progress) — and Batman's homing bats vanish + his rope swing is cut. Enemy lasers vanish too: the aliens/UFOs only exist while HOMEM LOBO is active — any other form brings the normal robots (and no enemy fire) back.
+  vampIsBat=false; vampFormT=0; spiderT=0; spiderSwinging=false; laserT=0; shipShotT=0; shurikenT=0; fireT=0; danceNoteT=0; boneT=0; barkT=0; meowT=0; smokeT=0; whistleT=0; revT=0; repulsorT=0; iggyT=0; labubuT=0; inkT=0; lasers=[]; enemyLasers=[]; gasT=0; fartT=300; bigFartT=2400; gasClouds=[]; tongueT=0; tongueStrike=null; frogHopT=0; poopT=3500; cheeseT=250; cheeses=[]; vovoPoopMode=false; slipperT=0; atomicT=12000+Math.random()*6000; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; truckRide=false; mountAnim=null; pickup=null; poopCarRide=false; poopCarMount=null; marioGrow=0; spinDash=null; poopAnim=null; toiletSeq=null; homingBats=[]; batSwing=null; ninjaWeapon='swords'; dinaOnSkate=false; superFly=false; superHold=false; superHoverY=0; sleigh=null; sleighRide=false; jackGifts=[]; jackGiftT=0; // changing character ALWAYS cancels Skeleton Jack's sleigh ride cleanly — the trenó vanishes and he drops back to the ground // changing character ALWAYS lands Super-Homem — no flying carries over to another form // changing character ALWAYS resets Mario's mushroom growth AND cancels Sonic's spin dash (and any pants-down squat in progress) — and Batman's homing bats vanish + his rope swing is cut. Enemy lasers vanish too: the aliens/UFOs only exist while HOMEM LOBO is active — any other form brings the normal robots (and no enemy fire) back.
   robots=robots.filter(function(r){ return !r.saucer; }); // ambient saucers belong to the WOLF only — any form change makes the discs vanish from the sky
   if(kind==='wolf'){ for(var wi=0;wi<robots.length;wi++){ robots[wi].shootT=500+Math.random()*1100; } saucerT=1500; robots.push(makeSaucer(Math.random()<0.5?-1:1)); burst(liam.x+17,liam.y-26,['#90a4ae','#607d8b','#ff5252','#2246c8'],10,2); }
   document.getElementById('powerBarWrap').classList.remove('on');
@@ -5731,7 +5748,7 @@ function endPower(silent){
   if(narutoPoopHold) narutoPoopRelease(); // turning back to normal stops Naruto's auto-poop stream
   if(peeHold) peeRelease(); // turning back to normal stops the xixi lonjão too
   if(spitHold) spitRelease(); // turning back to normal stops Tio Mike's water spit too
-  power=null; powerUntil=0; vampIsBat=false; vampFormT=0; spiderSwinging=false; lasers=[]; enemyLasers=[]; gasClouds=[]; tongueStrike=null; tongueT=0; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; truckRide=false; mountAnim=null; pickup=null; poopCarRide=false; poopCarMount=null; vovoPoopMode=false; cheeses=[]; slipperT=0; marioGrow=0; spinDash=null; poopAnim=null; homingBats=[]; batSwing=null; ninjaWeapon='swords'; dinaOnSkate=false; superFly=false; superHold=false; superHoverY=0; sleigh=null; sleighRide=false; jackGifts=[]; jackGiftT=0; // back to normal Liam: Skeleton Jack's sleigh ride is cancelled cleanly too — trenó gone, presentinhos gone // back to normal Liam: Super-Homem's flight is over too — he drops back to the ground (the y clamp right below puts him there) // back to normal Liam: Mario growth and spin dash reset too (and any pants-down squat in progress), Batman's bats vanish and his rope is cut — and the aliens turn back into the usual robots, enemy lasers gone
+  power=null; powerUntil=0; vampIsBat=false; vampFormT=0; spiderSwinging=false; lasers=[]; enemyLasers=[]; gasClouds=[]; tongueStrike=null; tongueT=0; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; truckRide=false; mountAnim=null; pickup=null; poopCarRide=false; poopCarMount=null; vovoPoopMode=false; cheeses=[]; slipperT=0; marioGrow=0; spinDash=null; poopAnim=null; toiletSeq=null; homingBats=[]; batSwing=null; ninjaWeapon='swords'; dinaOnSkate=false; superFly=false; superHold=false; superHoverY=0; sleigh=null; sleighRide=false; jackGifts=[]; jackGiftT=0; // back to normal Liam: Skeleton Jack's sleigh ride is cancelled cleanly too — trenó gone, presentinhos gone // back to normal Liam: Super-Homem's flight is over too — he drops back to the ground (the y clamp right below puts him there) // back to normal Liam: Mario growth and spin dash reset too (and any pants-down squat in progress), Batman's bats vanish and his rope is cut — and the aliens turn back into the usual robots, enemy lasers gone
   robots=robots.filter(function(r){ return !r.saucer; }); saucerT=0; // the ambient flying saucers vanish too — they only exist while the wolf is out
   if(liam.y>GROUND) liam.y=GROUND;
   document.getElementById('powerBarWrap').classList.remove('on');
@@ -5966,6 +5983,11 @@ function refreshPowerMenu(){
   // any power hides it (see liamBurp).
   var bub=document.getElementById('burpBtn');
   if(bub){ bub.style.display = power ? 'none' : 'flex'; }
+  // NORMAL LIAM'S TOILET BUTTON: shows ONLY while Liam is NORMAL —
+  // any power hides it, like the throw and burst buttons (see
+  // startToiletSeq).
+  var tob=document.getElementById('toiletBtn');
+  if(tob){ tob.style.display = power ? 'none' : 'flex'; }
   // TARTARUGA NINJA'S THREE WEAPON BUTTONS: they show ONLY while the
   // turtle is active, in a column right below the atom button, and
   // the one holding his CURRENT weapon glows (.active) — swords,
@@ -6420,6 +6442,7 @@ var RACHEL_POOP_COLORS=[
 function manualPoop(){
   ac();
   if(power && power!=='tiomike' && power!=='tiomikeiggy' && power!=='bigfoot' && power!=='hulk' && power!=='sonic' && power!=='vovo' && power!=='luna' && power!=='didizona' && power!=='dara' && power!=='vivian' && power!=='dino' && power!=='missrachel' && power!=='naruto' && power!=='labubu' && power!=='wolf') return; // safety: button exists only for normal Liam, Tio Mike, Pé Grande, Hulk, Sonic, Vovó Eleuse, Luna, Didizona, Mamãe Dara, Mama Vivian, Dinossauro, Miss Rachel, Naruto, Labubu and Homem Lobo
+  if(toiletSeq) return; // busy on the toilet: no cocôzinho in the world in the middle of the privada sequence
   if(power==='dino') return; // the dino NEVER poops on a plain tap handler — his is hold-to-grow (dinoPoopPress/Release)
   startPoopAnim(); // PANTS DOWN + SQUAT: every cocô starts with the little pants-down squat animation!
   var surfY=poopMakeY(); // EXACT SPOT (correção do dono): the poop is made at his feet RIGHT NOW — even mid-air, high above the ground, it stays right there; it never drops to a surface below
@@ -6684,6 +6707,7 @@ function killByExplosion(x, y, rad){
 function throwPoop(){
   ac();
   if(power) return; // safety: the throw button only exists for normal Liam
+  if(toiletSeq) return; // busy on the toilet: no throwing mid-sequence
   var dir=liam.face||1;
   thrownPoops.push({x:liam.x+17+dir*16, y:liam.y-32, vx:dir*5.4, vy:-6.4, rot:0});
   if(thrownPoops.length>6) thrownPoops.shift();
@@ -6706,6 +6730,7 @@ var BURST_DIRS=[-90,-45,0,45,90,135,180,-135]; // degrees, clockwise from straig
 function throwBurst(){
   ac();
   if(power) return; // safety: the burst button only exists for normal Liam
+  if(toiletSeq) return; // busy on the toilet: no burst mid-sequence
   if(burstQueue.length>0) return; // a ring is already firing — wait for it to finish
   for(var bi=0;bi<BURST_DIRS.length;bi++){
     burstQueue.push({t:bi*500, ang:BURST_DIRS[bi]*Math.PI/180});
@@ -6782,6 +6807,7 @@ function spitRelease(){
 function liamBurp(){
   ac();
   if(power) return; // safety: the burp button only exists for NORMAL Liam
+  if(toiletSeq) return; // busy on the toilet: no burping mid-sequence
   sBurp();
   var bdir=liam.face||1;
   var fx=liam.x+17+bdir*18, fy=liam.y-40; // right at his mouth!
@@ -6792,6 +6818,209 @@ function liamBurp(){
   burst(fx, fy, ['#7cb342','#aed581','#c0ca33'], 8, 2);
   floater(liam.x+17, liam.y-74, 'ARROTÃO! 🤢💨', '#aed581');
   shake=Math.max(shake,2.5);
+}
+// TOILET BUTTON (pedido do dono): a FIFTH button in NORMAL Liam's
+// column (the #toiletBtn button, 🚽, below the burp button), ONLY
+// while Liam is NORMAL — every power hides it, like the throw and
+// burst buttons. One tap and a cute little PORCELAIN TOILET pops in
+// on the ground/platform right in front of him; Liam WALKS over to
+// it, turns his BACK to the player, pulls his pants down (the same
+// white cueca with the red waistband and little red hearts as the
+// poop squat!), SITS on the seat, lets out a little fart and drops
+// a COCOZINHO right into the bowl with a tiny splash — that poop
+// lives ONLY inside the toilet: it NEVER enters poops[], never
+// walks and never sticks to a bicho. Then he stands up, pulls his
+// pants back up, turns and presses the FLUSH: the water RUSHES
+// (sFlush), the blue water SWIRLS in the bowl and the cocozinho
+// spins down the drain and is gone. The toilet lingers a second,
+// fades out, and Liam is free again. Liam is LOCKED for the whole
+// visit (~4.5s with the linger): no walking (movement lock in
+// update), no jumping (doJump guard), no other action buttons
+// (guards in manualPoop/throwPoop/throwBurst/liamBurp), and extra
+// taps on the toilet button itself are ignored. Pressed MID-AIR,
+// the toilet appears on the ground/platform directly BELOW him
+// and the visit only starts once he LANDS (phase 'wait').
+// Changing form or resetting cancels the visit (activatePower /
+// endPower / reset clear toiletSeq). The phase machine runs in
+// update(); the porcelain is drawn by drawToilet() right before
+// drawLiam(), and while he sits, drawToiletLiamBack() replaces
+// his sprite with the back view.
+var toiletSeq=null; // {phase:'wait'|'walk'|'sitdown'|'sit'|'standup'|'flush'|'linger'|'fade', t, age, x (center), y (base/floor line), dir, alpha, poopK (0→1 as the cocozinho drops into the bowl), farted, splashed}
+var TOILET_SEAT_H=19; // height of the toilet seat above its base — while he sits, Liam's feet-line is pinned this far above the toilet's base
+function sFlush(){ // THE FLUSH: a big water RUSH — filtered noise whooshing down as the bowl empties, then bubbly gurgles while it refills!
+  if(muted) return; var c=ac(); if(!c) return;
+  try{
+    var len=Math.floor(c.sampleRate*0.9), buf=c.createBuffer(1,len,c.sampleRate), d=buf.getChannelData(0), i;
+    for(i=0;i<len;i++){ var k=i/len; d[i]=(Math.random()*2-1)*(k<0.15? k/0.15 : 1-(k-0.15)/0.85*0.7); }
+    var src=c.createBufferSource(); src.buffer=buf;
+    var flt=c.createBiquadFilter(); flt.type='bandpass'; flt.Q.value=0.8; flt.frequency.setValueAtTime(2400,c.currentTime); flt.frequency.exponentialRampToValueAtTime(300,c.currentTime+0.8);
+    var g=c.createGain(); g.gain.setValueAtTime(0.22,c.currentTime); g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+0.95);
+    src.connect(flt); flt.connect(g); g.connect(c.destination); src.start();
+  }catch(e){}
+  var bub=[300,380,340,430,390,470]; // the bubbly refill gurgle!
+  for(var bi=0;bi<bub.length;bi++){ (function(k){ setTimeout(function(){ beep(bub[k],.09,'sine',.05,120); }, 520+k*90); })(bi); }
+}
+// The surface directly BELOW a point: the highest platform (or
+// Naruto tower top) under it that is not above fromY — or the
+// GROUND when there is nothing below. Used to place the toilet
+// when the button is pressed while Liam is mid-air.
+function toiletSurfaceBelow(cx, fromY){
+  var best=GROUND;
+  for(var i=0;i<platforms.length;i++){ var p=platforms[i];
+    if(cx>p.x-4 && cx<p.x+p.w+4 && p.y>=fromY-2 && p.y<best) best=p.y;
+  }
+  for(var j=0;j<poops.length;j++){ var zp=poops[j]; if(!zp.naruto) continue; var zt=poopTopY(zp);
+    if(Math.abs(cx-zp.x)<20 && zt>=fromY-2 && zt<best) best=zt;
+  }
+  return best;
+}
+function startToiletSeq(){
+  ac();
+  if(power) return; // safety: the toilet button only exists for normal Liam
+  if(toiletSeq) return; // the sequence is already running — extra taps are ignored
+  if(mountAnim || truckRide || poopCarRide) return; // never mid-ride (can't happen for normal Liam — safety)
+  poopAnim=null; // a fresh visit cancels any pants-down squat still playing
+  var dir=liam.face||1;
+  var cx=liam.x+17+dir*46; // right in front of him
+  if(cx<36) cx=36; if(cx>W-36) cx=W-36;
+  var sy, landed=(liam.onGround||liam.onPlatform||liam.onPoop);
+  if(liam.onGround) sy=GROUND;
+  else if(liam.onPlatform) sy=liam.onPlatform.y;
+  else if(liam.onPoop) sy=poopTopY(liam.onPoop);
+  else sy=toiletSurfaceBelow(cx, Math.round(liam.y)); // mid-air: the ground/platform directly below
+  toiletSeq={ phase: landed? 'walk':'wait', t:0, age:0, x:cx, y:sy, dir:dir, alpha:0, poopK:0, farted:false, splashed:false };
+  burst(cx, sy-18, ['#ffffff','#a8ecff','#42a5f5'], 10, 2.2);
+  floater(cx, sy-58, 'PRIVADA! 🚽', '#7ecbff');
+}
+// While he is SITTING (or lowering onto / rising from the seat),
+// how far his body has dropped onto the seat (drop 0→1) and how
+// far his pants have slid down (pants 0→1) — drives both the
+// physics pin and drawToiletLiamBack. Null in every other phase.
+function toiletPose(){
+  if(!toiletSeq) return null;
+  var tsq=toiletSeq;
+  if(tsq.phase==='sitdown'){ var k=Math.min(1,tsq.t/420); return { drop:Math.max(0,(k-0.3)/0.7), pants:Math.min(1,tsq.t/250) }; }
+  if(tsq.phase==='sit') return { drop:1, pants:1 };
+  if(tsq.phase==='standup'){ var k2=Math.min(1,tsq.t/420); return { drop:1-Math.min(1,k2/0.7), pants: tsq.t<170? 1 : Math.max(0,1-(tsq.t-170)/250) }; }
+  return null;
+}
+// THE TOILET ITSELF: white porcelain — tank with a lid and the
+// little blue flush button on top, the seat slab, the bowl
+// narrowing down to its pedestal, and the BLUE WATER inside,
+// which SWIRLS while the flush runs. The cocozinho rides the
+// water: dropped in while he sits (poopK), then spun around and
+// down the drain by the flush — it exists ONLY in this drawing,
+// never in poops[].
+function drawToilet(tsq){
+  var cx=Math.round(tsq.x), by=Math.round(tsq.y);
+  ctx.save();
+  ctx.globalAlpha=Math.max(0, Math.min(1, tsq.alpha));
+  if(tsq.age<240){ var pk=0.65+0.35*(tsq.age/240); ctx.translate(cx,by); ctx.scale(1+(1-pk)*0.25, pk); ctx.translate(-cx,-by); } // pop-in squash!
+  // TANK (behind everything): porcelain box + lid + flush button + lever
+  px(cx-15, by-38, 30, 18, '#eef4f8');
+  px(cx-15, by-38, 30, 3, '#ffffff');
+  px(cx+10, by-38, 5, 18, '#cfdde6');
+  px(cx-17, by-41, 34, 4, '#ffffff');
+  px(cx-17, by-38, 34, 1, '#b8ccd8');
+  px(cx-3, by-42, 6, 2, '#42a5f5'); // the flush button on the lid!
+  px(cx-15, by-24, 5, 3, '#90a4ae'); // the little flush lever
+  // BOWL: wide at the top, narrowing down to the pedestal foot
+  ctx.fillStyle='#eef4f8';
+  ctx.beginPath();
+  ctx.moveTo(cx-18, by-16); ctx.lineTo(cx+18, by-16); ctx.lineTo(cx+11, by-2); ctx.lineTo(cx+11, by); ctx.lineTo(cx-11, by); ctx.lineTo(cx-11, by-2); ctx.closePath(); ctx.fill();
+  px(cx+6, by-14, 5, 10, '#cfdde6');
+  px(cx-12, by-2, 24, 2, '#ffffff');
+  // SEAT: the slab he sits on
+  px(cx-20, by-21, 40, 3, '#ffffff');
+  px(cx-20, by-18, 40, 2, '#cfdde6');
+  // WATER: blue ellipse with little swirl arcs — spinning FAST while the flush runs
+  var flushing=(tsq.phase==='flush');
+  var fk=flushing? Math.min(1, tsq.t/950) : 0;
+  ctx.fillStyle='#42a5f5';
+  ctx.beginPath(); ctx.ellipse(cx, by-15, 12.5, 3.2, 0, 0, 7); ctx.fill();
+  ctx.strokeStyle='#a8ecff'; ctx.lineWidth=1.6;
+  var wa=flushing? fk*9 : t*0.15;
+  for(var wi2=0;wi2<2;wi2++){ var wax=cx+Math.cos(wa+wi2*3.1)*6, way=by-15+Math.sin(wa+wi2*3.1)*1.4;
+    ctx.beginPath(); ctx.arc(wax, way, 2.6, wa+wi2, wa+wi2+2.2); ctx.stroke(); }
+  // THE COCOZINHO IN THE BOWL (see the note above: drawing only!)
+  if(tsq.poopK>0 && (tsq.phase==='sit' || tsq.phase==='standup' || flushing)){
+    var qx=cx, qy=by-14, qs=0.55, qShow=true;
+    if(flushing){
+      if(fk<0.82){ var oa=fk*9.5, orad=6.5*(1-fk); qx=cx+Math.cos(oa)*orad; qy=by-14.5+Math.sin(oa)*1.2; qs=0.55*(1-fk*0.85); }
+      else qShow=false; // swirled down the drain — gone!
+    } else if(tsq.poopK<1){
+      qy=by-21+7*tsq.poopK; // still dropping from under the seat into the water!
+    }
+    if(qShow && qs>0.03){
+      ctx.fillStyle='#5d3a16'; ctx.beginPath(); ctx.ellipse(qx,qy-1*qs,7*qs,2.4*qs,0,0,7); ctx.fill();
+      ctx.fillStyle='#8d5524'; ctx.beginPath(); ctx.ellipse(qx,qy-3*qs,5*qs,2.6*qs,0,0,7); ctx.fill();
+      ctx.fillStyle='#a9713a'; ctx.beginPath(); ctx.arc(qx+0.5*qs,qy-5.4*qs,1.4*qs,0,7); ctx.fill();
+    }
+  }
+  ctx.restore();
+}
+// LIAM FROM BEHIND, ON THE TOILET: while the privada sequence has
+// him seated (toiletPose() non-null), drawLiam() draws THIS instead
+// of the normal front-facing sprite — the back of his head (all
+// hair, no face), the back of his red shirt, his white cueca with
+// the red waistband and little hearts (the poop-squat wardrobe!),
+// bare legs, his shoes on the floor, and his own pants as a bundle
+// that slides down to his ankles and back up (pants 0→1), while
+// his whole body lowers onto the seat (drop 0→1).
+function drawToiletLiamBack(X, pose){
+  var tsq=toiletSeq; if(!tsq) return;
+  var cx=X+18, floorY=Math.round(tsq.y), seatTop=floorY-TOILET_SEAT_H;
+  var drop=pose.drop, pants=pose.pants;
+  var hipY=Math.round(floorY-13-8*drop);
+  var torsoTop=hipY-15, headTop=hipY-38;
+  var skin='#ffcf9e', hair='#9c6b30', hairD='#6f4420', hairL='#cf9a55';
+  var shirt='#f03030', shirtD='#c81e1e', shorts='#232f66', shortsD='#141d42';
+  function shoe(sx){
+    px(sx,floorY-6,12,4,'#ffffff'); px(sx,floorY-3,12,2,'#d32f2f'); px(sx+1,floorY-8,4,2,'#2456c8'); px(sx,floorY-1,12,1,'#8d8d8d');
+  }
+  // ----- LEGS -----
+  if(drop<0.55){ // still on his feet (lowering onto / rising from the seat)
+    px(cx-11, hipY+3, 6, floorY-6-(hipY+3), skin);
+    px(cx+5, hipY+3, 6, floorY-6-(hipY+3), skin);
+  } else { // SEATED: thighs forward off the seat, shins down to his shoes on the floor
+    px(cx-15, seatTop+1, 11, 8, skin); px(cx+4, seatTop+1, 11, 8, skin);
+    px(cx-14, seatTop+8, 7, floorY-6-(seatTop+8), skin); px(cx+7, seatTop+8, 7, floorY-6-(seatTop+8), skin);
+  }
+  shoe(cx-13); shoe(cx+3);
+  // ----- TORSO: the BACK of his red shirt -----
+  px(cx-14, torsoTop, 28, 15, shirt); px(cx-14, torsoTop+13, 28, 2, shirtD);
+  // ----- ARMS hanging at his sides -----
+  px(cx-19, torsoTop+2, 6, 8, shirt); px(cx-19, torsoTop+10, 5, 8, skin);
+  px(cx+13, torsoTop+2, 6, 8, shirt); px(cx+14, torsoTop+10, 5, 8, skin);
+  // ----- HEAD FROM BEHIND: all hair, no face — just ears and a neck -----
+  px(cx-14, headTop+12, 2, 4, skin); px(cx+12, headTop+12, 2, 4, skin);
+  px(cx-13, headTop+2, 26, 19, hair);
+  px(cx-12, headTop-1, 5, 3, hair); px(cx-1, headTop-2, 6, 3, hair); px(cx+9, headTop, 5, 2, hairL); // the tousled tufts
+  px(cx-13, headTop+18, 26, 3, hairD);
+  px(cx-4, headTop+21, 8, 3, skin); // neck
+  // ----- SHORTS, or the CUECA once his pants are down -----
+  if(pants<0.5){
+    px(cx-13, hipY, 26, 7, shorts); px(cx-13, hipY+5, 26, 2, shortsD); px(cx-1, hipY+3, 2, 4, shortsD);
+  } else {
+    px(cx-13, hipY, 26, 8, '#ffffff');
+    px(cx-13, hipY, 26, 2, '#e53935'); // red waistband
+    px(cx-13, hipY+6, 26, 2, '#d9d9d9');
+    px(cx-8, hipY+3, 2, 2, '#e53935'); px(cx-7, hipY+4, 1, 1, '#e53935'); // tiny heart
+    px(cx+6, hipY+3, 2, 2, '#e53935'); px(cx+7, hipY+4, 1, 1, '#e53935'); // tiny heart
+  }
+  // ----- THE PANTS BUNDLE: slides from his hips down to his ankles and back up -----
+  if(pants>0.03){
+    var bY=Math.round(hipY+1+(floorY-7-(hipY+1))*pants);
+    px(cx-15, bY, 30, 7, shorts);
+    px(cx-15, bY, 30, 2, shortsD);
+    px(cx-12, bY+3, 24, 1, shortsD); px(cx-10, bY+5, 20, 1, shortsD);
+    if(pants>0.85){ px(cx-13, bY+5, 7, 2, '#10131f'); px(cx+6, bY+5, 7, 2, '#10131f'); } // leg holes around his ankles
+  }
+  // ----- EFFORT SWEAT while the cocozinho is coming out -----
+  if(tsq.phase==='sit' && tsq.poopK<1){
+    px(cx-17, headTop+1, 2, 3, '#7ecbff'); px(cx-16, headTop+4, 1, 1, '#7ecbff');
+    px(cx+15, headTop+8, 2, 3, '#7ecbff'); px(cx+16, headTop+11, 1, 1, '#7ecbff');
+  }
 }
 // TIO MIKE'S CALL-LIAM BUTTON (pedido do dono): while TIO MIKE is
 // active, a CALL button (the #callLiamBtn button, right below the
@@ -7100,6 +7329,7 @@ function closePowerMenu(){
   document.getElementById('dinaEatBtn').addEventListener('click',function(e){ e.stopPropagation(); callGuestDinaEat(); });
   document.getElementById('medicBtn').addEventListener('click',function(e){ e.stopPropagation(); callMedic(); });
   document.getElementById('burpBtn').addEventListener('click',function(e){ e.stopPropagation(); liamBurp(); });
+  document.getElementById('toiletBtn').addEventListener('click',function(e){ e.stopPropagation(); startToiletSeq(); });
   document.getElementById('houseBtn').addEventListener('click',function(e){ e.stopPropagation(); buildPoopHouse(); });
   document.getElementById('poopCarBtn').addEventListener('click',function(e){ e.stopPropagation(); buildPoopCar(); });
   document.getElementById('throwBtn').addEventListener('click',function(e){ e.stopPropagation(); throwPoop(); });
@@ -7205,6 +7435,10 @@ function update(dt){
   // away: he stays right there in front of her until the meal ends
   // and the player becomes Dina!
   if(guestDina && guestDina.mode==='eat' && (guestDina.phase==='eatbite' || guestDina.phase==='eatburp')){ dir=0; mag=0; }
+  // ON THE TOILET (normal Liam's privada sequence): while it runs he
+  // is BUSY — holding a side does NOT move him; the sequence itself
+  // walks him to the toilet (see the toilet pass in update()).
+  if(toiletSeq){ dir=0; mag=0; }
   var maxSp=3.3;
   if(truckRide) maxSp=4.6;
   else if(power==='car') maxSp=6.2;
@@ -7670,6 +7904,53 @@ function update(dt){
   // ---- PANTS-DOWN SQUAT ANIMATION clock: counts up through its
   // phases and clears itself at the end (drawn in drawLiam).
   if(poopAnim){ poopAnim.t+=dt; if(poopAnim.t>=poopAnim.dur) poopAnim=null; }
+  // ---- NORMAL LIAM'S TOILET SEQUENCE (the #toiletBtn privada
+  // visit — see startToiletSeq): the phase machine that waits for
+  // his landing, walks him to the toilet, sits him down, drops
+  // the cocozinho in the bowl, stands him up and flushes. Liam is
+  // LOCKED the whole time (movement lock above; guards in doJump,
+  // manualPoop, throwPoop, throwBurst and liamBurp).
+  if(toiletSeq){
+    var tsq=toiletSeq;
+    tsq.t+=dt; tsq.age+=dt; tsq.x-=scroll;
+    tsq.alpha = tsq.phase==='fade'? Math.max(0, 1-tsq.t/450) : Math.min(1, tsq.age/200);
+    if(tsq.phase==='wait'){
+      // pressed MID-AIR: the toilet waits on the surface below
+      // until he LANDS — only then does the visit begin.
+      if(liam.onGround||liam.onPlatform||liam.onPoop){ tsq.phase='walk'; tsq.t=0; }
+    } else if(tsq.phase==='walk'){
+      // he WALKS to the toilet and stops with his center over the bowl
+      var twx=tsq.x-17, tdx=twx-liam.x;
+      if(Math.abs(tdx)<=1.4){ liam.x=twx; liam.moving=false; tsq.phase='sitdown'; tsq.t=0; }
+      else{
+        var tws=3.4*f; if(tws>Math.abs(tdx)) tws=Math.abs(tdx);
+        liam.x+= tdx>0? tws : -tws;
+        liam.face= tdx>0? 1 : -1;
+        liam.moving=true; liam.runPh+=f*0.38;
+      }
+    } else if(tsq.phase==='sitdown'){
+      liam.moving=false; // pants slide down, he lowers onto the seat (toiletPose drives the drawing + the physics pin)
+      if(tsq.t>=420){ tsq.phase='sit'; tsq.t=0; }
+    } else if(tsq.phase==='sit'){
+      liam.moving=false;
+      if(!tsq.farted && tsq.t>=320){ tsq.farted=true; sFart(false); floater(tsq.x, tsq.y-62, 'COCOZINHO NA PRIVADA! 💩', '#ffb74d'); }
+      if(tsq.farted && tsq.poopK<1){
+        tsq.poopK=Math.min(1, tsq.poopK+dt/280); // the cocozinho drops into the bowl…
+        if(tsq.poopK>=1 && !tsq.splashed){ tsq.splashed=true; sSplash(); burst(tsq.x, tsq.y-16, ['#42a5f5','#a8ecff','#ffffff'], 7, 1.5); } // …with a tiny SPLASH!
+      }
+      if(tsq.t>=1250){ tsq.phase='standup'; tsq.t=0; }
+    } else if(tsq.phase==='standup'){
+      liam.moving=false; // he rises and pulls his pants back up
+      if(tsq.t>=420){ tsq.phase='flush'; tsq.t=0; sFlush(); floater(tsq.x, tsq.y-62, 'DESCARGA! 🚽💦', '#7ecbff'); }
+    } else if(tsq.phase==='flush'){
+      liam.punchT=Math.max(liam.punchT,120); // his arm stays stretched out to the flush!
+      if(tsq.t>=950){ tsq.phase='linger'; tsq.t=0; }
+    } else if(tsq.phase==='linger'){
+      if(tsq.t>=1000){ tsq.phase='fade'; tsq.t=0; } // the empty toilet stays a moment…
+    } else if(tsq.phase==='fade'){
+      if(tsq.t>=450) toiletSeq=null; // …then fades away. Liam is free!
+    }
+  }
   if(dinoPoopHold){
     var dMaxS=dinoPoopMaxS();
     dinoPoopHold.s=Math.min(dMaxS, dinoPoopHold.s + dt*(dMaxS/6000));
@@ -8897,6 +9178,14 @@ function update(dt){
     // landings included.
     liam.y=spinDash.y; liam.vy=0;
     liam.onGround=spinDash.onGround; liam.onPlatform=spinDash.onPlatform; liam.onPoop=spinDash.onPoop;
+  } else if(toiletSeq && toiletPose()){
+    // SEATED ON THE TOILET (normal Liam's privada sequence): NO
+    // gravity — his feet-line is pinned by how far he has lowered
+    // onto the seat (toiletPose().drop: 0 = standing at the toilet,
+    // 1 = fully seated) until he stands back up and the flush phase
+    // hands him back to the normal gravity branch below.
+    var tzp=toiletPose();
+    liam.y=toiletSeq.y-Math.round(TOILET_SEAT_H*tzp.drop); liam.vy=0; liam.onPlatform=null; liam.onPoop=null; liam.onGround=false;
   } else if(power==='superman' && superFly){
     // SUPER-HOMEM FLYING (pedido do dono): NO gravity while he is up!
     // While the fly button is HELD (superHold) he RISES steadily, the
@@ -9751,6 +10040,9 @@ function render(){
   // SKELETON JACK'S SANTA SLEIGH (drawn BEFORE Liam so he stands IN
   // it while he rides — and it flies in/out on its own without him)
   if(sleigh) drawSleigh();
+  // NORMAL LIAM'S TOILET (the privada sequence): drawn BEFORE Liam
+  // so the tank stands behind him and he sits right over the bowl.
+  if(toiletSeq) drawToilet(toiletSeq);
   drawLiam();
   // TIO MIKE'S GUEST: the real little Liam, drawn right AFTER (in
   // front of) the main character during his fart-in-the-face visit.
