@@ -378,6 +378,16 @@
   #hugBtn:active{transform:translateY(2px);box-shadow:0 1px 0 #000, inset 0 0 0 2px #ffd23e;}
   #hugBtn svg{width:38px;height:38px;overflow:visible;}
   #hugBtn.hugging{transform:scale(1.16);box-shadow:0 3px 0 #000, inset 0 0 0 3px #ffffff, 0 0 24px rgba(255,105,180,.95);animation:flyGlow .5s steps(2) infinite alternate;}
+  /* TUNG TUNG SAHUR'S BONK BUTTON — in the poop-button slot (top slot),
+     ONLY while TUNG TUNG SAHUR is active: APERTA (tap) and his arm
+     GROWS HUGE (o bração grandão!) with a GIANT CLUB (porrete
+     gigantão) and BONKS the nearest bicho right on the HEAD —
+     CASSETADA! While a bonk is running the button wears the
+     .bonking glow. Wooden log-brown button with a club ring. */
+  #bonkBtn{position:absolute;top:90px;right:14px;z-index:20;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 50% 42%, #b07a3f 0%, #8d5524 55%, #5d3a16 100%);border:3px solid #000;box-shadow:0 3px 0 #000, inset 0 0 0 2px #ffd23e, 0 0 14px rgba(176,122,63,.75);cursor:pointer;display:none;align-items:center;justify-content:center;padding:0;}
+  #bonkBtn:active{transform:translateY(2px);box-shadow:0 1px 0 #000, inset 0 0 0 2px #ffd23e;}
+  #bonkBtn svg{width:38px;height:38px;overflow:visible;}
+  #bonkBtn.bonking{transform:scale(1.16);box-shadow:0 3px 0 #000, inset 0 0 0 3px #ffffff, 0 0 24px rgba(255,210,62,.95);animation:flyGlow .5s steps(2) infinite alternate;}
   /* TARTARUGA NINJA WEAPON BUTTONS — THREE buttons in a column right
      BELOW the atom (power) button, ONLY while TARTARUGA NINJA is
      active: ESPADAS (two katanas, one in each hand), CHACOS (two
@@ -444,6 +454,7 @@
   <button id="sleighBtn" aria-label="Chamar o trenó do Papai Noel: apertar para o trenó vir voando, pegar o Skeleton Jack e sair voando baixinho jogando presentinhos; apertar de novo para ele pular do trenó e voltar para o chão"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 40 Q24 44 42 40" stroke="#f2b81e" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M38 40 Q44 40 43 34" stroke="#f2b81e" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M12 36 L14 31 M34 36 L32 31" stroke="#b8860b" stroke-width="2.6"/><path d="M7 24 L41 24 L37 33 L10 33 Z" fill="#c62828"/><path d="M7 24 L41 24 L40 27 L8 27 Z" fill="#e53935"/><path d="M7 23 H41" stroke="#ffd23e" stroke-width="2"/><path d="M38 24 Q43 24 42 19" stroke="#c62828" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="10" y="12" width="10" height="9" fill="#2e7d32"/><rect x="10" y="12" width="10" height="3" fill="#43a047"/><rect x="14" y="12" width="2.4" height="9" fill="#ffd23e"/><rect x="23" y="9" width="9" height="8" fill="#e53935"/><rect x="26.4" y="9" width="2.2" height="8" fill="#ffd23e"/><rect x="23" y="12" width="9" height="2.2" fill="#ffd23e"/><circle cx="5" cy="8" r="1.6" fill="#ffffff"/><circle cx="44" cy="6" r="1.6" fill="#ffffff"/><circle cx="36" cy="3" r="1.3" fill="#ffffff"/></svg></button>
   <button id="fireBtn" aria-label="Cuspir uma bola de fogo: apertar e o Bowser cospe uma bola de fogo na direção que ele está olhando, que explode em chamas no bicho e no chão"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2 Q28 11 33 17 Q39 24 39 31 Q39 42 24 42 Q9 42 9 31 Q9 23 14 17 Q15 23 19 26 Q17 14 24 2 Z" fill="#ff7b1c"/><path d="M24 19 Q30 26 30 32 Q30 39 24 39 Q18 39 18 32 Q18 26 24 19 Z" fill="#ffb300"/><path d="M24 28 Q27 31 27 34 Q27 37 24 37 Q21 37 21 34 Q21 31 24 28 Z" fill="#fff3b0"/></svg></button>
   <button id="hugBtn" aria-label="Abraçar e espremer um bicho: apertar e o Huggy Wuggy estica o bração comprido, abraça o bicho mais perto e espreme ele até estourar em moedas"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 8 Q2 24 8 34 Q12 41 19 40" stroke="#42a5f5" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M42 8 Q46 24 40 34 Q36 41 29 40" stroke="#42a5f5" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M6 8 Q2 24 8 34 Q12 41 19 40" stroke="#90caf9" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M42 8 Q46 24 40 34 Q36 41 29 40" stroke="#90caf9" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M24 40 Q10 31 10 21 Q10 13 17 13 Q21 13 24 17 Q27 13 31 13 Q38 13 38 21 Q38 31 24 40 Z" fill="#ff5a8a"/><path d="M17 17 Q14 21 17 26" stroke="#ff9ec4" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="7" cy="7" r="3.4" fill="#ffd23e"/><circle cx="41" cy="7" r="3.4" fill="#ffd23e"/></svg></button>
+  <button id="bonkBtn" aria-label="Dar uma cassetada: apertar e o Tung Tung Sahur fica com o braço grandão e o porrete gigantão e marreta a cabeça do bicho mais perto"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40 Q6 26 14 20" stroke="#8d5524" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M8 40 Q6 26 14 20" stroke="#b07a3f" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M14 20 L30 6" stroke="#6b4423" stroke-width="7" stroke-linecap="round"/><path d="M14 20 L30 6" stroke="#a9713a" stroke-width="3" stroke-linecap="round"/><circle cx="33" cy="4" r="4.4" fill="#8d5524"/><path d="M38 14 L40 10 M42 20 L46 18 M40 27 L44 28" stroke="#ffd23e" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="42" r="3.6" fill="#d29a55"/></svg></button>
   <button id="ropeBtn" aria-label="Jogar a corda e balançar"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 44 Q16 30 22 22" stroke="#cfd8dc" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-dasharray="4 2.6"/><path d="M22 22 L30 12" stroke="#ffd23e" stroke-width="3" stroke-linecap="round"/><path d="M30 12 Q29 5 35 5 Q41 5 40 11 Q39 16 34 15" stroke="#ffd23e" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="13" cy="45" r="2.6" fill="#90a4ae"/></svg></button>
   <button id="swordBtn" class="ninjaWeaponBtn" aria-label="Escolher as espadas: duas espadas, uma em cada mão"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 6 L30 30" stroke="#eceff1" stroke-width="4" stroke-linecap="round"/><path d="M10 6 L30 30" stroke="#90a4ae" stroke-width="1.4" stroke-linecap="round"/><path d="M38 6 L18 30" stroke="#eceff1" stroke-width="4" stroke-linecap="round"/><path d="M38 6 L18 30" stroke="#90a4ae" stroke-width="1.4" stroke-linecap="round"/><path d="M27 27 L35 35" stroke="#ffd23e" stroke-width="3.4" stroke-linecap="round"/><path d="M21 27 L13 35" stroke="#ffd23e" stroke-width="3.4" stroke-linecap="round"/><path d="M33 33 L40 40" stroke="#5d3a16" stroke-width="4.4" stroke-linecap="round"/><path d="M15 33 L8 40" stroke="#5d3a16" stroke-width="4.4" stroke-linecap="round"/><circle cx="42" cy="42" r="2.4" fill="#ffd23e"/><circle cx="6" cy="42" r="2.4" fill="#ffd23e"/></svg></button>
   <button id="nunchuckBtn" class="ninjaWeaponBtn" aria-label="Escolher os chacos: dois chacos, um em cada mão"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 8 L16 20" stroke="#8d5524" stroke-width="5" stroke-linecap="round"/><path d="M16 20 L28 24" stroke="#cfd8dc" stroke-width="1.8" stroke-dasharray="3 2.4" fill="none"/><path d="M28 24 L24 38" stroke="#8d5524" stroke-width="5" stroke-linecap="round"/><path d="M40 8 L32 20" stroke="#8d5524" stroke-width="5" stroke-linecap="round"/><path d="M32 20 L20 24" stroke="#cfd8dc" stroke-width="1.8" stroke-dasharray="3 2.4" fill="none"/><path d="M20 24 L24 10" stroke="#a9713a" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="24" r="2" fill="#ffd23e"/></svg></button>
@@ -604,6 +615,19 @@ function sKilly(){ // KILLY WILLY transformation: a deep black-monster growl ris
 function sKillyChomp(){ // KILLY WILLY'S MORDIDA: a heavy jaw CHOMP with a claw SWIPE on top — garras e dentes!
   beep(130,.08,'sawtooth',.11,-55); setTimeout(function(){ beep(72,.13,'square',.12,-26); },50);
   setTimeout(function(){ beep(900,.07,'sawtooth',.05,-620); },30); setTimeout(function(){ beep(190,.06,'square',.07,110); },72); setTimeout(function(){ beep(60,.12,'sawtooth',.09,-18); },155);
+}
+function sTung(){ // TUNG TUNG SAHUR transformation: the famous wooden KNOCK-KNOCK-KNOCK — tung! tung! tung! — three hollow log knocks, then a deep drum BOOM: o tronco chegou!
+  beep(210,.07,'square',.11,-60); setTimeout(function(){beep(190,.07,'square',.11,-50);},150);
+  setTimeout(function(){beep(220,.07,'square',.11,-60);},300); setTimeout(function(){beep(180,.09,'square',.12,-50);},450);
+  setTimeout(function(){beep(95,.3,'sine',.13,-25);},620); setTimeout(function(){beep(150,.18,'triangle',.08,120);},640);
+}
+function sBonkGrow(){ // O BRAÇÃO CRESCENDO: a creaking wooden STRETCH rising up — creeek… the log arm and the porrete swell bigger and bigger!
+  beep(140,.3,'sawtooth',.06,260); setTimeout(function(){beep(190,.26,'sawtooth',.055,300);},110); setTimeout(function(){beep(260,.2,'square',.05,340);},230);
+}
+function sBonk(){ // A CASSETADA! A giant wooden BONK right on the head — a huge hollow THOCK, a deep boom underneath and dizzy birds tweeting on top!
+  beep(150,.09,'square',.13,-70); setTimeout(function(){ beep(65,.22,'sine',.14,-18); },35);
+  setTimeout(function(){ beep(320,.07,'square',.08,-140); },55); setTimeout(function(){ beep(90,.16,'sawtooth',.09,-30); },90);
+  setTimeout(function(){ beep(1568,.08,'sine',.045,240); },190); setTimeout(function(){ beep(1318,.09,'sine',.04,200); },290); setTimeout(function(){ beep(1760,.1,'sine',.04,160); },390);
 }
 function sSleighBells(){ // JINGLE BELLS: a bright little shake of sleigh bells — ding-ding, ding-ding!
   var seq=[[2637,0],[2637,70],[2637,140],[2349,230],[2637,300],[2637,370]]; for(var i=0;i<seq.length;i++) noteAt(seq[i][0],seq[i][1],.07,'sine',.05);
@@ -947,7 +971,8 @@ var POWER_VOICE_FILES={
   skeletonjack:'poder-skeleton-jack.mp3',
   bowser:'poder-bowser.mp3',
   huggy:'poder-huggy-wuggy.mp3',
-  killy:'poder-killy-willy.mp3'
+  killy:'poder-killy-willy.mp3',
+  tung:'poder-tung-tung-sahur.mp3'
 };
 var powerVoiceBufs={}, powerVoiceLoading={}, powerVoiceEls={}, powerVoicesUnlocked=false;
 function powerVoiceEl(kind){
@@ -1146,6 +1171,7 @@ var superFly=false, superHold=false, superHoverY=0, superPressAt=0, superPressY=
 var dinaOnSkate=false; // DINA SILVA SAURO's SKATE (the #skateBtn button, pedido do dono): while the DINA SILVA SAURO power is active, tapping the skate button puts her ON her vivid-pink skateboard — dinaOnSkate=true: she stands on the deck and KEEPS SKATEBOARDING, rolling on her own in the direction she faces, faster than walking (see the auto-roll in update()). Tapping the button AGAIN takes her OFF the skate (dinaOnSkate=false) and she walks on her own two feet again. Changing form (or turning the power off) always starts her OFF the skate.
 var sleigh=null, sleighRide=false, jackGiftT=0, jackGifts=[]; // SKELETON JACK's SANTA SLEIGH (the #sleighBtn button, pedido do dono): while SKELETON JACK is active, tapping the sleigh button calls Santa's sleigh — sleigh = {phase:'in'|'ride'|'out', x (center), y (the deck line his feet stand on), dir, vx}: it FLIES IN from the side of the screen, picks Jack up (phase 'ride', sleighRide=true: the physics branch in update() holds him flying A LITTLE ABOVE THE GROUND, free to ride forward/backward) and while he rides he THROWS LITTLE PRESENTS (presentinhos) non-stop — jackGifts[] are the falling presentinhos, his attack: each one that bonks a bicho defeats/dents it like Vovó's pães de queijo. Tapping the button AGAIN (or a jump tap) makes him JUMP OFF: sleighRide=false, normal gravity takes him back to the ground, and the sleigh FLIES AWAY on its own (phase 'out') until it leaves the screen. Changing form (or turning the power off) cancels the ride cleanly — sleigh, sleighRide and jackGifts all cleared in activatePower / endPower / reset.
 var fireballs=[], fireballCd=0, bowserSpitT=0; // BOWSER's FIREBALLS (the #fireBtn button, pedido do dono): while BOWSER is active, tapping the fire button makes him REAR BACK (bowserSpitT>0 — the rear-back pose in drawBowserLiam) and SPIT A FIREBALL in the direction he faces — fireballs[] entries {x, y, vx, vy, dir}: an orange fireball with a FLAME TRAIL that flies forward with a slight arc; on hitting a bicho it BURSTS INTO FLAMES and defeats it (normal coin drop + score), and on hitting the ground/platform it bursts and vanishes. fireballCd = the short ~0.45s cooldown between fireballs. Changing form (or turning the power off) clears fireballs in activatePower / endPower / reset.
+var tungBonk=null, tungCd=0; // TUNG TUNG SAHUR's CASSETADA (the #bonkBtn button, pedido do Liam): while TUNG TUNG SAHUR is active, tapping the bonk button makes his front arm GROW HUGE (o bração grandão!) and his wooden club (porrete/cassetete) GROW GIANT with it — phase 'grow' (the arm+club swell up, creaking), then 'swing' (the giant club comes WHISTLING DOWN), 'hit' (BONK! right on the nearest bicho's HEAD: a tough bicho loses 1 HP and staggers back seeing stars, any other is defeated flat — +50, normal coin drop), then 'retract' (the bração shrinks back to normal). With NO bicho in reach the giant club still bonks the ground in front of him — poeira pra todo lado! tungBonk = {target (or null), phase, t, dir, hitDone}; tungCd = the short cooldown between bonks. Changing form (or turning the power off) cancels the bonk (tungCancel) in activatePower / endPower / reset.
 var huggyHug=null, huggyCd=0; // HUGGY WUGGY's ABRAÇO ESPREMEDOR (the #hugBtn button, pedido do Liam): while HUGGY WUGGY is active, tapping the hug button makes him throw his BRAÇÃO — the LONG blue arm STRETCHES way out (phase 'stretch'), grabs the nearest bicho and PULLS it in close (phase 'pull'), then HUGS it tight and ESPREME — squeezes it with hearts popping (phase 'squeeze', the bicho wears r.hugHeld and is drawn SQUASHED in render) — until it POPS: a tough bicho (hp>1) loses 1 HP and is flung back dented, any other is defeated (normal coin drop + score). With NO bicho in reach the arm still stretches out and hugs the air, then springs back. huggyHug = {target (or null), phase, t, dir, handX, handY (the flying hand's current spot), squeezeT}; huggyCd = the short cooldown between hugs. Changing form (or turning the power off) cancels the hug and frees the bicho (huggyCancel) in activatePower / endPower / reset.
 var ninjaWeapon='swords'; // TARTARUGA NINJA's WEAPON (the three buttons below the atom button): 'swords' = TWO KATANAS, one in each hand (blue mask); 'nunchucks' = TWO NUNCHUCKS (chacos), one in each hand (orange mask); 'staff' = ONE long BŌ STAFF held in both hands (purple mask). Transforming always starts on the swords; tapping a weapon button swaps at once (see setNinjaWeapon).
 var batSwing=null; // BATMAN's ROPE SWING (the #ropeBtn button): while active, {anchorX} — the rope is stuck to the top of the screen at anchorX and Batman SWINGS on it (Spider-Man style hover physics in update()), smashing through every enemy he touches (the robot loop's nearY window widens while swinging, and his hits read BAT-SWING). He STAYS on the rope — there is NO timer letting go for him: pressing the rope button AGAIN swaps him onto a NEW rope fired ahead (cordinha em cordinha, Spider-Man style). A jump tap lets go (he drops back to the ground), and any character change cuts the rope.
@@ -1284,6 +1310,45 @@ function huggyCancel(){
   if(huggyHug && huggyHug.target) huggyHug.target.hugHeld=false;
   huggyHug=null; huggyCd=0;
 }
+// TUNG TUNG SAHUR'S BONK BUTTON (pedido do Liam): while TUNG TUNG
+// SAHUR is active, a BONK button (the porrete) appears in the top
+// button slot. The rule is exactly what Liam asked for:
+//  • APERTA (tap): o braço dele FICA GRANDÃO — his front arm GROWS
+//    HUGE and thick, and the wooden CASSETETE (porrete) in his hand
+//    GROWS GIANT with it (phase 'grow', creaking wood sounds)…
+//  • …then he MARRETA: the giant club swings DOWN (phase 'swing')
+//    and lands BONK! right on the HEAD of the nearest bicho in
+//    reach (phase 'hit' — he turns to face it first!). A tough
+//    bicho (hp>1) loses 1 HP, flashes and staggers back seeing
+//    stars; any other is defeated on the spot (+50, normal coin
+//    drop — handled in the bonk pass in update()).
+//  • With NO bicho in reach, the giant club still comes down and
+//    BONKS the ground in front of him, dust flying — a cassetada
+//    nunca é desperdiçada!
+// One bonk at a time (a tap during a bonk does nothing), with a
+// short cooldown after. Changing form cancels the bonk.
+function tungBonkAction(){
+  ac();
+  if(power!=='tung') return; // safety: the bonk button only exists for Tung Tung Sahur
+  if(tungBonk || tungCd>0) return; // one bonk at a time + short cooldown!
+  if(mountAnim || truckRide || poopCarRide) return;
+  // find the NEAREST bicho in reach of the giant club (a good long bonk!)
+  var bcx=liam.x+liam.w/2, bcy=liam.y-liam.h/2, bestR=null, bestD=1e18;
+  for(var bi=0;bi<robots.length;bi++){ var br=robots[bi]; if(br.squashed || br.launched || br.saucer) continue; var bTop=robotTop(br);
+    var bdx=(br.x+br.w/2)-bcx, bdy=(bTop+br.h/2)-bcy;
+    if(Math.abs(bdx)<230 && Math.abs(bdy)<120){ var bd2=bdx*bdx+bdy*bdy; if(bd2<bestD){ bestD=bd2; bestR=br; } }
+  }
+  var dir = bestR? ((bestR.x+bestR.w/2) >= bcx? 1 : -1) : (liam.face||1);
+  liam.face=dir; // he TURNS to face the bicho he is about to bonk!
+  tungBonk={ target:bestR, phase:'grow', t:0, dir:dir, hitDone:false };
+  sBonkGrow();
+  burst(liam.x+17+dir*14, liam.y-42, ['#b07a3f','#d29a55','#8d5524','#ffd23e'],8,2.2); // wood chips flying as the bração CRECE!
+  floater(liam.x+17, liam.y-92, 'BRAÇÃO GRANDÃO! 💪', '#d29a55');
+  refreshPowerMenu();
+}
+function tungCancel(){
+  tungBonk=null; tungCd=0;
+}
 // PANTS-DOWN SQUAT ANIMATION (pedido do dono): EVERY time a character with a poop power makes a cocô, he first PULLS HIS PANTS DOWN and SQUATS — {t, dur} counts up through the phases (pants slide down → deep squat with a little effort shake → pants pulled back up). While the DINOSSAURO's poop button is HELD he stays squatted with his pants down the whole time (see drawLiam). Cancelled by any character change.
 var menuOpen=false;
 var particles=[], floaters=[], coinsArr=[], items=[], robots=[], obstacles=[], platforms=[], clouds=[], trees=[], confetti=[];
@@ -1333,7 +1398,7 @@ var VAMP_FORM_MS=2300, BAT_FORM_MS=1900;
 
 function reset(){
   score=0; coinsCollected=0; dist=0; worldX=0; scrollNow=0;
-  stage=1; stageElapsed=0; power=null; menuOpen=false; currentThemeIdx=0; lasers=[]; spiderT=0; spiderSwinging=false; laserT=0; shipShotT=0; shurikenT=0; fireT=0; jackpotT=0; danceNoteT=0; boneT=0; barkT=0; meowT=0; smokeT=0; whistleT=0; revT=0; repulsorT=0; iggyT=0; labubuT=0; inkT=0; gasT=0; fartT=0; bigFartT=3000; gasClouds=[]; tongueT=0; tongueStrike=null; frogHopT=0; poops=[]; poopT=0; dinoPoopHold=null; narutoPoopHold=null; poopHouses=[]; insidePoopHouse=false; insidePoopHouseT=0; poopCar=null; poopCarRide=false; poopCarMount=null; meltingPoopCars=[]; runawayPoopCars=[]; narutoClones=[]; guestLiam=null; guestDina=null; ambulance=null; facePoopT=0; facePoopFly=null; thrownPoops=[]; burstQueue=[]; peeDrops=[]; peeStreamT=0; peeFallT=0; peeShotT=0; peeHold=false; spitDrops=[]; spitHold=false; spitShotT=0; mikePeeDrops=[]; mikePeeHold=false; mikePeeShotT=0; explosions=[]; explosionFlash=0; homingBats=[]; batSwing=null; ninjaWeapon='swords'; dinaOnSkate=false; superFly=false; superHold=false; superHoverY=0; sleigh=null; sleighRide=false; jackGifts=[]; jackGiftT=0; fireballs=[]; fireballCd=0; bowserSpitT=0; huggyCancel(); toiletSeq=null; cheeseT=0; cheeses=[]; vovoPoopMode=false; slipperT=0; atomicT=0; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; camY=0; altZone=0; giftShots=[]; gifts=[]; smokePuffs=[]; pickup=null; truckRide=false; mountAnim=null; marioGrow=0; spinDash=null; poopAnim=null;
+  stage=1; stageElapsed=0; power=null; menuOpen=false; currentThemeIdx=0; lasers=[]; spiderT=0; spiderSwinging=false; laserT=0; shipShotT=0; shurikenT=0; fireT=0; jackpotT=0; danceNoteT=0; boneT=0; barkT=0; meowT=0; smokeT=0; whistleT=0; revT=0; repulsorT=0; iggyT=0; labubuT=0; inkT=0; gasT=0; fartT=0; bigFartT=3000; gasClouds=[]; tongueT=0; tongueStrike=null; frogHopT=0; poops=[]; poopT=0; dinoPoopHold=null; narutoPoopHold=null; poopHouses=[]; insidePoopHouse=false; insidePoopHouseT=0; poopCar=null; poopCarRide=false; poopCarMount=null; meltingPoopCars=[]; runawayPoopCars=[]; narutoClones=[]; guestLiam=null; guestDina=null; ambulance=null; facePoopT=0; facePoopFly=null; thrownPoops=[]; burstQueue=[]; peeDrops=[]; peeStreamT=0; peeFallT=0; peeShotT=0; peeHold=false; spitDrops=[]; spitHold=false; spitShotT=0; mikePeeDrops=[]; mikePeeHold=false; mikePeeShotT=0; explosions=[]; explosionFlash=0; homingBats=[]; batSwing=null; ninjaWeapon='swords'; dinaOnSkate=false; superFly=false; superHold=false; superHoverY=0; sleigh=null; sleighRide=false; jackGifts=[]; jackGiftT=0; fireballs=[]; fireballCd=0; bowserSpitT=0; huggyCancel(); tungCancel(); toiletSeq=null; cheeseT=0; cheeses=[]; vovoPoopMode=false; slipperT=0; atomicT=0; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; camY=0; altZone=0; giftShots=[]; gifts=[]; smokePuffs=[]; pickup=null; truckRide=false; mountAnim=null; marioGrow=0; spinDash=null; poopAnim=null;
   var fbR=document.getElementById('flyBtn'); if(fbR){ fbR.classList.remove('flying'); fbR.classList.remove('holding'); }
   var pbR=document.getElementById('poopBtn'); if(pbR){ pbR.classList.remove('growing'); pbR.classList.remove('autoing'); }
   var vbR=document.getElementById('vovoBtn'); if(vbR){ vbR.classList.remove('poopMode'); }
@@ -2638,6 +2703,131 @@ function drawKillyLiam(g, X, FEET, o){
   P(hx+5,mY,3,4,'#ffffff'); P(hx+11,mY,3,3,'#ffffff'); P(hx+17,mY,3,4,'#ffffff'); P(hx+23,mY,3,3,'#ffffff'); P(hx+29,mY,3,4,'#ffffff'); // upper teeth
   P(hx+6,mY+1,4,6,'#ffffff'); P(hx+27,mY+1,4,6,'#ffffff'); // TWO BIG FANGS!
   P(hx+9,mY+mOpen-3,3,3,'#ffffff'); P(hx+16,mY+mOpen-3,3,3,'#ffffff'); P(hx+23,mY+mOpen-3,3,3,'#ffffff'); // lower teeth poking up
+}
+// TUNG TUNG SAHUR form (poder novo do Liam, do brainrot italiano):
+// Liam becomes TUNG TUNG SAHUR — a living WOODEN LOG with arms and
+// legs (62px): a tall brown TRONCO body with wood grain and growth
+// rings on top, two BIG round eyes and a determined little mouth
+// on the log itself, long skinny wooden arms and legs — and in his
+// front hand, always, his wooden CASSETETE (porrete). While he
+// BONKS (o.bonk — the bonk button's show), his front arm is just a
+// stub: the BRAÇÃO GRANDÃO and the PORRETE GIGANTÃO are drawn by
+// drawTungBonk in render, grown to giant size. While he PUNCHES
+// (the normal close attack) he swings the little club forward.
+function drawTungLiam(g, X, FEET, o){
+  function P(x,y,w,h,c){ gpx(g,x,y,w,h,c); }
+  var moving=o.moving, punch=o.punch;
+  var step=moving? (Math.floor(o.t/5)%2) : 0;
+  var bob=moving? 0 : (Math.floor(o.t/15)%2===0?0:1);
+  var top=FEET-62+bob;
+  var WOOD='#b07a3f', WOODD='#8d5524', WOODDD='#5d3a16', WOODL='#d29a55';
+  // SKINNY WOODEN LEGS + BARE LOG FEET (walk cycle)
+  if(moving && step===0){ P(X+11,FEET-15,5,12,WOODD); P(X+7,FEET-4,13,4,WOODDD); P(X+22,FEET-14,5,11,WOOD); P(X+21,FEET-4,12,4,WOODD); }
+  else if(moving){ P(X+22,FEET-15,5,12,WOODD); P(X+19,FEET-4,13,4,WOODDD); P(X+11,FEET-14,5,11,WOOD); P(X+9,FEET-4,12,4,WOODD); }
+  else { P(X+11,FEET-15,5,12,WOODD); P(X+7,FEET-4,13,4,WOODDD); P(X+22,FEET-15,5,12,WOOD); P(X+21,FEET-4,12,4,WOODD); }
+  // BACK ARM — long and skinny, hanging down the log's far side
+  var bsw=moving? (step===0?2:-2) : (Math.floor(o.t/15)%2===0?0:1);
+  P(X+2,top+26+bsw,5,24,WOODD); P(X+1,top+48+bsw,7,6,WOODD);
+  // THE LOG BODY — a tall brown tronco!
+  P(X+7,top+10,25,42,WOOD); P(X+7,top+10,25,4,WOODL); P(X+7,top+48,25,4,WOODD);
+  P(X+6,top+14,2,34,WOODD); P(X+31,top+14,2,34,WOODD); // log sides shading
+  // wood grain: wavy darker lines + a knot
+  P(X+12,top+34,2,14,WOODD); P(X+13,top+36,1,10,WOODDD);
+  P(X+26,top+32,2,16,WOODD); P(X+27,top+34,1,12,WOODDD);
+  P(X+21,top+40,4,4,WOODDD); P(X+22,top+41,2,2,WOODL); // the knot!
+  // THE CUT TOP of the log: growth rings!
+  P(X+8,top+6,23,6,WOODL); P(X+11,top+7,17,4,'#e8c39a'); P(X+15,top+8,9,2,WOODL); P(X+18,top+8,3,2,WOODD);
+  P(X+13,top+2,3,5,WOODD); P(X+23,top+1,3,6,WOODD); // two little splinter spikes on top
+  // THE FACE — right on the log: TWO BIG ROUND EYES, staring!
+  P(X+11,top+17,7,9,'#ffffff'); P(X+21,top+17,7,9,'#ffffff');
+  P(X+13,top+19,4,6,WOODDD); P(X+23,top+19,4,6,WOODDD);
+  P(X+13,top+19,2,2,'#ffffff'); P(X+23,top+19,2,2,'#ffffff');
+  P(X+10,top+15,8,2,WOODDD); P(X+21,top+15,8,2,WOODDD); // determined eyebrows!
+  P(X+18,top+26,3,4,WOODD); // the little log nose
+  if(o.bonk){
+    // SHOUTING while the bração grows: mouth wide open — TUNG TUNG!
+    P(X+14,top+31,11,6,WOODDD); P(X+16,top+35,7,2,'#e53935'); P(X+17,top+31,2,2,'#ffffff'); P(X+22,top+31,2,2,'#ffffff');
+  } else {
+    P(X+15,top+32,9,2,WOODDD); P(X+17,top+34,5,1,WOODD); // the flat determined mouth
+  }
+  // FRONT ARM + THE CASSETETE (porrete)
+  if(o.bonk){
+    // just a STUB at the shoulder — the GIANT arm+club are drawn
+    // by drawTungBonk, grown huge over everything!
+    P(X+29,top+25,8,7,WOOD); P(X+29,top+25,8,2,WOODL);
+  } else if(punch){
+    // SWINGING the little club forward!
+    P(X+29,top+25,13,5,WOOD); P(X+29,top+25,13,2,WOODL);
+    P(X+40,top+16,6,15,WOODD); P(X+40,top+16,6,3,WOODL); P(X+41,top+29,4,3,WOODDD); // club swung up-forward
+  } else if(moving){
+    var fsw=(step===0)?-2:2;
+    P(X+30,top+25+fsw,5,22,WOOD); P(X+29,top+45+fsw,7,6,WOOD);
+    P(X+31,top+48+fsw,5,13,WOODD); P(X+31,top+48+fsw,5,3,WOODL); // club hanging from the hand
+  } else {
+    P(X+30,top+25,5,22,WOOD); P(X+29,top+45,7,6,WOOD);
+    P(X+31,top+48,5,13,WOODD); P(X+31,top+48,5,3,WOODL); P(X+30,top+59,7,2,WOODDD); // club + knob
+  }
+}
+// TUNG TUNG SAHUR'S BRAÇÃO GRANDÃO + PORRETE GIGANTÃO (drawn in
+// render AFTER Liam, so the giant arm flies OVER everything): while
+// a bonk runs (tungBonk), the front arm GROWS from the shoulder —
+// thicker and longer every frame of 'grow' — holding a club that
+// grows GIANT with it, cocked UP high; in 'swing' the whole thing
+// WHISTLES DOWN in an arc (angle sweeping fast, easing IN — gravity
+// style!); in 'hit' it stays planted on the bicho's head a beat,
+// stars bursting; in 'retract' it shrinks back down to normal.
+// The angle/length math lives here AND in the bonk pass in update()
+// (tungBonkPose) so the drawn club lands exactly when the damage does.
+function tungBonkPose(){
+  var tb=tungBonk; if(!tb) return null;
+  var k=0, ang=-1.95; // rest angle: cocked up-back over the shoulder
+  if(tb.phase==='grow'){ k=Math.min(1, tb.t/340); ang=-1.95+0.35*k; }
+  else if(tb.phase==='swing'){ var s=Math.min(1, tb.t/175); k=1; ang=-1.60 + (0.30+1.60)*(s*s); } // accelerating DOWN!
+  else if(tb.phase==='hit'){ k=1; ang=0.30; }
+  else if(tb.phase==='retract'){ var r2=Math.min(1, tb.t/230); k=1-r2; ang=0.30-(0.30+1.60)*r2; }
+  return {k:k, ang:ang};
+}
+function drawTungBonk(){
+  if(!tungBonk || power!=='tung') return;
+  var tb=tungBonk, pose=tungBonkPose(); if(!pose) return;
+  var dir=tb.dir;
+  var shX=Math.round(liam.x+17+dir*14), shY=Math.round(liam.y-40);
+  var armL=20+62*pose.k, clubL=16+78*pose.k;
+  var ca=Math.cos(pose.ang), sa=Math.sin(pose.ang);
+  var hx=shX+dir*ca*armL, hy=shY+sa*armL; // the giant HAND at the end of the bração
+  var tx2=hx+dir*ca*clubL, ty2=hy+sa*clubL; // the club's far TIP
+  // swing WHOOSH arcs while the club whistles down!
+  if(tb.phase==='swing'){
+    ctx.strokeStyle='rgba(255,255,255,0.5)'; ctx.lineWidth=3; ctx.lineCap='round';
+    for(var wi=0;wi<3;wi++){ var wa=-1.3+wi*0.55, wr=armL+clubL-14-wi*16;
+      ctx.beginPath(); ctx.arc(shX,shY, wr, dir>0? wa : Math.PI-wa-0.5, dir>0? wa+0.5 : Math.PI-wa); ctx.stroke(); }
+  }
+  // THE BRAÇÃO GRANDÃO: a THICK wooden arm, swelling with pose.k!
+  var armW=5+13*pose.k;
+  ctx.strokeStyle='#8d5524'; ctx.lineWidth=armW; ctx.lineCap='round';
+  ctx.beginPath(); ctx.moveTo(shX,shY); ctx.lineTo(hx,hy); ctx.stroke();
+  ctx.strokeStyle='#b07a3f'; ctx.lineWidth=Math.max(3,armW-4);
+  ctx.beginPath(); ctx.moveTo(shX,shY); ctx.lineTo(hx,hy); ctx.stroke();
+  ctx.strokeStyle='#d29a55'; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(shX,shY-2); ctx.lineTo(hx,hy-2); ctx.stroke();
+  // THE PORRETE GIGANTÃO: a giant tapered club from the hand to the
+  // tip — drawn as two strokes (thick tip end, thinner grip end)
+  // with growth rings on the fat end!
+  var mx=hx+dir*ca*clubL*0.45, my=hy+sa*clubL*0.45;
+  ctx.strokeStyle='#5d3a16'; ctx.lineWidth=5+8*pose.k;
+  ctx.beginPath(); ctx.moveTo(hx,hy); ctx.lineTo(mx,my); ctx.stroke();
+  ctx.strokeStyle='#6b4423'; ctx.lineWidth=7+17*pose.k;
+  ctx.beginPath(); ctx.moveTo(mx,my); ctx.lineTo(tx2,ty2); ctx.stroke();
+  ctx.strokeStyle='#a9713a'; ctx.lineWidth=3+6*pose.k;
+  ctx.beginPath(); ctx.moveTo(mx,my-2); ctx.lineTo(tx2,ty2-2); ctx.stroke();
+  // the giant HAND gripping the club!
+  px(hx-5,hy-5,11,11,'#8d5524'); px(hx-4,hy-4,9,4,'#b07a3f'); px(hx-4,hy+2,9,3,'#5d3a16');
+  if(tb.phase==='hit'){
+    // STARS bursting off the bonked head at the club tip!
+    for(var si=0;si<3;si++){ var sx2=tx2+(si-1)*13, sy2=ty2-8-Math.abs(si-1)*3;
+      ctx.fillStyle= si%2? '#ffd23e':'#ffffff';
+      ctx.beginPath(); ctx.arc(sx2,sy2,3.2,0,7); ctx.fill(); }
+  }
 }
 // SANTA'S SLEIGH (Skeleton Jack's trenó): drawn BEFORE Liam in
 // render() so Jack stands IN it. sleigh.x = center, sleigh.y = the
@@ -5279,6 +5469,8 @@ function drawLiam(){
     drawHuggyLiam(ctx, X, FEET, { t:t, punch:liam.punchT>0, moving:liam.moving, hug:!!huggyHug }); // HUGGY WUGGY: the tall lanky blue furry monster with the super-long arms — and while a hug is out (huggyHug) his front arm reaches FORWARD, stretched (the flying hand + grabbed bicho are drawn by drawHuggyArm in render)!
   } else if(power==='killy'){
     drawKillyLiam(ctx, X, FEET, { t:t, punch:liam.punchT>0, moving:liam.moving }); // KILLY WILLY: the tall BLACK furry monster — wide flat head, THREE white eyes, huge red mouth with fangs, clawed long arms with little eyes on them, stitched belly patch — and while he PUNCHES his claw swipes and his mouth CHOMPS wide open!
+  } else if(power==='tung'){
+    drawTungLiam(ctx, X, FEET, { t:t, punch:liam.punchT>0, moving:liam.moving, bonk:!!tungBonk }); // TUNG TUNG SAHUR: the living wooden LOG with big staring eyes, long skinny arms/legs and his wooden cassetete — and while a bonk runs (tungBonk) his front arm is a stub: the BRAÇÃO GRANDÃO + PORRETE GIGANTÃO are drawn by drawTungBonk in render!
   } else if(power==='dinaskate'){
     drawDinaSkateLiam(ctx, X, FEET, { t:t, moving:liam.moving, runFrame:Math.floor(liam.runPh)%2, skate:dinaOnSkate, eat:false, burp:false }); // DINA SILVA SAURO herself — and, while dinaOnSkate, standing on her VIVID-PINK skateboard! (Correção do Liam: as the playable power she does NOT eat anybody — she punches like everyone else. Her three-bite eating scene lives ONLY in the Octopus Alien visit, eating HIM — see callGuestDinaEat.)
   } else if(power==='batman'){
@@ -5337,6 +5529,7 @@ function drawLiam(){
   if(power==='bowser' && Math.floor(t/5)%2===0){ px(X-8,FEET-58,2,2,'#ff7b1c'); px(X+46,FEET-44,2,2,'#ffb300'); px(X+18,FEET-72,2,2,'#ff5722'); if(bowserSpitT>0){ px(X+48,FEET-52,3,2,'#ffd23e'); px(X+52,FEET-48,2,2,'#ff7b1c'); } }
   if(power==='huggy' && Math.floor(t/6)%2===0){ px(X-8,FEET-56,2,2,'#5aa2ef'); px(X+44,FEET-40,2,2,'#e53935'); px(X+16,FEET-70,2,2,'#ffd23e'); if(huggyHug){ px(X+52,FEET-46,3,2,'#ff5a8a'); px(X+58,FEET-40,2,2,'#ff9ec4'); } }
   if(power==='killy' && Math.floor(t/6)%2===0){ px(X-8,FEET-60,2,2,'#43434f'); px(X+46,FEET-44,2,2,'#c62828'); px(X+18,FEET-74,2,2,'#ffffff'); if(liam.punchT>0){ px(X+54,FEET-50,3,2,'#ffffff'); px(X+58,FEET-44,2,2,'#c62828'); } }
+  if(power==='tung' && Math.floor(t/6)%2===0){ px(X-6,FEET-52,2,2,'#d29a55'); px(X+42,FEET-36,2,2,'#b07a3f'); px(X+16,FEET-66,2,2,'#ffd23e'); if(tungBonk){ px(X+56,FEET-58,3,2,'#ffd23e'); px(X+64,FEET-40,2,2,'#ffffff'); } }
   if(power==='didizona' && Math.floor(t/5)%2===0){ px(X-6,FEET-30,2,2,'#aed581'); px(X+42,FEET-22,2,2,'#7cb342'); px(X+14,FEET-38,2,2,'#ffcc80'); }
   if(power==='cat' && Math.floor(t/6)%2===0){ px(X-8,FEET-34,2,2,'#ff9a3d'); px(X+44,FEET-22,2,2,'#69f0ae'); }
   if(power==='wolf' && Math.floor(t/6)%2===0){ px(X-6,FEET-44,2,2,'#ff5252'); px(X+44,FEET-28,2,2,'#90a4ae'); px(X+16,FEET-50,2,2,'#2246c8'); }
@@ -6184,7 +6377,8 @@ var POWER_INFO={
   skeletonjack:{ label:'🎃💀 SKELETON JACK!', color:'#f5f5f5', fill:'repeating-linear-gradient(90deg,#191922 0 14px,#c62828 14px 28px)' },
   bowser:{ label:'🐢🔥 BOWSER!', color:'#ffb300', fill:'repeating-linear-gradient(90deg,#2e9e4f 0 14px,#f4511e 14px 28px)' },
   huggy:{ label:'🫂 HUGGY WUGGY!', color:'#90caf9', fill:'repeating-linear-gradient(90deg,#1565c0 0 14px,#e53935 14px 28px)' },
-  killy:{ label:'KILLY WILLY!', color:'#e8e8f0', fill:'repeating-linear-gradient(90deg,#101016 0 14px,#c62828 14px 28px)' }
+  killy:{ label:'KILLY WILLY!', color:'#e8e8f0', fill:'repeating-linear-gradient(90deg,#101016 0 14px,#c62828 14px 28px)' },
+  tung:{ label:'🪵 TUNG TUNG SAHUR!', color:'#ffcf9e', fill:'repeating-linear-gradient(90deg,#8d5524 0 14px,#b07a3f 14px 28px)' }
 };
 // PERMANENT POWERS (pedido do Liam, 2026-12-20): a transformation chosen
 // on the powers screen NEVER expires — no timer, no countdown. It stays
@@ -6198,7 +6392,7 @@ function activatePower(kind){
   if(mikePeeHold) mikePeeRelease(); // switching forms stops Tio Mike's xixi too
   power=kind;
   powerTotal=0; powerUntil=Infinity;
-  vampIsBat=false; vampFormT=0; spiderT=0; spiderSwinging=false; laserT=0; shipShotT=0; shurikenT=0; fireT=0; danceNoteT=0; boneT=0; barkT=0; meowT=0; smokeT=0; whistleT=0; revT=0; repulsorT=0; iggyT=0; labubuT=0; inkT=0; lasers=[]; enemyLasers=[]; gasT=0; fartT=300; bigFartT=2400; gasClouds=[]; tongueT=0; tongueStrike=null; frogHopT=0; poopT=3500; cheeseT=250; cheeses=[]; vovoPoopMode=false; slipperT=0; atomicT=12000+Math.random()*6000; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; truckRide=false; mountAnim=null; pickup=null; poopCarRide=false; poopCarMount=null; marioGrow=0; spinDash=null; poopAnim=null; toiletSeq=null; homingBats=[]; batSwing=null; ninjaWeapon='swords'; dinaOnSkate=false; superFly=false; superHold=false; superHoverY=0; sleigh=null; sleighRide=false; jackGifts=[]; jackGiftT=0; fireballs=[]; fireballCd=0; bowserSpitT=0; narutoClones=[]; huggyCancel(); // changing character ALWAYS cancels Bowser's fireballs too — and Naruto's shadow clones vanish with his form — no fireballs without Bowser // changing character ALWAYS cancels Huggy's hug too — the bração springs back and the bicho is freed (huggyCancel) // changing character ALWAYS cancels Skeleton Jack's sleigh ride cleanly — the trenó vanishes and he drops back to the ground // changing character ALWAYS lands Super-Homem — no flying carries over to another form // changing character ALWAYS resets Mario's mushroom growth AND cancels Sonic's spin dash (and any pants-down squat in progress) — and Batman's homing bats vanish + his rope swing is cut. Enemy lasers vanish too: the aliens/UFOs only exist while HOMEM LOBO is active — any other form brings the normal robots (and no enemy fire) back.
+  vampIsBat=false; vampFormT=0; spiderT=0; spiderSwinging=false; laserT=0; shipShotT=0; shurikenT=0; fireT=0; danceNoteT=0; boneT=0; barkT=0; meowT=0; smokeT=0; whistleT=0; revT=0; repulsorT=0; iggyT=0; labubuT=0; inkT=0; lasers=[]; enemyLasers=[]; gasT=0; fartT=300; bigFartT=2400; gasClouds=[]; tongueT=0; tongueStrike=null; frogHopT=0; poopT=3500; cheeseT=250; cheeses=[]; vovoPoopMode=false; slipperT=0; atomicT=12000+Math.random()*6000; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; truckRide=false; mountAnim=null; pickup=null; poopCarRide=false; poopCarMount=null; marioGrow=0; spinDash=null; poopAnim=null; toiletSeq=null; homingBats=[]; batSwing=null; ninjaWeapon='swords'; dinaOnSkate=false; superFly=false; superHold=false; superHoverY=0; sleigh=null; sleighRide=false; jackGifts=[]; jackGiftT=0; fireballs=[]; fireballCd=0; bowserSpitT=0; narutoClones=[]; huggyCancel(); tungCancel(); // changing character ALWAYS cancels Bowser's fireballs too — and Tung Tung Sahur's bonk: the bração shrinks right back, no giant club without Tung! — and Naruto's shadow clones vanish with his form — no fireballs without Bowser // changing character ALWAYS cancels Huggy's hug too — the bração springs back and the bicho is freed (huggyCancel) // changing character ALWAYS cancels Skeleton Jack's sleigh ride cleanly — the trenó vanishes and he drops back to the ground // changing character ALWAYS lands Super-Homem — no flying carries over to another form // changing character ALWAYS resets Mario's mushroom growth AND cancels Sonic's spin dash (and any pants-down squat in progress) — and Batman's homing bats vanish + his rope swing is cut. Enemy lasers vanish too: the aliens/UFOs only exist while HOMEM LOBO is active — any other form brings the normal robots (and no enemy fire) back.
   robots=robots.filter(function(r){ return !r.saucer; }); // ambient saucers belong to the WOLF only — any form change makes the discs vanish from the sky
   if(kind==='wolf'){ for(var wi=0;wi<robots.length;wi++){ robots[wi].shootT=500+Math.random()*1100; } saucerT=1500; robots.push(makeSaucer(Math.random()<0.5?-1:1)); burst(liam.x+17,liam.y-26,['#90a4ae','#607d8b','#ff5252','#2246c8'],10,2); }
   document.getElementById('powerBarWrap').classList.remove('on');
@@ -6211,7 +6405,7 @@ function endPower(silent){
   if(peeHold) peeRelease(); // turning back to normal stops the xixi lonjão too
   if(spitHold) spitRelease(); // turning back to normal stops Tio Mike's water spit too
   if(mikePeeHold) mikePeeRelease(); // turning back to normal stops Tio Mike's xixi too
-  power=null; powerUntil=0; vampIsBat=false; vampFormT=0; spiderSwinging=false; lasers=[]; enemyLasers=[]; gasClouds=[]; tongueStrike=null; tongueT=0; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; truckRide=false; mountAnim=null; pickup=null; poopCarRide=false; poopCarMount=null; vovoPoopMode=false; cheeses=[]; slipperT=0; marioGrow=0; spinDash=null; poopAnim=null; toiletSeq=null; homingBats=[]; batSwing=null; ninjaWeapon='swords'; dinaOnSkate=false; superFly=false; superHold=false; superHoverY=0; sleigh=null; sleighRide=false; jackGifts=[]; jackGiftT=0; fireballs=[]; fireballCd=0; bowserSpitT=0; narutoClones=[]; huggyCancel(); // back to normal Liam: Bowser's fireballs vanish too — and so do Naruto's shadow clones // back to normal Liam: Huggy's hug is cancelled too — bração recolhido, bicho solto (huggyCancel) // back to normal Liam: Skeleton Jack's sleigh ride is cancelled cleanly too — trenó gone, presentinhos gone // back to normal Liam: Super-Homem's flight is over too — he drops back to the ground (the y clamp right below puts him there) // back to normal Liam: Mario growth and spin dash reset too (and any pants-down squat in progress), Batman's bats vanish and his rope is cut — and the aliens turn back into the usual robots, enemy lasers gone
+  power=null; powerUntil=0; vampIsBat=false; vampFormT=0; spiderSwinging=false; lasers=[]; enemyLasers=[]; gasClouds=[]; tongueStrike=null; tongueT=0; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; truckRide=false; mountAnim=null; pickup=null; poopCarRide=false; poopCarMount=null; vovoPoopMode=false; cheeses=[]; slipperT=0; marioGrow=0; spinDash=null; poopAnim=null; toiletSeq=null; homingBats=[]; batSwing=null; ninjaWeapon='swords'; dinaOnSkate=false; superFly=false; superHold=false; superHoverY=0; sleigh=null; sleighRide=false; jackGifts=[]; jackGiftT=0; fireballs=[]; fireballCd=0; bowserSpitT=0; narutoClones=[]; huggyCancel(); tungCancel(); // back to normal Liam: Bowser's fireballs vanish too — and Tung's giant arm+club shrink away with his form — and so do Naruto's shadow clones // back to normal Liam: Huggy's hug is cancelled too — bração recolhido, bicho solto (huggyCancel) // back to normal Liam: Skeleton Jack's sleigh ride is cancelled cleanly too — trenó gone, presentinhos gone // back to normal Liam: Super-Homem's flight is over too — he drops back to the ground (the y clamp right below puts him there) // back to normal Liam: Mario growth and spin dash reset too (and any pants-down squat in progress), Batman's bats vanish and his rope is cut — and the aliens turn back into the usual robots, enemy lasers gone
   robots=robots.filter(function(r){ return !r.saucer; }); saucerT=0; // the ambient flying saucers vanish too — they only exist while the wolf is out
   if(liam.y>GROUND) liam.y=GROUND;
   document.getElementById('powerBarWrap').classList.remove('on');
@@ -6252,6 +6446,7 @@ var JACK_ICON='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 48 L17 3
 var BOWSER_ICON='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 13 L3 3 L13 8 Z" fill="#fff3d6"/><path d="M40 13 L45 3 L35 8 Z" fill="#fff3d6"/><path d="M14 9 L18 2 L22 8 L26 1 L30 8 L34 3 L35 11 L13 11 Z" fill="#d32f2f"/><circle cx="24" cy="27" r="17" fill="#43a047"/><ellipse cx="24" cy="34" rx="12" ry="8" fill="#f7ead0"/><path d="M12 20 L21 22 M36 20 L27 22" stroke="#2e7d32" stroke-width="2.4" stroke-linecap="round"/><circle cx="17" cy="25" r="3" fill="#ffffff"/><circle cx="31" cy="25" r="3" fill="#ffffff"/><circle cx="18" cy="25.6" r="1.6" fill="#d32f2f"/><circle cx="32" cy="25.6" r="1.6" fill="#d32f2f"/><circle cx="20" cy="32" r="1.2" fill="#8a6d3b"/><circle cx="28" cy="32" r="1.2" fill="#8a6d3b"/><path d="M14 37 Q24 41 34 37 L32 41 L28 38 L24 41 L20 38 L16 41 Z" fill="#5d2a0c"/><path d="M17 37.4 L19 41 L21 37.8 M27 37.8 L29 41 L31 37.4" stroke="#ffffff" stroke-width="1.8" fill="none"/></svg>';
 var HUGGY_ICON='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 16 Q3 30 6 42" stroke="#1565c0" stroke-width="4.4" fill="none" stroke-linecap="round"/><path d="M41 16 Q45 30 42 42" stroke="#1565c0" stroke-width="4.4" fill="none" stroke-linecap="round"/><circle cx="24" cy="17" r="13" fill="#2f7fe0"/><path d="M13 10 Q24 4 35 10" stroke="#5aa2ef" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="18.6" cy="14" r="3.4" fill="#ffffff"/><circle cx="29.4" cy="14" r="3.4" fill="#ffffff"/><circle cx="19.2" cy="14.6" r="1.8" fill="#101016"/><circle cx="30" cy="14.6" r="1.8" fill="#101016"/><path d="M13 21 Q24 29 35 21 L33 25 L29 22 L25 26 L21 22 L17 25 Z" fill="#e53935"/><path d="M16 22 L18 25 L20 22 L23 25 L26 22 L29 25 L31 22" stroke="#ffffff" stroke-width="1.7" fill="none"/><path d="M24 29 L19 26 L19 32 Z" fill="#ffd23e"/><path d="M24 29 L29 26 L29 32 Z" fill="#ffd23e"/><circle cx="24" cy="29" r="1.8" fill="#f2b81e"/></svg>';
 var KILLY_ICON='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 15 Q2 30 5 43" stroke="#101016" stroke-width="4.6" fill="none" stroke-linecap="round"/><path d="M42 15 Q46 30 43 43" stroke="#101016" stroke-width="4.6" fill="none" stroke-linecap="round"/><path d="M5 43 l-2 3 M8 44 l0 3.4 M11 43 l2 3" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/><path d="M43 43 l2 3 M40 44 l0 3.4 M37 43 l-2 3" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/><circle cx="9" cy="26" r="2.2" fill="#ffffff"/><circle cx="39" cy="26" r="2.2" fill="#ffffff"/><rect x="6" y="4" width="36" height="24" rx="7" fill="#26262f"/><path d="M9 9 Q24 4 39 9" stroke="#43434f" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="14.6" cy="13" r="3.2" fill="#ffffff"/><circle cx="24" cy="12.2" r="3.6" fill="#ffffff"/><circle cx="33.4" cy="13" r="3.2" fill="#ffffff"/><circle cx="15.2" cy="13.6" r="1.7" fill="#101016"/><circle cx="24.6" cy="12.8" r="1.9" fill="#101016"/><circle cx="34" cy="13.6" r="1.7" fill="#101016"/><path d="M10 20 Q24 27 38 20 L36 24 L31 21.6 L27 25 L23 21.8 L19 25 L15 21.6 L11.4 24 Z" fill="#c62828"/><path d="M13 20.8 L15 24 L17 21.4 L20 24.4 L23 21.6 L26 24.4 L29 21.4 L32 24 L34 20.8" stroke="#ffffff" stroke-width="1.7" fill="none"/><path d="M14 20.6 L15.6 25.4 L17 20.9 M31 20.9 L32.4 25.4 L34 20.6" stroke="#ffffff" stroke-width="1.9" fill="none"/><rect x="19" y="31" width="10" height="9" fill="#c9a06a"/><path d="M20.6 33 l3 3 M23.6 33 l-3 3 M25.4 36.4 l3 -3 M28.4 36.4 l-3 -3" stroke="#7a1010" stroke-width="1.1"/></svg>';
+var TUNG_ICON='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M30 30 L44 8" stroke="#6b4423" stroke-width="6" stroke-linecap="round"/><path d="M30 30 L44 8" stroke="#a9713a" stroke-width="2.6" stroke-linecap="round"/><circle cx="45" cy="6" r="3.6" fill="#8d5524"/><rect x="12" y="6" width="20" height="38" rx="7" fill="#b07a3f"/><rect x="12" y="6" width="20" height="6" rx="3" fill="#d29a55"/><ellipse cx="22" cy="9" rx="7" ry="2.6" fill="#e8c39a"/><path d="M17 16 v22 M27 16 v22" stroke="#8d5524" stroke-width="1.8" stroke-linecap="round"/><circle cx="18" cy="21" r="3" fill="#ffffff"/><circle cx="26" cy="21" r="3" fill="#ffffff"/><circle cx="18.6" cy="21.6" r="1.6" fill="#26130a"/><circle cx="26.6" cy="21.6" r="1.6" fill="#26130a"/><path d="M16 15.4 h5 M23 15.4 h5" stroke="#5d3a16" stroke-width="1.7" stroke-linecap="round"/><path d="M18 29 h8" stroke="#5d3a16" stroke-width="2" stroke-linecap="round"/><circle cx="22" cy="34" r="1.7" fill="#5d3a16"/></svg>';
 var POWER_MENU=[
   ['zombie','🧟'],['vampire','🧛'],['hulk','💪'],['spider','🕷️'],['eagle','🦅'],
   ['lion','🦁'],['ship','🚀'],['bigfoot','🦶'],['mario','🍄'],['naruto','🍜'],
@@ -6259,7 +6454,7 @@ var POWER_MENU=[
   ['cat','🐱'],['missrachel','👩‍🏫'],['train','🚂'],['car','🏎️'],
   ['ironman',IRONMAN_ICON],['sonic',SONIC_ICON],['labubu',LABUBU_ICON],['shrek',SHREK_ICON],['iggy',IGGY_ICON],
   ['octopus',OCTOPUS_ICON],['cocozao',COCO_ICON],['sapo',FROG_ICON],['tiomike',TIOMIKE_ICON],['tiomikeiggy',TIOMIKEIGGY_ICON],['vovo',VOVO_ICON],
-  ['luna',LUNA_ICON],['didizona',DIDIZONA_ICON],['dara',DARA_ICON],['vivian',VIVIAN_ICON],['wolf',WOLF_ICON],['tiogu',GU_ICON],['batman',BATMAN_ICON],['superman',SUPERMAN_ICON],['tartaruganinja',TURTLE_ICON],['xixi',XIXI_ICON],['dinaskate',DINA_ICON],['skeletonjack',JACK_ICON],['bowser',BOWSER_ICON],['huggy',HUGGY_ICON],['killy',KILLY_ICON]
+  ['luna',LUNA_ICON],['didizona',DIDIZONA_ICON],['dara',DARA_ICON],['vivian',VIVIAN_ICON],['wolf',WOLF_ICON],['tiogu',GU_ICON],['batman',BATMAN_ICON],['superman',SUPERMAN_ICON],['tartaruganinja',TURTLE_ICON],['xixi',XIXI_ICON],['dinaskate',DINA_ICON],['skeletonjack',JACK_ICON],['bowser',BOWSER_ICON],['huggy',HUGGY_ICON],['killy',KILLY_ICON],['tung',TUNG_ICON]
 ];
 var POWER_SOUNDS={
   zombie:function(){ sBurger(); }, vampire:function(){ sVampire(); }, hulk:function(){ sHulk(); },
@@ -6284,7 +6479,8 @@ var POWER_SOUNDS={
   skeletonjack:function(){ sSkeletonJack(); },
   bowser:function(){ sBowser(); },
   huggy:function(){ sHuggy(); },
-  killy:function(){ sKilly(); }
+  killy:function(){ sKilly(); },
+  tung:function(){ sTung(); }
 };
 var POWER_BURSTS={
   zombie:['#69c24a','#8dff6a','#2e5b23'], vampire:['#b39ddb','#7a2e9e','#ff5252','#fff'],
@@ -6319,7 +6515,8 @@ var POWER_BURSTS={
   skeletonjack:['#f5f5f5','#191922','#c62828','#ffd23e','#43a047','#ffffff'],
   bowser:['#2e9e4f','#f59b23','#d32f2f','#ff7b1c','#fff3d6','#ffffff'],
   huggy:['#2f7fe0','#5aa2ef','#e53935','#ffd23e','#ff5a8a','#ffffff'],
-  killy:['#26262f','#43434f','#c62828','#ffffff','#101016']
+  killy:['#26262f','#43434f','#c62828','#ffffff','#101016'],
+  tung:['#b07a3f','#d29a55','#8d5524','#ffd23e','#ffffff']
 };
 function refreshPowerMenu(){
   var btns=document.querySelectorAll('#powerGrid .powerBtn');
@@ -6435,6 +6632,11 @@ function refreshPowerMenu(){
   // hug is running (huggyHug) it wears the .hugging glow.
   var hgb=document.getElementById('hugBtn');
   if(hgb){ hgb.style.display = power==='huggy' ? 'flex' : 'none'; if(huggyHug) hgb.classList.add('hugging'); else hgb.classList.remove('hugging'); }
+  // TUNG TUNG SAHUR'S BONK BUTTON: shows ONLY while Tung Tung Sahur
+  // is active — every other form (and normal Liam) hides it. While a
+  // bonk is running (tungBonk) it wears the .bonking glow.
+  var bnb=document.getElementById('bonkBtn');
+  if(bnb){ bnb.style.display = power==='tung' ? 'flex' : 'none'; if(tungBonk) bnb.classList.add('bonking'); else bnb.classList.remove('bonking'); }
   // OCTOPUS ALIEN'S CALL-DINA-TO-EAT-THE-ALIEN BUTTON (especificação
   // final do Liam): shows ONLY while Octopus Alien is active, below
   // the medic button — tap it and Dina comes (or gets up!) and eats
@@ -8053,6 +8255,7 @@ function closePowerMenu(){
   document.getElementById('sleighBtn').addEventListener('click',function(e){ e.stopPropagation(); toggleSleigh(); });
   document.getElementById('fireBtn').addEventListener('click',function(e){ e.stopPropagation(); spitFireball(); });
   document.getElementById('hugBtn').addEventListener('click',function(e){ e.stopPropagation(); huggyHugAction(); });
+  document.getElementById('bonkBtn').addEventListener('click',function(e){ e.stopPropagation(); tungBonkAction(); });
   document.getElementById('cloneBtn').addEventListener('click',function(e){ e.stopPropagation(); summonNarutoClones(); });
   document.getElementById('narutoPoopBtn').addEventListener('click',function(e){ e.stopPropagation(); narutoFigurePoop(); });
   document.getElementById('swordBtn').addEventListener('click',function(e){ e.stopPropagation(); setNinjaWeapon('swords'); });
@@ -9310,6 +9513,64 @@ function update(dt){
     }
     else { huggyHug=null; refreshPowerMenu(); } // a phase lost its bicho — hug over
   }
+  // ---- TUNG TUNG SAHUR'S CASSETADA (the #bonkBtn button): the whole
+  // show runs here — 'grow' (the BRAÇÃO and the PORRETE swell GIANT,
+  // creaking — tungBonkPose in the draw does the growing), 'swing'
+  // (the giant club whistles DOWN, accelerating), 'hit' (BONK! the
+  // damage lands: right on the target's HEAD — a tough bicho loses
+  // 1 HP, flashes, staggers back and sees STARS spinning over its
+  // head; any other is defeated flat, +50 with the normal coin
+  // drop; with no bicho, the club bonks the GROUND — dust burst!),
+  // and 'retract' (the bração shrinks back to normal size).
+  if(tungCd>0) tungCd-=dt;
+  if(power!=='tung' && tungBonk) tungCancel(); // safety net: no giant club without Tung (form changes already cancel it in activatePower/endPower)
+  if(tungBonk){ var tg=tungBonk; tg.t+=dt;
+    var tgT=tg.target;
+    if(tgT && robots.indexOf(tgT)<0) tgT=null; // the bicho vanished mid-bonk — the club bonks the air/ground instead!
+    if(tg.phase==='grow'){
+      if(tg.t>=340){ tg.phase='swing'; tg.t=0; beep(500,.16,'sine',.05,-320); } // the WHISTLE as the giant club starts down!
+    }
+    else if(tg.phase==='swing'){
+      if(tg.t>=175){
+        tg.phase='hit'; tg.t=0; tg.hitDone=true;
+        // THE IMPACT SPOT: the club tip, from the same pose math the draw uses!
+        // phase just flipped to 'hit': k=1, ang=0.30 — the planted pose in tungBonkPose
+        var shXh=liam.x+17+tg.dir*14, shYh=liam.y-40;
+        var armLh=20+62, clubLh=16+78;
+        var tipX=shXh+tg.dir*Math.cos(0.30)*(armLh+clubLh), tipY=shYh+Math.sin(0.30)*(armLh+clubLh);
+        var hitR = (tgT && Math.abs((tgT.x+tgT.w/2)-tipX)<95 && Math.abs((robotTop(tgT))-tipY)<110)? tgT : null;
+        if(hitR){
+          var hTop=robotTop(hitR);
+          sBonk(); shake=Math.max(shake,8);
+          burst(hitR.x+hitR.w/2, hTop-4, ['#ffd23e','#ffffff','#b07a3f','#d29a55'],18,3.6); // STARS + wood chips off the bonked head!
+          for(var spi=0;spi<5;spi++) particles.push({x:hitR.x+hitR.w/2+(Math.random()-0.5)*26, y:hTop-8-Math.random()*6, vx:(Math.random()-0.5)*1.2, vy:-0.8-Math.random()*0.8, g:-0.01, life:30+Math.random()*14, c:spi%2? '#ffd23e':'#ffffff', s:2+Math.floor(Math.random()*2)}); // the dizzy stars circling!
+          if(hitR.hp>1){ // tough bicho: the cassetada dents it and staggers it back — bonk it again to finish!
+            hitR.hp--; hitR.flashT=200; hitR.x += tg.dir*22;
+            floater(hitR.x, hTop-14, 'CASSETADA! FALTA '+hitR.hp+'!', '#ffd23e');
+          } else {
+            score+=50; floater(hitR.x, hTop-14, '+50 CASSETADA! 🪵','#d29a55');
+            var tnc=3+Math.floor(Math.random()*3);
+            for(var tcc=0;tcc<tnc;tcc++){ coinsArr.push({x:hitR.x+hitR.w/2,y:hTop+hitR.h/2,vx:(Math.random()-0.2)*3.2,vy:-3.4-Math.random()*2.4,ph:Math.random()*6,landed:false}); }
+            robots.splice(robots.indexOf(hitR),1);
+          }
+          updateHUD();
+        } else {
+          // BONKED THE GROUND: a dust-burst crater puff where the giant club landed!
+          sBonk(); shake=Math.max(shake,5);
+          var gY=Math.min(GROUND, Math.max(tipY, liam.y-6));
+          burst(tipX, gY-4, ['#b07a3f','#8d6e63','#cfd8dc','#ffd23e'],14,3);
+          floater(tipX-20, gY-34, 'BONK! 🪵', '#d29a55');
+        }
+      }
+    }
+    else if(tg.phase==='hit'){
+      if(tg.t>=150){ tg.phase='retract'; tg.t=0; }
+    }
+    else if(tg.phase==='retract'){
+      if(tg.t>=230){ tungBonk=null; tungCd=260; refreshPowerMenu(); }
+    }
+    else { tungBonk=null; refreshPowerMenu(); }
+  }
   // ---- SMOKE PUFFS: rise, swell and fade (summon poof + exhaust) ----
   for(var si2=smokePuffs.length-1;si2>=0;si2--){ var sp2=smokePuffs[si2];
     sp2.life-=dt; sp2.x-=scroll; sp2.x+=sp2.vx*f; sp2.y+=sp2.vy*f; sp2.r+=dt*0.02;
@@ -10401,7 +10662,7 @@ function update(dt){
       // flow below). Her three-bite eating scene lives ONLY in the
       // OCTOPUS ALIEN visit (the #dinaEatBtn button — see
       // callGuestDinaEat), where the meal is the Octopus himself!
-      if(power==='wolf') sBite(); else if(power==='killy') sKillyChomp(); else if(power==='tartaruganinja'){ if(ninjaWeapon==='swords') sSwordSlash(); else if(ninjaWeapon==='nunchucks') sNunchuckHit(); else sStaffHit(); } else if(power!=='vovo') sPunch(); // HOMEM LOBO doesn't punch — he BITES (jaws snap in drawWolfLiam via punchT)! KILLY WILLY doesn't punch either — he CHOMPS and swipes his GARRA (mouth opens wide + claw swipe in drawKillyLiam via punchT, som sKillyChomp)! VOVÓ ELEUSE doesn't punch either — she CHINELA (her slap sound is in her own branch, right below)! TARTARUGA NINJA doesn't punch either — he SLASHES, CLACKS or BONKS with the chosen weapon!
+      if(power==='wolf') sBite(); else if(power==='killy') sKillyChomp(); else if(power==='tung') sBonk(); else if(power==='tartaruganinja'){ if(ninjaWeapon==='swords') sSwordSlash(); else if(ninjaWeapon==='nunchucks') sNunchuckHit(); else sStaffHit(); } else if(power!=='vovo') sPunch(); // TUNG TUNG SAHUR doesn't punch either — he BONKS with his cassetete (mouth open club swing in drawTungLiam via punchT, som sBonk)! // HOMEM LOBO doesn't punch — he BITES (jaws snap in drawWolfLiam via punchT)! KILLY WILLY doesn't punch either — he CHOMPS and swipes his GARRA (mouth opens wide + claw swipe in drawKillyLiam via punchT, som sKillyChomp)! VOVÓ ELEUSE doesn't punch either — she CHINELA (her slap sound is in her own branch, right below)! TARTARUGA NINJA doesn't punch either — he SLASHES, CLACKS or BONKS with the chosen weapon!
       if(power==='vovo'){ // CHINELADA DA VOVÓ ELEUSE (pedido do dono): her CLOSE attack on the baratas — when she gets PERTO of one, she slaps it with her CHINELO ("PÁ!", sChinelada) and the barata fica ESPREMIDA — squashed FLAT on the floor for a moment (r.squashed, handled at the top of this loop), then the normal coin flow takes over. ONE slap squashes ANY barata, even the toughest — chinelo de vó não falha! Her pão de queijo / cocô throw (the toggle) stays her FAR attack.
         r.squashed=true; r.squashT=900; slipperT=280;
         sChinelada(); shake=Math.max(shake,4);
@@ -10424,13 +10685,13 @@ function update(dt){
         r.hp--; r.flashT=170;
         r.x += (r.x+r.w/2 < lx+liam.w/2? -14:14);
         burst(r.x+r.w/2, rTop+r.h/2, ['#ffffff','#ffd23e','#90a4ae'],12,3);
-        floater(r.x, rTop-10, power==='wolf'? 'MORDIDA! 🐺 FALTA '+(r.hp)+'!' : (power==='killy'? 'MORDIDA DO KILLY WILLY! FALTA '+(r.hp)+'!' : ((r.def? r.def.name+'! ' : '')+'FALTA '+(r.hp)+'!')), '#ffd23e');
+        floater(r.x, rTop-10, power==='wolf'? 'MORDIDA! 🐺 FALTA '+(r.hp)+'!' : (power==='killy'? 'MORDIDA DO KILLY WILLY! FALTA '+(r.hp)+'!' : (power==='tung'? 'CASSETADA! FALTA '+(r.hp)+'!' : ((r.def? r.def.name+'! ' : '')+'FALTA '+(r.hp)+'!'))), '#ffd23e');
         shake=Math.max(shake,4);
         continue;
       }
       burst(r.x+r.w/2, rTop+r.h/2, ['#90a4ae','#42a5f5','#ffd23e','#ff5252','#fff'],20,3.8);
       shake=Math.max(shake, power==='hulk'?8:5);
-      var rPts = (power==='hulk'||power==='bigfoot'||power==='dino'||power==='dragon'||power==='monster'||power==='train'||power==='car'||power==='ironman'||power==='sonic'||power==='shrek'||power==='wolf'||power==='superman'||power==='tartaruganinja'||power==='killy')? 50 : (power==='vampire'||power==='octopus'||power==='cocozao'||power==='sapo'||power==='batman'? 40:30);
+      var rPts = (power==='hulk'||power==='bigfoot'||power==='dino'||power==='dragon'||power==='monster'||power==='train'||power==='car'||power==='ironman'||power==='sonic'||power==='shrek'||power==='wolf'||power==='superman'||power==='tartaruganinja'||power==='killy'||power==='tung')? 50 : (power==='vampire'||power==='octopus'||power==='cocozao'||power==='sapo'||power==='batman'? 40:30);
       var rMsg='+30 SOCO! 👊';
       if(power==='batman' && batSwing){ rPts=50; rMsg='+50 BAT-SWING! 🦇'; }
       else if(power==='batman') rMsg='+40 BATMAN! 🦇';
@@ -10455,6 +10716,7 @@ function update(dt){
       else if(power==='didizona') rMsg='+30 MORDIDA! 🐶';
       else if(power==='huggy') rMsg='+30 ABRAÇO! 🫂';
       else if(power==='killy') rMsg='+50 MORDIDA DO KILLY WILLY!';
+      else if(power==='tung') rMsg='+50 CASSETADA! 🪵';
       else if(power==='cat') rMsg='+30 ARRANHÃO! 🐱';
       else if(power==='vampire') rMsg='+40 VAMPIRO! 🧛';
       score+=rPts; floater(r.x, rTop-10, rMsg,'#8ecbff');
@@ -11004,6 +11266,9 @@ function render(){
   // HUGGY WUGGY'S BRAÇÃO: the stretched long arm, the flying paw and
   // the squeeze-hug wrapped around the grabbed bicho (see drawHuggyArm)
   if(huggyHug) drawHuggyArm();
+  // TUNG TUNG SAHUR'S BRAÇÃO GRANDÃO: the grown giant arm and the
+  // PORRETE GIGANTÃO swinging down over everything (see drawTungBonk)
+  if(tungBonk) drawTungBonk();
   // TIO MIKE'S GUEST: the real little Liam, drawn right AFTER (in
   // front of) the main character during his fart-in-the-face visit.
   if(guestLiam) drawGuestLiam();
