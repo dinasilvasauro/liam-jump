@@ -163,6 +163,18 @@
   #callLiamBtn{position:absolute;top:206px;right:14px;z-index:20;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 50% 42%, #2e8f76 0%, #1e6f5c 62%, #12473b 100%);border:3px solid #000;box-shadow:0 3px 0 #000, inset 0 0 0 2px #ffd9a0, 0 0 12px rgba(30,111,92,.6);cursor:pointer;display:none;align-items:center;justify-content:center;padding:0;}
   #callLiamBtn:active{transform:translateY(2px);box-shadow:0 1px 0 #000, inset 0 0 0 2px #ffd9a0;}
   #callLiamBtn svg{width:38px;height:38px;overflow:visible;}
+  /* MIKE-PEE BUTTON — right BELOW Tio Mike's call-Liam button, ONLY
+     while TIO MIKE is active (pedido do Liam): HOLD it and Tio Mike
+     FAZ XIXI — a long yellow stream arcs out FORWARD from the front
+     of his jeans for as long as the button stays held; RELEASE it
+     and he stops at once. Any bicho the xixi soaks turns YELLOW,
+     just like the Cachoeirinha's pee! Yellow pee button with Tio
+     Mike's teal polo ring. While held the button glows and swells
+     (.peeing). */
+  #mikePeeBtn{position:absolute;top:264px;right:14px;z-index:20;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 50% 42%, #ffee58 0%, #ffd23e 55%, #f9a825 100%);border:3px solid #000;box-shadow:0 3px 0 #000, inset 0 0 0 2px #1e6f5c, 0 0 14px rgba(255,210,62,.75);cursor:pointer;display:none;align-items:center;justify-content:center;padding:0;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:none;}
+  #mikePeeBtn:active{transform:translateY(2px);box-shadow:0 1px 0 #000, inset 0 0 0 2px #1e6f5c;}
+  #mikePeeBtn svg{width:38px;height:38px;overflow:visible;}
+  #mikePeeBtn.peeing{transform:scale(1.16);box-shadow:0 3px 0 #000, inset 0 0 0 2px #ffffff, 0 0 24px rgba(255,234,0,.95);animation:flyGlow .45s steps(2) infinite alternate;}
   /* CALL-DINA BUTTON — in the slot below the poop button, ONLY while
      OCTOPUS ALIEN is active (his poop button is hidden, so it sits in
      the first free slot): every tap CALLS DINA SILVA SAURO — she walks
@@ -440,6 +452,7 @@
   <button id="peeBtn" aria-label="Segure para o xixi lonjão, solte para o xixi pouquinho"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 8 Q24 12 34 22 Q42 30 40 40" stroke="#f9a825" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M6 8 Q24 12 34 22 Q42 30 40 40" stroke="#ffd23e" stroke-width="2.2" fill="none" stroke-linecap="round"/><ellipse cx="38" cy="42" rx="9" ry="3" fill="#f9a825"/><path d="M14 4 Q17 8 17 10.6 Q17 13.4 14.8 13.4 Q12.6 13.4 12.6 10.6 Q12.6 8 14 4 Z" fill="#ffd23e"/><circle cx="24" cy="16" r="1.6" fill="#ffea00"/><circle cx="31" cy="24" r="1.6" fill="#ffea00"/><circle cx="37" cy="33" r="1.6" fill="#ffea00"/></svg></button>
   <button id="spitBtn" aria-label="Segure para o Tio Mike cuspir água igual ao Squirtle"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M2 20 H13 M1 27 H12" stroke="#a8ecff" stroke-width="2.8" stroke-linecap="round"/><path d="M15 24 Q26 15 38 17 Q45 18 46 23 Q45 29 37 30 Q25 32 15 24 Z" fill="#039be5"/><path d="M17 23 Q27 18 37 19" stroke="#a8ecff" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M30 6 Q34 11 34 14.6 Q34 18 30.8 18 Q27.6 18 27.6 14.6 Q27.6 11 30 6 Z" fill="#4fc3f7"/><path d="M41 33 Q44 37 44 39.6 Q44 42.4 41.6 42.4 Q39.2 42.4 39.2 39.6 Q39.2 37 41 33 Z" fill="#29b6f6"/><circle cx="22" cy="38" r="1.8" fill="#a8ecff"/><circle cx="31" cy="41" r="1.5" fill="#4fc3f7"/></svg></button>
   <button id="callLiamBtn" aria-label="Chamar o Liam para peidar na cara do Tio Mike"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 12 Q1 8 4 6 M7 9 Q5 5 8 3" stroke="#ffd9a0" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="25" cy="21" r="11" fill="#ffcf9e"/><path d="M14 20 Q14 9 25 9 Q36 9 36 20 Q36 14 30 13 Q33 17 31 18 Q29 13 24 13.6 Q18 14.4 18 19 Q15 17 14 20 Z" fill="#9c6b30"/><circle cx="21" cy="21" r="1.7" fill="#263238"/><circle cx="29" cy="21" r="1.7" fill="#263238"/><path d="M20 26 Q25 30 30 26" stroke="#263238" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M13 33 Q25 29 37 33 L39 44 L11 44 Z" fill="#f03030"/><path d="M40 30 Q45 24 43 18" stroke="#ffd9a0" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></button>
+  <button id="mikePeeBtn" aria-label="Segure para o Tio Mike fazer xixi"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 8 Q24 12 34 22 Q42 30 40 40" stroke="#f9a825" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M6 8 Q24 12 34 22 Q42 30 40 40" stroke="#ffd23e" stroke-width="2.2" fill="none" stroke-linecap="round"/><ellipse cx="38" cy="42" rx="9" ry="3" fill="#f9a825"/><path d="M14 4 Q17 8 17 10.6 Q17 13.4 14.8 13.4 Q12.6 13.4 12.6 10.6 Q12.6 8 14 4 Z" fill="#ffd23e"/><circle cx="24" cy="16" r="1.6" fill="#ffea00"/><circle cx="31" cy="24" r="1.6" fill="#ffea00"/><circle cx="37" cy="33" r="1.6" fill="#ffea00"/></svg></button>
   <button id="dinaBtn" aria-label="Chamar a Dina Silva Sauro; com ela desmaiada no chão, apertar de novo para acordá-la e mandá-la embora"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 30 Q2 28 3 23 L10 24 Q12 27 11 31 Z" fill="#3d8b4f"/><path d="M10 8 L13 2 L16 8 L20 3 L23 8 L27 4 L29 10 L12 12 Z" fill="#ffd94a"/><path d="M12 12 Q10 4 24 4 Q38 4 37 13 L37 20 Q30 15 24 15 Q17 15 12 19 Z" fill="#14141a"/><path d="M13 17 L35 17 L42 20 L35 21 L13 21 Z" fill="#101016"/><ellipse cx="24" cy="27" rx="12" ry="10" fill="#58b368"/><path d="M30 24 L44 26 L43 31 L30 31 Z" fill="#58b368"/><path d="M31 29 L42 30" stroke="#3d8b4f" stroke-width="1.6"/><circle cx="41" cy="26.4" r="1.1" fill="#2e6b3e"/><circle cx="21" cy="25" r="3.6" fill="#ffd9e0"/><circle cx="21" cy="25" r="2.2" fill="#e53935"/><circle cx="21" cy="25" r="1" fill="#4a0d0d"/><circle cx="20" cy="23.8" r="0.8" fill="#fff"/><path d="M4 12 Q1 9 4 6 M44 10 Q47 7 44 4" stroke="#7cb342" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button>
   <button id="medicBtn" aria-label="Chamar o médico: vem a ambulância, os médicos pegam a Dina na maca, colocam ela na ambulância e levam ela embora para o hospital"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 9 L13 5 M15 10 L22 4" stroke="#ffd23e" stroke-width="2.4" stroke-linecap="round"/><path d="M3 15 H27 V35 H3 Z" fill="#ffffff"/><path d="M3 15 H27 V19 H3 Z" fill="#eceff1"/><path d="M27 21 H36 L43 28 V35 H27 Z" fill="#f5f5f5"/><path d="M30 23 H35.4 L39.6 28 H30 Z" fill="#90caf9"/><rect x="12" y="19" width="4.6" height="11" fill="#e53935"/><rect x="8.8" y="22.2" width="11" height="4.6" fill="#e53935"/><path d="M3 31.4 H43 V34 H3 Z" fill="#e53935"/><circle cx="11" cy="37" r="4.6" fill="#263238"/><circle cx="11" cy="37" r="1.9" fill="#90a4ae"/><circle cx="35" cy="37" r="4.6" fill="#263238"/><circle cx="35" cy="37" r="1.9" fill="#90a4ae"/><rect x="40.6" y="29" width="2.8" height="3" fill="#ffd23e"/></svg></button>
   <button id="dinaDeadBtn" aria-label="Chamar a Dina para o peidão fatal: peido longo, muito fedorento, com cocô, que faz a Dina morrer; com ela morta no chão, apertar de novo para ela sumir e poder chamar de novo"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 11 Q2 7 5 4 M43 11 Q46 7 43 4" stroke="#7cb342" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M24 1 Q27.4 4.4 25.6 7 Q29.4 7.8 29.8 11.4 Q32.6 13 31.8 16.6 L16.2 16.6 Q15.4 13 18.2 11.4 Q18.6 7.8 22.4 7 Q20.6 4.4 24 1 Z" fill="#8d5524"/><path d="M19.6 12.2 Q24 10.6 28.4 12.2" stroke="#d29a55" stroke-width="1.6" fill="none" stroke-linecap="round"/><ellipse cx="24" cy="31" rx="12" ry="10" fill="#58b368"/><path d="M31 28 L44 30 L43 35 L31 35 Z" fill="#58b368"/><circle cx="41" cy="30.6" r="1.1" fill="#2e6b3e"/><path d="M16 25 L22 31 M22 25 L16 31" stroke="#263238" stroke-width="2.2" stroke-linecap="round"/><path d="M31 36 L34 36 L34 40 Q32.5 41.4 31 40 Z" fill="#ff8a80"/><circle cx="9" cy="40" r="5.6" fill="#ffffff"/><circle cx="7.2" cy="39.4" r="1.5" fill="#263238"/><circle cx="10.8" cy="39.4" r="1.5" fill="#263238"/><path d="M6.8 43.4 H11.2 M7.8 43.4 V45 M9 43.4 V45.4 M10.2 43.4 V45" stroke="#263238" stroke-width="1.1"/></svg></button>
@@ -1126,6 +1139,7 @@ var guestDina=null; // OCTOPUS ALIEN'S GUEST (the #dinaBtn button, pedido do don
 var guestLiam=null; // TIO MIKE'S GUEST (the #callLiamBtn button, pedido do dono): while TIO MIKE is active, a tap CALLS THE REAL LITTLE LIAM — guestLiam = {side, phase:'walkin'|'turn'|'hop'|'pullup'|'runoff', x, y (feet), vy, face, runPh, farted, pants (0=up, 1=fully down at his ankles), phaseT}: he walks in from the corner of the screen on the side Tio Mike faces, stops right in front of him, TURNS HIS BUTT to Tio Mike, PULLS HIS PANTS DOWN (arria as calças — white cueca, bare legs, pants bunched at his ankles!), HOPS and lets out a PEIDO NA CARA (fart in Tio Mike's face!) that flings a COCÔ onto Tio Mike's face, pulls his pants back up and RUNS back off the screen. Only ONE visit at a time; changing form ends the visit.
 var facePoopT=0, facePoopFly=null; // O COCÔ NA CARA DO TIO MIKE (pedido do dono; NOVA REGRA do dono, 2026-12-22): facePoopFly = the cocô FLYING from guest Liam's butt to Tio Mike's face {x,y,sx,sy,tx,ty,t,dur}; when it lands it GRUDA (sticks) PARA SEMPRE: facePoopT is just the STUCK flag now (1 = cocô na cara) — it NEVER melts away and NEVER times out, not even when the form changes. The ONLY thing that takes it off is Tio Mike's WATER: pressing the SPIT-WATER button (spitPress) washes his face clean (see spitPress and drawFacePoop).
 var spitDrops=[], spitHold=false, spitShotT=0, spitTouchEndAt=0; // TIO MIKE'S WATER SPIT (pedido do dono): spitDrops = every drop of the WATER GUN jet in the world ({x,y,vx,vy}) — while the spit button is HELD (spitHold), drops blast non-stop out of Tio Mike's mouth like the Pokémon Squirtle, aimed at the nearest bicho; each hit SHOVES the bicho back and soaks it (r.wetHits), and a bicho soaked enough goes down in a splash. spitTouchEndAt = the same emulated-mousedown guard as the pee button's.
+var mikePeeDrops=[], mikePeeHold=false, mikePeeShotT=0, mikePeeTouchEndAt=0; // TIO MIKE'S XIXI (pedido do Liam): mikePeeDrops = every drop of Tio Mike's xixi in the world ({x,y,vx,vy}) — while the mike-pee button is HELD (mikePeeHold), a yellow stream arcs non-stop FORWARD out of the front of his jeans; a drop that touches a bicho turns it YELLOW (r.yellowT), just like the Cachoeirinha's pee. mikePeeTouchEndAt = the same emulated-mousedown guard as the spit button's.
 var explosions=[], explosionFlash=0; // COCÔ EXPLOSIVO: ONLY normal Liam's THROWN cocô explodes — when it hits the GROUND or a platform, it EXPLODES: a cinematic fireball + shockwave + screen flash + big shake + sExplosion() — and EVERY bicho the blast touches is defeated, even the toughest (see explodePoop / the explosions pass in update()). Every OTHER character's thrown cocô (Vovó Eleuse's, say) just SPLASHES on the floor, no explosion. explosions[] entries: {x,y,t,dur,maxR}
 var homingBats=[]; // BATMAN's MORCEGUINHOS TELEGUIDADOS (the #batBtn button): little bats released by Batman that fly OFF BY THEMSELVES, steering (homing!) after the nearest enemy, defeating every bicho they touch — one after another — until their flight time (life) runs out and they poof away. Entries: {x,y,ang,life,ph}
 var superFly=false, superHold=false, superHoverY=0, superPressAt=0, superPressY=0, superWasFlying=false, superTouchEndAt=0; // SUPER-HOMEM's FLIGHT (the #flyBtn button): superFly = he is UP IN THE AIR (flying/hovering); superHold = the fly button is being HELD right now (while held he RISES); superHoverY = the EXACT height he stays at when the button is released — he hovers there and can fly forward/backward at that height; superPressAt/superPressY/superWasFlying remember the current press so a quick TAP while already flying reads as "fall back down" while a real HOLD reads as "rise, then stay" (see superFlyPress/superFlyRelease)
@@ -1319,7 +1333,7 @@ var VAMP_FORM_MS=2300, BAT_FORM_MS=1900;
 
 function reset(){
   score=0; coinsCollected=0; dist=0; worldX=0; scrollNow=0;
-  stage=1; stageElapsed=0; power=null; menuOpen=false; currentThemeIdx=0; lasers=[]; spiderT=0; spiderSwinging=false; laserT=0; shipShotT=0; shurikenT=0; fireT=0; jackpotT=0; danceNoteT=0; boneT=0; barkT=0; meowT=0; smokeT=0; whistleT=0; revT=0; repulsorT=0; iggyT=0; labubuT=0; inkT=0; gasT=0; fartT=0; bigFartT=3000; gasClouds=[]; tongueT=0; tongueStrike=null; frogHopT=0; poops=[]; poopT=0; dinoPoopHold=null; narutoPoopHold=null; poopHouses=[]; insidePoopHouse=false; insidePoopHouseT=0; poopCar=null; poopCarRide=false; poopCarMount=null; meltingPoopCars=[]; runawayPoopCars=[]; narutoClones=[]; guestLiam=null; guestDina=null; ambulance=null; facePoopT=0; facePoopFly=null; thrownPoops=[]; burstQueue=[]; peeDrops=[]; peeStreamT=0; peeFallT=0; peeShotT=0; peeHold=false; spitDrops=[]; spitHold=false; spitShotT=0; explosions=[]; explosionFlash=0; homingBats=[]; batSwing=null; ninjaWeapon='swords'; dinaOnSkate=false; superFly=false; superHold=false; superHoverY=0; sleigh=null; sleighRide=false; jackGifts=[]; jackGiftT=0; fireballs=[]; fireballCd=0; bowserSpitT=0; huggyCancel(); toiletSeq=null; cheeseT=0; cheeses=[]; vovoPoopMode=false; slipperT=0; atomicT=0; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; camY=0; altZone=0; giftShots=[]; gifts=[]; smokePuffs=[]; pickup=null; truckRide=false; mountAnim=null; marioGrow=0; spinDash=null; poopAnim=null;
+  stage=1; stageElapsed=0; power=null; menuOpen=false; currentThemeIdx=0; lasers=[]; spiderT=0; spiderSwinging=false; laserT=0; shipShotT=0; shurikenT=0; fireT=0; jackpotT=0; danceNoteT=0; boneT=0; barkT=0; meowT=0; smokeT=0; whistleT=0; revT=0; repulsorT=0; iggyT=0; labubuT=0; inkT=0; gasT=0; fartT=0; bigFartT=3000; gasClouds=[]; tongueT=0; tongueStrike=null; frogHopT=0; poops=[]; poopT=0; dinoPoopHold=null; narutoPoopHold=null; poopHouses=[]; insidePoopHouse=false; insidePoopHouseT=0; poopCar=null; poopCarRide=false; poopCarMount=null; meltingPoopCars=[]; runawayPoopCars=[]; narutoClones=[]; guestLiam=null; guestDina=null; ambulance=null; facePoopT=0; facePoopFly=null; thrownPoops=[]; burstQueue=[]; peeDrops=[]; peeStreamT=0; peeFallT=0; peeShotT=0; peeHold=false; spitDrops=[]; spitHold=false; spitShotT=0; mikePeeDrops=[]; mikePeeHold=false; mikePeeShotT=0; explosions=[]; explosionFlash=0; homingBats=[]; batSwing=null; ninjaWeapon='swords'; dinaOnSkate=false; superFly=false; superHold=false; superHoverY=0; sleigh=null; sleighRide=false; jackGifts=[]; jackGiftT=0; fireballs=[]; fireballCd=0; bowserSpitT=0; huggyCancel(); toiletSeq=null; cheeseT=0; cheeses=[]; vovoPoopMode=false; slipperT=0; atomicT=0; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; camY=0; altZone=0; giftShots=[]; gifts=[]; smokePuffs=[]; pickup=null; truckRide=false; mountAnim=null; marioGrow=0; spinDash=null; poopAnim=null;
   var fbR=document.getElementById('flyBtn'); if(fbR){ fbR.classList.remove('flying'); fbR.classList.remove('holding'); }
   var pbR=document.getElementById('poopBtn'); if(pbR){ pbR.classList.remove('growing'); pbR.classList.remove('autoing'); }
   var vbR=document.getElementById('vovoBtn'); if(vbR){ vbR.classList.remove('poopMode'); }
@@ -4741,6 +4755,31 @@ function drawSpitStream(X, FEET, t){
   px(sx+2,sy+3,3,2,'#a8ecff');
   if(Math.floor(t/3)%2===0){ px(sx+reach-6,FEET-30,2,3,'#4fc3f7'); px(sx+reach+3,FEET-34,2,2,'#a8ecff'); } // splash ticks where the jet lands!
 }
+// TIO MIKE's xixi, drawn on the sprite (inside drawLiam's facing
+// flip, so the front is always +x here): while the mike-pee button
+// is HELD (mikePeeHold) a yellow stream pours out of the FRONT of
+// his jeans and arcs FORWARD down into a wobbly puddle in front of
+// him — pedido do Liam! The drops that actually fly and soak the
+// bichos yellow are the mikePeeDrops in update().
+function drawMikePeeStream(X, FEET, t){
+  if(!mikePeeHold) return;
+  var sx=X+30, sy=FEET-24; // out of the FRONT of his jeans!
+  var n=26, reach=86;
+  for(var xk=0;xk<n;xk++){
+    var xp=((t*0.075)+(xk/n))%1;
+    var dx2=xp*reach;
+    var dy2=xp*xp*26-(1-xp)*xp*5; // arcs up a touch out of the fly, then falls into the puddle!
+    ctx.fillStyle= xk%3===0? '#f9a825' : (xk%2===0? '#ffea00' : '#ffd23e');
+    ctx.fillRect(Math.round(sx+dx2), Math.round(sy+dy2), 2, 3);
+  }
+  var pudX=sx+reach-2; // the puddle sits where the stream lands!
+  var pw=13+Math.round(Math.sin(t*0.22)*2.5); // the puddle wobbles as it fills!
+  ctx.fillStyle='rgba(255,210,62,0.5)';
+  ctx.beginPath(); ctx.ellipse(pudX, FEET+1, pw, 2.6, 0, 0, 7); ctx.fill();
+  ctx.fillStyle='rgba(255,234,0,0.65)';
+  ctx.beginPath(); ctx.ellipse(pudX, FEET+1, Math.round(pw*0.55), 1.6, 0, 0, 7); ctx.fill();
+  if(Math.floor(t/3)%2===0){ px(pudX-7,FEET-2,2,2,'#ffea00'); px(pudX+7,FEET-3,2,2,'#ffd23e'); } // splash ticks!
+}
 // DINA SILVA SAURO — the guest of the OCTOPUS ALIEN (pedido do dono,
 // referência do dono): a FEMALE VELOCIRAPTOR, drawn from her
 // established look: green raptor skin and a long green TAIL, BLONDE-
@@ -5194,6 +5233,7 @@ function drawLiam(){
     drawTioMikeLiam(ctx, X, FEET, { t:t, punch:liam.punchT>0, moving:liam.moving, air:air });
     drawFacePoop(X, FEET); // if guest Liam's cocô is STUCK to his face, it sits there PARA SEMPRE — only his spit WATER washes it off!
     drawSpitStream(X, FEET, t); // while the spit button is held, the WATER GUN jet pours out of his mouth — Squirtle style!
+    drawMikePeeStream(X, FEET, t); // while the mike-pee button is held, his XIXI arcs out forward from his jeans into a puddle — pedido do Liam!
   } else if(power==='tiomikeiggy'){
     drawTioMikeIggyLiam(ctx, X, FEET, { t:t, punch:liam.punchT>0||iggyT>300, moving:liam.moving, air:air });
   } else if(power==='vovo'){
@@ -6155,6 +6195,7 @@ function activatePower(kind){
   if(narutoPoopHold) narutoPoopRelease(); // switching forms stops Naruto's auto-poop stream
   if(peeHold) peeRelease(); // switching forms stops the cachoeirinha's xixi lonjão
   if(spitHold) spitRelease(); // switching forms stops Tio Mike's water spit too
+  if(mikePeeHold) mikePeeRelease(); // switching forms stops Tio Mike's xixi too
   power=kind;
   powerTotal=0; powerUntil=Infinity;
   vampIsBat=false; vampFormT=0; spiderT=0; spiderSwinging=false; laserT=0; shipShotT=0; shurikenT=0; fireT=0; danceNoteT=0; boneT=0; barkT=0; meowT=0; smokeT=0; whistleT=0; revT=0; repulsorT=0; iggyT=0; labubuT=0; inkT=0; lasers=[]; enemyLasers=[]; gasT=0; fartT=300; bigFartT=2400; gasClouds=[]; tongueT=0; tongueStrike=null; frogHopT=0; poopT=3500; cheeseT=250; cheeses=[]; vovoPoopMode=false; slipperT=0; atomicT=12000+Math.random()*6000; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; truckRide=false; mountAnim=null; pickup=null; poopCarRide=false; poopCarMount=null; marioGrow=0; spinDash=null; poopAnim=null; toiletSeq=null; homingBats=[]; batSwing=null; ninjaWeapon='swords'; dinaOnSkate=false; superFly=false; superHold=false; superHoverY=0; sleigh=null; sleighRide=false; jackGifts=[]; jackGiftT=0; fireballs=[]; fireballCd=0; bowserSpitT=0; narutoClones=[]; huggyCancel(); // changing character ALWAYS cancels Bowser's fireballs too — and Naruto's shadow clones vanish with his form — no fireballs without Bowser // changing character ALWAYS cancels Huggy's hug too — the bração springs back and the bicho is freed (huggyCancel) // changing character ALWAYS cancels Skeleton Jack's sleigh ride cleanly — the trenó vanishes and he drops back to the ground // changing character ALWAYS lands Super-Homem — no flying carries over to another form // changing character ALWAYS resets Mario's mushroom growth AND cancels Sonic's spin dash (and any pants-down squat in progress) — and Batman's homing bats vanish + his rope swing is cut. Enemy lasers vanish too: the aliens/UFOs only exist while HOMEM LOBO is active — any other form brings the normal robots (and no enemy fire) back.
@@ -6169,6 +6210,7 @@ function endPower(silent){
   if(narutoPoopHold) narutoPoopRelease(); // turning back to normal stops Naruto's auto-poop stream
   if(peeHold) peeRelease(); // turning back to normal stops the xixi lonjão too
   if(spitHold) spitRelease(); // turning back to normal stops Tio Mike's water spit too
+  if(mikePeeHold) mikePeeRelease(); // turning back to normal stops Tio Mike's xixi too
   power=null; powerUntil=0; vampIsBat=false; vampFormT=0; spiderSwinging=false; lasers=[]; enemyLasers=[]; gasClouds=[]; tongueStrike=null; tongueT=0; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; truckRide=false; mountAnim=null; pickup=null; poopCarRide=false; poopCarMount=null; vovoPoopMode=false; cheeses=[]; slipperT=0; marioGrow=0; spinDash=null; poopAnim=null; toiletSeq=null; homingBats=[]; batSwing=null; ninjaWeapon='swords'; dinaOnSkate=false; superFly=false; superHold=false; superHoverY=0; sleigh=null; sleighRide=false; jackGifts=[]; jackGiftT=0; fireballs=[]; fireballCd=0; bowserSpitT=0; narutoClones=[]; huggyCancel(); // back to normal Liam: Bowser's fireballs vanish too — and so do Naruto's shadow clones // back to normal Liam: Huggy's hug is cancelled too — bração recolhido, bicho solto (huggyCancel) // back to normal Liam: Skeleton Jack's sleigh ride is cancelled cleanly too — trenó gone, presentinhos gone // back to normal Liam: Super-Homem's flight is over too — he drops back to the ground (the y clamp right below puts him there) // back to normal Liam: Mario growth and spin dash reset too (and any pants-down squat in progress), Batman's bats vanish and his rope is cut — and the aliens turn back into the usual robots, enemy lasers gone
   robots=robots.filter(function(r){ return !r.saucer; }); saucerT=0; // the ambient flying saucers vanish too — they only exist while the wolf is out
   if(liam.y>GROUND) liam.y=GROUND;
@@ -6410,6 +6452,11 @@ function refreshPowerMenu(){
   // visit (see callGuestLiam).
   var clb=document.getElementById('callLiamBtn');
   if(clb){ clb.style.display = power==='tiomike' ? 'flex' : 'none'; }
+  // TIO MIKE'S PEE BUTTON (pedido do Liam): shows ONLY while Tio
+  // Mike is active, right below the call-Liam button, and wears
+  // the .peeing glow while the button is HELD (xixi flowing!).
+  var mpb=document.getElementById('mikePeeBtn');
+  if(mpb){ mpb.style.display = power==='tiomike' ? 'flex' : 'none'; if(mikePeeHold) mpb.classList.add('peeing'); else mpb.classList.remove('peeing'); }
   // OCTOPUS ALIEN'S CALL-DINA BUTTON: shows ONLY while Octopus Alien
   // is active — it calls Dina Silva Sauro for the peidão visit (see
   // callGuestDina).
@@ -7391,6 +7438,27 @@ function spitRelease(){
   spitHold=false; // the jet stops NOW!
   refreshPowerMenu(); // button glow off
 }
+// MIKE-PEE BUTTON (TIO MIKE, pedido do Liam): the button is
+// HOLD-TO-PEE, never a tap. PRESS AND HOLD it and Tio Mike FAZ
+// XIXI — a long yellow stream arcs out FORWARD from the front of
+// his jeans non-stop, for as long as the button stays held.
+// RELEASE it and he stops at once. Any bicho the xixi soaks turns
+// YELLOW (r.yellowT), just like the Cachoeirinha de Xixi Peidando's
+// pee (see the mike-pee pass in update()).
+function mikePeePress(){
+  ac();
+  if(power!=='tiomike') return; // safety: the mike-pee button only exists for Tio Mike
+  if(mikePeeHold) return; // already peeing — a second press changes nothing
+  mikePeeHold=true; mikePeeShotT=0;
+  sPeeStream();
+  floater(liam.x+17, liam.y-80, 'TIO MIKE FAZENDO XIXI! 💦', '#ffee58');
+  refreshPowerMenu(); // button glow on (.peeing) while held
+}
+function mikePeeRelease(){
+  if(!mikePeeHold) return;
+  mikePeeHold=false; // the xixi stops NOW!
+  refreshPowerMenu(); // button glow off
+}
 // NORMAL LIAM'S BURP BUTTON (pedido do dono): while Liam is NORMAL,
 // a BURP button (the #burpBtn button, a fourth slot under his burst
 // button) appears. Every tap he lets out a huge ARROTÃO — BUUUURP!
@@ -7958,6 +8026,20 @@ function closePowerMenu(){
   window.addEventListener('pointerup',function(){ spitRelease(); });
   window.addEventListener('pointercancel',function(){ spitRelease(); });
   window.addEventListener('blur',function(){ spitRelease(); });
+  // TIO MIKE PEE BUTTON wiring (pedido do Liam) — HOLD-TO-PEE, so
+  // (like the spit button) it runs on press/release events, NEVER
+  // on click: pressing starts Tio Mike's xixi, releasing ANYWHERE
+  // (button, screen, window) stops it at once.
+  var mikePeeBtnEl=document.getElementById('mikePeeBtn');
+  mikePeeBtnEl.addEventListener('pointerdown',function(e){ e.stopPropagation(); if(e.preventDefault) e.preventDefault(); mikePeePress(); });
+  mikePeeBtnEl.addEventListener('pointerleave',function(){ mikePeeRelease(); });
+  mikePeeBtnEl.addEventListener('touchstart',function(e){ e.stopPropagation(); mikePeePress(); },{passive:true});
+  mikePeeBtnEl.addEventListener('touchend',function(){ mikePeeRelease(); mikePeeTouchEndAt=Date.now(); });
+  mikePeeBtnEl.addEventListener('mousedown',function(e){ e.stopPropagation(); if(Date.now()-mikePeeTouchEndAt>1000) mikePeePress(); }); // the >1000ms guard skips the emulated mousedown fired right after a touch
+  mikePeeBtnEl.addEventListener('mouseup',function(){ mikePeeRelease(); });
+  window.addEventListener('pointerup',function(){ mikePeeRelease(); });
+  window.addEventListener('pointercancel',function(){ mikePeeRelease(); });
+  window.addEventListener('blur',function(){ mikePeeRelease(); });
   document.getElementById('giftBtn').addEventListener('click',function(e){ e.stopPropagation(); throwGift(); });
   document.getElementById('truckBtn').addEventListener('click',function(e){ e.stopPropagation(); summonPickup(); });
   document.getElementById('vovoBtn').addEventListener('click',function(e){ e.stopPropagation(); toggleVovoThrow(); });
@@ -8825,6 +8907,69 @@ function update(dt){
       }
     }
     if(sGone || sd2.x<-30 || sd2.x>W+30 || sd2.y>H+30) spitDrops.splice(spi,1);
+  }
+  // ---- TIO MIKE'S XIXI (pedido do Liam): while the mike-pee
+  // button is HELD, a yellow stream arcs non-stop FORWARD out of
+  // the front of his jeans — fast drops with a little spread, plus
+  // extra drops aimed at the nearest bicho, exactly like the
+  // Cachoeirinha's lonjão. The moment the button is released,
+  // mikePeeHold drops and the xixi stops at once (see
+  // mikePeePress/mikePeeRelease).
+  if(power==='tiomike' && mikePeeHold){
+    mikePeeShotT-=dt;
+    if(mikePeeShotT<=0){
+      mikePeeShotT=34;
+      var mOx=liam.x+17+liam.face*15, mOy=liam.y-24; // the xixi leaves from the FRONT of his jeans!
+      // (1) FORWARD volley — always fires, enemy or no enemy!
+      var mFwd = liam.face>0? -0.34 : Math.PI+0.34;
+      for(var mf=0;mf<2;mf++){
+        var mFA=mFwd+(Math.random()-0.5)*0.12, mFSp=9.6+Math.random()*1.2;
+        mikePeeDrops.push({x:mOx, y:mOy, vx:Math.cos(mFA)*mFSp, vy:Math.sin(mFA)*mFSp-0.4, stream:true});
+      }
+      // (2) ENEMY volley — aimed at the nearest living bicho!
+      var mTarget=null, mBest=1e12;
+      for(var mj=0;mj<robots.length;mj++){ var mr2=robots[mj]; if(mr2.squashed || mr2.launched) continue;
+        var mcx=mr2.x+mr2.w/2-mOx, mcy=(robotTop(mr2)+mr2.h/2)-mOy, md=mcx*mcx+mcy*mcy;
+        if(md<mBest){ mBest=md; mTarget=mr2; }
+      }
+      if(mTarget){
+        var mAng=Math.atan2((robotTop(mTarget)+mTarget.h/2)-mOy, (mTarget.x+mTarget.w/2)-mOx);
+        for(var mk=0;mk<2;mk++){
+          var mA2=mAng+(Math.random()-0.5)*0.16, mSp=10.2+Math.random()*1.2;
+          mikePeeDrops.push({x:mOx, y:mOy, vx:Math.cos(mA2)*mSp, vy:Math.sin(mA2)*mSp-0.4, stream:true});
+        }
+      } else {
+        var mA3=mFwd+(Math.random()-0.5)*0.12, mSp3=9.6+Math.random()*1.2; // no bicho: the extra drop joins the FORWARD stream!
+        mikePeeDrops.push({x:mOx, y:mOy, vx:Math.cos(mA3)*mSp3, vy:Math.sin(mA3)*mSp3-0.4, stream:true});
+      }
+      if(Math.random()<0.35) sSplash();
+    }
+    if(mikePeeDrops.length>150) mikePeeDrops.splice(0, mikePeeDrops.length-150);
+  } else if(power!=='tiomike' && (mikePeeDrops.length>0 || mikePeeHold)){ mikePeeDrops.length=0; mikePeeHold=false; } // any other form: the xixi dries up at once
+  // MIKE-PEE DROPS in flight: gravity pulls them down; a drop that
+  // touches a bicho SOAKS it YELLOW (r.yellowT), just like the
+  // Cachoeirinha's pee; a drop that lands just splashes.
+  for(var mei=mikePeeDrops.length-1;mei>=0;mei--){ var md2=mikePeeDrops[mei];
+    md2.vy+=0.30*f; md2.x+=md2.vx*f - scroll; md2.y+=md2.vy*f;
+    var mGone=false;
+    for(var mer=robots.length-1;mer>=0;mer--){ var mrr=robots[mer]; if(mrr.squashed || mrr.launched) continue; var mrTop=robotTop(mrr);
+      if(rectsOverlap(md2.x-3,md2.y-3,6,6, mrr.x,mrTop,mrr.w,mrr.h)){
+        if(!(mrr.yellowT>0)){ floater(mrr.x+mrr.w/2-14, mrTop-12, 'AMARELOU! 💦', '#ffee58'); sSplash(); }
+        mrr.yellowT=6000; // SOAKED: yellow for 6 seconds!
+        burst(md2.x, md2.y, ['#ffd23e','#ffea00','#fff59d'], 5, 1.7);
+        mGone=true; break;
+      }
+    }
+    if(!mGone){
+      var mLandY=null;
+      if(md2.y>=GROUND) mLandY=GROUND;
+      else if(md2.vy>0){ for(var mpi=0;mpi<platforms.length;mpi++){ var mpl=platforms[mpi]; if(md2.x>=mpl.x-2 && md2.x<=mpl.x+mpl.w+2 && md2.y>=mpl.y && md2.y-md2.vy*f<=mpl.y+6){ mLandY=mpl.y; break; } } }
+      if(mLandY!==null){
+        if(frame%2===0) particles.push({x:md2.x, y:mLandY-1, vx:(Math.random()-0.5)*1.6, vy:-0.8-Math.random()*0.8, g:0.06, life:9+Math.random()*6, c:Math.random()<0.5?'#ffd23e':'#ffea00', s:2});
+        mGone=true;
+      }
+    }
+    if(mGone || md2.x<-30 || md2.x>W+30 || md2.y>H+30) mikePeeDrops.splice(mei,1);
   }
   // ---- BURST QUEUE: the all-directions ring — each queued cocô
   // launches when its own 0.5s stagger runs out, from wherever Liam
@@ -10782,6 +10927,13 @@ function render(){
     ctx.strokeStyle='rgba(79,195,247,0.55)'; ctx.lineWidth=1.8; ctx.beginPath(); ctx.moveTo(sdp.x,sdp.y); ctx.lineTo(sdp.x-sdp.vx*1.7, sdp.y-sdp.vy*1.7); ctx.stroke();
     ctx.fillStyle='#039be5'; ctx.beginPath(); ctx.arc(sdp.x,sdp.y,2.7,0,7); ctx.fill();
     ctx.fillStyle='#a8ecff'; ctx.beginPath(); ctx.arc(sdp.x-0.6,sdp.y-0.6,1.7,0,7); ctx.fill();
+  }
+  // MIKE-PEE DROPS in the air: bright yellow droplets stretched
+  // into little streaks along their flight — Tio Mike's xixi!
+  for(i=0;i<mikePeeDrops.length;i++){ var mdp=mikePeeDrops[i];
+    ctx.strokeStyle='rgba(255,210,62,0.5)'; ctx.lineWidth=1.6; ctx.beginPath(); ctx.moveTo(mdp.x,mdp.y); ctx.lineTo(mdp.x-mdp.vx*1.6, mdp.y-mdp.vy*1.6); ctx.stroke();
+    ctx.fillStyle='#f9a825'; ctx.beginPath(); ctx.arc(mdp.x,mdp.y,2.6,0,7); ctx.fill();
+    ctx.fillStyle='#ffea00'; ctx.beginPath(); ctx.arc(mdp.x-0.6,mdp.y-0.6,1.7,0,7); ctx.fill();
   }
   // PÃES DE QUEIJO mid-flight: little golden cheese breads tumbling overhead
   // — and, while her toggle is on, her COCÔS: little spinning brown piles
