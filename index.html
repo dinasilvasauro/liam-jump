@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
   :root{ --ink:#fff7d6; }
-  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;}
   html,body{margin:0;padding:0;height:100%;height:100dvh;overflow:hidden;background:#0f1b3d;touch-action:none;overscroll-behavior:none;}
   body{font-family:"Press Start 2P", monospace; color:var(--ink); padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));}
   #wrap{position:fixed;inset:0;height:100%;height:100dvh;width:100%;display:flex;flex-direction:column;background:#0f1b3d;touch-action:none;}
@@ -116,6 +116,32 @@
   #narutoPoopBtn{position:absolute;top:322px;right:14px;z-index:20;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 50% 42%, #6b4423 0%, #3d2410 62%, #241305 100%);border:3px solid #000;box-shadow:0 3px 0 #000, inset 0 0 0 2px #2246a8, 0 0 12px rgba(34,70,168,.6);cursor:pointer;display:none;align-items:center;justify-content:center;padding:0;}
   #narutoPoopBtn:active{transform:translateY(2px);box-shadow:0 1px 0 #000, inset 0 0 0 2px #2246a8;}
   #narutoPoopBtn svg{width:38px;height:38px;overflow:visible;}
+  /* RASENGAN BUTTON — right BELOW the Naruto-shaped poop button, ONLY
+     while NARUTO PEIDANDO is active: tap it and Naruto charges the
+     RASENGAN (hand pulled back, a clone helps him form the spinning
+     blue sphere); the formed sphere rides in his hand (.ready glow)
+     until it touches a bicho and DETONATES, wiping the whole screen.
+     Blue Rasengan ball with a pale headband-style ring. (The slot at
+     top:380px belongs to the Festinha button while Liam is NORMAL —
+     the two never show at the same time.) */
+  #rasenganBtn{position:absolute;top:380px;right:14px;z-index:20;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 50% 42%, #81d4fa 0%, #29b6f6 55%, #1565c0 100%);border:3px solid #000;box-shadow:0 3px 0 #000, inset 0 0 0 2px #e1f5fe, 0 0 14px rgba(41,182,246,.8);cursor:pointer;display:none;align-items:center;justify-content:center;padding:0;}
+  #rasenganBtn:active{transform:translateY(2px);box-shadow:0 1px 0 #000, inset 0 0 0 2px #e1f5fe;}
+  #rasenganBtn svg{width:38px;height:38px;overflow:visible;}
+  #rasenganBtn.charging{opacity:.72;filter:saturate(.65);}
+  #rasenganBtn.ready{transform:scale(1.16);box-shadow:0 3px 0 #000, inset 0 0 0 3px #ffffff, 0 0 24px rgba(79,195,247,.95);animation:flyGlow .5s steps(2) infinite alternate;}
+  /* SHURIKEN (ESTRELINHA) BUTTON — right BELOW the Rasengan button,
+     ONLY while NARUTO PEIDANDO is active: SEGURA (hold) and Naruto
+     throws SHURIKEN non-stop in the direction he faces, at the same
+     old rhythm; SOLTA (release) and he stops at once. Naruto NEVER
+     throws a star on his own anymore (pedido do Mike: the automatic
+     stars killed bichos from far away, so he could never walk up to
+     one with a charged Rasengan and make it explode on touch).
+     While held the button glows and swells (.throwing). Steel-grey
+     button with a blue headband ring and a silver shuriken on it. */
+  #narutoStarBtn{position:absolute;top:438px;right:14px;z-index:20;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 50% 42%, #90a4ae 0%, #607d8b 55%, #37474f 100%);border:3px solid #000;box-shadow:0 3px 0 #000, inset 0 0 0 2px #2246a8, 0 0 14px rgba(96,125,139,.8);cursor:pointer;display:none;align-items:center;justify-content:center;padding:0;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:none;}
+  #narutoStarBtn:active{transform:translateY(2px);box-shadow:0 1px 0 #000, inset 0 0 0 2px #2246a8;}
+  #narutoStarBtn svg{width:38px;height:38px;overflow:visible;}
+  #narutoStarBtn.throwing{transform:scale(1.16);box-shadow:0 3px 0 #000, inset 0 0 0 2px #ffffff, 0 0 24px rgba(207,216,220,.95);animation:flyGlow .45s steps(2) infinite alternate;}
   /* THROW-POOP BUTTON — right BELOW the poop button, ONLY while Liam is
      NORMAL (no power at all): he makes a poop, grabs it and THROWS it
      forward in an arc — it defeats a robot with a brown splash! */
@@ -438,6 +464,24 @@
   #bonkBtn:active{transform:translateY(2px);box-shadow:0 1px 0 #000, inset 0 0 0 2px #ffd23e;}
   #bonkBtn svg{width:38px;height:38px;overflow:visible;}
   #bonkBtn.bonking{transform:scale(1.16);box-shadow:0 3px 0 #000, inset 0 0 0 3px #ffffff, 0 0 24px rgba(255,210,62,.95);animation:flyGlow .5s steps(2) infinite alternate;}
+  /* COCOZÃO BATATÃO COMPANION BUTTON — right BELOW the bonk button,
+     ONLY while PODER BATATÃO (tung) is active (pedido do Liam,
+     confirmado pelo Mike): APERTA (tap) and the COCOZÃO BATATÃO
+     appears — a giant poop shaped like a big BROWN POTATO, with
+     little arms, little legs, a happy face and a MOSQUINHA FEDIDA
+     (stinky little fly) circling him with stink lines. He FOLLOWS
+     the Batatão, HUGS him while he stands still (and lets go the
+     moment he walks again) and FARTS now and then. Only ONE
+     companion at a time: while he is out (batataoBuddy !== null)
+     the button wears the .out glow and each extra tap makes him
+     GROW one step (up to ~3x). The CASSETADA button bonks HIM
+     while he is out and he EXPLODES away. He is removed
+     completely when the power changes. Potato-brown button
+     with a poop ring and the little buddy + fly icon. */
+  #buddyBtn{position:absolute;top:148px;right:14px;z-index:20;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 50% 42%, #b07a3f 0%, #8d5524 55%, #5d3a16 100%);border:3px solid #000;box-shadow:0 3px 0 #000, inset 0 0 0 2px #aed581, 0 0 14px rgba(141,85,36,.75);cursor:pointer;display:none;align-items:center;justify-content:center;padding:0;}
+  #buddyBtn:active{transform:translateY(2px);box-shadow:0 1px 0 #000, inset 0 0 0 2px #aed581;}
+  #buddyBtn svg{width:38px;height:38px;overflow:visible;}
+  #buddyBtn.out{transform:scale(1.16);box-shadow:0 3px 0 #000, inset 0 0 0 3px #ffffff, 0 0 24px rgba(174,213,129,.95);animation:flyGlow .5s steps(2) infinite alternate;}
   /* FUTEBOL DANÇANDO'S CHUTE BUTTON — in the poop-button slot (top
      slot), ONLY while FUTEBOL DANÇANDO is active: APERTA (tap) and
      the dancing player CHUTA A BOLA with all his might at the
@@ -511,6 +555,8 @@
   <button id="poopCarBtn" aria-label="Fazer um carro de cocô para andar montado"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 30 L8 19 Q9 15 14 14 L30 12 Q35 12 38 16 L42 24 Q44 26 44 30 L44 33 L4 33 L4 30 Z" fill="#8d5524"/><path d="M6 24 Q24 21 43 24" stroke="#5d3a16" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M15 14 L18 21 L31 21 L28 13 Z" fill="#90caf9"/><path d="M22 13.4 L23 21" stroke="#3d2410" stroke-width="1.6"/><path d="M24 5 Q26.6 7.6 25.2 9.8 Q28.4 10.4 28.8 13 L19.4 13 Q19.8 10.4 22.8 9.8 Q21.4 7.6 24 5 Z" fill="#8d5524"/><path d="M21 11 Q24 9.8 27 11" stroke="#d29a55" stroke-width="1.4" fill="none" stroke-linecap="round"/><circle cx="13" cy="34" r="5.4" fill="#263238"/><circle cx="13" cy="34" r="2.3" fill="#90a4ae"/><circle cx="35" cy="34" r="5.4" fill="#263238"/><circle cx="35" cy="34" r="2.3" fill="#90a4ae"/><rect x="41" y="27" width="3.4" height="3" fill="#ffd23e"/><path d="M2 12 Q0 9 2 6 M7 9 Q5 6 7 3" stroke="#7cb342" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button>
   <button id="cloneBtn" aria-label="Jutsu Clone das Sombras: apertar e dez Narutos aparecem, cada um faz um cocozinho e sai correndo para um lado"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="10" cy="29" r="7.5" fill="#ffcf9e"/><path d="M3 26 L2 19 L6 22 L8 16 L11 21 L14 16 L15 22 L18 20 L17 26 Q10 23 3 26 Z" fill="#ffd94a"/><rect x="3" y="25" width="14" height="3.4" fill="#2246a8"/><rect x="7.6" y="25.7" width="4.8" height="2" fill="#cfd8dc"/><circle cx="38" cy="29" r="7.5" fill="#ffcf9e"/><path d="M31 26 L30 19 L34 22 L36 16 L39 21 L42 16 L43 22 L46 20 L45 26 Q38 23 31 26 Z" fill="#ffd94a"/><rect x="31" y="25" width="14" height="3.4" fill="#2246a8"/><rect x="35.6" y="25.7" width="4.8" height="2" fill="#cfd8dc"/><circle cx="24" cy="25" r="10.5" fill="#ffcf9e"/><path d="M14 21 L12 11 L17 15 L19 7 L23 14 L26 6 L29 14 L34 9 L34 21 Q24 16.5 14 21 Z" fill="#ffd94a"/><rect x="13.5" y="20" width="21" height="4.4" fill="#2246a8"/><rect x="20.4" y="20.9" width="7.2" height="2.6" fill="#cfd8dc"/><circle cx="20" cy="28.6" r="1.5" fill="#263238"/><circle cx="28" cy="28.6" r="1.5" fill="#263238"/><path d="M15.6 30.4 H18.6 M29.4 30.4 H32.4 M16 33 H18.6 M29.4 33 H32" stroke="#c97e4a" stroke-width="1.1" stroke-linecap="round"/><path d="M21.4 33.4 Q24 35 26.6 33.4" stroke="#263238" stroke-width="1.3" fill="none" stroke-linecap="round"/></svg></button>
   <button id="narutoPoopBtn" aria-label="Fazer um cocô em forma de Naruto: apertar e o Naruto faz um cocozinho esculpido igual a ele, com cabelo loiro espetado, bandana azul e roupa laranja"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="17" y="36" width="5" height="5" fill="#f07d18"/><rect x="26" y="36" width="5" height="5" fill="#f07d18"/><rect x="15" y="41" width="8" height="3" fill="#263238"/><rect x="25" y="41" width="8" height="3" fill="#263238"/><path d="M14 36 L15 24 H33 L34 36 Z" fill="#8d5524"/><path d="M22 24 H26 V36 H22 Z" fill="#f07d18"/><path d="M15 27 H33" stroke="#5d3a16" stroke-width="1.6"/><rect x="10" y="26" width="4" height="7" fill="#8d5524"/><rect x="34" y="26" width="4" height="7" fill="#8d5524"/><rect x="10" y="26" width="4" height="2.4" fill="#f07d18"/><rect x="34" y="26" width="4" height="2.4" fill="#f07d18"/><circle cx="24" cy="17" r="8.6" fill="#a9713a"/><path d="M15.6 13.4 H19 M28.6 13.4 H32.4 M16 16 H19 M29 16 H32" stroke="#5d3a16" stroke-width="1.1" stroke-linecap="round"/><circle cx="20.6" cy="18.6" r="1.5" fill="#263238"/><circle cx="27.4" cy="18.6" r="1.5" fill="#263238"/><path d="M21.4 21.6 Q24 23 26.6 21.6" stroke="#263238" stroke-width="1.3" fill="none" stroke-linecap="round"/><rect x="15" y="10.6" width="18" height="3.8" fill="#2246a8"/><rect x="20.2" y="11.3" width="7.6" height="2.4" fill="#cfd8dc"/><path d="M15.4 11 L14.6 4 L18.4 7.6 L20.4 2.6 L23 7 L25.6 2.2 L27.8 7 L30.8 3.4 L32.4 8 L33.4 11 Q24 8.4 15.4 11 Z" fill="#ffd94a"/></svg></button>
+  <button id="rasenganBtn" aria-label="Rasengan: apertar e o Naruto põe a mão para trás e carrega o Rasengan com a ajuda de um clone que aparece na fumacinha; a esfera azul giratória fica na mão dele até encostar num bicho, aí explode numa explosão gigante de Rasengan que derrota todos os bichos da tela"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="#29b6f6"/><circle cx="24" cy="24" r="13.5" fill="#4fc3f7"/><path d="M24 9.5 A14.5 14.5 0 1 1 9.5 24" stroke="#e1f5fe" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M24 15.5 A8.5 8.5 0 1 0 32.5 24" stroke="#ffffff" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M24 20.4 A3.6 3.6 0 1 1 20.4 24" stroke="#bbdefb" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="24" cy="24" r="2.1" fill="#ffffff"/><circle cx="24" cy="24" r="17" fill="none" stroke="#0d47a1" stroke-width="2"/></svg></button>
+  <button id="narutoStarBtn" aria-label="Estrelinhas do Naruto: segure apertado e o Naruto fica jogando estrelinhas shuriken sem parar; solte e ele para de jogar na hora"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2 L29.5 18.5 L46 24 L29.5 29.5 L24 46 L18.5 29.5 L2 24 L18.5 18.5 Z" fill="#cfd8dc" stroke="#546e7a" stroke-width="2" stroke-linejoin="round"/><path d="M24 8 L27.4 20.6 L40 24 L27.4 27.4 L24 40 L20.6 27.4 L8 24 L20.6 20.6 Z" fill="#eceff1" opacity=".55"/><circle cx="24" cy="24" r="4.6" fill="#37474f"/><circle cx="24" cy="24" r="4.6" fill="none" stroke="#eceff1" stroke-width="1.3"/></svg></button>
   <button id="poopBtn" aria-label="Fazer um cocozinho"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 Q29 9 25 13 Q33 14 34 20 Q41 23 40 31 Q39 41 24 41 Q9 41 8 31 Q7 23 14 20 Q15 14 23 13 Q19 9 24 4 Z" fill="#8d5524"/><path d="M15 14 Q24 11 31 14" stroke="#d29a55" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M14 21 Q24 17 34 21" stroke="#5d3a16" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M10 31 Q24 27 38 31" stroke="#5d3a16" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M6 13 Q3 9 6 6 M42 13 Q45 9 42 6" stroke="#7cb342" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
   <button id="giftBtn" aria-label="Jogar um presente"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 20 H40 V44 H8 Z" fill="#e53935"/><path d="M8 20 H40 V26 H8 Z" fill="#c62828"/><path d="M21 20 H27 V44 H21 Z" fill="#ffd23e"/><path d="M8 31 H40 V35 H8 Z" fill="#ffd23e"/><path d="M24 20 Q14 20 13 14 Q12 8 18 9 Q23 10 24 16 Q25 10 30 9 Q36 8 35 14 Q34 20 24 20 Z" fill="#ffd23e"/><path d="M24 20 Q19 19 18 15" stroke="#f2b81e" stroke-width="1.8" fill="none"/></svg></button>
   <button id="truckBtn" aria-label="Chamar a pickup branca"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M2 30 V20 H18 V30 Z" fill="#ffffff"/><path d="M4 22 H16 V27 H4 Z" fill="#b0bec5"/><path d="M18 30 V16 H30 L36 24 H46 V30 Z" fill="#f5f5f5"/><path d="M21 18 H29 L33 24 H21 Z" fill="#90caf9"/><path d="M36 24 H46 V28 H36 Z" fill="#eceff1"/><rect x="43" y="25" width="3" height="3.4" fill="#ffd23e"/><rect x="2" y="24" width="3" height="4" fill="#e53935"/><path d="M1 30 H47 V33 H1 Z" fill="#90a4ae"/><circle cx="12" cy="34" r="5.4" fill="#263238"/><circle cx="12" cy="34" r="2.4" fill="#90a4ae"/><circle cx="36" cy="34" r="5.4" fill="#263238"/><circle cx="36" cy="34" r="2.4" fill="#90a4ae"/></svg></button>
@@ -527,6 +573,7 @@
   <button id="fireBtn" aria-label="Cuspir uma bola de fogo: apertar e o Bowser cospe uma bola de fogo na direção que ele está olhando, que explode em chamas no bicho e no chão"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2 Q28 11 33 17 Q39 24 39 31 Q39 42 24 42 Q9 42 9 31 Q9 23 14 17 Q15 23 19 26 Q17 14 24 2 Z" fill="#ff7b1c"/><path d="M24 19 Q30 26 30 32 Q30 39 24 39 Q18 39 18 32 Q18 26 24 19 Z" fill="#ffb300"/><path d="M24 28 Q27 31 27 34 Q27 37 24 37 Q21 37 21 34 Q21 31 24 28 Z" fill="#fff3b0"/></svg></button>
   <button id="hugBtn" aria-label="Abraçar e espremer um bicho: apertar e o Huggy Wuggy estica o bração comprido, abraça o bicho mais perto e espreme ele até estourar em moedas"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 8 Q2 24 8 34 Q12 41 19 40" stroke="#42a5f5" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M42 8 Q46 24 40 34 Q36 41 29 40" stroke="#42a5f5" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M6 8 Q2 24 8 34 Q12 41 19 40" stroke="#90caf9" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M42 8 Q46 24 40 34 Q36 41 29 40" stroke="#90caf9" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M24 40 Q10 31 10 21 Q10 13 17 13 Q21 13 24 17 Q27 13 31 13 Q38 13 38 21 Q38 31 24 40 Z" fill="#ff5a8a"/><path d="M17 17 Q14 21 17 26" stroke="#ff9ec4" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="7" cy="7" r="3.4" fill="#ffd23e"/><circle cx="41" cy="7" r="3.4" fill="#ffd23e"/></svg></button>
   <button id="bonkBtn" aria-label="Dar uma cassetada: apertar e o Batatão fica com o braço grandão e o porrete gigantão e marreta a cabeça do bicho mais perto"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40 Q6 26 14 20" stroke="#8d5524" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M8 40 Q6 26 14 20" stroke="#b07a3f" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M14 20 L30 6" stroke="#6b4423" stroke-width="7" stroke-linecap="round"/><path d="M14 20 L30 6" stroke="#a9713a" stroke-width="3" stroke-linecap="round"/><circle cx="33" cy="4" r="4.4" fill="#8d5524"/><path d="M38 14 L40 10 M42 20 L46 18 M40 27 L44 28" stroke="#ffd23e" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="42" r="3.6" fill="#d29a55"/></svg></button>
+  <button id="buddyBtn" aria-label="Chamar o Cocozão Batatão: apertar e aparece um cocozão que também é um batatão marrom, com uma mosquinha fedida voando em volta; ele segue o Batatão, abraça ele quando ele para, solta o abraço quando ele anda e continua seguindo, e também solta peido; apertar de novo com ele já fora faz ele crescer um pouquinho de cada vez, e o botão da paulada dá uma paulada nele e ele explode"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 10 Q4 6 7 4 M3 17 Q1 13 4 11" stroke="#7cb342" stroke-width="1.8" fill="none" stroke-linecap="round"/><ellipse cx="24" cy="27" rx="13" ry="14" fill="#8d5524"/><ellipse cx="24" cy="27" rx="13" ry="14" fill="none"/><path d="M13 21 Q24 15 35 21 L35 27 Q35 39 24 39 Q13 39 13 27 Z" fill="#a9713a"/><path d="M24 6 Q27 9 25.4 11.4 Q28.6 12.2 28.8 15 L19.2 15 Q19.4 12.2 22.6 11.4 Q21 9 24 6 Z" fill="#8d5524"/><circle cx="19" cy="24" r="1.2" fill="#5d3a16"/><circle cx="29" cy="31" r="1.2" fill="#5d3a16"/><circle cx="27" cy="19" r="1" fill="#5d3a16"/><circle cx="19.6" cy="25.6" r="2.2" fill="#ffffff"/><circle cx="28.4" cy="25.6" r="2.2" fill="#ffffff"/><circle cx="19.6" cy="26" r="1.1" fill="#26130a"/><circle cx="28.4" cy="26" r="1.1" fill="#26130a"/><path d="M20 31 Q24 34 28 31" stroke="#3a2410" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M11 30 h3 M34 30 h3" stroke="#5d3a16" stroke-width="2.6" stroke-linecap="round"/><path d="M18 43 h4 M27 43 h4" stroke="#5d3a16" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="39" cy="8" rx="2.6" ry="2" fill="#263238"/><ellipse cx="37.6" cy="6.2" rx="2.2" ry="1.2" fill="#ffffff" opacity=".85"/><ellipse cx="40.6" cy="6.2" rx="2.2" ry="1.2" fill="#ffffff" opacity=".85"/><path d="M39 12 Q41 15 39.6 17.4" stroke="#7cb342" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-dasharray="2.4 2"/></svg></button>
   <button id="impBtn" aria-label="Jogar o Impinho: apertar e o Zumbi Gigantão pega o zumbi pequenininho do ombro e joga ele em arco no bicho mais perto; o Impinho derrota o bicho, pousa no chão, volta andando nas perninhas dele e pula de volta pro ombro do gigantão"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 6 Q16 2 26 8" stroke="#ffd23e" stroke-width="2.2" fill="none" stroke-dasharray="3.5 3" stroke-linecap="round"/><circle cx="33" cy="17" r="8" fill="#8ba877"/><path d="M27 12 h12" stroke="#5f7a4f" stroke-width="2.4"/><circle cx="30.4" cy="17" r="1.7" fill="#ffffff"/><circle cx="35.6" cy="17" r="1.7" fill="#ffffff"/><circle cx="30.4" cy="17.4" r="0.9" fill="#263238"/><circle cx="35.6" cy="17.4" r="0.9" fill="#263238"/><path d="M29 21.4 h8 M30.4 21.4 v2 M33 21.4 v2 M35.6 21.4 v2" stroke="#43552f" stroke-width="1.3"/><path d="M26 25 h14 l1.6 8 H24.4 Z" fill="#6d4c2f"/><path d="M29 25 v8 M37 25 v8" stroke="#8ba877" stroke-width="2.6"/><path d="M27 33 h4 M35 33 h4" stroke="#54382a" stroke-width="2.6" stroke-linecap="round"/><circle cx="10" cy="34" r="6.4" fill="#8ba877"/><circle cx="7.8" cy="33" r="1.4" fill="#ffffff"/><circle cx="12.2" cy="33" r="1.4" fill="#ffffff"/><circle cx="7.8" cy="33.4" r="0.7" fill="#263238"/><circle cx="12.2" cy="33.4" r="0.7" fill="#263238"/><path d="M7.4 37.4 h5.2" stroke="#43552f" stroke-width="1.2"/><path d="M5 40.4 h10 l.8 4 H4.2 Z" fill="#6d4c2f"/></svg></button>
   <button id="kickBtn" aria-label="Chutar a bola: apertar e o jogador dançante chuta a bola com força no bicho mais perto, a bola voa, derrota ele e volta pros pés dele"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="#ffffff"/><path d="M24 14 L33.5 20.9 L29.9 32.1 L18.1 32.1 L14.5 20.9 Z" fill="#263238"/><path d="M24 14 V5.5 M33.5 20.9 L42 16.5 M29.9 32.1 L35 39.5 M18.1 32.1 L13 39.5 M14.5 20.9 L6 16.5" stroke="#263238" stroke-width="1.8"/><path d="M15.5 7.6 A19 19 0 0 1 32.5 7.6 L29.8 12.4 A14 14 0 0 0 18.2 12.4 Z" fill="#ffd23e"/><path d="M7.9 31.5 A19 19 0 0 0 24 43 A19 19 0 0 0 40.1 31.5 L34.8 32.4 A14 14 0 0 1 13.2 32.4 Z" fill="#2e9e4f"/></svg></button>
   <button id="ropeBtn" aria-label="Jogar a corda e balançar"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 44 Q16 30 22 22" stroke="#cfd8dc" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-dasharray="4 2.6"/><path d="M22 22 L30 12" stroke="#ffd23e" stroke-width="3" stroke-linecap="round"/><path d="M30 12 Q29 5 35 5 Q41 5 40 11 Q39 16 34 15" stroke="#ffd23e" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="13" cy="45" r="2.6" fill="#90a4ae"/></svg></button>
@@ -1136,6 +1183,56 @@ function sPowerVoice(kind){
     try{ el.currentTime=0; var pr2=el.play(); if(pr2 && pr2.catch) pr2.catch(function(){}); }catch(e){}
   }
 }
+// ---------- RASENGAN VOICE ("Rasengan!!") ----------
+// The CANONICAL recorded shout for Naruto's RASENGAN button (Dina's
+// real clip, data:application/octet-stream;base64,SUQzBAAAAAAIJUNPTU0AAAASAAADZW5nAEFJIEdlbmVyYXRlZABQUklWAAAHXAAAWE1QADw/eHBhY2tldCBiZWdpbj0nJyBpZD0nVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkJz8+Cjx4OnhtcG1ldGEgeG1sbnM6eD0nYWRvYmU6bnM6bWV0YS8nPgo8cmRmOlJERiB4bWxuczpyZGY9J2h0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMnPgo8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0nJyB4bWxuczpJcHRjNHhtcEV4dD0naHR0cDovL2lwdGMub3JnL3N0ZC9JcHRjNHhtcEV4dC8yMDA4LTAyLTI5LycgeG1sbnM6ZGM9J2h0dHA6Ly9wdXJsLm9yZy9kYy9lbGVtZW50cy8xLjEvJyB4bWxuczp4bXA9J2h0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8nIHhtbG5zOnhtcE1NPSdodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvbW0vJz4KPElwdGM0eG1wRXh0OkRpZ2l0YWxTb3VyY2VUeXBlPmh0dHA6Ly9jdi5pcHRjLm9yZy9uZXdzY29kZXMvZGlnaXRhbHNvdXJjZXR5cGUvdHJhaW5lZEFsZ29yaXRobWljTWVkaWE8L0lwdGM0eG1wRXh0OkRpZ2l0YWxTb3VyY2VUeXBlPgo8ZGM6cHVibGlzaGVyPjxyZGY6QmFnPjxyZGY6bGk+TWV0YTwvcmRmOmxpPjwvcmRmOkJhZz48L2RjOnB1Ymxpc2hlcj4KPElwdGM0eG1wRXh0OkFJU3lzdGVtVXNlZD5NdXNlPC9JcHRjNHhtcEV4dDpBSVN5c3RlbVVzZWQ+CjxJcHRjNHhtcEV4dDpBSVN5c3RlbVZlcnNpb25Vc2VkPjE8L0lwdGM0eG1wRXh0OkFJU3lzdGVtVmVyc2lvblVzZWQ+Cjx4bXA6Q3JlYXRlRGF0ZT4yMDI2LTEyLTI2VDAyOjMyOjQwWjwveG1wOkNyZWF0ZURhdGU+CjxkYzppZGVudGlmaWVyPnVybjp1dWlkOjI0YmMwOWI2LWIzMjktNDE2Ny04NjkzLTUwNGU5OTFmOWY2YjwvZGM6aWRlbnRpZmllcj4KPHhtcE1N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9SRrrlZtV53RlUIoSKqDj6RVRX2+p4tnX+yxAbdUVCMarU14ueN23poUna8aQRWFAj1k//NExP8XEMIwAt5SJHCNVYWaAkhAE8iQocWaLIqRTUv5G9ln9bJkRESFlMEBqpGzmwdt1QWVE1IvqKuTofdjOOcWaZ87/f8jJFpSHof/uR9VHKT/L+gjYTfp3/qXvsL9//NExPUW6RYkAN5GKBFbTuhvi/beSHzqASb/0I7RurxlNrPEhk1iK7IzanMVtGOZoJTE1d9DM9yMS0lECo6qzt7o08Ruv+v329WOVvSVH7chz/co1mH7e7/ympMY/+9T//NExOwQMC44VMPSAHO7goX2exVMQU1FMy4xMDBVVVVVVQko05V8kgsGFA0JLHKhVj00qhuR0mM6tyXdR6S9Ypt1neN++8jU8yIsYIn7XHr88hfWFexYlFFKEcFODaRo//NExP4YmkIQAspGP9OZLc+mgFHRWMKoGf9m9lGY6swI40AnqoewE5L+ynKak0BiQzFgWyhmZYZ6ykezCqsApbqsblXjBga6qvP11ymf7NVXUrtIasRd24y/wxR23yWE//NExO4TmkYdanhEXevjiSroUSCFdAT1Jr/PZmomKS7NQpSgJMeTRlW+dzCimpCqv+u3sxrrrG2al5rS/ylwzgKMzHBRqqwUbNr/zmpRqTGFXjYEGFBRJMze35erarGp//NExOQN2BIpthCEAC/QEgzdGxfqCeGsP50qrUvhrD8MJLv7HszCzQV8WYSvVJV+Cqv0mbyir+pf9Ez6rN8ZvhhRKlVDKx6hhS8ZgzdIMgrwwrbzCk360ur8P1jfwv6F//NExP8XIs3gAjCGqxJeFASY6UUTWCtMQSkU1AOVEVv/5URf/5ihgR2f/8ygyOz/+5pyHs7f/OHSpj//YkNRGEw+Ye3/zlUx//diQihEJhuQdn/s5EbCkqQWTEFNRTMu//NExPUWAu2sABhHRTEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExPAU+v1MABhHJDEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExO0QQvz0NgCO3VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV) — played through the EXACT same
+// WebAudio path as the jackpot and power voices (decoded into the
+// game's own AudioContext, unlocked on the first tap), with the
+// gesture-unlocked HTMLAudio element as fallback. NEVER re-recorded.
+var rasenganVoiceEl=null;
+try{ rasenganVoiceEl=new Audio('data:application/octet-stream;base64,SUQzBAAAAAAIJUNPTU0AAAASAAADZW5nAEFJIEdlbmVyYXRlZABQUklWAAAHXAAAWE1QADw/eHBhY2tldCBiZWdpbj0nJyBpZD0nVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkJz8+Cjx4OnhtcG1ldGEgeG1sbnM6eD0nYWRvYmU6bnM6bWV0YS8nPgo8cmRmOlJERiB4bWxuczpyZGY9J2h0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMnPgo8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0nJyB4bWxuczpJcHRjNHhtcEV4dD0naHR0cDovL2lwdGMub3JnL3N0ZC9JcHRjNHhtcEV4dC8yMDA4LTAyLTI5LycgeG1sbnM6ZGM9J2h0dHA6Ly9wdXJsLm9yZy9kYy9lbGVtZW50cy8xLjEvJyB4bWxuczp4bXA9J2h0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8nIHhtbG5zOnhtcE1NPSdodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvbW0vJz4KPElwdGM0eG1wRXh0OkRpZ2l0YWxTb3VyY2VUeXBlPmh0dHA6Ly9jdi5pcHRjLm9yZy9uZXdzY29kZXMvZGlnaXRhbHNvdXJjZXR5cGUvdHJhaW5lZEFsZ29yaXRobWljTWVkaWE8L0lwdGM0eG1wRXh0OkRpZ2l0YWxTb3VyY2VUeXBlPgo8ZGM6cHVibGlzaGVyPjxyZGY6QmFnPjxyZGY6bGk+TWV0YTwvcmRmOmxpPjwvcmRmOkJhZz48L2RjOnB1Ymxpc2hlcj4KPElwdGM0eG1wRXh0OkFJU3lzdGVtVXNlZD5NdXNlPC9JcHRjNHhtcEV4dDpBSVN5c3RlbVVzZWQ+CjxJcHRjNHhtcEV4dDpBSVN5c3RlbVZlcnNpb25Vc2VkPjE8L0lwdGM0eG1wRXh0OkFJU3lzdGVtVmVyc2lvblVzZWQ+Cjx4bXA6Q3JlYXRlRGF0ZT4yMDI2LTEyLTI2VDAyOjMyOjQwWjwveG1wOkNyZWF0ZURhdGU+CjxkYzppZGVudGlmaWVyPnVybjp1dWlkOjI0YmMwOWI2LWIzMjktNDE2Ny04NjkzLTUwNGU5OTFmOWY2YjwvZGM6aWRlbnRpZmllcj4KPHhtcE1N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9SRrrlZtV53RlUIoSKqDj6RVRX2+p4tnX+yxAbdUVCMarU14ueN23poUna8aQRWFAj1k//NExP8XEMIwAt5SJHCNVYWaAkhAE8iQocWaLIqRTUv5G9ln9bJkRESFlMEBqpGzmwdt1QWVE1IvqKuTofdjOOcWaZ87/f8jJFpSHof/uR9VHKT/L+gjYTfp3/qXvsL9//NExPUW6RYkAN5GKBFbTuhvi/beSHzqASb/0I7RurxlNrPEhk1iK7IzanMVtGOZoJTE1d9DM9yMS0lECo6qzt7o08Ruv+v329WOVvSVH7chz/co1mH7e7/ympMY/+9T//NExOwQMC44VMPSAHO7goX2exVMQU1FMy4xMDBVVVVVVQko05V8kgsGFA0JLHKhVj00qhuR0mM6tyXdR6S9Ypt1neN++8jU8yIsYIn7XHr88hfWFexYlFFKEcFODaRo//NExP4YmkIQAspGP9OZLc+mgFHRWMKoGf9m9lGY6swI40AnqoewE5L+ynKak0BiQzFgWyhmZYZ6ykezCqsApbqsblXjBga6qvP11ymf7NVXUrtIasRd24y/wxR23yWE//NExO4TmkYdanhEXevjiSroUSCFdAT1Jr/PZmomKS7NQpSgJMeTRlW+dzCimpCqv+u3sxrrrG2al5rS/ylwzgKMzHBRqqwUbNr/zmpRqTGFXjYEGFBRJMze35erarGp//NExOQN2BIpthCEAC/QEgzdGxfqCeGsP50qrUvhrD8MJLv7HszCzQV8WYSvVJV+Cqv0mbyir+pf9Ez6rN8ZvhhRKlVDKx6hhS8ZgzdIMgrwwrbzCk360ur8P1jfwv6F//NExP8XIs3gAjCGqxJeFASY6UUTWCtMQSkU1AOVEVv/5URf/5ihgR2f/8ygyOz/+5pyHs7f/OHSpj//YkNRGEw+Ye3/zlUx//diQihEJhuQdn/s5EbCkqQWTEFNRTMu//NExPUWAu2sABhHRTEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExPAU+v1MABhHJDEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExO0QQvz0NgCO3VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV'); rasenganVoiceEl.preload='auto'; }catch(e){}
+var rasenganBuf=null, rasenganBufLoading=false, rasenganVoiceUnlocked=false;
+function loadRasenganBuf(){
+  if(rasenganBuf || rasenganBufLoading) return;
+  var c=ac(); if(!c || !c.decodeAudioData || typeof fetch==='undefined'){ return; }
+  rasenganBufLoading=true;
+  fetch('data:application/octet-stream;base64,SUQzBAAAAAAIJUNPTU0AAAASAAADZW5nAEFJIEdlbmVyYXRlZABQUklWAAAHXAAAWE1QADw/eHBhY2tldCBiZWdpbj0nJyBpZD0nVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkJz8+Cjx4OnhtcG1ldGEgeG1sbnM6eD0nYWRvYmU6bnM6bWV0YS8nPgo8cmRmOlJERiB4bWxuczpyZGY9J2h0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMnPgo8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0nJyB4bWxuczpJcHRjNHhtcEV4dD0naHR0cDovL2lwdGMub3JnL3N0ZC9JcHRjNHhtcEV4dC8yMDA4LTAyLTI5LycgeG1sbnM6ZGM9J2h0dHA6Ly9wdXJsLm9yZy9kYy9lbGVtZW50cy8xLjEvJyB4bWxuczp4bXA9J2h0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8nIHhtbG5zOnhtcE1NPSdodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvbW0vJz4KPElwdGM0eG1wRXh0OkRpZ2l0YWxTb3VyY2VUeXBlPmh0dHA6Ly9jdi5pcHRjLm9yZy9uZXdzY29kZXMvZGlnaXRhbHNvdXJjZXR5cGUvdHJhaW5lZEFsZ29yaXRobWljTWVkaWE8L0lwdGM0eG1wRXh0OkRpZ2l0YWxTb3VyY2VUeXBlPgo8ZGM6cHVibGlzaGVyPjxyZGY6QmFnPjxyZGY6bGk+TWV0YTwvcmRmOmxpPjwvcmRmOkJhZz48L2RjOnB1Ymxpc2hlcj4KPElwdGM0eG1wRXh0OkFJU3lzdGVtVXNlZD5NdXNlPC9JcHRjNHhtcEV4dDpBSVN5c3RlbVVzZWQ+CjxJcHRjNHhtcEV4dDpBSVN5c3RlbVZlcnNpb25Vc2VkPjE8L0lwdGM0eG1wRXh0OkFJU3lzdGVtVmVyc2lvblVzZWQ+Cjx4bXA6Q3JlYXRlRGF0ZT4yMDI2LTEyLTI2VDAyOjMyOjQwWjwveG1wOkNyZWF0ZURhdGU+CjxkYzppZGVudGlmaWVyPnVybjp1dWlkOjI0YmMwOWI2LWIzMjktNDE2Ny04NjkzLTUwNGU5OTFmOWY2YjwvZGM6aWRlbnRpZmllcj4KPHhtcE1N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9SRrrlZtV53RlUIoSKqDj6RVRX2+p4tnX+yxAbdUVCMarU14ueN23poUna8aQRWFAj1k//NExP8XEMIwAt5SJHCNVYWaAkhAE8iQocWaLIqRTUv5G9ln9bJkRESFlMEBqpGzmwdt1QWVE1IvqKuTofdjOOcWaZ87/f8jJFpSHof/uR9VHKT/L+gjYTfp3/qXvsL9//NExPUW6RYkAN5GKBFbTuhvi/beSHzqASb/0I7RurxlNrPEhk1iK7IzanMVtGOZoJTE1d9DM9yMS0lECo6qzt7o08Ruv+v329WOVvSVH7chz/co1mH7e7/ympMY/+9T//NExOwQMC44VMPSAHO7goX2exVMQU1FMy4xMDBVVVVVVQko05V8kgsGFA0JLHKhVj00qhuR0mM6tyXdR6S9Ypt1neN++8jU8yIsYIn7XHr88hfWFexYlFFKEcFODaRo//NExP4YmkIQAspGP9OZLc+mgFHRWMKoGf9m9lGY6swI40AnqoewE5L+ynKak0BiQzFgWyhmZYZ6ykezCqsApbqsblXjBga6qvP11ymf7NVXUrtIasRd24y/wxR23yWE//NExO4TmkYdanhEXevjiSroUSCFdAT1Jr/PZmomKS7NQpSgJMeTRlW+dzCimpCqv+u3sxrrrG2al5rS/ylwzgKMzHBRqqwUbNr/zmpRqTGFXjYEGFBRJMze35erarGp//NExOQN2BIpthCEAC/QEgzdGxfqCeGsP50qrUvhrD8MJLv7HszCzQV8WYSvVJV+Cqv0mbyir+pf9Ez6rN8ZvhhRKlVDKx6hhS8ZgzdIMgrwwrbzCk360ur8P1jfwv6F//NExP8XIs3gAjCGqxJeFASY6UUTWCtMQSkU1AOVEVv/5URf/5ihgR2f/8ygyOz/+5pyHs7f/OHSpj//YkNRGEw+Ye3/zlUx//diQihEJhuQdn/s5EbCkqQWTEFNRTMu//NExPUWAu2sABhHRTEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExPAU+v1MABhHJDEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExO0QQvz0NgCO3VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV').then(function(r){ return r.arrayBuffer(); }).then(function(ab){
+    return c.decodeAudioData(ab);
+  }).then(function(buf){ rasenganBuf=buf; rasenganBufLoading=false; }).catch(function(){ rasenganBufLoading=false; });
+}
+function unlockRasenganVoice(){
+  // Same unlock dance as the jackpot/power voices: kick off the
+  // WebAudio decode and give the fallback element a muted play+pause
+  // inside a real tap so iOS approves it for later.
+  loadRasenganBuf();
+  if(rasenganVoiceUnlocked || !rasenganVoiceEl) return;
+  rasenganVoiceUnlocked=true;
+  try{
+    rasenganVoiceEl.muted=true;
+    var pr=rasenganVoiceEl.play();
+    if(pr && pr.then) pr.then(function(){ try{ rasenganVoiceEl.pause(); rasenganVoiceEl.currentTime=0; rasenganVoiceEl.muted=false; }catch(e){} });
+    else { try{ rasenganVoiceEl.pause(); rasenganVoiceEl.muted=false; }catch(e){} }
+  }catch(e){}
+}
+function sRasenganVoice(){
+  if(muted) return;
+  // Preferred path: the decoded clip through the game's own WebAudio
+  // context — the same channel as the jackpot voice and every beep.
+  var c=ac();
+  if(c && rasenganBuf){
+    try{
+      var src=c.createBufferSource(); src.buffer=rasenganBuf;
+      var g=c.createGain(); g.gain.value=1;
+      src.connect(g); g.connect(c.destination); src.start();
+      return;
+    }catch(e){}
+  }
+  loadRasenganBuf();
+  // Fallback path: the (gesture-unlocked) HTMLAudio element.
+  if(rasenganVoiceEl){
+    try{ rasenganVoiceEl.currentTime=0; var pr2=rasenganVoiceEl.play(); if(pr2 && pr2.catch) pr2.catch(function(){}); }catch(e){}
+  }
+}
 // Stage-clear fanfare: a happy little rising jingle every time the stage changes
 function sStageClear(){
   var seq=[[523,0],[659,110],[784,220],[1046,330],[784,470],[1046,580],[1318,720]];
@@ -1259,6 +1356,9 @@ var dinoPoopHold=null; // DINOSSAURO's HOLD-TO-GROW poop: while his poop button 
 var narutoPoopHold=null; // NARUTO's HOLD-TO-REPEAT poop: while his poop button is HELD, {t} counts up and a NEW stacking poop drops automatically EVERY 0.5 SECONDS (see narutoPoopPress/Release + the update loop) — MANY poops in a row, NOT one growing poop like the dino's
 var narutoTouchEndAt=0; // timestamp of the last touchend on the poop button — used to ignore the emulated mousedown browsers fire right after a touch, so one touch-hold never double-fires
 var narutoClones=[]; // NARUTO'S SHADOW CLONES (the #cloneBtn button — JUTSU CLONE DAS SOMBRAS!): TEN extra Narutos that poof in around the real one, EACH squats (pants down!) and makes ONE stacking cocozinho, then RUNS OFF in its own direction and vanishes off-screen. Every clone runs on its own staggered clock (delay ≈ index*150ms + a little random) so they NEVER move in sync. Entries: {x (left edge), y (feet line), face, dir (run direction), phase:'wait'|'squat'|'pause'|'run', delay, animT, pooped, pauseT, runPh, speed}. The real Naruto stays playable the whole time; the button stays busy until the last clone is gone.
+var narutoStarHeld=false, narutoStarTouchEndAt=0; // NARUTO'S SHURIKEN BUTTON (the #narutoStarBtn button — pedido do Mike): narutoStarHeld = the star button is being HELD right now. Naruto throws shuriken ONLY while this is true (the update loop's naruto block checks it) — he NEVER throws a star on his own anymore, so he can walk up to a bicho with a charged Rasengan and detonate it on touch. narutoStarTouchEndAt guards against the emulated mousedown browsers fire right after a touch (same guard as peeTouchEndAt).
+var rasengan=null; // NARUTO'S RASENGAN (the #rasenganBtn button — NOT a new power: one more button INSIDE the Naruto power, beside the clone jutsu / Naruto-poop / poop-house / poop-car buttons): null = no Rasengan going. {phase:'charge', t, dur} while Naruto CHARGES it — hand pulled BACK, a blue spinning sphere swelling in it, and a shadow CLONE standing beside him (poofed in with the clone jutsu's smoke) holding the sphere with him to help form it; when the charge completes the clone poofs away and {phase:'ready'}: the finished Rasengan STAYS in Naruto's hand while he plays normally, until it TOUCHES an enemy — then a HUGE blue spiral explosion wipes EVERY bicho on screen (standard defeat flow: coins/points). ONE at a time: taps while charging or ready do nothing. Changing power cancels everything (rasenganCancel): sphere gone, charge clone gone, state reset — back on Naruto he can charge again from zero.
+var rasenganBlasts=[]; // the big blue SPIRAL explosions left by a detonated Rasengan, playing out in the render pass: {x, y, t, dur, maxR}
 var poopCar=null, poopCarRide=false, poopCarMount=null, meltingPoopCars=[], runawayPoopCars=[]; // NARUTO's CARRO DE COCÔ (the #poopCarBtn button): poopCar = THE one standing/driving poop car in the world {x (center), y (base/feet line), dir, ph, bornT} — only ONE car at a time! Building a second one moves the first into meltingPoopCars[]: it DERRETE — squashes down into a puddle while puffing out green FEDOR clouds (wolfStink gas) until nothing is left but the stink. poopCarRide = Naruto is ON TOP of the car, riding it (it drives under him); poopCarMount = the little automatic hop onto the car in progress (mirrors the pickup's mountAnim). runawayPoopCars[] = cars Naruto JUMPED OFF of (correção do dono): they KEEP DRIVING ON THEIR OWN, roll off the screen, and out at the edge they MURCHAM (wilt: wilting/wiltT) and VIRAM FEDOR — entries are poopCar objects plus {runaway:true, runT, wilting, wiltT, stinkT}.
 var poopHouses=[], insidePoopHouse=false, insidePoopHouseT=0; // NARUTO's CASA DE COCÔ (the #houseBtn button): poopHouses[] holds the poop houses in the world — but ONLY ONE ever STANDS at a time! Building a new one marks the old one wilting:true and it MURCHA (squashes down and fades) until it is gone, leaving only the newest standing. Entries: {x (center), y (base/feet line), ph, bornT, wilting, wiltT}. insidePoopHouse = Liam is INSIDE the standing house right now (walked in through the door!); insidePoopHouseT paces the "DENTRO DA CASA!" floaters while he stays in.
 var thrownPoops=[]; // THROW-POOP projectiles: poops Liam hurls forward in an arc (normal Liam only)
@@ -1277,6 +1377,7 @@ var dinaOnSkate=false; // DINA SILVA SAURO's SKATE (the #skateBtn button, pedido
 var sleigh=null, sleighRide=false, jackGiftT=0, jackGifts=[]; // SKELETON JACK's SANTA SLEIGH (the #sleighBtn button, pedido do dono): while SKELETON JACK is active, tapping the sleigh button calls Santa's sleigh — sleigh = {phase:'in'|'ride'|'out', x (center), y (the deck line his feet stand on), dir, vx}: it FLIES IN from the side of the screen, picks Jack up (phase 'ride', sleighRide=true: the physics branch in update() holds him flying A LITTLE ABOVE THE GROUND, free to ride forward/backward) and while he rides he THROWS LITTLE PRESENTS (presentinhos) non-stop — jackGifts[] are the falling presentinhos, his attack: each one that bonks a bicho defeats/dents it like Vovó's pães de queijo. Tapping the button AGAIN (or a jump tap) makes him JUMP OFF: sleighRide=false, normal gravity takes him back to the ground, and the sleigh FLIES AWAY on its own (phase 'out') until it leaves the screen. Changing form (or turning the power off) cancels the ride cleanly — sleigh, sleighRide and jackGifts all cleared in activatePower / endPower / reset.
 var imp=null, impThrowT=0; // ZUMBI GIGANTÃO's IMPINHO (the #impBtn JOGAR O IMP button, pedido do Liam/Mike): while the GARGANTUAR power is active, a tiny Imp zombie rides ON HIS SHOULDER (drawn in drawGigantaoLiam). imp === null means the Imp is ON THE SHOULDER, loaded and ready. Tapping the button THROWS him: imp = {phase:'fly', p, dur, sx, sy, tx, ty, target, dir, arcH, x, y, t} — he arcs through the air (the Imp pass in update()); the first bicho he touches is DEFEATED (+50, normal coin drop, little burst); then he LANDS (phase 'landed', a short breather), WALKS BACK on his own little legs toward the gigantão (phase 'walk'), and when he arrives he JUMPS back onto the shoulder (phase 'jump') — only then is he ready to be thrown again (imp=null again). While imp is out, button taps are ignored — ONE Imp cycle at a time. impThrowT = the gigantão's THROW POSE timer (arm swung up in drawGigantaoLiam). Changing form (or turning the power off) resets the Imp to the shoulder (gigantaoCancel) in activatePower / endPower / reset.
 var fireballs=[], fireballCd=0, bowserSpitT=0; // BOWSER's FIREBALLS (the #fireBtn button, pedido do dono): while BOWSER is active, tapping the fire button makes him REAR BACK (bowserSpitT>0 — the rear-back pose in drawBowserLiam) and SPIT A FIREBALL in the direction he faces — fireballs[] entries {x, y, vx, vy, dir}: an orange fireball with a FLAME TRAIL that flies forward with a slight arc; on hitting a bicho it BURSTS INTO FLAMES and defeats it (normal coin drop + score), and on hitting the ground/platform it bursts and vanishes. fireballCd = the short ~0.45s cooldown between fireballs. Changing form (or turning the power off) clears fireballs in activatePower / endPower / reset.
+var batataoBuddy=null; // PODER BATATÃO's COMPANION — the COCOZÃO BATATÃO (the #buddyBtn button, pedido do Liam, confirmado pelo Mike): while TUNG TUNG SAHUR / PODER BATATÃO is active, tapping the buddy button calls ONE companion — a giant poop shaped like a big BROWN POTATO (cocô em formato de batata grande marrom), a living poop character like Cocozão, with little arms, little legs, a happy face and a MOSQUINHA FEDIDA (stinky little fly) forever circling him with stink lines. He FOLLOWS the Batatão around (walking/hopping along the ground and platforms, keeping a small distance), HUGS him when he catches up while the Batatão stands still (little arms wrapped around him, coraçõezinhos!) and STAYS hugged until the Batatão moves again — then he lets go and keeps following. He also FARTS now and then (the shared fart system: sFart sounds + greenish gas clouds, like Cocozão). batataoBuddy = {x (center), y (feet), vy, face, moving, hugging, t, fartT, hopT, heartT, scale (1 = tamanho normal, cresce até 3), growPop (ms que faltam da animaçãozinha de POP do crescimento)}. Only ONE at a time: taps while he is out make him GROW one step instead (CRESCER A CADA APERTO, pedido do Mike — little pop bounce, capped at ~3x), and the CASSETADA button bonks HIM while he is out — PAULADA NO COCOZÃO: he EXPLODES in a big brown poop splash and is GONE (see tungBonkAction and the bonk pass in update). Changing form (or turning the power off) removes him completely (batataoBuddyCancel, called from tungCancel) — back on Batatão, the button can call him again, and every new cocozão is born SMALL (scale 1).
 var tungBonk=null, tungCd=0; // TUNG TUNG SAHUR's CASSETADA (the #bonkBtn button, pedido do Liam): while TUNG TUNG SAHUR is active, tapping the bonk button makes his front arm GROW HUGE (o bração grandão!) and his wooden club (porrete/cassetete) GROW GIANT with it — phase 'grow' (the arm+club swell up, creaking), then 'swing' (the giant club comes WHISTLING DOWN), 'hit' (BONK! right on the nearest bicho's HEAD: a tough bicho loses 1 HP and staggers back seeing stars, any other is defeated flat — +50, normal coin drop), then 'retract' (the bração shrinks back to normal). With NO bicho in reach the giant club still bonks the ground in front of him — poeira pra todo lado! tungBonk = {target (or null), phase, t, dir, hitDone}; tungCd = the short cooldown between bonks. Changing form (or turning the power off) cancels the bonk (tungCancel) in activatePower / endPower / reset.
 var huggyHug=null, huggyCd=0;
 var futBall=null, futKickCd=0, futKickT=0; // FUTEBOL DANÇANDO's BOLA (the #kickBtn CHUTE button, pedido do Liam, confirmado pelo Mike): while FUTEBOL DANÇANDO is active a soccer ball lives AT HIS FEET and he DRIBBLES it dancing non-stop (drawn in drawFutebolLiam). futBall = the ball OUT FLYING: {x, y, vx, vy, phase:'out'|'back', target, spin, flown} — kicked HARD at the nearest bicho (on a hit: defeated, +50, normal coin drop — GOOOL!), then it BOUNCES BACK and returns to his feet. futKickCd = the short cooldown between chutes; futKickT = the KICK POSE timer (his leg swung way out in drawFutebolLiam). Changing form (or turning the power off) takes the ball away with the form — the safety net in update() clears futBall the moment power!=='futebol'. // HUGGY WUGGY's ABRAÇO ESPREMEDOR (the #hugBtn button, pedido do Liam): while HUGGY WUGGY is active, tapping the hug button makes him throw his BRAÇÃO — the LONG blue arm STRETCHES way out (phase 'stretch'), grabs the nearest bicho and PULLS it in close (phase 'pull'), then HUGS it tight and ESPREME — squeezes it with hearts popping (phase 'squeeze', the bicho wears r.hugHeld and is drawn SQUASHED in render) — until it POPS: a tough bicho (hp>1) loses 1 HP and is flung back dented, any other is defeated (normal coin drop + score). With NO bicho in reach the arm still stretches out and hugs the air, then springs back. huggyHug = {target (or null), phase, t, dir, handX, handY (the flying hand's current spot), squeezeT}; huggyCd = the short cooldown between hugs. Changing form (or turning the power off) cancels the hug and frees the bicho (huggyCancel) in activatePower / endPower / reset.
@@ -1514,6 +1615,23 @@ function tungBonkAction(){
   if(power!=='tung') return; // safety: the bonk button only exists for Tung Tung Sahur
   if(tungBonk || tungCd>0) return; // one bonk at a time + short cooldown!
   if(mountAnim || truckRide || poopCarRide) return;
+  // PAULADA NO COCOZÃO (pedido do Mike): while the COCOZÃO BATATÃO
+  // companion is out, the bonk button aims the CASSETADA at HIM
+  // instead — the Batatão turns to face his buddy (abraçado ou não!),
+  // the bração and the porrete grow exactly the same way, and when
+  // the club lands (the 'hit' phase in update) the cocozão EXPLODE
+  // in a big brown poop splash and is GONE. With NO companion out,
+  // the bonk works exactly as always (bichos / ground, below).
+  if(batataoBuddy){
+    var bdir = (batataoBuddy.x >= liam.x+17)? 1 : -1;
+    liam.face=bdir; // he TURNS to face the cocozão he is about to bonk!
+    tungBonk={ target:null, buddy:true, phase:'grow', t:0, dir:bdir, hitDone:false };
+    sBonkGrow();
+    burst(liam.x+17+bdir*14, liam.y-42, ['#b07a3f','#d29a55','#8d5524','#ffd23e'],8,2.2); // wood chips flying as the bração CRECE!
+    floater(liam.x+17, liam.y-92, 'PAULADA NO COCOZÃO! 🪵💩', '#d29a55');
+    refreshPowerMenu();
+    return;
+  }
   // find the NEAREST bicho in reach of the giant club (a good long bonk!)
   var bcx=liam.x+liam.w/2, bcy=liam.y-liam.h/2, bestR=null, bestD=1e18;
   for(var bi=0;bi<robots.length;bi++){ var br=robots[bi]; if(br.squashed || br.launched || br.saucer) continue; var bTop=robotTop(br);
@@ -1530,6 +1648,50 @@ function tungBonkAction(){
 }
 function tungCancel(){
   tungBonk=null; tungCd=0;
+  batataoBuddyCancel(); // changing form ALWAYS removes the COCOZÃO BATATÃO companion completely too — no buddy without Batatão!
+}
+// COCOZÃO BATATÃO (the #buddyBtn button, pedido do Liam, confirmado
+// pelo Mike): ONE tap calls the companion — a giant poop shaped like
+// a big BROWN POTATO with little arms, little legs, a happy face and
+// a stinky little fly — who pops in right BEHIND the Batatão with a
+// brown poof and a happy little fart. Only ONE companion at a time:
+// while he is out, extra taps make him GROW (CRESCER A CADA APERTO,
+// refinamento do Mike — see the growth branch below), the CASSETADA
+// bonks HIM and he EXPLODES away (see tungBonkAction), and changing
+// the power removes him too (tungCancel → batataoBuddyCancel).
+// However he leaves, the next cocozão called is born SMALL again.
+function batataoBuddyAction(){
+  ac();
+  if(power!=='tung') return; // safety: the buddy button only exists for PODER BATATÃO
+  if(batataoBuddy){
+    // CRESCER A CADA APERTO (pedido do Mike): SÓ UM companheiro por
+    // vez — he is already out, so the tap GROWS the spawned cocozão
+    // one visible step instead, with a little POP bounce (growPop
+    // drives the squash-and-stretch in drawBatataoBuddy), up to a
+    // cap of ~3x his starting size.
+    if(batataoBuddy.scale<3){
+      batataoBuddy.scale=Math.min(3, batataoBuddy.scale+0.4);
+      batataoBuddy.growPop=280;
+      beep(240+batataoBuddy.scale*90, .13, 'square', .05, 260); // POP! de crescimento
+      burst(batataoBuddy.x, batataoBuddy.y-26*batataoBuddy.scale, ['#8d5524','#b07a3f','#aed581','#ffffff'],10,2.4); // poofzinho de crescimento!
+      floater(batataoBuddy.x-24, batataoBuddy.y-58*batataoBuddy.scale-14, 'COCOZÃO CRESCEU! 💩⬆', '#d29a55');
+    } else {
+      batataoBuddy.growPop=280; // tamanho máximo — só uma quicadinha feliz!
+      floater(batataoBuddy.x-24, batataoBuddy.y-58*3-14, 'TAMANHO MÁXIMO! 💩👑', '#d29a55');
+    }
+    refreshPowerMenu();
+    return;
+  }
+  if(mountAnim || truckRide || poopCarRide) return;
+  var bx=liam.x+17-(liam.face||1)*46; // he pops in right BEHIND the Batatão!
+  batataoBuddy={ x:bx, y:liam.y, vy:0, face:(liam.face||1), moving:false, hugging:false, t:0, fartT:1800+Math.random()*1800, hopT:0, heartT:0, scale:1, growPop:0 }; // nasce PEQUENO (scale 1) toda vez!
+  burst(bx, liam.y-20, ['#8d5524','#b07a3f','#5d3a16','#aed581','#ffffff'],16,2.8); // POOF marrom — o cocozão batatão chegou!
+  floater(bx-24, liam.y-84, 'COCOZÃO BATATÃO! 💩🥔', '#d29a55');
+  sFart(false); // ...e ele já chega soltando um peidinho feliz!
+  refreshPowerMenu();
+}
+function batataoBuddyCancel(){
+  batataoBuddy=null;
 }
 // PANTS-DOWN SQUAT ANIMATION (pedido do dono): EVERY time a character with a poop power makes a cocô, he first PULLS HIS PANTS DOWN and SQUATS — {t, dur} counts up through the phases (pants slide down → deep squat with a little effort shake → pants pulled back up). While the DINOSSAURO's poop button is HELD he stays squatted with his pants down the whole time (see drawLiam). Cancelled by any character change.
 var menuOpen=false;
@@ -1582,7 +1744,7 @@ function reset(){
   killPartyShow(); // a reset kills the festinha outright — music off, stage cleared
   killPotinhoShow(); // …and the potinho show too — music off, every potinho gone
   score=0; coinsCollected=0; dist=0; worldX=0; scrollNow=0;
-  stage=1; stageElapsed=0; power=null; menuOpen=false; currentThemeIdx=0; lasers=[]; spiderT=0; spiderSwinging=false; laserT=0; shipShotT=0; shurikenT=0; fireT=0; jackpotT=0; danceNoteT=0; boneT=0; barkT=0; meowT=0; smokeT=0; whistleT=0; revT=0; repulsorT=0; iggyT=0; labubuT=0; inkT=0; gasT=0; fartT=0; bigFartT=3000; gasClouds=[]; tongueT=0; tongueStrike=null; frogHopT=0; poops=[]; poopT=0; dinoPoopHold=null; narutoPoopHold=null; poopHouses=[]; insidePoopHouse=false; insidePoopHouseT=0; poopCar=null; poopCarRide=false; poopCarMount=null; meltingPoopCars=[]; runawayPoopCars=[]; narutoClones=[]; guestLiam=null; guestDina=null; ambulance=null; facePoopT=0; facePoopFly=null; thrownPoops=[]; burstQueue=[]; peeDrops=[]; peeStreamT=0; peeFallT=0; peeShotT=0; peeHold=false; spitDrops=[]; spitHold=false; spitShotT=0; mikePeeDrops=[]; mikePeeHold=false; mikePeeShotT=0; explosions=[]; explosionFlash=0; homingBats=[]; batSwing=null; ninjaWeapon='swords'; dinaOnSkate=false; superFly=false; superHold=false; superHoverY=0; sleigh=null; sleighRide=false; jackGifts=[]; jackGiftT=0; fireballs=[]; fireballCd=0; bowserSpitT=0; huggyCancel(); tungCancel(); gigantaoCancel(); toiletSeq=null; cheeseT=0; cheeses=[]; vovoPoopMode=false; slipperT=0; atomicT=0; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; camY=0; altZone=0; giftShots=[]; gifts=[]; smokePuffs=[]; pickup=null; truckRide=false; mountAnim=null; marioGrow=0; spinDash=null; poopAnim=null;
+  stage=1; stageElapsed=0; power=null; menuOpen=false; currentThemeIdx=0; lasers=[]; spiderT=0; spiderSwinging=false; laserT=0; shipShotT=0; shurikenT=0; fireT=0; jackpotT=0; danceNoteT=0; boneT=0; barkT=0; meowT=0; smokeT=0; whistleT=0; revT=0; repulsorT=0; iggyT=0; labubuT=0; inkT=0; gasT=0; fartT=0; bigFartT=3000; gasClouds=[]; tongueT=0; tongueStrike=null; frogHopT=0; poops=[]; poopT=0; dinoPoopHold=null; narutoPoopHold=null; poopHouses=[]; insidePoopHouse=false; insidePoopHouseT=0; poopCar=null; poopCarRide=false; poopCarMount=null; meltingPoopCars=[]; runawayPoopCars=[]; narutoClones=[]; guestLiam=null; guestDina=null; ambulance=null; facePoopT=0; facePoopFly=null; thrownPoops=[]; burstQueue=[]; peeDrops=[]; peeStreamT=0; peeFallT=0; peeShotT=0; peeHold=false; narutoStarHeld=false; spitDrops=[]; spitHold=false; spitShotT=0; mikePeeDrops=[]; mikePeeHold=false; mikePeeShotT=0; explosions=[]; explosionFlash=0; homingBats=[]; batSwing=null; ninjaWeapon='swords'; dinaOnSkate=false; superFly=false; superHold=false; superHoverY=0; sleigh=null; sleighRide=false; jackGifts=[]; jackGiftT=0; fireballs=[]; fireballCd=0; bowserSpitT=0; huggyCancel(); tungCancel(); gigantaoCancel(); rasenganCancel(); rasenganBlasts=[]; toiletSeq=null; cheeseT=0; cheeses=[]; vovoPoopMode=false; slipperT=0; atomicT=0; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; camY=0; altZone=0; giftShots=[]; gifts=[]; smokePuffs=[]; pickup=null; truckRide=false; mountAnim=null; marioGrow=0; spinDash=null; poopAnim=null;
   var fbR=document.getElementById('flyBtn'); if(fbR){ fbR.classList.remove('flying'); fbR.classList.remove('holding'); }
   var pbR=document.getElementById('poopBtn'); if(pbR){ pbR.classList.remove('growing'); pbR.classList.remove('autoing'); }
   var vbR=document.getElementById('vovoBtn'); if(vbR){ vbR.classList.remove('poopMode'); }
@@ -2048,7 +2210,7 @@ function tapHitsLiam(clientX, clientY){
 wrapEl.addEventListener('touchstart',function(e){
   if(!onControl(e)) return;
   if(menuOpen){ e.preventDefault(); return; }
-  e.preventDefault(); ac(); unlockJackpot(); unlockPowerVoices();
+  e.preventDefault(); ac(); unlockJackpot(); unlockPowerVoices(); unlockRasenganVoice();
   if(e.touches.length===1){ var tch=e.touches[0]; drag.active=true; drag.startX=tch.clientX; drag.startY=tch.clientY; drag.dx=0; drag.dy=0; drag.jumped=false; drag.ducked=false; drag.startT=Date.now(); drag.onLiam=tapHitsLiam(tch.clientX, tch.clientY); setHold(tch.clientX, tch.clientY); }
 },{passive:false});
 wrapEl.addEventListener('touchmove',function(e){
@@ -2076,7 +2238,7 @@ wrapEl.addEventListener('touchend',function(e){
 wrapEl.addEventListener('touchcancel',function(){ drag.active=false; drag.dx=0; drag.dy=0; drag.onLiam=false; clearHold(); },{passive:false});
 
 var mouseDown=false;
-wrapEl.addEventListener('mousedown',function(e){ if(!onControl(e)) return; if(menuOpen) return; ac(); unlockJackpot(); unlockPowerVoices(); mouseDown=true; drag.active=true; drag.startX=e.clientX; drag.startY=e.clientY; drag.dx=0; drag.dy=0; drag.jumped=false; drag.ducked=false; drag.startT=Date.now(); drag.onLiam=tapHitsLiam(e.clientX, e.clientY); setHold(e.clientX, e.clientY); });
+wrapEl.addEventListener('mousedown',function(e){ if(!onControl(e)) return; if(menuOpen) return; ac(); unlockJackpot(); unlockPowerVoices(); unlockRasenganVoice(); mouseDown=true; drag.active=true; drag.startX=e.clientX; drag.startY=e.clientY; drag.dx=0; drag.dy=0; drag.jumped=false; drag.ducked=false; drag.startT=Date.now(); drag.onLiam=tapHitsLiam(e.clientX, e.clientY); setHold(e.clientX, e.clientY); });
 window.addEventListener('mousemove',function(e){
   if(!mouseDown || !drag.active) return;
   setHold(e.clientX, e.clientY);
@@ -4114,6 +4276,83 @@ function drawCocoLiam(g, X, FEET, o){
   P(X+13,FEET-34+bob,12,4,'#3a2410'); P(X+14,FEET-34+bob,10,2,'#ffffff'); P(X+17,FEET-31+bob,5,2,'#ff8a80');
   // rosy cheeks
   P(X+5,FEET-33+bob,4,3,'#e59a6d'); P(X+29,FEET-33+bob,4,3,'#e59a6d');
+}
+// COCOZÃO BATATÃO — PODER BATATÃO's COMPANION (the #buddyBtn button):
+// a GIANT POOP shaped like a BIG BROWN POTATO (um cocozão que também
+// é um batatão marrom!) — a living poop character with the same
+// treatment as Cocozão (drawCocoLiam above): potato-brown body with
+// the little poop swirl curl on top, potato spots, little arms,
+// little legs, a big happy face — and his MOSQUINHA FEDIDA, a stinky
+// little fly forever CIRCLING him, with wavy little stink lines
+// rising off him. While he HUGS the Batatão (bb.hugging), the arm on
+// the Batatão's side stretches LONG around him and pixel
+// coraçõezinhos bob over the two of them. Drawn in render right
+// AFTER Liam, so the hug arms wrap OVER the Batatão.
+function drawBatataoBuddy(){
+  if(!batataoBuddy) return;
+  var bb=batataoBuddy, g=ctx;
+  // SIZE (CRESCER A CADA APERTO): the whole buddy — potato body,
+  // mosquinha fedida, coraçõezinhos e tudo — is drawn scaled around
+  // his feet-center by bb.scale (1 = normal, up to 3 = GIGANTE!),
+  // with a POP overshoot bounce while bb.growPop runs down after a
+  // growth tap (the restore() is at the very end of this function).
+  var bbEs=(bb.scale||1)*(bb.growPop>0? 1+0.22*Math.sin((bb.growPop/280)*Math.PI) : 1);
+  g.save();
+  g.translate(bb.x, bb.y); g.scale(bbEs, bbEs); g.translate(-bb.x, -bb.y);
+  function P(x,y,w,h,c){ gpx(g,x,y,w,h,c); }
+  function heart(hx,hy,c){ P(hx,hy,3,3,c); P(hx+4,hy,3,3,c); P(hx,hy+2,7,3,c); P(hx+1,hy+5,5,2,c); P(hx+2,hy+7,3,2,c); P(hx+3,hy+9,1,1,c); }
+  var X=Math.round(bb.x-19), FEET=Math.round(bb.y); // ~38 wide, feet at bb.y (his center)
+  var t=bb.t, moving=bb.moving, hugging=bb.hugging;
+  var step=moving? (Math.floor(t/5)%2) : 0;
+  var bob=Math.floor(t/13)%2===0?0:1;
+  var B='#8d5524', BD='#5d3a16', BL='#b07a3f', BH='#d29a55'; // potato / poop browns
+  var wv=(Math.floor(t/6)%2===0)?0:2;
+  var fA=step===0?0:2, fB=step===0?2:0;
+  // ----- perninhas: little legs + feet shuffling under the potato -----
+  P(X+8,FEET-8-fA,5,6+fA,B); P(X+6,FEET-2-fA,9,2,BD);
+  P(X+25,FEET-8-fB,5,6+fB,B); P(X+23,FEET-2-fB,9,2,BD);
+  // ----- little arms at the sides — while HUGANDO, the arm on the
+  // Batatão's side stretches LOOONG and wraps around him! -----
+  if(hugging && bb.face<0){ P(X-15,FEET-27+bob,17,5,B); P(X-18,FEET-28+bob,5,7,BL); } // left arm grandão pro abraço!
+  else { P(X-4,FEET-26+bob+wv,5,4,BD); P(X-6,FEET-23+bob+wv,4,3,B); }
+  if(hugging && bb.face>0){ P(X+36,FEET-27+bob,17,5,B); P(X+51,FEET-28+bob,5,7,BL); } // right arm grandão pro abraço!
+  else { P(X+37,FEET-26+bob-wv,5,4,BD); P(X+40,FEET-23+bob-wv,4,3,B); }
+  // ----- THE BIG BROWN POTATO BODY (wide and round like a batata!) -----
+  P(X+4,FEET-43+bob,30,5,BL); // rounded top
+  P(X+1,FEET-38+bob,36,27,B); P(X+1,FEET-38+bob,36,5,BL); // body + top highlight
+  P(X+1,FEET-15+bob,36,4,BD); P(X+4,FEET-11+bob,30,3,BD); // bottom shading
+  // potato spots (os olhinhos da batata!)
+  P(X+6,FEET-20+bob,3,2,BD); P(X+29,FEET-17+bob,3,2,BD); P(X+26,FEET-35+bob,2,2,BD); P(X+8,FEET-31+bob,2,2,BD);
+  // ----- the little POOP SWIRL CURL on top (ele é um cocô também!) -----
+  P(X+14,FEET-49+bob,10,6,B); P(X+16,FEET-52+bob,6,4,BL); P(X+19,FEET-50+bob,3,3,BD);
+  // ----- FACE: big cute eyes + a big happy smile, igual ao Cocozão -----
+  var po=hugging? bb.face : 0; // hugging? his eyes look AT the Batatão!
+  P(X+11,FEET-34+bob,6,8,'#ffffff'); P(X+21,FEET-34+bob,6,8,'#ffffff');
+  P(X+13+po,FEET-31+bob,3,4,'#26130a'); P(X+23+po,FEET-31+bob,3,4,'#26130a');
+  P(X+12,FEET-33+bob,2,2,'#ffffff'); P(X+22,FEET-33+bob,2,2,'#ffffff');
+  // smile with teeth + tongue
+  P(X+14,FEET-24+bob,10,4,'#3a2410'); P(X+15,FEET-24+bob,8,2,'#ffffff'); P(X+17,FEET-21+bob,4,2,'#ff8a80');
+  // rosy cheeks
+  P(X+5,FEET-23+bob,4,3,'#e59a6d'); P(X+29,FEET-23+bob,4,3,'#e59a6d');
+  // ----- LINHASZINHAS DE FEDOR: wavy little green stink lines
+  // rising off the potato-poop, wiggling as time goes by -----
+  var so=(Math.floor(t/9)%2===0)?0:1;
+  P(X+5,FEET-56+bob-so,2,3,'#7cb342'); P(X+7,FEET-59+bob-so,2,3,'#7cb342'); P(X+5,FEET-62+bob-so,2,3,'#aed581');
+  P(X+30,FEET-55+bob+so,2,3,'#7cb342'); P(X+28,FEET-58+bob+so,2,3,'#aed581'); P(X+30,FEET-61+bob+so,2,3,'#7cb342');
+  // ----- MOSQUINHA FEDIDA: the stinky little fly, forever CIRCLING
+  // him — wings flapping like crazy, riding her little orbit! -----
+  var fa=t*0.006, fx=bb.x+Math.cos(fa)*27, fy=(FEET-47)+Math.sin(fa)*7;
+  var wf=(Math.floor(t/3)%2===0)?0:1;
+  P(fx-4,fy-4-wf,3,2,'#ffffff'); P(fx+2,fy-4-wf,3,2,'#ffffff'); // asinhas batendo!
+  P(fx-2,fy-2,6,4,'#263238'); // corpinho da mosquinha
+  P(fx+(Math.cos(fa)>0?3:-4),fy-1,2,2,'#e53935'); // olhinho vermelho na frente do voo
+  // ----- CORAÇÕEZINHOS over the hug! -----
+  if(hugging){
+    var hb1=(Math.floor(t/11)%2===0)?0:-2, hb2=(Math.floor(t/11)%2===0)?-2:0;
+    heart(bb.x+bb.face*13-3, FEET-64+hb1, '#ff5a8a');
+    heart(bb.x-bb.face*4-3, FEET-70+hb2, '#ff8ac2');
+  }
+  g.restore(); // end of the SIZE transform (see the top of this function)
 }
 // SAPO AZUL form: a ROUND BLUE FROG — big eyes sitting on TOP of his
 // head, a pale belly and proper frog legs (folded thighs + long feet on
@@ -6874,11 +7113,12 @@ function activatePower(kind){
   if(dinoPoopHold) dinoPoopRelease(); // switching forms drops the dino's growing poop at its current size
   if(narutoPoopHold) narutoPoopRelease(); // switching forms stops Naruto's auto-poop stream
   if(peeHold) peeRelease(); // switching forms stops the cachoeirinha's xixi lonjão
+  if(narutoStarHeld) narutoStarRelease(); // switching forms stops Naruto's held shuriken stream — no star flies without Naruto AND the button held
   if(spitHold) spitRelease(); // switching forms stops Tio Mike's water spit too
   if(mikePeeHold) mikePeeRelease(); // switching forms stops Tio Mike's xixi too
   power=kind;
   powerTotal=0; powerUntil=Infinity;
-  vampIsBat=false; vampFormT=0; spiderT=0; spiderSwinging=false; laserT=0; shipShotT=0; shurikenT=0; fireT=0; danceNoteT=0; boneT=0; barkT=0; meowT=0; smokeT=0; whistleT=0; revT=0; repulsorT=0; iggyT=0; labubuT=0; inkT=0; lasers=[]; enemyLasers=[]; gasT=0; fartT=300; bigFartT=2400; gasClouds=[]; tongueT=0; tongueStrike=null; frogHopT=0; poopT=3500; cheeseT=250; cheeses=[]; vovoPoopMode=false; slipperT=0; atomicT=12000+Math.random()*6000; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; truckRide=false; mountAnim=null; pickup=null; poopCarRide=false; poopCarMount=null; marioGrow=0; spinDash=null; poopAnim=null; toiletSeq=null; homingBats=[]; batSwing=null; ninjaWeapon='swords'; dinaOnSkate=false; superFly=false; superHold=false; superHoverY=0; sleigh=null; sleighRide=false; jackGifts=[]; jackGiftT=0; fireballs=[]; fireballCd=0; bowserSpitT=0; narutoClones=[]; huggyCancel(); tungCancel(); gigantaoCancel(); // changing character ALWAYS resets the Gigantão's Imp to his shoulder too — no Imp cycle survives a form change // changing character ALWAYS cancels Bowser's fireballs too — and Tung Tung Sahur's bonk: the bração shrinks right back, no giant club without Tung! — and Naruto's shadow clones vanish with his form — no fireballs without Bowser // changing character ALWAYS cancels Huggy's hug too — the bração springs back and the bicho is freed (huggyCancel) // changing character ALWAYS cancels Skeleton Jack's sleigh ride cleanly — the trenó vanishes and he drops back to the ground // changing character ALWAYS lands Super-Homem — no flying carries over to another form // changing character ALWAYS resets Mario's mushroom growth AND cancels Sonic's spin dash (and any pants-down squat in progress) — and Batman's homing bats vanish + his rope swing is cut. Enemy lasers vanish too: the aliens/UFOs only exist while HOMEM LOBO is active — any other form brings the normal robots (and no enemy fire) back.
+  vampIsBat=false; vampFormT=0; spiderT=0; spiderSwinging=false; laserT=0; shipShotT=0; shurikenT=0; fireT=0; danceNoteT=0; boneT=0; barkT=0; meowT=0; smokeT=0; whistleT=0; revT=0; repulsorT=0; iggyT=0; labubuT=0; inkT=0; lasers=[]; enemyLasers=[]; gasT=0; fartT=300; bigFartT=2400; gasClouds=[]; tongueT=0; tongueStrike=null; frogHopT=0; poopT=3500; cheeseT=250; cheeses=[]; vovoPoopMode=false; slipperT=0; atomicT=12000+Math.random()*6000; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; truckRide=false; mountAnim=null; pickup=null; poopCarRide=false; poopCarMount=null; marioGrow=0; spinDash=null; poopAnim=null; toiletSeq=null; homingBats=[]; batSwing=null; ninjaWeapon='swords'; dinaOnSkate=false; superFly=false; superHold=false; superHoverY=0; sleigh=null; sleighRide=false; jackGifts=[]; jackGiftT=0; fireballs=[]; fireballCd=0; bowserSpitT=0; narutoClones=[]; huggyCancel(); tungCancel(); gigantaoCancel(); rasenganCancel(); // changing character ALWAYS cancels Naruto's Rasengan too — sphere and charge clone gone, chargeable again from zero on the next Naruto visit // changing character ALWAYS resets the Gigantão's Imp to his shoulder too — no Imp cycle survives a form change // changing character ALWAYS cancels Bowser's fireballs too — and Tung Tung Sahur's bonk: the bração shrinks right back, no giant club without Tung! — and Naruto's shadow clones vanish with his form — no fireballs without Bowser // changing character ALWAYS cancels Huggy's hug too — the bração springs back and the bicho is freed (huggyCancel) // changing character ALWAYS cancels Skeleton Jack's sleigh ride cleanly — the trenó vanishes and he drops back to the ground // changing character ALWAYS lands Super-Homem — no flying carries over to another form // changing character ALWAYS resets Mario's mushroom growth AND cancels Sonic's spin dash (and any pants-down squat in progress) — and Batman's homing bats vanish + his rope swing is cut. Enemy lasers vanish too: the aliens/UFOs only exist while HOMEM LOBO is active — any other form brings the normal robots (and no enemy fire) back.
   robots=robots.filter(function(r){ return !r.saucer; }); // ambient saucers belong to the WOLF only — any form change makes the discs vanish from the sky
   if(kind==='wolf'){ for(var wi=0;wi<robots.length;wi++){ robots[wi].shootT=500+Math.random()*1100; } saucerT=1500; robots.push(makeSaucer(Math.random()<0.5?-1:1)); burst(liam.x+17,liam.y-26,['#90a4ae','#607d8b','#ff5252','#2246c8'],10,2); }
   document.getElementById('powerBarWrap').classList.remove('on');
@@ -6891,9 +7131,10 @@ function endPower(silent){
   if(dinoPoopHold) dinoPoopRelease(); // turning back to normal drops the dino's growing poop at its current size
   if(narutoPoopHold) narutoPoopRelease(); // turning back to normal stops Naruto's auto-poop stream
   if(peeHold) peeRelease(); // turning back to normal stops the xixi lonjão too
+  if(narutoStarHeld) narutoStarRelease(); // turning back to normal stops Naruto's held shuriken stream too
   if(spitHold) spitRelease(); // turning back to normal stops Tio Mike's water spit too
   if(mikePeeHold) mikePeeRelease(); // turning back to normal stops Tio Mike's xixi too
-  power=null; powerUntil=0; vampIsBat=false; vampFormT=0; spiderSwinging=false; lasers=[]; enemyLasers=[]; gasClouds=[]; tongueStrike=null; tongueT=0; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; truckRide=false; mountAnim=null; pickup=null; poopCarRide=false; poopCarMount=null; vovoPoopMode=false; cheeses=[]; slipperT=0; marioGrow=0; spinDash=null; poopAnim=null; toiletSeq=null; homingBats=[]; batSwing=null; ninjaWeapon='swords'; dinaOnSkate=false; superFly=false; superHold=false; superHoverY=0; sleigh=null; sleighRide=false; jackGifts=[]; jackGiftT=0; fireballs=[]; fireballCd=0; bowserSpitT=0; narutoClones=[]; huggyCancel(); tungCancel(); gigantaoCancel(); // back to normal Liam: the Gigantão's Imp vanishes with the form too (he starts back on the shoulder next time) // back to normal Liam: Bowser's fireballs vanish too — and Tung's giant arm+club shrink away with his form — and so do Naruto's shadow clones // back to normal Liam: Huggy's hug is cancelled too — bração recolhido, bicho solto (huggyCancel) // back to normal Liam: Skeleton Jack's sleigh ride is cancelled cleanly too — trenó gone, presentinhos gone // back to normal Liam: Super-Homem's flight is over too — he drops back to the ground (the y clamp right below puts him there) // back to normal Liam: Mario growth and spin dash reset too (and any pants-down squat in progress), Batman's bats vanish and his rope is cut — and the aliens turn back into the usual robots, enemy lasers gone
+  power=null; powerUntil=0; vampIsBat=false; vampFormT=0; spiderSwinging=false; lasers=[]; enemyLasers=[]; gasClouds=[]; tongueStrike=null; tongueT=0; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; truckRide=false; mountAnim=null; pickup=null; poopCarRide=false; poopCarMount=null; vovoPoopMode=false; cheeses=[]; slipperT=0; marioGrow=0; spinDash=null; poopAnim=null; toiletSeq=null; homingBats=[]; batSwing=null; ninjaWeapon='swords'; dinaOnSkate=false; superFly=false; superHold=false; superHoverY=0; sleigh=null; sleighRide=false; jackGifts=[]; jackGiftT=0; fireballs=[]; fireballCd=0; bowserSpitT=0; narutoClones=[]; huggyCancel(); tungCancel(); gigantaoCancel(); rasenganCancel(); // back to normal Liam: Naruto's Rasengan is cancelled completely too — no sphere, no charge clone, state reset // back to normal Liam: the Gigantão's Imp vanishes with the form too (he starts back on the shoulder next time) // back to normal Liam: Bowser's fireballs vanish too — and Tung's giant arm+club shrink away with his form — and so do Naruto's shadow clones // back to normal Liam: Huggy's hug is cancelled too — bração recolhido, bicho solto (huggyCancel) // back to normal Liam: Skeleton Jack's sleigh ride is cancelled cleanly too — trenó gone, presentinhos gone // back to normal Liam: Super-Homem's flight is over too — he drops back to the ground (the y clamp right below puts him there) // back to normal Liam: Mario growth and spin dash reset too (and any pants-down squat in progress), Batman's bats vanish and his rope is cut — and the aliens turn back into the usual robots, enemy lasers gone
   robots=robots.filter(function(r){ return !r.saucer; }); saucerT=0; // the ambient flying saucers vanish too — they only exist while the wolf is out
   if(liam.y>GROUND) liam.y=GROUND;
   document.getElementById('powerBarWrap').classList.remove('on');
@@ -7064,6 +7305,17 @@ function refreshPowerMenu(){
   // (see narutoFigurePoop).
   var npb=document.getElementById('narutoPoopBtn');
   if(npb){ npb.style.display = power==='naruto' ? 'flex' : 'none'; }
+  // NARUTO'S RASENGAN BUTTON: shows ONLY while Naruto Peidando is
+  // active — every other form (and normal Liam) hides it. While the
+  // Rasengan CHARGES it wears .charging (dimmed); once the sphere is
+  // FORMED and riding in his hand it wears the .ready glow.
+  var rgb=document.getElementById('rasenganBtn');
+  if(rgb){ rgb.style.display = power==='naruto' ? 'flex' : 'none'; if(rasengan && rasengan.phase==='ready') rgb.classList.add('ready'); else rgb.classList.remove('ready'); if(rasengan && rasengan.phase==='charge') rgb.classList.add('charging'); else rgb.classList.remove('charging'); }
+  // NARUTO'S SHURIKEN BUTTON: shows ONLY while Naruto Peidando is
+  // active — every other form (and normal Liam) hides it. While the
+  // player HOLDS it (stars flying!) it wears the .throwing glow.
+  var nsb=document.getElementById('narutoStarBtn');
+  if(nsb){ nsb.style.display = power==='naruto' ? 'flex' : 'none'; if(narutoStarHeld) nsb.classList.add('throwing'); else nsb.classList.remove('throwing'); }
   // THROW-POOP BUTTON shows ONLY while Liam is NORMAL — any power hides it.
   var tb=document.getElementById('throwBtn');
   if(tb){ tb.style.display = power ? 'none' : 'flex'; }
@@ -7146,6 +7398,13 @@ function refreshPowerMenu(){
   // bonk is running (tungBonk) it wears the .bonking glow.
   var bnb=document.getElementById('bonkBtn');
   if(bnb){ bnb.style.display = power==='tung' ? 'flex' : 'none'; if(tungBonk) bnb.classList.add('bonking'); else bnb.classList.remove('bonking'); }
+  // PODER BATATÃO'S COCOZÃO BATATÃO COMPANION BUTTON: shows ONLY
+  // while PODER BATATÃO is active, right BELOW the bonk button —
+  // every other form (and normal Liam) hides it. While the
+  // companion is out (batataoBuddy !== null) it wears the .out
+  // glow, and taps are ignored (só um companheiro por vez!).
+  var bdb=document.getElementById('buddyBtn');
+  if(bdb){ bdb.style.display = power==='tung' ? 'flex' : 'none'; if(batataoBuddy) bdb.classList.add('out'); else bdb.classList.remove('out'); }
   // FUTEBOL DANÇANDO'S CHUTE BUTTON: shows ONLY while Futebol
   // Dançando is active — every other form (and normal Liam) hides
   // it. While his ball is out flying (futBall) it wears the
@@ -8022,6 +8281,199 @@ function drawNarutoClone(cl){
   drawLiamSprite(ctx, X, FEET, { naruto:true, air:false, punch:false, moving:cl.phase==='run', runFrame:Math.floor(cl.runPh)%2, t:t });
   if(pa.pants>0) drawPoopPants(X, FEET, pa);
   ctx.restore();
+}
+// RASENGAN (the #rasenganBtn button — pedido do Mike): NOT a new
+// power — one more button INSIDE the Naruto power, beside the clone
+// jutsu, the Naruto-shaped poop, the poop house and the poop car.
+// APERTA and the charge sequence starts:
+//  • Naruto pulls his hand BACK and a blue spinning RASENGAN sphere
+//    starts forming in it, swelling as the charge builds;
+//  • a shadow CLONE poofs in beside him (the clone jutsu's smoke!),
+//    puts BOTH hands on the sphere and helps him form it;
+//  • the canonical recorded shout "Rasengan!!" plays (sRasenganVoice);
+//  • when the sphere is FULLY FORMED the clone poofs away again and
+//    the Rasengan STAYS in Naruto's hand — he plays on normally with
+//    the glowing blue ball in his hand — until it TOUCHES an enemy:
+//    then a HUGE blue spiral RASENGAN EXPLOSION goes off and defeats
+//    EVERY bicho on screen and around him (the standard defeat flow:
+//    coins and points, via killByExplosion).
+// ONE Rasengan at a time: while charging or while one rides in his
+// hand, tapping the button again does NOTHING. Changing power (or
+// back to normal Liam) cancels EVERYTHING — sphere gone, charge
+// clone gone, state reset (rasenganCancel, called from
+// activatePower / endPower / reset like the other cancels).
+function rasenganHandPos(){
+  // Where the sphere sits: BEHIND Naruto while he charges it (a mão
+  // pra trás!), in his FRONT hand once it is formed and riding.
+  var face=liam.face||1;
+  if(rasengan && rasengan.phase==='charge') return { x:liam.x+17-face*21, y:liam.y-29, face:face };
+  return { x:liam.x+17+face*21, y:liam.y-29, face:face };
+}
+function rasenganAction(){
+  ac();
+  if(power!=='naruto') return; // safety: the Rasengan button only exists for Naruto Peidando
+  if(rasengan) return; // ONE at a time: already charging, or one is formed in his hand — extra taps do nothing
+  if(toiletSeq) return;
+  rasengan={ phase:'charge', t:0, dur:1700 };
+  var hp=rasenganHandPos();
+  var cloneCx=hp.x-hp.face*30, feetY=Math.round(liam.y);
+  // POOF! The helping CLONE appears beside Naruto in a cloud of the
+  // clone jutsu's ninja smoke, hands on the forming sphere!
+  for(var si=0;si<5;si++) smokePuffs.push({x:cloneCx+(Math.random()-0.5)*42, y:feetY-14-Math.random()*24, r:6+Math.random()*8, life:600+Math.random()*320, maxLife:920, vx:(Math.random()-0.5)*0.5, vy:-0.5-Math.random()*0.5});
+  burst(cloneCx, feetY-24, ['#ffffff','#a8ecff','#29b6f6'], 7, 2.2);
+  sRasenganVoice(); // the canonical shout: "RASENGAN!!"
+  floater(liam.x+17, liam.y-84, 'RASENGAN! 🌀', '#4fc3f7');
+  shake=Math.max(shake,2);
+  refreshPowerMenu(); // the button wears .charging while the sphere forms
+}
+function rasenganExplode(){
+  // THE BIG RASENGAN EXPLOSION: a huge blue spiral energy blast that
+  // defeats EVERY bicho on screen and around Naruto — each one goes
+  // through the STANDARD defeat flow (score + coins, killByExplosion).
+  var cx=liam.x+17, cy=liam.y-26;
+  rasengan=null; // the Rasengan is spent!
+  rasenganBlasts.push({x:cx, y:cy, t:0, dur:950, maxR:195});
+  if(rasenganBlasts.length>3) rasenganBlasts.shift();
+  explosionFlash=1;
+  shake=Math.max(shake,16);
+  sExplosion();
+  burst(cx, cy, ['#29b6f6','#4fc3f7','#a8ecff','#ffffff','#1565c0'], 34, 5.4);
+  burst(cx, cy, ['#29b6f6','#e1f5fe','#ffffff'], 16, 3.4);
+  floater(cx, cy-72, 'RASENGAN!!! 💥🌀', '#4fc3f7');
+  killByExplosion(cx, cy, Math.max(W,H)); // EVERY bicho on screen (and around him) goes down!
+  refreshPowerMenu(); // button back to normal — he can charge another one
+}
+function rasenganCancel(){
+  rasengan=null; // power changed: the sphere vanishes, the charge clone (drawn from this state) vanishes with it, and the next Naruto visit starts the Rasengan from zero
+}
+// SHURIKEN BUTTON (the #narutoStarBtn button — pedido do Mike): NOT
+// a toggle — SEGURA pra jogar, SOLTA pra parar. PRESS AND HOLD it and
+// Naruto throws shuriken non-stop (narutoStarHeld=true and the
+// update loop's naruto block throws at the old automatic rhythm);
+// RELEASE it (pointerup / pointercancel / pointerleave / touchend /
+// window blur — see the button wiring) and narutoStarHeld drops and
+// he stops AT ONCE. Naruto NEVER throws a star on his own: without
+// this button held, no shuriken leaves his hand — which is the whole
+// point: now he can walk right up to a bicho with a charged Rasengan
+// in his hand and make it explode on touch. Changing power (or back
+// to normal Liam) releases the hold too (narutoStarRelease, called
+// from activatePower / endPower like the pee/spit releases).
+function narutoStarPress(){
+  ac();
+  if(power!=='naruto') return; // safety: the shuriken button only exists for Naruto Peidando
+  if(narutoStarHeld) return; // already throwing — a second press changes nothing
+  narutoStarHeld=true; shurikenT=0; // the first star flies at once!
+  refreshPowerMenu(); // button glow on (.throwing) while held
+}
+function narutoStarRelease(){
+  if(!narutoStarHeld) return;
+  narutoStarHeld=false; // the stars stop NOW — not one more shuriken flies
+  refreshPowerMenu(); // button glow off
+}
+// DRAW THE CHARGE CLONE: the very same Naruto sprite (drawLiamSprite
+// with naruto:true), standing right BEHIND Naruto on the side his
+// hand is pulled back to, front arm stretched (punch pose) so BOTH
+// his hands rest on the forming sphere. Drawn BEFORE the real Naruto
+// (see render), like the jutsu clones. He follows Naruto frame by
+// frame — he is glued to the sphere he is helping to form.
+function drawRasenganClone(){
+  if(!rasengan || rasengan.phase!=='charge') return;
+  var hp=rasenganHandPos();
+  var X=Math.round(hp.x-hp.face*30)-18, FEET=Math.round(liam.y);
+  ctx.fillStyle='rgba(0,0,0,0.22)';
+  ctx.fillRect(X+3, FEET+4, 30, 3); // his little shadow
+  ctx.save();
+  if(hp.face<0){ var cxm=X+18; ctx.translate(cxm,0); ctx.scale(-1,1); ctx.translate(-cxm,0); }
+  drawLiamSprite(ctx, X, FEET, { naruto:true, air:false, punch:true, moving:false, runFrame:0, t:t });
+  ctx.restore();
+}
+// DRAW THE RASENGAN SPHERE: a glowing blue ball with white SPIRAL
+// arcs whipping around it (faster and bigger as the charge builds),
+// a white-hot core, and the hands holding it — Naruto's own hand on
+// his side of the sphere and, while charging, the clone's hands on
+// the other side. Drawn AFTER the real Naruto (see render) so the
+// sphere shines right in his hand.
+function drawRasenganOrb(){
+  if(!rasengan) return;
+  var hp=rasenganHandPos();
+  var prog = rasengan.phase==='charge'? Math.min(1, rasengan.t/rasengan.dur) : 1;
+  var r = rasengan.phase==='charge'? 4+10*prog : 13+Math.sin(t*0.35)*1.3;
+  var ox=hp.x, oy=hp.y + (rasengan.phase==='ready'? Math.sin(t*0.22)*1.2 : 0);
+  ctx.save();
+  // the blue energy GLOW around the sphere
+  var gr=ctx.createRadialGradient(ox,oy,1,ox,oy,r*2.6);
+  gr.addColorStop(0,'rgba(225,245,254,0.85)');
+  gr.addColorStop(0.35,'rgba(79,195,247,0.55)');
+  gr.addColorStop(1,'rgba(21,101,192,0)');
+  ctx.fillStyle=gr;
+  ctx.beginPath(); ctx.arc(ox,oy,r*2.6,0,7); ctx.fill();
+  // sphere body, layered light → deep blue
+  ctx.fillStyle='#29b6f6'; ctx.beginPath(); ctx.arc(ox,oy,r,0,7); ctx.fill();
+  ctx.fillStyle='#4fc3f7'; ctx.beginPath(); ctx.arc(ox,oy,r*0.78,0,7); ctx.fill();
+  // the SPINNING spiral arcs — the Rasengan signature!
+  var spin=t*(rasengan.phase==='charge'? 0.55 : 0.4);
+  ctx.strokeStyle='#ffffff'; ctx.lineCap='round';
+  for(var ai=0;ai<3;ai++){
+    var a0=spin+ai*(Math.PI*2/3);
+    ctx.lineWidth=2.4;
+    ctx.beginPath(); ctx.arc(ox,oy,r*0.62,a0,a0+1.9); ctx.stroke();
+    ctx.lineWidth=1.7;
+    ctx.beginPath(); ctx.arc(ox,oy,r*0.34,a0+2.4,a0+4.4); ctx.stroke();
+  }
+  // white-hot core + a little shine
+  ctx.fillStyle='#ffffff'; ctx.beginPath(); ctx.arc(ox,oy,r*0.3,0,7); ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,0.85)'; ctx.beginPath(); ctx.arc(ox-r*0.3,oy-r*0.35,r*0.16,0,7); ctx.fill();
+  ctx.restore();
+  // THE HANDS holding the sphere: Naruto's own hand on HIS side of
+  // the ball (behind him while charging, in front once it rides in
+  // his front hand) — and the CLONE's hands on the far side while
+  // the charge lasts.
+  ctx.fillStyle='#ffcf9e';
+  var handSign = rasengan.phase==='charge'? 1 : -1;
+  ctx.beginPath(); ctx.arc(ox+handSign*hp.face*r*0.85, oy+2, 3.2, 0, 7); ctx.fill();
+  if(rasengan.phase==='charge'){ ctx.beginPath(); ctx.arc(ox-hp.face*r*0.85, oy+2, 3.2, 0, 7); ctx.fill(); }
+}
+// DRAW THE RASENGAN BLASTS: a HUGE blue spiral explosion — layered
+// blue energy ball ballooning out, a shockwave ring racing ahead,
+// and long white SPIRAL ARMS whipping around it as it fades (the
+// fireball draw's blue Rasengan twin).
+function drawRasenganBlasts(){
+  for(var i=0;i<rasenganBlasts.length;i++){ var rb=rasenganBlasts[i];
+    var exp=Math.min(1, rb.t/rb.dur);
+    var bR=rb.maxR*Math.min(1, rb.t/150)*(1+Math.sin(t*0.6+i)*0.03);
+    var bA=exp<0.5? 1 : 1-(exp-0.5)/0.5;
+    // shockwave ring — expands PAST the energy ball and fades
+    var swR=rb.maxR*1.5*Math.min(1, rb.t/320);
+    ctx.globalAlpha=Math.max(0,(1-rb.t/320))*0.85;
+    ctx.strokeStyle='#e1f5fe'; ctx.lineWidth=3;
+    ctx.beginPath(); ctx.arc(rb.x,rb.y,swR,0,7); ctx.stroke();
+    ctx.strokeStyle='#29b6f6'; ctx.lineWidth=1.5;
+    ctx.beginPath(); ctx.arc(rb.x,rb.y,swR*0.85,0,7); ctx.stroke();
+    ctx.globalAlpha=1;
+    // layered blue energy ball (outer → core)
+    ctx.globalAlpha=0.5*bA; ctx.fillStyle='#1565c0';
+    ctx.beginPath(); ctx.arc(rb.x,rb.y,bR,0,7); ctx.fill();
+    ctx.globalAlpha=0.7*bA; ctx.fillStyle='#29b6f6';
+    ctx.beginPath(); ctx.arc(rb.x,rb.y,bR*0.8,0,7); ctx.fill();
+    ctx.beginPath(); ctx.arc(rb.x-bR*0.3,rb.y+bR*0.1,bR*0.48,0,7); ctx.fill();
+    ctx.beginPath(); ctx.arc(rb.x+bR*0.32,rb.y-bR*0.14,bR*0.44,0,7); ctx.fill();
+    ctx.globalAlpha=0.9*bA; ctx.fillStyle='#4fc3f7';
+    ctx.beginPath(); ctx.arc(rb.x,rb.y,bR*0.58,0,7); ctx.fill();
+    ctx.fillStyle='#a8ecff';
+    ctx.beginPath(); ctx.arc(rb.x,rb.y,bR*0.4,0,7); ctx.fill();
+    if(exp<0.35){ ctx.fillStyle='#ffffff'; ctx.beginPath(); ctx.arc(rb.x,rb.y,bR*0.24*(1-exp),0,7); ctx.fill(); } // blinding white core at the start!
+    ctx.globalAlpha=1;
+    // the SPIRAL ARMS whipping around the blast — pure Rasengan!
+    ctx.strokeStyle='rgba(225,245,254,'+(0.85*bA)+')'; ctx.lineCap='round';
+    for(var sai=0;sai<4;sai++){
+      var sa=t*0.9+sai*(Math.PI/2)+i;
+      ctx.lineWidth=3.4;
+      ctx.beginPath(); ctx.arc(rb.x,rb.y,bR*0.92,sa,sa+1.5); ctx.stroke();
+      ctx.lineWidth=2.2;
+      ctx.beginPath(); ctx.arc(rb.x,rb.y,bR*1.12,sa+0.7,sa+1.9); ctx.stroke();
+    }
+    ctx.globalAlpha=1;
+  }
 }
 // COCÔ EXPLOSIVO (pedido do dono): when NORMAL LIAM's THROWN cocô hits
 // the GROUND (or a platform top) it does NOT just splash — it EXPLODES!
@@ -9488,7 +9940,7 @@ function summonPickup(){
   floater(liam.x+17, liam.y-74, 'PICKUP! 🚙', '#ffffff');
 }
 function togglePower(kind){
-  ac(); unlockJackpot(); unlockPowerVoices();
+  ac(); unlockJackpot(); unlockPowerVoices(); unlockRasenganVoice();
   if(power===kind){ // tapping the SAME power again switches it OFF — no voice clip
     endPower(false);
     closePowerMenu();
@@ -9549,7 +10001,7 @@ function closePowerMenu(){
       grid.appendChild(b);
     })(POWER_MENU[i][0], POWER_MENU[i][1]);
   }
-  document.getElementById('atomBtn').addEventListener('click',function(e){ e.stopPropagation(); ac(); unlockJackpot(); unlockPowerVoices(); openPowerMenu(); });
+  document.getElementById('atomBtn').addEventListener('click',function(e){ e.stopPropagation(); ac(); unlockJackpot(); unlockPowerVoices(); unlockRasenganVoice(); openPowerMenu(); });
   var poopBtnEl=document.getElementById('poopBtn');
   poopBtnEl.addEventListener('click',function(e){ e.stopPropagation(); if(power!=='dino' && power!=='naruto') manualPoop(); }); // the dino's and Naruto's poops come from the holds below, never from this click
   // DINOSSAURO HOLD-TO-GROW + NARUTO HOLD-TO-REPEAT wiring: pressing the
@@ -9636,10 +10088,26 @@ function closePowerMenu(){
   document.getElementById('fireBtn').addEventListener('click',function(e){ e.stopPropagation(); spitFireball(); });
   document.getElementById('hugBtn').addEventListener('click',function(e){ e.stopPropagation(); huggyHugAction(); });
   document.getElementById('bonkBtn').addEventListener('click',function(e){ e.stopPropagation(); tungBonkAction(); });
+  document.getElementById('buddyBtn').addEventListener('click',function(e){ e.stopPropagation(); batataoBuddyAction(); });
   document.getElementById('kickBtn').addEventListener('click',function(e){ e.stopPropagation(); kickBallAction(); });
   document.getElementById('impBtn').addEventListener('click',function(e){ e.stopPropagation(); throwImpAction(); });
   document.getElementById('cloneBtn').addEventListener('click',function(e){ e.stopPropagation(); summonNarutoClones(); });
   document.getElementById('narutoPoopBtn').addEventListener('click',function(e){ e.stopPropagation(); narutoFigurePoop(); });
+  document.getElementById('rasenganBtn').addEventListener('click',function(e){ e.stopPropagation(); rasenganAction(); });
+  // NARUTO SHURIKEN BUTTON wiring — HOLD-TO-THROW, so (like the pee
+  // and fly buttons) it runs on press/release events, NEVER on
+  // click: pressing starts the shuriken stream, releasing ANYWHERE
+  // stops it at once. No toggle: let go and the stars stop.
+  var narutoStarBtnEl=document.getElementById('narutoStarBtn');
+  narutoStarBtnEl.addEventListener('pointerdown',function(e){ e.stopPropagation(); if(e.preventDefault) e.preventDefault(); narutoStarPress(); });
+  narutoStarBtnEl.addEventListener('pointerleave',function(){ narutoStarRelease(); });
+  narutoStarBtnEl.addEventListener('touchstart',function(e){ e.stopPropagation(); narutoStarPress(); },{passive:true});
+  narutoStarBtnEl.addEventListener('touchend',function(){ narutoStarRelease(); narutoStarTouchEndAt=Date.now(); });
+  narutoStarBtnEl.addEventListener('mousedown',function(e){ e.stopPropagation(); if(Date.now()-narutoStarTouchEndAt>1000) narutoStarPress(); }); // the >1000ms guard skips the emulated mousedown fired right after a touch
+  narutoStarBtnEl.addEventListener('mouseup',function(){ narutoStarRelease(); });
+  window.addEventListener('pointerup',function(){ narutoStarRelease(); });
+  window.addEventListener('pointercancel',function(){ narutoStarRelease(); });
+  window.addEventListener('blur',function(){ narutoStarRelease(); });
   document.getElementById('swordBtn').addEventListener('click',function(e){ e.stopPropagation(); setNinjaWeapon('swords'); });
   document.getElementById('nunchuckBtn').addEventListener('click',function(e){ e.stopPropagation(); setNinjaWeapon('nunchucks'); });
   document.getElementById('staffBtn').addEventListener('click',function(e){ e.stopPropagation(); setNinjaWeapon('staff'); });
@@ -10273,6 +10741,42 @@ function update(dt){
       if(cl2.x<-70 || cl2.x>W+70){ narutoClones.splice(cli,1); if(!narutoClones.length) refreshPowerMenu(); } // off the screen: gone!
     }
   }
+  // ---- NARUTO'S RASENGAN (the #rasenganBtn button): the charge
+  // clock and the held sphere. While CHARGING, blue energy sparks
+  // spiral INTO the swelling sphere and a rising whine climbs with
+  // it; at FULL charge the helping clone POOFS away (the clone
+  // jutsu's smoke!), the sphere is formed and the button lights up
+  // .ready. While READY the sphere rides in Naruto's hand — and the
+  // moment it (or Naruto himself) TOUCHES a bicho it DETONATES:
+  // rasenganExplode wipes EVERY bicho on screen. The blasts
+  // (rasenganBlasts) just play out and scroll with the world.
+  if(narutoStarHeld && power!=='naruto'){ narutoStarRelease(); } // safety net: no shuriken stream without Naruto (form changes already release the hold)
+  if(rasengan){
+    if(power!=='naruto'){ rasenganCancel(); refreshPowerMenu(); } // safety net: no Rasengan without Naruto (form changes already cancel it)
+    else if(rasengan.phase==='charge'){
+      rasengan.t+=dt;
+      var rp=rasenganHandPos();
+      if(frame%3===0){ particles.push({x:rp.x+(Math.random()-0.5)*28, y:rp.y+(Math.random()-0.5)*28, vx:(Math.random()-0.5)*0.8, vy:-0.6-Math.random()*0.8, g:-0.01, life:12+Math.random()*10, c:['#29b6f6','#4fc3f7','#a8ecff','#ffffff'][Math.floor(Math.random()*4)], s:2+Math.floor(Math.random()*3)}); } // energy sparks feeding the sphere!
+      if(frame%9===0) beep(240+(rasengan.t/rasengan.dur)*620, .07, 'sawtooth', .028, 160); // the rising charge whine!
+      if(rasengan.t>=rasengan.dur){
+        // FULLY FORMED! The clone POOFS away in his cloud of smoke!
+        var cloneCx2=rp.x-rp.face*30;
+        for(var rsi=0;rsi<5;rsi++) smokePuffs.push({x:cloneCx2+(Math.random()-0.5)*42, y:liam.y-14-Math.random()*24, r:6+Math.random()*8, life:600+Math.random()*320, maxLife:920, vx:(Math.random()-0.5)*0.5, vy:-0.5-Math.random()*0.5});
+        burst(cloneCx2, liam.y-24, ['#ffffff','#a8ecff','#29b6f6'], 7, 2.2);
+        rasengan.phase='ready';
+        floater(liam.x+17, liam.y-84, 'RASENGAN PRONTO! 🌀', '#4fc3f7');
+        beep(920,.16,'square',.06,380);
+        refreshPowerMenu(); // button: .charging off, .ready glow on
+      }
+    } else { // 'ready': riding in his hand — ANY bicho he touches detonates it!
+      var rp2=rasenganHandPos();
+      for(var rbi=0;rbi<robots.length;rbi++){ var rbr=robots[rbi]; if(rbr.squashed || rbr.launched) continue; var rbTop=robotTop(rbr);
+        if(rp2.x+18 > rbr.x-4 && rp2.x-18 < rbr.x+rbr.w+4 && rp2.y+18 > rbTop-4 && rp2.y-18 < rbTop+rbr.h+4){ rasenganExplode(); break; } // the SPHERE touched a bicho!
+        if(liam.x+liam.w > rbr.x && liam.x < rbr.x+rbr.w && liam.y > rbTop && liam.y-liam.h < rbTop+rbr.h){ rasenganExplode(); break; } // …or Naruto himself bumped into one — encostou!
+      }
+    }
+  }
+  for(var rxi=rasenganBlasts.length-1;rxi>=0;rxi--){ var rx2=rasenganBlasts[rxi]; rx2.t+=dt; rx2.x-=scroll; if(rx2.t>=rx2.dur) rasenganBlasts.splice(rxi,1); }
   // ---- COCOZINHOS in the world: sit ~30s, then fade — EXCEPT
   // NARUTO's, which NEVER expire (skipped below): his tower is forever.
   // EXACT-SPOT RULE (correção do dono): no poop moves on its own —
@@ -11043,7 +11547,26 @@ function update(dt){
         var armLh=20+62, clubLh=16+78;
         var tipX=shXh+tg.dir*Math.cos(0.30)*(armLh+clubLh), tipY=shYh+Math.sin(0.30)*(armLh+clubLh);
         var hitR = (tgT && Math.abs((tgT.x+tgT.w/2)-tipX)<95 && Math.abs((robotTop(tgT))-tipY)<110)? tgT : null;
-        if(hitR){
+        if(tg.buddy && batataoBuddy){
+          // PAULADA NO COCOZÃO: the giant club lands right on the
+          // companion — he EXPLODES in a huge brown poop splash
+          // (espirro de cocô pra todo lado!) and is GONE completely:
+          // companion state fully cleared, the buddy button's .out
+          // glow goes off (refreshPowerMenu) and the next cocozão
+          // called is born small again (scale resets on spawn).
+          var bbX=batataoBuddy.x, bbY=batataoBuddy.y-24*(batataoBuddy.scale||1);
+          sBonk(); sFart(true); shake=Math.max(shake,9);
+          var bbCols=['#8d5524','#b07a3f','#5d3a16','#a9713a','#7cb342','#d29a55'];
+          burst(bbX, bbY, bbCols, 34, 5.2); // the BIG brown splash!
+          burst(bbX, bbY, bbCols, 22, 3.4);
+          for(var bxi=0;bxi<10;bxi++) particles.push({x:bbX+(Math.random()-0.5)*30, y:bbY+(Math.random()-0.5)*20, vx:(Math.random()-0.5)*4.4, vy:-1.5-Math.random()*2.6, g:0.12, life:34+Math.random()*18, c:bbCols[bxi%bbCols.length], s:3+Math.floor(Math.random()*3)}); // pedaços de cocô voando pra todo lado!
+          for(var bgx=0;bgx<3;bgx++) gasClouds.push({x:bbX+(Math.random()-0.5)*36, y:bbY-6-Math.random()*10, r:6, maxR:22+Math.random()*8, life:1100, maxLife:1100, vx:(Math.random()-0.5)*0.4, vy:-0.4-Math.random()*0.3}); // the fedor cloud the explosion leaves behind!
+          if(gasClouds.length>26) gasClouds.splice(0, gasClouds.length-26);
+          floater(bbX-30, bbY-52, 'COCOZÃO EXPLODIU! 💩💥', '#d29a55');
+          batataoBuddyCancel(); // EXPLODIU E SUMIU — companion state fully cleared!
+          refreshPowerMenu();
+        }
+        else if(hitR){
           var hTop=robotTop(hitR);
           sBonk(); shake=Math.max(shake,8);
           burst(hitR.x+hitR.w/2, hTop-4, ['#ffd23e','#ffffff','#b07a3f','#d29a55'],18,3.6); // STARS + wood chips off the bonked head!
@@ -11074,6 +11597,94 @@ function update(dt){
       if(tg.t>=230){ tungBonk=null; tungCd=260; refreshPowerMenu(); }
     }
     else { tungBonk=null; refreshPowerMenu(); }
+  }
+  // ---- COCOZÃO BATATÃO (the #buddyBtn companion of PODER BATATÃO):
+  // the whole life of the companion runs here — SEGUIR (he walks /
+  // hops along behind the Batatão, on the ground and platforms,
+  // keeping a small distance), ABRAÇO (when he reaches the Batatão
+  // while the Batatão stands STILL, he wraps his little arms around
+  // him — coraçõezinhos! — and STAYS hugged until the Batatão moves
+  // again; then he SOLTA o abraço and goes right back to following)
+  // and PEIDOS (every little while, the shared fart system: sFart's
+  // varied sounds + greenish gas clouds, igual ao Cocozão). His
+  // SIZE lives here too: bb.scale (set by CRESCER A CADA APERTO in
+  // batataoBuddyAction) widens the follow / hug distances so the
+  // gaps stay the same at any size, bb.growPop counts down the
+  // growth POP, and the CASSETADA can EXPLODE him (see the bonk
+  // pass above) — after which he is simply gone from here.
+  if(power!=='tung' && batataoBuddy){ batataoBuddy=null; refreshPowerMenu(); } // safety net: no companion without Batatão (form changes already remove him in tungCancel)
+  if(batataoBuddy){ var bb=batataoBuddy; bb.t+=dt;
+    if(bb.growPop>0) bb.growPop=Math.max(0, bb.growPop-dt); // the growth POP bounce counts down (drawBatataoBuddy does the squash-and-stretch)
+    var bbSc=bb.scale||1, bbHalf=19*bbSc; // his CURRENT size: the follow / hug distances below keep the same gaps at any size — at scale 1 they are exactly the old numbers
+    bb.x-=scroll; // he lives in the scrolling world, like everybody else
+    var blx=liam.x+17; // the Batatão's center
+    var liamStill = !liam.moving && (liam.onGround || liam.onPlatform || liam.onPoop);
+    if(bb.hugging){
+      // ABRAÇADO: snuggled against the Batatão's side, little arms
+      // wrapped around him, coraçõezinhos floating up — he STAYS
+      // hugged while the Batatão stands still. The moment the
+      // Batatão walks / moves (or jumps away to another floor), he
+      // SOLTA o abraço and goes back to following!
+      if(liam.moving || Math.abs(liam.y-bb.y)>26 || Math.abs(blx-bb.x)>(45+bbHalf)){ bb.hugging=false; }
+      else {
+        bb.x=blx-(liam.face||1)*(2+bbHalf); // glued to his side, facing him!
+        bb.face=(liam.face||1);
+        bb.y=liam.y; bb.vy=0; bb.moving=false;
+        bb.heartT-=dt;
+        if(bb.heartT<=0){ bb.heartT=650+Math.random()*350; floater(bb.x+(liam.face||1)*8-4, bb.y-66*bbSc-Math.random()*8, '💗', '#ff8ac2'); }
+      }
+    }
+    if(!bb.hugging){
+      // SEGUIR: his spot is a little BEHIND the Batatão (opposite the
+      // way he faces), keeping a small distance — and the farther
+      // behind he falls, the faster he hurries to catch up!
+      var btx=blx-(liam.face||1)*(27+bbHalf);
+      var bdx=btx-bb.x, bFar=Math.abs(bdx);
+      var bsp=(bFar>170? 5.2 : (bFar>80? 3.6 : 2.5))*f;
+      bb.moving=false;
+      if(bFar>7){
+        bb.moving=true; bb.face= bdx>0? 1 : -1;
+        bb.x += bdx>0? Math.min(bsp,bFar) : -Math.min(bsp,bFar);
+      }
+      // gravity + landing on the GROUND / PLATFORMS — the same
+      // landing math the Gigantão's Imp uses on his walk back.
+      var bbSupport=null;
+      if(bb.y>=GROUND) bbSupport=GROUND;
+      else { for(var bpi=0;bpi<platforms.length;bpi++){ var bpl=platforms[bpi]; if(bb.x>=bpl.x-4 && bb.x<=bpl.x+bpl.w+4 && Math.abs(bb.y-bpl.y)<3){ bbSupport=bpl.y; break; } } }
+      if(bbSupport!==null && bb.vy>=0){
+        bb.y=bbSupport;
+        // PULINHOS: while he walks along, he keeps making happy
+        // little hops on his perninhas!
+        bb.hopT-=dt;
+        if(bb.moving && bb.hopT<=0){ bb.hopT=250; bb.vy=-3.1; bb.y-=1; }
+        else bb.vy=0;
+      } else {
+        bb.vy+=0.3*f; if(bb.vy>9) bb.vy=9;
+        var bbPrevY=bb.y; bb.y+=bb.vy*f;
+        var bbLand=null;
+        if(bb.y>=GROUND) bbLand=GROUND;
+        else if(bb.vy>0){ for(var bpi2=0;bpi2<platforms.length;bpi2++){ var bpl2=platforms[bpi2]; if(bb.x>=bpl2.x-4 && bb.x<=bpl2.x+bpl2.w+4 && bb.y>=bpl2.y && bbPrevY<=bpl2.y+2){ bbLand=bpl2.y; break; } } }
+        if(bbLand!==null){ bb.y=bbLand; bb.vy=0; }
+        if(bb.y>H+40){ bb.y=GROUND; bb.vy=0; } // fell off the world somehow — he scampers back at ground level!
+      }
+      // ABRAÇO: he has caught up to his spot beside the Batatão, on
+      // the same floor, while the Batatão stands STILL → he wraps
+      // his little arms around him and stays hugged!
+      if(liamStill && !bb.moving && Math.abs(blx-bb.x)<(39+bbHalf) && Math.abs(liam.y-bb.y)<24 && bb.vy===0){
+        bb.hugging=true; bb.heartT=0;
+        burst(bb.x+(liam.face||1)*10, bb.y-38, ['#ff8ac2','#ffd23e','#ffffff'],7,1.8); // ABRAÇO!
+      }
+    }
+    // PEIDOS: every little while the Cocozão Batatão lets one out —
+    // the SHARED fart system (sFart's varied fart sounds + the
+    // greenish gasClouds), exactly like the Cocozão power's farts!
+    bb.fartT-=dt;
+    if(bb.fartT<=0){
+      bb.fartT=2400+Math.random()*2600; sFart(false);
+      gasClouds.push({x:bb.x-bb.face*(4+9*bbSc)+(Math.random()-0.5)*6, y:bb.y-12-Math.random()*8, r:5, maxR:15+Math.random()*9, life:950, maxLife:950, vx:-bb.face*(0.25+Math.random()*0.3), vy:-0.25-Math.random()*0.3});
+      if(gasClouds.length>26) gasClouds.shift();
+      burst(bb.x-bb.face*(3+9*bbSc), bb.y-6, ['#7cb342','#aed581','#c0ca33'],6,1.8);
+    }
   }
   // ---- SMOKE PUFFS: rise, swell and fade (summon poof + exhaust) ----
   for(var si2=smokePuffs.length-1;si2>=0;si2--){ var sp2=smokePuffs[si2];
@@ -11578,13 +12189,22 @@ function update(dt){
     if(liam.moving && (liam.onGround||liam.onPlatform) && frame%16===0){ shake=Math.max(shake,2.2); burst(liam.x+17,liam.y+2,['#9be06e','#6d4c2f'],5,1.8); }
   }
   if(power==='naruto'){
-    // NARUTO throws SHURIKEN non-stop in the direction he faces!
-    shurikenT-=dt;
-    if(shurikenT<=0){
-      shurikenT=380; sLaser();
-      var ndir=liam.face;
-      lasers.push({x: ndir>0? liam.x+liam.w+2 : liam.x-18, y: liam.y-32, vx: ndir*11, life:55, shk:true});
-      burst(liam.x+(ndir>0?liam.w+4:-4), liam.y-32, ['#cfd8dc','#ffd94a','#fff'],4,1.6);
+    // NARUTO throws SHURIKEN in the direction he faces — but ONLY
+    // while the player is HOLDING the #narutoStarBtn star button
+    // (narutoStarHeld, pedido do Mike)! He NEVER throws a star on
+    // his own anymore: the automatic stars killed bichos from far
+    // away, so he could never walk up to one with a charged
+    // Rasengan in his hand and make it explode on touch. Held =
+    // stars fly non-stop at the same old rhythm (380ms) with the
+    // same old star; released = not one more star leaves his hand.
+    if(narutoStarHeld){
+      shurikenT-=dt;
+      if(shurikenT<=0){
+        shurikenT=380; sLaser();
+        var ndir=liam.face;
+        lasers.push({x: ndir>0? liam.x+liam.w+2 : liam.x-18, y: liam.y-32, vx: ndir*11, life:55, shk:true});
+        burst(liam.x+(ndir>0?liam.w+4:-4), liam.y-32, ['#cfd8dc','#ffd94a','#fff'],4,1.6);
+      }
     }
   }
   if(power==='dragon'){
@@ -12781,6 +13401,9 @@ function render(){
   // NARUTO'S SHADOW CLONES (drawn BEFORE the real Naruto, so the
   // original always stands out in front of his ten copies)
   for(i=0;i<narutoClones.length;i++) drawNarutoClone(narutoClones[i]);
+  // NARUTO'S RASENGAN CHARGE CLONE (drawn BEFORE the real Naruto too,
+  // right beside him, hands on the forming sphere — see drawRasenganClone)
+  drawRasenganClone();
   // FESTINHA: the bleacher stage + the whole dancing cast go BEHIND
   // Liam and Dina — the chorus behind the stars of the show.
   if(partyShow) drawPartyDancers();
@@ -12789,12 +13412,20 @@ function render(){
   // BEHIND Liam and Dina too — the chorus behind the stars.
   if(potinhoShow){ drawPotinhoPotties(); drawPotinhoTrio(); drawPotinhoFinale(); }
   drawLiam();
+  // NARUTO'S RASENGAN SPHERE (drawn right AFTER the real Naruto, so
+  // the glowing blue ball shines in his hand — behind him while he
+  // charges it, in his front hand once formed; see drawRasenganOrb)
+  drawRasenganOrb();
   // HUGGY WUGGY'S BRAÇÃO: the stretched long arm, the flying paw and
   // the squeeze-hug wrapped around the grabbed bicho (see drawHuggyArm)
   if(huggyHug) drawHuggyArm();
   // TUNG TUNG SAHUR'S BRAÇÃO GRANDÃO: the grown giant arm and the
   // PORRETE GIGANTÃO swinging down over everything (see drawTungBonk)
   if(tungBonk) drawTungBonk();
+  // PODER BATATÃO'S COMPANION: the COCOZÃO BATATÃO, drawn right
+  // AFTER Liam (and the bonk) so when he HUGS the Batatão his
+  // little stretched arm wraps OVER him — mosquinha fedida e tudo!
+  if(batataoBuddy) drawBatataoBuddy();
   // TIO MIKE'S GUEST: the real little Liam, drawn right AFTER (in
   // front of) the main character during his fart-in-the-face visit.
   if(guestLiam) drawGuestLiam();
@@ -12929,6 +13560,9 @@ function render(){
     ctx.beginPath(); ctx.ellipse(ex2.x-eR*0.4-fl1,ex2.y-6-eR*0.8, eR*0.11, eR*0.2, 0, 0, 7); ctx.fill();
     ctx.beginPath(); ctx.ellipse(ex2.x+eR*0.42+fl1,ex2.y-6-eR*0.78, eR*0.1, eR*0.18, 0, 0, 7); ctx.fill();
   }
+  // RASENGAN BLASTS: the huge blue spiral explosions of a detonated
+  // Rasengan, drawn with the other explosions (see drawRasenganBlasts)
+  drawRasenganBlasts();
   // BATMAN'S HOMING BATS on the hunt: little black bats with FLAPPING
   // wings, pointy ears and glowing yellow eyes, curving after the bichos!
   for(i=0;i<homingBats.length;i++){ var hb2=homingBats[i];
