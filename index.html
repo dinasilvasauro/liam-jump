@@ -481,6 +481,23 @@
   #goofyTripBtn:active{box-shadow:0 1px 0 #000, inset 0 0 0 2px #ffffff;}
   #goofyCarBtn{top:322px;background:radial-gradient(circle at 50% 42%, #ef9a9a 0%, #c62828 55%, #5d0d0d 100%);box-shadow:0 3px 0 #000, inset 0 0 0 2px #ffd23e, 0 0 14px rgba(198,40,40,.75);}
   #goofyCarBtn:active{box-shadow:0 1px 0 #000, inset 0 0 0 2px #ffd23e;}
+  /* MICKEY MOUSE'S FIVE BUTTONS — same right-hand column and slots as
+     the Pateta's five (90 / 148 / 206 / 264 / 322), visible ONLY while
+     the Mickey power is active (see refreshPowerMenu). */
+  .mickeyBtn{position:absolute;right:14px;z-index:20;width:50px;height:50px;border-radius:50%;border:3px solid #000;cursor:pointer;display:none;align-items:center;justify-content:center;padding:0;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:none;}
+  .mickeyBtn:active{transform:translateY(2px);}
+  .mickeyBtn svg{width:38px;height:38px;overflow:visible;}
+  .mickeyBtn.busy{transform:scale(1.16);animation:flyGlow .5s steps(2) infinite alternate;}
+  #mickeyHatBtn{top:90px;background:radial-gradient(circle at 50% 42%, #90caf9 0%, #1e56c8 55%, #0d2a6b 100%);box-shadow:0 3px 0 #000, inset 0 0 0 2px #ffd23e, 0 0 14px rgba(30,86,200,.75);}
+  #mickeyHatBtn:active{box-shadow:0 1px 0 #000, inset 0 0 0 2px #ffd23e;}
+  #mickeyBalloonBtn{top:148px;background:radial-gradient(circle at 50% 42%, #ff9ec4 0%, #e53935 55%, #7a1010 100%);box-shadow:0 3px 0 #000, inset 0 0 0 2px #ffffff, 0 0 14px rgba(229,57,53,.75);}
+  #mickeyBalloonBtn:active{box-shadow:0 1px 0 #000, inset 0 0 0 2px #ffffff;}
+  #mickeyBandBtn{top:206px;background:radial-gradient(circle at 50% 42%, #ffe082 0%, #f2b81e 55%, #8a5c00 100%);box-shadow:0 3px 0 #000, inset 0 0 0 2px #ffffff, 0 0 14px rgba(242,184,30,.75);}
+  #mickeyBandBtn:active{box-shadow:0 1px 0 #000, inset 0 0 0 2px #ffffff;}
+  #mickeyCheeseBtn{top:264px;background:radial-gradient(circle at 50% 42%, #fff59d 0%, #ffd23e 55%, #c79400 100%);box-shadow:0 3px 0 #000, inset 0 0 0 2px #ffffff, 0 0 14px rgba(255,210,62,.75);}
+  #mickeyCheeseBtn:active{box-shadow:0 1px 0 #000, inset 0 0 0 2px #ffffff;}
+  #mickeyWhistleBtn{top:322px;background:radial-gradient(circle at 50% 42%, #cfd8dc 0%, #78909c 55%, #37474f 100%);box-shadow:0 3px 0 #000, inset 0 0 0 2px #1c1c22, 0 0 14px rgba(120,144,156,.75);}
+  #mickeyWhistleBtn:active{box-shadow:0 1px 0 #000, inset 0 0 0 2px #1c1c22;}
   /* SKELETON JACK'S SLEIGH BUTTON — in the poop-button slot (top
      slot), ONLY while SKELETON JACK is active: APERTA (tap) and
      Santa's sleigh flies in, picks him up and he rides it a little
@@ -633,6 +650,11 @@
   <button id="goofyFishBtn" class="goofyBtn" aria-label="Vara de pescar: o Pateta lança a linha longe e fisga o inimigo mais distante na direção que ele está olhando, puxando o bicho pra pertinho"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 42 Q20 20 42 6" stroke="#8d5524" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M42 6 Q44 16 40 22" stroke="#ffffff" stroke-width="1.6" fill="none"/><path d="M40 22 q4 3 1 6 q-3 2 -5 -1" stroke="#ffd23e" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="17" cy="31" r="3.4" fill="#263238"/><circle cx="17" cy="31" r="1.5" fill="#ffd23e"/><path d="M28 20 Q33 17 36 20" stroke="#e53935" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></button>
   <button id="goofyTripBtn" class="goofyBtn" aria-label="Tropeção: o Pateta tropeça e sai rolando que nem uma bola de boliche, atropelando os inimigos no caminho; depois levanta tontão"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="27" r="14" fill="#f07d18"/><path d="M12 20 Q24 12 36 20 L36 24 Q24 17 12 24 Z" fill="#2e9e4f"/><path d="M13 33 Q24 40 35 33 L33 39 Q24 44 15 39 Z" fill="#2246c8"/><circle cx="19" cy="25" r="2.2" fill="#ffffff"/><circle cx="29" cy="25" r="2.2" fill="#ffffff"/><circle cx="19.8" cy="25.6" r="1.1" fill="#263238"/><circle cx="29.8" cy="25.6" r="1.1" fill="#263238"/><path d="M6 8 Q10 4 14 7 M34 6 Q39 3 42 7" stroke="#ffffff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></button>
   <button id="goofyCarBtn" class="goofyBtn" aria-label="Jalopão: o carrinho velho do Pateta atravessa a tela inteira buzinando e atropela todos os inimigos no caminho"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 30 L9 18 Q10 14 15 13 L20 13 L23 6 Q24 4 27 4 L32 4 Q35 4 36 7 L38 13 L40 13 Q44 14 44 19 L44 30 L38 30 A6 6 0 0 0 26 30 L18 30 A6 6 0 0 0 6 30 Z" fill="#c62828"/><path d="M22 13 L24.4 7 L31 7 L33.4 13 Z" fill="#a8ecff"/><path d="M6 22 h38" stroke="#7a1010" stroke-width="2"/><circle cx="12" cy="31" r="6" fill="#263238"/><circle cx="12" cy="31" r="2.6" fill="#ffd23e"/><circle cx="32" cy="31" r="6" fill="#263238"/><circle cx="32" cy="31" r="2.6" fill="#ffd23e"/><rect x="42" y="24" width="3.4" height="3.4" fill="#ffd23e"/><path d="M2 12 Q0 8 3 5" stroke="#ffffff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+  <button id="mickeyHatBtn" class="mickeyBtn" aria-label="Chapéu de Feiticeiro: o Mickey Aprendiz de Feiticeiro põe o chapéu de mago azul com estrelas e invoca vassouras mágicas que marcham pela tela carregando baldes, varrendo pra longe todo inimigo que encostarem"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2 L34 30 L14 30 Z" fill="#1e56c8"/><path d="M24 2 L29 17 L19 17 Z" fill="#2f6bff"/><path d="M10 30 h28 l3 5 H7 Z" fill="#0d2a6b"/><circle cx="21" cy="20" r="1.8" fill="#ffd23e"/><path d="M27 24 l1 2.4 2.4 1 -2.4 1 -1 2.4 -1 -2.4 -2.4 -1 2.4 -1 Z" fill="#ffffff"/><circle cx="25.6" cy="12" r="1.3" fill="#ffffff"/><path d="M31 40 q3 -3 6 -1 M36 43 q3 -2 5 0" stroke="#ffffff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button>
+  <button id="mickeyBalloonBtn" class="mickeyBtn" aria-label="Balões: o Mickey solta um punhado de balões coloridos que voam até os inimigos mais próximos, agarram eles e carregam eles pra cima, pra fora da tela"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="14" cy="13" rx="7" ry="9" fill="#e53935"/><ellipse cx="12" cy="10" rx="2.4" ry="3.4" fill="#ff8a80"/><ellipse cx="26" cy="9" rx="7" ry="9" fill="#ffd23e"/><ellipse cx="24" cy="6" rx="2.4" ry="3.4" fill="#fff59d"/><ellipse cx="37" cy="14" rx="6.4" ry="8.4" fill="#42a5f5"/><ellipse cx="35" cy="11" rx="2.2" ry="3.2" fill="#90caf9"/><path d="M14 22 q-2 6 1 10 M26 18 q2 7 0 12 M37 22 q2 5 0 9" stroke="#ffffff" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M15 32 q9 8 21 -1" stroke="#ffffff" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="25" cy="38" r="4.6" fill="#ffffff"/><circle cx="21.6" cy="35.4" r="2.6" fill="#1c1c22"/><circle cx="28.4" cy="35.4" r="2.6" fill="#1c1c22"/></svg></button>
+  <button id="mickeyBandBtn" class="mickeyBtn" aria-label="Bandinha: o Mickey toca uma tuba e as notas musicais saem voando pra frente em linha como projéteis, derrotando os inimigos que acertarem"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 8 L20 22 L20 34 Q20 40 14 40 Q8 40 8 34 L8 26" fill="#f2b81e"/><path d="M6 8 L20 22" stroke="#c79400" stroke-width="3" stroke-linecap="round"/><ellipse cx="6" cy="7" rx="5" ry="3.4" fill="#ffd23e"/><ellipse cx="14" cy="36" rx="7.4" ry="5" fill="#ffd23e"/><ellipse cx="14" cy="36" rx="4.4" ry="2.8" fill="#c79400"/><path d="M30 12 v11" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="27" cy="25" rx="3.2" ry="2.5" fill="#ffffff"/><path d="M41 6 v11" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="38" cy="19" rx="3.2" ry="2.5" fill="#ffffff"/><path d="M30 12 q6 -2 11 -6" stroke="#ffffff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></button>
+  <button id="mickeyCheeseBtn" class="mickeyBtn" aria-label="Roda de Queijo: uma roda de queijo gigante cai do lado do Mickey e sai rolando pra frente, na direção pra onde ele está virado, achatando todo inimigo no caminho"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="22" cy="26" r="17" fill="#ffd23e"/><circle cx="22" cy="26" r="17" fill="none" stroke="#c79400" stroke-width="2.4"/><circle cx="16" cy="20" r="3.4" fill="#f9a825"/><circle cx="28" cy="31" r="4" fill="#f9a825"/><circle cx="29" cy="18" r="2.4" fill="#f9a825"/><circle cx="15" cy="33" r="2.2" fill="#f9a825"/><circle cx="23" cy="25" r="1.8" fill="#f9a825"/><path d="M40 12 l6 -3 M42 20 l6 -1 M39 5 l4 -4" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+  <button id="mickeyWhistleBtn" class="mickeyBtn" aria-label="Apito do Barco: estilo Steamboat Willie, o Mickey segura um timão de navio e sopra o apito do barco; a soprada empurra todos os inimigos da tela pra bem longe e deixa eles atordoados por um tempinho"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="26" r="13" fill="none" stroke="#ffffff" stroke-width="3.4"/><circle cx="24" cy="26" r="4" fill="#ffffff"/><path d="M24 13 V6 M24 39 v7 M11 26 H4 M37 26 h7 M15 17 l-5 -5 M33 17 l5 -5 M15 35 l-5 5 M33 35 l5 5" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="6" r="2.2" fill="#ffd23e"/><circle cx="24" cy="46" r="2.2" fill="#ffd23e"/><path d="M38 4 q4 3 2 7 M43 2 q5 4 3 10" stroke="#a8ecff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
   <button id="sleighBtn" aria-label="Chamar o trenó do Papai Noel: apertar para o trenó vir voando, pegar o Skeleton Jack e sair voando baixinho jogando presentinhos; apertar de novo para ele pular do trenó e voltar para o chão"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 40 Q24 44 42 40" stroke="#f2b81e" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M38 40 Q44 40 43 34" stroke="#f2b81e" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M12 36 L14 31 M34 36 L32 31" stroke="#b8860b" stroke-width="2.6"/><path d="M7 24 L41 24 L37 33 L10 33 Z" fill="#c62828"/><path d="M7 24 L41 24 L40 27 L8 27 Z" fill="#e53935"/><path d="M7 23 H41" stroke="#ffd23e" stroke-width="2"/><path d="M38 24 Q43 24 42 19" stroke="#c62828" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="10" y="12" width="10" height="9" fill="#2e7d32"/><rect x="10" y="12" width="10" height="3" fill="#43a047"/><rect x="14" y="12" width="2.4" height="9" fill="#ffd23e"/><rect x="23" y="9" width="9" height="8" fill="#e53935"/><rect x="26.4" y="9" width="2.2" height="8" fill="#ffd23e"/><rect x="23" y="12" width="9" height="2.2" fill="#ffd23e"/><circle cx="5" cy="8" r="1.6" fill="#ffffff"/><circle cx="44" cy="6" r="1.6" fill="#ffffff"/><circle cx="36" cy="3" r="1.3" fill="#ffffff"/></svg></button>
   <button id="fireBtn" aria-label="Cuspir uma bola de fogo: apertar e o Bowser cospe uma bola de fogo na direção que ele está olhando, que explode em chamas no bicho e no chão"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2 Q28 11 33 17 Q39 24 39 31 Q39 42 24 42 Q9 42 9 31 Q9 23 14 17 Q15 23 19 26 Q17 14 24 2 Z" fill="#ff7b1c"/><path d="M24 19 Q30 26 30 32 Q30 39 24 39 Q18 39 18 32 Q18 26 24 19 Z" fill="#ffb300"/><path d="M24 28 Q27 31 27 34 Q27 37 24 37 Q21 37 21 34 Q21 31 24 28 Z" fill="#fff3b0"/></svg></button>
   <button id="hugBtn" aria-label="Abraçar e espremer um bicho: apertar e o Huggy Wuggy estica o bração comprido, abraça o bicho mais perto e espreme ele até estourar em moedas"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 8 Q2 24 8 34 Q12 41 19 40" stroke="#42a5f5" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M42 8 Q46 24 40 34 Q36 41 29 40" stroke="#42a5f5" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M6 8 Q2 24 8 34 Q12 41 19 40" stroke="#90caf9" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M42 8 Q46 24 40 34 Q36 41 29 40" stroke="#90caf9" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M24 40 Q10 31 10 21 Q10 13 17 13 Q21 13 24 17 Q27 13 31 13 Q38 13 38 21 Q38 31 24 40 Z" fill="#ff5a8a"/><path d="M17 17 Q14 21 17 26" stroke="#ff9ec4" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="7" cy="7" r="3.4" fill="#ffd23e"/><circle cx="41" cy="7" r="3.4" fill="#ffd23e"/></svg></button>
@@ -879,6 +901,41 @@ function sGoofyHonk(){ // A BUZINA DO JALOPÃO: the old jalopy's "AHOOOGA!" — 
 function sGoofyRoll(){ // O TROPEÇÃO: a stumble-clatter — bonk, bonk — then the bowling-ball RUMBLE rolling away, faster and faster!
   beep(220,.07,'square',.08,-80); setTimeout(function(){ beep(180,.07,'square',.08,-60); },90);
   for(var gi=0;gi<7;gi++){ (function(k){ setTimeout(function(){ beep(70+k*8,.06,'sawtooth',.07,-15); },200+k*75); })(gi); }
+}
+function sMickey(){ // MICKEY MOUSE transformation: a bouncy, happy cartoon jingle — a major arpeggio hopping UP with a cheerful whistle on top: o ratinho mais famoso do mundo chegou!
+  beep(523,.1,'square',.07,60); setTimeout(function(){ beep(659,.1,'square',.07,60); },95);
+  setTimeout(function(){ beep(784,.11,'square',.07,60); },190); setTimeout(function(){ beep(1046,.16,'square',.075,120); },290); // hot-dog!
+  setTimeout(function(){ beep(1318,.12,'triangle',.06,200); },470); setTimeout(function(){ beep(1568,.18,'triangle',.055,160); },570); // the happy whistle!
+}
+function sMickeyPunch(){ // O SOQUINHO AMIGÁVEL DO MICKEY: a springy cartoon BOING-punch with the big white glove — friendly, bouncy, never mean!
+  beep(240,.07,'square',.08,300); setTimeout(function(){ beep(520,.08,'sine',.07,-160); },45);
+  setTimeout(function(){ beep(760,.07,'triangle',.05,220); },100); // the glove's happy little squeak!
+}
+function sSorcerer(){ // O CHAPÉU DE FEITICEIRO: a magical SPARKLE arpeggio swirling up — the Sorcerer's Apprentice magic wakes up, twinkling star by star!
+  var seq=[[1046,0],[1318,70],[1568,140],[2093,210],[1568,300],[2093,370],[2637,450]];
+  for(var si=0;si<seq.length;si++) noteAt(seq[si][0],seq[si][1],.12,'sine',.05);
+  setTimeout(function(){ beep(392,.3,'triangle',.05,180); },60); // the deep magic hum underneath!
+}
+function sBroomMarch(){ // AS VASSOURAS MÁGICAS: a marching SWISH-SWISH — brooms stomping in step, buckets clanking!
+  for(var bi=0;bi<4;bi++){ (function(k){ setTimeout(function(){ beep(300-k*30,.09,'sawtooth',.05,700); setTimeout(function(){ beep(900,.04,'square',.035,-300); },40); },k*150); })(bi); }
+}
+function sBalloonUp(){ // OS BALÕES: a rubbery rising squeak as the balloons inflate and LIFT OFF — wheee, up they go!
+  beep(500,.28,'sine',.06,900); setTimeout(function(){ beep(750,.24,'sine',.055,800); },120);
+  setTimeout(function(){ beep(1180,.1,'square',.04,300); },330); setTimeout(function(){ beep(1420,.12,'square',.04,240); },420); // the happy little squeaks!
+}
+function sTuba(){ // A BANDINHA: the TUBA's OOM-PAH-PAH — three big round brass BLOWS, low and bouncy, and the notes go marching off!
+  beep(98,.2,'sawtooth',.11,-12); setTimeout(function(){ beep(147,.16,'sawtooth',.09,-8); },190);
+  setTimeout(function(){ beep(98,.2,'sawtooth',.11,-12); },380); setTimeout(function(){ beep(196,.22,'sawtooth',.09,20); },570);
+  setTimeout(function(){ beep(523,.09,'triangle',.05,120); },600); setTimeout(function(){ beep(659,.1,'triangle',.05,100); },690); // the first notes tootling away!
+}
+function sCheeseRoll(){ // A RODA DE QUEIJO: a heavy RUMBLE rolling away — thump-thump-thump, faster and faster, queijo gigante passando!
+  beep(160,.08,'square',.09,-50); setTimeout(function(){ beep(140,.08,'square',.09,-40); },100);
+  for(var ci=0;ci<6;ci++){ (function(k){ setTimeout(function(){ beep(80+k*6,.06,'sawtooth',.075,-12); },230+k*80); })(ci); }
+}
+function sBoatWhistle(){ // O APITO DO BARCO (Steamboat Willie) — 100% SYNTHESIZED (NEVER Disney audio!): the classic two-tone steam whistle, TOOT-TOOOOT, with its wobbly steam vibrato!
+  beep(622,.5,'triangle',.085,26); beep(466,.5,'sine',.08,18); // the two steam tones together!
+  setTimeout(function(){ beep(622,.16,'triangle',.06,-40); beep(466,.16,'sine',.055,-30); },540); // the short answer toot!
+  setTimeout(function(){ beep(932,.22,'sine',.04,300); },120); // the steam hiss riding on top!
 }
 function sImpThrow(){ // JOGAR O IMP! A big WHOOSH as the gigantão hurls the little guy, with the Imp's own tiny squeaky "wheee!" on top!
   beep(300,.22,'sawtooth',.06,900); setTimeout(function(){ beep(140,.14,'square',.09,-40); },40);
@@ -1237,7 +1294,8 @@ var POWER_VOICE_FILES={
   futebol:'poder-futebol-dancando.mp3', // PODER FUTEBOL DANÇANDO: "Poder Futebol Dançando!" — Dina's canonical clip (Voz 3 + eco), played EVERY time the dancing soccer power is chosen
   gigantao:'poder-zumbi-gigantao.mp3', // PODER ZUMBI GIGANTÃO: "Poder Zumbi Gigantão!" — Dina's canonical clip (Voz 3 + eco), played EVERY time the Gargantuar power is chosen
   passarinho:'poder-passarinho-doido.mp3', // PODER PASSARINHO DOIDO: "Poder Passarinho Doido!" — Dina's canonical clip (Voz 3 + eco), played EVERY time the blue-footed booby power is chosen
-  pateta:'poder-pateta.mp3' // PODER PATETA: "Poder Pateta!" — Dina's canonical clip (Voz 3 + eco), played EVERY time the Goofy power is chosen
+  pateta:'poder-pateta.mp3', // PODER PATETA: "Poder Pateta!" — Dina's canonical clip (Voz 3 + eco), played EVERY time the Goofy power is chosen
+  mickey:'poder-mickey.mp3' // PODER MICKEY MOUSE: "Poder Mickey!" — Dina's canonical clip (Voz 3 + eco), played EVERY time the Mickey Mouse power is chosen
 };
 var powerVoiceBufs={}, powerVoiceLoading={}, powerVoiceEls={}, powerVoicesUnlocked=false;
 function powerVoiceEl(kind){
@@ -1505,6 +1563,31 @@ var goofyPeels=[], goofyWave=null, goofyFish=null, goofyRoll=null, goofySlipT=0,
 function patetaCancel(){
   for(var gi=0;gi<robots.length;gi++){ if(robots[gi].goofyHooked) robots[gi].goofyHooked=false; if(robots[gi].slipping) robots[gi].slipping=0; }
   goofyPeels=[]; goofyWave=null; goofyFish=null; goofyRoll=null; goofySlipT=0; goofyDizzyT=0; goofyCar=null; // changing character ALWAYS cleans up the Pateta's mess: peels vanish, the jalopy drives off, the roll/stun/fishing all reset — no Goofy trick survives his form!
+}
+// MICKEY MOUSE state — his FIVE cartoon tricks, all cleaned up by
+// mickeyCancel() on ANY form change (activatePower / endPower / reset):
+//  mickeyBrooms[]   = the SORCERER'S magic brooms marching across the
+//                     screen carrying buckets ({x, y (feet), dir, ph}) —
+//                     every bicho a broom touches is SWEPT away (defeated)
+//  mickeyBalloons[] = the BALÕES ({x, y, color, phase:'seek'|'carry',
+//                     target}) — each flies to a bicho, grabs it and
+//                     carries it UP and off the top of the screen
+//                     (the bicho wears r.mickeyLifted while it rises)
+//  mickeyNotes[]    = the BANDINHA's tuba music notes flying forward
+//                     in a line as projectiles ({x, y, vx, ph})
+//  mickeyCheese     = the RODA DE QUEIJO: ONE giant cheese wheel
+//                     rolling forward, flattening every bicho in its
+//                     path ({x, dir, rot, t})
+//  mickeyHatT       = while >0 he WEARS the blue sorcerer hat (pose)
+//  mickeyTubaT      = while >0 he holds the TUBA to his mouth (pose)
+//  mickeyWheelT     = while >0 he holds the ship's WHEEL (Steamboat
+//                     pose) — the whistle blast also sets every
+//                     bicho's r.mickeyStunT (ATORDOADO, drawn with
+//                     circling stars, handled in the robot loop)
+var mickeyBrooms=[], mickeyBalloons=[], mickeyNotes=[], mickeyCheese=null, mickeyHatT=0, mickeyTubaT=0, mickeyWheelT=0;
+function mickeyCancel(){
+  for(var mi=0;mi<robots.length;mi++){ if(robots[mi].mickeyLifted) robots[mi].mickeyLifted=false; if(robots[mi].mickeyStunT) robots[mi].mickeyStunT=0; }
+  mickeyBrooms=[]; mickeyBalloons=[]; mickeyNotes=[]; mickeyCheese=null; mickeyHatT=0; mickeyTubaT=0; mickeyWheelT=0; // changing character ALWAYS cleans up the Mickey's mess: brooms vanish, balloons pop away, notes fade, the cheese wheel is gone and nobody stays stunned or lifted — no Mickey trick survives his form!
 } // PASSARINHO DOIDO's FLIGHT (the #birdFlyBtn button): passFly = he is UP IN THE AIR in booby form (flying up or gliding down); passHold = the bird fly button is being HELD right now (while held he FLAPS and RISES; the moment it is released he GLIDES — falls MUCH slower than a normal fall — until he lands, and landing ends the flight: passFly=false again). passTouchEndAt guards against the emulated mousedown browsers fire right after a touch (see passFlyPress/passFlyRelease)
 var superFly=false, superHold=false, superHoverY=0, superPressAt=0, superPressY=0, superWasFlying=false, superTouchEndAt=0; // SUPER-HOMEM's FLIGHT (the #flyBtn button): superFly = he is UP IN THE AIR (flying/hovering); superHold = the fly button is being HELD right now (while held he RISES); superHoverY = the EXACT height he stays at when the button is released — he hovers there and can fly forward/backward at that height; superPressAt/superPressY/superWasFlying remember the current press so a quick TAP while already flying reads as "fall back down" while a real HOLD reads as "rise, then stay" (see superFlyPress/superFlyRelease)
 var dinaOnSkate=false; // DINA SILVA SAURO's SKATE (the #skateBtn button, pedido do dono): while the DINA SILVA SAURO power is active, tapping the skate button puts her ON her vivid-pink skateboard — dinaOnSkate=true: she stands on the deck and KEEPS SKATEBOARDING, rolling on her own in the direction she faces, faster than walking (see the auto-roll in update()). Tapping the button AGAIN takes her OFF the skate (dinaOnSkate=false) and she walks on her own two feet again. Changing form (or turning the power off) always starts her OFF the skate.
@@ -1880,7 +1963,7 @@ function reset(){
   killZombieShow(); // …and the Thriller zombie show too — music off, every zombie gone
   killComidinha(); // …and the comidinha too — music off, every food gone, Liam back to normal size
   score=0; coinsCollected=0; dist=0; worldX=0; scrollNow=0;
-  stage=1; stageElapsed=0; power=null; menuOpen=false; currentThemeIdx=0; lasers=[]; spiderT=0; spiderSwinging=false; laserT=0; shipShotT=0; shurikenT=0; fireT=0; jackpotT=0; danceNoteT=0; boneT=0; barkT=0; meowT=0; smokeT=0; whistleT=0; revT=0; repulsorT=0; iggyT=0; labubuT=0; inkT=0; gasT=0; fartT=0; bigFartT=3000; gasClouds=[]; tongueT=0; tongueStrike=null; frogHopT=0; poops=[]; poopT=0; dinoPoopHold=null; narutoPoopHold=null; poopHouses=[]; insidePoopHouse=false; insidePoopHouseT=0; poopCar=null; poopCarRide=false; poopCarMount=null; meltingPoopCars=[]; runawayPoopCars=[]; narutoClones=[]; guestLiam=null; guestDina=null; ambulance=null; facePoopT=0; facePoopFly=null; thrownPoops=[]; burstQueue=[]; peeDrops=[]; peeStreamT=0; peeFallT=0; peeShotT=0; peeHold=false; narutoStarHeld=false; spitDrops=[]; spitHold=false; spitShotT=0; mikePeeDrops=[]; mikePeeHold=false; mikePeeShotT=0; explosions=[]; explosionFlash=0; homingBats=[]; batSwing=null; ninjaWeapon='swords'; dinaOnSkate=false; superFly=false; superHold=false; superHoverY=0; passarinhoCancel(); patetaCancel(); sleigh=null; sleighRide=false; jackGifts=[]; jackGiftT=0; fireballs=[]; fireballCd=0; bowserSpitT=0; huggyCancel(); tungCancel(); gigantaoCancel(); rasenganCancel(); rasenganBlasts=[]; toiletSeq=null; cheeseT=0; cheeses=[]; vovoPoopMode=false; slipperT=0; atomicT=0; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; camY=0; altZone=0; giftShots=[]; gifts=[]; smokePuffs=[]; pickup=null; truckRide=false; mountAnim=null; marioGrow=0; spinDash=null; poopAnim=null;
+  stage=1; stageElapsed=0; power=null; menuOpen=false; currentThemeIdx=0; lasers=[]; spiderT=0; spiderSwinging=false; laserT=0; shipShotT=0; shurikenT=0; fireT=0; jackpotT=0; danceNoteT=0; boneT=0; barkT=0; meowT=0; smokeT=0; whistleT=0; revT=0; repulsorT=0; iggyT=0; labubuT=0; inkT=0; gasT=0; fartT=0; bigFartT=3000; gasClouds=[]; tongueT=0; tongueStrike=null; frogHopT=0; poops=[]; poopT=0; dinoPoopHold=null; narutoPoopHold=null; poopHouses=[]; insidePoopHouse=false; insidePoopHouseT=0; poopCar=null; poopCarRide=false; poopCarMount=null; meltingPoopCars=[]; runawayPoopCars=[]; narutoClones=[]; guestLiam=null; guestDina=null; ambulance=null; facePoopT=0; facePoopFly=null; thrownPoops=[]; burstQueue=[]; peeDrops=[]; peeStreamT=0; peeFallT=0; peeShotT=0; peeHold=false; narutoStarHeld=false; spitDrops=[]; spitHold=false; spitShotT=0; mikePeeDrops=[]; mikePeeHold=false; mikePeeShotT=0; explosions=[]; explosionFlash=0; homingBats=[]; batSwing=null; ninjaWeapon='swords'; dinaOnSkate=false; superFly=false; superHold=false; superHoverY=0; passarinhoCancel(); patetaCancel(); mickeyCancel(); sleigh=null; sleighRide=false; jackGifts=[]; jackGiftT=0; fireballs=[]; fireballCd=0; bowserSpitT=0; huggyCancel(); tungCancel(); gigantaoCancel(); rasenganCancel(); rasenganBlasts=[]; toiletSeq=null; cheeseT=0; cheeses=[]; vovoPoopMode=false; slipperT=0; atomicT=0; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; camY=0; altZone=0; giftShots=[]; gifts=[]; smokePuffs=[]; pickup=null; truckRide=false; mountAnim=null; marioGrow=0; spinDash=null; poopAnim=null;
   var fbR=document.getElementById('flyBtn'); if(fbR){ fbR.classList.remove('flying'); fbR.classList.remove('holding'); }
   var bbR=document.getElementById('birdFlyBtn'); if(bbR){ bbR.classList.remove('flying'); bbR.classList.remove('holding'); }
   var pbR=document.getElementById('poopBtn'); if(pbR){ pbR.classList.remove('growing'); pbR.classList.remove('autoing'); }
@@ -3804,6 +3887,136 @@ function drawGoofyJalopy(car){
   }
   ctx.restore();
   if(Math.floor(t/4)%2===0){ px(X+(dir>0? -8:64),GY-34,3,3,'#cfd8dc'); px(X+(dir>0? -13:69),GY-38,4,4,'#eceff1'); } // the exhaust puffs coughing out behind!
+}
+// MICKEY MOUSE — the most famous mouse in the world, in the game's
+// pixel style: two BIG round black ears, the black head with the tan
+// face, the RED SHORTS with TWO WHITE BUTTONS, the black tail, the
+// thin black legs and the ENORMOUS YELLOW SHOES, with big WHITE
+// GLOVES on his hands. Poses: the friendly auto-PUNCH (the front
+// glove shoots forward, big and round!), the SORCERER'S HAT (hat —
+// the blue starry wizard hat of the Sorcerer's Apprentice), the
+// BANDINHA tuba held up to his mouth (tuba) and the STEAMBOAT
+// ship's wheel held in both gloves (wheel).
+function drawMickeyLiam(g, X, FEET, o){
+  function P(x,y,w,h,c){ gpx(g,x,y,w,h,c); }
+  function C(cx,cy,r,c){ g.fillStyle=c; g.beginPath(); g.arc(cx,cy,r,0,7); g.fill(); }
+  var t=o.t, moving=o.moving, punch=o.punch;
+  var BLACK='#1c1c22', BLACKD='#101016', TAN='#f2c894', TAND='#d9a05f', RED='#e53935', REDD='#b71c1c', YEL='#ffd23e', YELD='#f2b81e', WHITE='#ffffff', BLUE='#1e56c8', BLUEL='#2f6bff';
+  var step=moving? (Math.floor(t/5)%2) : 0;
+  var bob=o.air? Math.round(Math.sin(t*0.16)*1.5) : (moving? 0 : (Math.floor(t/16)%2===0?0:1));
+  // ----- THE THIN BLACK TAIL, curling out behind him -----
+  g.strokeStyle=BLACK; g.lineWidth=2; g.beginPath();
+  g.moveTo(X+6,FEET-24+bob); g.quadraticCurveTo(X-6,FEET-20+bob+Math.round(Math.sin(t*0.1)*2), X-4,FEET-30+bob); g.stroke();
+  // ----- THE BIG ROUND EARS (behind the head — they never fold!) -----
+  C(X+8,FEET-54+bob,8,BLACK); C(X+28,FEET-55+bob,8,BLACK);
+  C(X+8,FEET-54+bob,4,BLACKD); C(X+28,FEET-55+bob,4,BLACKD);
+  // ----- THE THIN BLACK LEGS -----
+  var liftA=(moving&&step===0)? 3:0, liftB=(moving&&step===1)? 3:0;
+  P(X+11,FEET-16,4,10-liftA,BLACK); P(X+22,FEET-16,4,10-liftB,BLACK);
+  // ----- THE ENORMOUS YELLOW SHOES -----
+  P(X+2,FEET-6-liftA,17,6,YEL); P(X+2,FEET-2-liftA,17,2,YELD); P(X+4,FEET-6-liftA,5,2,'#fff59d');
+  P(X+19,FEET-6-liftB,18,6,YEL); P(X+19,FEET-2-liftB,18,2,YELD); P(X+22,FEET-6-liftB,6,2,'#fff59d'); // the front shoe is even BIGGER!
+  // ----- THE RED SHORTS with the TWO WHITE BUTTONS -----
+  P(X+8,FEET-27+bob,22,12,RED); P(X+8,FEET-27+bob,22,3,REDD);
+  P(X+17,FEET-27+bob,3,12,REDD); // the shorts' middle seam
+  C(X+13,FEET-21+bob,2.6,WHITE); C(X+25,FEET-21+bob,2.6,WHITE); // OS DOIS BOTÕES BRANCOS!
+  // ----- THE BLACK TORSO -----
+  P(X+9,FEET-39+bob,20,13,BLACK); P(X+9,FEET-39+bob,20,3,BLACKD);
+  // ----- BACK ARM: black and skinny, big white glove -----
+  var bsw=moving? (step===0?2:-2) : 0;
+  if(!o.wheel && !o.tuba){ P(X+3,FEET-37+bob,4,12,BLACK); C(X+4+bsw,FEET-24+bob,4.4,WHITE); P(X+1+bsw,FEET-27+bob,6,2,'#dcdad0'); }
+  // ----- THE HEAD: black, with the tan face -----
+  var hx=X+18, hy=FEET-46+bob;
+  C(hx,hy,11,BLACK); C(hx,hy,11,BLACK); // the round black head
+  C(hx+3,hy+4,7.6,TAN); C(hx-4,hy+3,5,TAN); // the tan face patches
+  P(hx-8,hy-11,16,5,BLACK); // the black cap of fur between the ears
+  // the tall white EYES, side by side
+  P(hx-4,hy-6,4,8,WHITE); P(hx+1,hy-6,4,8,WHITE);
+  P(hx-2,hy,2.4,3.4,BLACKD); P(hx+3,hy,2.4,3.4,BLACKD); // the pupils, looking forward
+  P(hx-4,hy-7,9,1,BLACKD); // the brow line joining the eyes
+  // the BIG black oval NOSE at the front of the snout
+  C(hx+10,hy+2,3.6,BLACKD); P(hx+9,hy,2,1,'#43434f');
+  // the friendly SMILE with the open happy mouth
+  g.strokeStyle=BLACKD; g.lineWidth=1.6; g.beginPath(); g.moveTo(hx-1,hy+7); g.quadraticCurveTo(hx+4,hy+10, hx+9,hy+6); g.stroke();
+  P(hx+2,hy+8,5,3,'#7a1010'); P(hx+3,hy+10,3,1,'#e57373'); // the open smile + tongue!
+  P(hx-9,hy+2,3,2,TAND); P(hx+11,hy+5,2,2,TAND); // the cheek shading
+  // ----- THE SORCERER'S HAT (o chapéu de feiticeiro!) -----
+  if(o.hat){
+    g.fillStyle=BLUE; g.beginPath(); g.moveTo(hx-6,hy-9); g.lineTo(hx+3,hy-30); g.lineTo(hx+11,hy-9); g.closePath(); g.fill(); // the tall blue cone, tipped a little forward
+    g.fillStyle=BLUEL; g.beginPath(); g.moveTo(hx-2,hy-9); g.lineTo(hx+3,hy-30); g.lineTo(hx+7,hy-9); g.closePath(); g.fill();
+    P(hx-9,hy-10,23,3,'#0d2a6b'); // the wide brim
+    P(hx-1,hy-22,3,3,YEL); P(hx+4,hy-16,2,2,WHITE); P(hx-4,hy-15,2,2,WHITE); P(hx+1,hy-26,2,2,WHITE); // the STARS on the hat!
+    C(hx-4,hy-18,1.8,'#a8ecff'); // the little crescent moon!
+  }
+  // ----- FRONT ARM + PROPS -----
+  if(o.wheel){ // STEAMBOAT WILLIE: both gloves ON THE SHIP'S WHEEL, held out in front!
+    P(X+24,FEET-36+bob,10,4,BLACK); P(X+2,FEET-36+bob,8,4,BLACK); // both arms reaching forward
+    var wx=X+30, wy=FEET-27+bob;
+    g.strokeStyle='#8d5524'; g.lineWidth=3; g.beginPath(); g.arc(wx,wy,10,0,7); g.stroke(); // the wheel's rim
+    g.strokeStyle='#a9713a'; g.lineWidth=2;
+    for(var wi2=0;wi2<4;wi2++){ var wang=wi2*Math.PI/4 + 0.4; g.beginPath(); g.moveTo(wx-Math.cos(wang)*13, wy-Math.sin(wang)*13); g.lineTo(wx+Math.cos(wang)*13, wy+Math.sin(wang)*13); g.stroke(); } // the spokes, sticking out past the rim!
+    C(wx,wy,3,'#6d4c2f');
+    C(X+33,FEET-35+bob,4.4,WHITE); C(X+8,FEET-35+bob,4.4,WHITE); // the gloves gripping the wheel!
+  } else if(o.tuba){ // A BANDINHA: the big gold TUBA up to his mouth, bell facing forward!
+    P(X+24,FEET-37+bob,9,4,BLACK);
+    g.fillStyle=YELD; g.beginPath(); g.ellipse(X+42,FEET-40+bob,6,8,0.5,0,7); g.fill(); // the big round BELL!
+    g.fillStyle=YEL; g.beginPath(); g.ellipse(X+42,FEET-40+bob,3.6,5,0.5,0,7); g.fill();
+    P(X+28,FEET-38+bob,10,5,YELD); P(X+28,FEET-34+bob,8,7,YELD); P(X+30,FEET-27+bob,4,4,YEL); // the tuba's body curving down
+    C(X+30,FEET-36+bob,4.4,WHITE); // the glove holding the tuba!
+    C(X+4,FEET-25+bob,4.4,WHITE); // the back glove waving to the beat!
+  } else if(punch){ // O SOQUINHO AMIGÁVEL: the front glove SHOOTS forward, big and round!
+    P(X+26,FEET-37+bob,13,5,BLACK);
+    C(X+43,FEET-35+bob,6,WHITE); P(X+38,FEET-38+bob,9,3,'#dcdad0'); // A LUVA BRANCA GIGANTE no soco!
+    C(X+4,FEET-25+bob,4.4,WHITE);
+  } else { // hanging happy at his side, swaying as he walks
+    var sw=moving? (step===0?-2:2) : 0;
+    P(X+27,FEET-37+bob,4,12,BLACK); C(X+29-sw,FEET-24+bob,4.4,WHITE); P(X+26-sw,FEET-27+bob,6,2,'#dcdad0'); // front arm + glove
+  }
+}
+// MICKEY'S WORLD FX (drawn AFTER Liam): the marching magic brooms,
+// the balloons (and their strings down to the bichos they are
+// carrying away), the tuba's flying music notes and the giant
+// rolling cheese wheel.
+function drawMickeyFX(){
+  var i, b;
+  // ----- THE MAGIC BROOMS, marching with their buckets -----
+  for(i=0;i<mickeyBrooms.length;i++){ b=mickeyBrooms[i];
+    var bx=Math.round(b.x), by=Math.round(b.y), bobB=(Math.floor(t/4+b.ph)%2)? -1:0, dirB=b.dir;
+    px(bx-2,by-34+bobB,4,22,'#8d5524'); px(bx-2,by-34+bobB,2,22,'#a9713a'); // the long wooden handle, marching tall
+    px(bx-7,by-14+bobB,14,12,'#f2b81e'); px(bx-7,by-14+bobB,14,2,'#ffd23e'); // the straw head sweeping the ground!
+    px(bx-6,by-6+bobB,2,6,'#c79400'); px(bx-1,by-5+bobB,2,7,'#c79400'); px(bx+4,by-6+bobB,2,6,'#c79400'); // the straw strands
+    px(bx-8,by-16+bobB,16,3,'#6d4c2f'); // the straw's binding band
+    px(bx+dirB*6-2,by-30+bobB,10,4,'#8d5524'); // the skinny arm reaching out…
+    var bkx=bx+dirB*14;
+    px(bkx-6,by-27+bobB,12,10,'#90a4ae'); px(bkx-6,by-27+bobB,12,2,'#cfd8dc'); px(bkx-5,by-24+bobB,10,2,'#4fc3f7'); // …holding the BUCKET, water sloshing inside!
+    px(bkx-6,by-29+bobB,12,2,'#78909c'); // the bucket's rim
+  }
+  // ----- THE BALÕES, carrying bichos away -----
+  for(i=0;i<mickeyBalloons.length;i++){ b=mickeyBalloons[i];
+    var cx2=Math.round(b.x), cy2=Math.round(b.y);
+    if(b.phase==='carry' && b.target && robots.indexOf(b.target)>=0){ // the string runs down to the bicho being carried!
+      ctx.strokeStyle='rgba(255,255,255,0.8)'; ctx.lineWidth=1;
+      ctx.beginPath(); ctx.moveTo(cx2,cy2+10); ctx.lineTo(b.target.x+b.target.w/2, robotTop(b.target)+2); ctx.stroke();
+    }
+    ctx.fillStyle=b.color; ctx.beginPath(); ctx.ellipse(cx2,cy2,8,10,0,0,7); ctx.fill();
+    ctx.fillStyle='rgba(255,255,255,0.55)'; ctx.beginPath(); ctx.ellipse(cx2-3,cy2-4,2.6,3.8,-0.4,0,7); ctx.fill(); // the shiny highlight!
+    px(cx2-1,cy2+10,3,2,b.color); // the little knot
+  }
+  // ----- THE TUBA'S FLYING MUSIC NOTES -----
+  ctx.fillStyle='#ffffff';
+  for(i=0;i<mickeyNotes.length;i++){ b=mickeyNotes[i];
+    ctx.globalAlpha=Math.max(0, Math.min(1, b.life/300));
+    ctx.font='bold 13px Arial'; ctx.fillText(b.dbl? '♫':'♪', Math.round(b.x), Math.round(b.y+Math.sin(t*0.3+b.ph)*2));
+  }
+  ctx.globalAlpha=1;
+  // ----- THE GIANT CHEESE WHEEL, rolling and flattening! -----
+  if(mickeyCheese){ var cw=mickeyCheese, ccx=Math.round(cw.x), ccy=Math.round(GROUND-21);
+    ctx.fillStyle='#ffd23e'; ctx.beginPath(); ctx.arc(ccx,ccy,21,0,7); ctx.fill();
+    ctx.strokeStyle='#c79400'; ctx.lineWidth=3; ctx.beginPath(); ctx.arc(ccx,ccy,20,0,7); ctx.stroke();
+    ctx.fillStyle='#f9a825';
+    for(var hi=0;hi<5;hi++){ var ha=cw.rot+hi*1.256, hx2=ccx+Math.cos(ha)*11, hy2=ccy+Math.sin(ha)*11; ctx.beginPath(); ctx.arc(hx2,hy2,hi%2? 3:4,0,7); ctx.fill(); } // the holes SPIN with the wheel!
+    ctx.fillStyle='rgba(255,255,255,0.5)'; ctx.beginPath(); ctx.ellipse(ccx-8,ccy-11,6,3.4,-0.6,0,7); ctx.fill();
+  }
 }
 function tungBonkPose(){
   var tb=tungBonk; if(!tb) return null;
@@ -6648,6 +6861,8 @@ function drawLiam(){
     drawPassarinhoLiam(ctx, X, FEET, { t:t, punch:liam.punchT>0, moving:liam.moving, air:air, flying:(passFly&&passHold), gliding:(passFly&&!passHold) }); // PASSARINHO DOIDO: the blue-footed booby plush — fluffy white/gray body, HUGE turquoise beak (the BICADA stabs forward while punchT runs!), GIANT turquoise webbed feet; while the fly button is HELD his wing FLAPS (flying), while he GLIDES down it spreads flat (gliding)!
   } else if(power==='pateta'){
     drawPatetaLiam(ctx, X, FEET, { t:t, punch:(liam.punchT>0 && !goofyWave), moving:liam.moving, air:air, rolling:!!goofyRoll, rollA:(goofyRoll? goofyRoll.t*0.022*goofyRoll.dir : 0), slipped:goofySlipT>0, dizzy:(goofyDizzyT>0 && goofySlipT<=0), yelling:!!goofyWave, fishing:!!goofyFish }); // PATETA: the tall gangly Goofy — long black droopy ears, green hat, orange sweater, blue pants, giant brown shoes and the BUCK TEETH; while he PUNCHES his skinny arm WINDMILLS in a wild circle (o tapão desastrado!), while the TROPEÇÃO runs he is a curled-up ROLLING BALL, after slipping on his own peel he lies FLAT with stars circling, and during the GRITO his head throws back with the mouth WIDE open!
+  } else if(power==='mickey'){
+    drawMickeyLiam(ctx, X, FEET, { t:t, punch:liam.punchT>0, moving:liam.moving, air:air, hat:mickeyHatT>0, wheel:mickeyWheelT>0, tuba:mickeyTubaT>0 }); // MICKEY MOUSE: the big round black ears, tan face, RED SHORTS with two white buttons, enormous YELLOW SHOES and the big WHITE GLOVES — while he PUNCHES the front glove shoots forward in the friendly soquinho, while mickeyHatT runs he wears the SORCERER'S HAT, while mickeyTubaT runs the gold TUBA is at his mouth, and while mickeyWheelT runs he holds the STEAMBOAT ship's wheel!
   } else if(power==='dinaskate'){
     drawDinaSkateLiam(ctx, X, FEET, { t:t, moving:liam.moving, runFrame:Math.floor(liam.runPh)%2, skate:dinaOnSkate, eat:false, burp:false }); // DINA SILVA SAURO herself — and, while dinaOnSkate, standing on her VIVID-PINK skateboard! (Correção do Liam: as the playable power she does NOT eat anybody — she punches like everyone else. Her three-bite eating scene lives ONLY in the Octopus Alien visit, eating HIM — see callGuestDinaEat.)
   } else if(power==='batman'){
@@ -6711,6 +6926,7 @@ function drawLiam(){
   if(power==='gigantao' && Math.floor(t/6)%2===0){ px(X-8,FEET-84,2,2,'#8ba877'); px(X+48,FEET-60,2,2,'#6d4c2f'); px(X+16,FEET-100,2,2,'#a9c08d'); if(liam.punchT>0){ px(X+58,FEET-30,3,2,'#ffffff'); px(X+64,FEET-18,2,2,'#ffd23e'); } if(imp){ px(X+30,FEET-104,2,2,'#8ba877'); } }
   if(power==='passarinho' && Math.floor(t/5)%2===0){ px(X-6,FEET-52,2,2,'#5fdcee'); px(X+46,FEET-36,2,2,'#ffffff'); px(X+16,FEET-62,2,2,'#17b6c9'); if(liam.punchT>0){ px(X+58,FEET-28,3,2,'#ffffff'); px(X+62,FEET-22,2,2,'#5fdcee'); } if(passFly){ px(X-12,FEET-16,3,2,'#ffffff'); px(X+44,FEET-20,3,2,'#a8ecff'); } }
   if(power==='pateta' && Math.floor(t/6)%2===0){ px(X-6,FEET-58,2,2,'#f07d18'); px(X+44,FEET-40,2,2,'#2e9e4f'); px(X+16,FEET-70,2,2,'#ffd23e'); if(liam.punchT>0 && !goofyWave){ px(X+56,FEET-50,3,2,'#ffffff'); px(X+62,FEET-40,2,2,'#f07d18'); } if(goofyRoll){ px(X-10,FEET-14,3,2,'#ffffff'); px(X+46,FEET-20,3,2,'#a5d6a7'); } }
+  if(power==='mickey' && Math.floor(t/6)%2===0){ px(X-6,FEET-56,2,2,'#e53935'); px(X+44,FEET-38,2,2,'#ffd23e'); px(X+16,FEET-66,2,2,'#ffffff'); if(liam.punchT>0){ px(X+56,FEET-46,3,2,'#ffffff'); px(X+62,FEET-38,2,2,'#e53935'); } if(mickeyHatT>0){ px(X+4,FEET-78,2,2,'#ffd23e'); px(X+30,FEET-72,2,2,'#a8ecff'); } }
   if(power==='didizona' && Math.floor(t/5)%2===0){ px(X-6,FEET-30,2,2,'#aed581'); px(X+42,FEET-22,2,2,'#7cb342'); px(X+14,FEET-38,2,2,'#ffcc80'); }
   if(power==='cat' && Math.floor(t/6)%2===0){ px(X-8,FEET-34,2,2,'#ff9a3d'); px(X+44,FEET-22,2,2,'#69f0ae'); }
   if(power==='wolf' && Math.floor(t/6)%2===0){ px(X-6,FEET-44,2,2,'#ff5252'); px(X+44,FEET-28,2,2,'#90a4ae'); px(X+16,FEET-50,2,2,'#2246c8'); }
@@ -7563,7 +7779,8 @@ var POWER_INFO={
   futebol:{ label:'⚽ FUTEBOL DANÇANDO!', color:'#ffd23e', fill:'repeating-linear-gradient(90deg,#ffd23e 0 14px,#2e9e4f 14px 28px)' },
   gigantao:{ label:'🧟💪 ZUMBI GIGANTÃO!', color:'#a9c08d', fill:'repeating-linear-gradient(90deg,#72895e 0 14px,#6d4c2f 14px 28px)' },
   passarinho:{ label:'🐦 PASSARINHO DOIDO!', color:'#5fdcee', fill:'repeating-linear-gradient(90deg,#17b6c9 0 14px,#f4f3ec 14px 28px)' },
-  pateta:{ label:'🐶 PATETA!', color:'#ffb74d', fill:'repeating-linear-gradient(90deg,#f07d18 0 14px,#2e9e4f 14px 28px)' }
+  pateta:{ label:'🐶 PATETA!', color:'#ffb74d', fill:'repeating-linear-gradient(90deg,#f07d18 0 14px,#2e9e4f 14px 28px)' },
+  mickey:{ label:'🐭 MICKEY MOUSE!', color:'#ff8a80', fill:'repeating-linear-gradient(90deg,#e53935 0 14px,#1c1c22 14px 28px)' }
 };
 // PERMANENT POWERS (pedido do Liam, 2026-12-20): a transformation chosen
 // on the powers screen NEVER expires — no timer, no countdown. It stays
@@ -7582,7 +7799,7 @@ function activatePower(kind){
   if(mikePeeHold) mikePeeRelease(); // switching forms stops Tio Mike's xixi too
   power=kind;
   powerTotal=0; powerUntil=Infinity;
-  vampIsBat=false; vampFormT=0; spiderT=0; spiderSwinging=false; laserT=0; shipShotT=0; shurikenT=0; fireT=0; danceNoteT=0; boneT=0; barkT=0; meowT=0; smokeT=0; whistleT=0; revT=0; repulsorT=0; iggyT=0; labubuT=0; inkT=0; lasers=[]; enemyLasers=[]; gasT=0; fartT=300; bigFartT=2400; gasClouds=[]; tongueT=0; tongueStrike=null; frogHopT=0; poopT=3500; cheeseT=250; cheeses=[]; vovoPoopMode=false; slipperT=0; atomicT=12000+Math.random()*6000; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; truckRide=false; mountAnim=null; pickup=null; poopCarRide=false; poopCarMount=null; marioGrow=0; spinDash=null; poopAnim=null; toiletSeq=null; homingBats=[]; batSwing=null; ninjaWeapon='swords'; dinaOnSkate=false; superFly=false; superHold=false; superHoverY=0; passarinhoCancel(); patetaCancel(); sleigh=null; sleighRide=false; jackGifts=[]; jackGiftT=0; fireballs=[]; fireballCd=0; bowserSpitT=0; narutoClones=[]; huggyCancel(); tungCancel(); gigantaoCancel(); rasenganCancel(); // changing character ALWAYS cancels Naruto's Rasengan too — sphere and charge clone gone, chargeable again from zero on the next Naruto visit // changing character ALWAYS resets the Gigantão's Imp to his shoulder too — no Imp cycle survives a form change // changing character ALWAYS cancels Bowser's fireballs too — and Tung Tung Sahur's bonk: the bração shrinks right back, no giant club without Tung! — and Naruto's shadow clones vanish with his form — no fireballs without Bowser // changing character ALWAYS cancels Huggy's hug too — the bração springs back and the bicho is freed (huggyCancel) // changing character ALWAYS cancels Skeleton Jack's sleigh ride cleanly — the trenó vanishes and he drops back to the ground // changing character ALWAYS lands Super-Homem — no flying carries over to another form // changing character ALWAYS resets Mario's mushroom growth AND cancels Sonic's spin dash (and any pants-down squat in progress) — and Batman's homing bats vanish + his rope swing is cut. Enemy lasers vanish too: the aliens/UFOs only exist while HOMEM LOBO is active — any other form brings the normal robots (and no enemy fire) back.
+  vampIsBat=false; vampFormT=0; spiderT=0; spiderSwinging=false; laserT=0; shipShotT=0; shurikenT=0; fireT=0; danceNoteT=0; boneT=0; barkT=0; meowT=0; smokeT=0; whistleT=0; revT=0; repulsorT=0; iggyT=0; labubuT=0; inkT=0; lasers=[]; enemyLasers=[]; gasT=0; fartT=300; bigFartT=2400; gasClouds=[]; tongueT=0; tongueStrike=null; frogHopT=0; poopT=3500; cheeseT=250; cheeses=[]; vovoPoopMode=false; slipperT=0; atomicT=12000+Math.random()*6000; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; truckRide=false; mountAnim=null; pickup=null; poopCarRide=false; poopCarMount=null; marioGrow=0; spinDash=null; poopAnim=null; toiletSeq=null; homingBats=[]; batSwing=null; ninjaWeapon='swords'; dinaOnSkate=false; superFly=false; superHold=false; superHoverY=0; passarinhoCancel(); patetaCancel(); mickeyCancel(); sleigh=null; sleighRide=false; jackGifts=[]; jackGiftT=0; fireballs=[]; fireballCd=0; bowserSpitT=0; narutoClones=[]; huggyCancel(); tungCancel(); gigantaoCancel(); rasenganCancel(); // changing character ALWAYS cancels Naruto's Rasengan too — sphere and charge clone gone, chargeable again from zero on the next Naruto visit // changing character ALWAYS resets the Gigantão's Imp to his shoulder too — no Imp cycle survives a form change // changing character ALWAYS cancels Bowser's fireballs too — and Tung Tung Sahur's bonk: the bração shrinks right back, no giant club without Tung! — and Naruto's shadow clones vanish with his form — no fireballs without Bowser // changing character ALWAYS cancels Huggy's hug too — the bração springs back and the bicho is freed (huggyCancel) // changing character ALWAYS cancels Skeleton Jack's sleigh ride cleanly — the trenó vanishes and he drops back to the ground // changing character ALWAYS lands Super-Homem — no flying carries over to another form // changing character ALWAYS resets Mario's mushroom growth AND cancels Sonic's spin dash (and any pants-down squat in progress) — and Batman's homing bats vanish + his rope swing is cut. Enemy lasers vanish too: the aliens/UFOs only exist while HOMEM LOBO is active — any other form brings the normal robots (and no enemy fire) back.
   robots=robots.filter(function(r){ return !r.saucer; }); // ambient saucers belong to the WOLF only — any form change makes the discs vanish from the sky
   if(kind==='wolf'){ for(var wi=0;wi<robots.length;wi++){ robots[wi].shootT=500+Math.random()*1100; } saucerT=1500; robots.push(makeSaucer(Math.random()<0.5?-1:1)); burst(liam.x+17,liam.y-26,['#90a4ae','#607d8b','#ff5252','#2246c8'],10,2); }
   document.getElementById('powerBarWrap').classList.remove('on');
@@ -7600,7 +7817,7 @@ function endPower(silent){
   if(narutoStarHeld) narutoStarRelease(); // turning back to normal stops Naruto's held shuriken stream too
   if(spitHold) spitRelease(); // turning back to normal stops Tio Mike's water spit too
   if(mikePeeHold) mikePeeRelease(); // turning back to normal stops Tio Mike's xixi too
-  power=null; powerUntil=0; vampIsBat=false; vampFormT=0; spiderSwinging=false; lasers=[]; enemyLasers=[]; gasClouds=[]; tongueStrike=null; tongueT=0; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; truckRide=false; mountAnim=null; pickup=null; poopCarRide=false; poopCarMount=null; vovoPoopMode=false; cheeses=[]; slipperT=0; marioGrow=0; spinDash=null; poopAnim=null; toiletSeq=null; homingBats=[]; batSwing=null; ninjaWeapon='swords'; dinaOnSkate=false; superFly=false; superHold=false; superHoverY=0; passarinhoCancel(); patetaCancel(); sleigh=null; sleighRide=false; jackGifts=[]; jackGiftT=0; fireballs=[]; fireballCd=0; bowserSpitT=0; narutoClones=[]; huggyCancel(); tungCancel(); gigantaoCancel(); rasenganCancel(); // back to normal Liam: Naruto's Rasengan is cancelled completely too — no sphere, no charge clone, state reset // back to normal Liam: the Gigantão's Imp vanishes with the form too (he starts back on the shoulder next time) // back to normal Liam: Bowser's fireballs vanish too — and Tung's giant arm+club shrink away with his form — and so do Naruto's shadow clones // back to normal Liam: Huggy's hug is cancelled too — bração recolhido, bicho solto (huggyCancel) // back to normal Liam: Skeleton Jack's sleigh ride is cancelled cleanly too — trenó gone, presentinhos gone // back to normal Liam: Super-Homem's flight is over too — he drops back to the ground (the y clamp right below puts him there) // back to normal Liam: Mario growth and spin dash reset too (and any pants-down squat in progress), Batman's bats vanish and his rope is cut — and the aliens turn back into the usual robots, enemy lasers gone
+  power=null; powerUntil=0; vampIsBat=false; vampFormT=0; spiderSwinging=false; lasers=[]; enemyLasers=[]; gasClouds=[]; tongueStrike=null; tongueT=0; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; truckRide=false; mountAnim=null; pickup=null; poopCarRide=false; poopCarMount=null; vovoPoopMode=false; cheeses=[]; slipperT=0; marioGrow=0; spinDash=null; poopAnim=null; toiletSeq=null; homingBats=[]; batSwing=null; ninjaWeapon='swords'; dinaOnSkate=false; superFly=false; superHold=false; superHoverY=0; passarinhoCancel(); patetaCancel(); mickeyCancel(); sleigh=null; sleighRide=false; jackGifts=[]; jackGiftT=0; fireballs=[]; fireballCd=0; bowserSpitT=0; narutoClones=[]; huggyCancel(); tungCancel(); gigantaoCancel(); rasenganCancel(); // back to normal Liam: Naruto's Rasengan is cancelled completely too — no sphere, no charge clone, state reset // back to normal Liam: the Gigantão's Imp vanishes with the form too (he starts back on the shoulder next time) // back to normal Liam: Bowser's fireballs vanish too — and Tung's giant arm+club shrink away with his form — and so do Naruto's shadow clones // back to normal Liam: Huggy's hug is cancelled too — bração recolhido, bicho solto (huggyCancel) // back to normal Liam: Skeleton Jack's sleigh ride is cancelled cleanly too — trenó gone, presentinhos gone // back to normal Liam: Super-Homem's flight is over too — he drops back to the ground (the y clamp right below puts him there) // back to normal Liam: Mario growth and spin dash reset too (and any pants-down squat in progress), Batman's bats vanish and his rope is cut — and the aliens turn back into the usual robots, enemy lasers gone
   robots=robots.filter(function(r){ return !r.saucer; }); saucerT=0; // the ambient flying saucers vanish too — they only exist while the wolf is out
   if(liam.y>GROUND) liam.y=GROUND;
   document.getElementById('powerBarWrap').classList.remove('on');
@@ -7646,6 +7863,7 @@ var FUTEBOL_ICON='<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy
 var GIGANTAO_ICON='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M40 2 L44 20" stroke="#7a6a58" stroke-width="3.4" stroke-linecap="round"/><path d="M36 5 h10" stroke="#7a6a58" stroke-width="2.6"/><circle cx="9" cy="9" r="5.6" fill="#8ba877"/><circle cx="7" cy="8" r="1.5" fill="#ffffff"/><circle cx="11" cy="8" r="1.5" fill="#ffffff"/><circle cx="7" cy="8.4" r="0.8" fill="#263238"/><circle cx="11" cy="8.4" r="0.8" fill="#263238"/><path d="M6 11.6 h6" stroke="#43552f" stroke-width="1.2"/><rect x="3" y="14" width="12" height="6" rx="2" fill="#6d4c2f"/><rect x="10" y="12" width="30" height="26" rx="6" fill="#8ba877"/><path d="M10 18 h30" stroke="#5f7a4f" stroke-width="3.4"/><circle cx="19" cy="26" r="3.4" fill="#ffffff"/><circle cx="31" cy="26" r="3.4" fill="#ffffff"/><circle cx="19.8" cy="26.6" r="1.8" fill="#263238"/><circle cx="31.8" cy="26.6" r="1.8" fill="#263238"/><path d="M16 33 h18 v3 h-18 Z" fill="#4a1f1f"/><path d="M18 33 v3.4 M23 33 v3.4 M28 33 v3.4 M32 33 v3.4" stroke="#ffffff" stroke-width="1.8"/><path d="M14 44 L16 38 h18 l2 6 Z" fill="#6d4c2f"/></svg>';
 var PASSARINHO_ICON='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 37 L17 37 L16 42 L12 40 L9 43 L6 40 L3 42 Z" fill="#0d8fa3"/><path d="M21 38 L41 38 L40 43 L34 41 L30 44 L26 41 L21 43 Z" fill="#17b6c9"/><path d="M10 28 h4 v10 h-4 Z" fill="#17b6c9"/><path d="M29 28 h4 v10 h-4 Z" fill="#0d8fa3"/><ellipse cx="22" cy="22" rx="14" ry="12" fill="#ffffff"/><path d="M9 16 Q5 22 9 29 L15 27 Q11 21 15 17 Z" fill="#a3a398"/><path d="M10 19 L14 20 M10 23 L14 24" stroke="#7c7c72" stroke-width="1.4"/><ellipse cx="22" cy="26" rx="9" ry="6" fill="#f4f3ec"/><circle cx="23" cy="10" r="8.6" fill="#f4f3ec"/><path d="M15 8 Q15 2 23 2 Q31 2 31 8 L29 6 Q23 4 17 6 Z" fill="#a3a398"/><path d="M19 7 h13 v6 h-13 Z" fill="#17b6c9"/><circle cx="20.6" cy="9" r="3" fill="#ffffff"/><circle cx="27" cy="8" r="3.4" fill="#ffffff"/><circle cx="21.6" cy="10" r="1.6" fill="#263238"/><circle cx="28.2" cy="9.2" r="1.8" fill="#263238"/><path d="M29 8 L45 14 Q46 16.6 42 17.6 L31 15 Q28 11 29 8 Z" fill="#17b6c9"/><path d="M31 15 L40 17.4 L34 21 Z" fill="#0d8fa3"/><path d="M30 9.4 L42 13.4" stroke="#5fdcee" stroke-width="1.8"/></svg>';
 var PATETA_ICON='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 14 L11 34 L16 35 L17 16 Z" fill="#1c1c22"/><path d="M35 14 L37 34 L32 35 L31 16 Z" fill="#1c1c22"/><path d="M15 8 h18 v5 h-18 Z" fill="#2e9e4f"/><path d="M13 12 h22 v2.6 H13 Z" fill="#1e7a35"/><circle cx="24" cy="24" r="13" fill="#1c1c22"/><ellipse cx="28" cy="29" rx="9" ry="6.4" fill="#f2c894"/><circle cx="35" cy="27" r="2.8" fill="#101016"/><circle cx="20.6" cy="19" r="3" fill="#ffffff"/><circle cx="26.4" cy="19" r="3" fill="#ffffff"/><circle cx="21.4" cy="20.4" r="1.5" fill="#101016"/><circle cx="27.2" cy="20.4" r="1.5" fill="#101016"/><path d="M23 32.4 h3.4 v4 h-3.4 Z M27.4 32.4 h3.4 v4 h-3.4 Z" fill="#ffffff"/><path d="M14 42 L20 38 L24 41 L28 38 L34 42 L34 46 L14 46 Z" fill="#f07d18"/></svg>';
+var MICKEY_ICON='<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="13" cy="10" r="8" fill="#1c1c22"/><circle cx="35" cy="10" r="8" fill="#1c1c22"/><circle cx="24" cy="24" r="14" fill="#1c1c22"/><ellipse cx="24" cy="29" rx="9.6" ry="7" fill="#f2c894"/><ellipse cx="30" cy="26" rx="4.4" ry="3.2" fill="#f2c894"/><circle cx="33.4" cy="25" r="2.6" fill="#101016"/><circle cx="18.6" cy="21" r="3" fill="#ffffff"/><circle cx="26" cy="21" r="3" fill="#ffffff"/><circle cx="19.4" cy="22.4" r="1.5" fill="#101016"/><circle cx="26.8" cy="22.4" r="1.5" fill="#101016"/><path d="M17 31 Q24 36 31 31" stroke="#101016" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M12 44 L16 38 L24 41 L32 38 L36 44 L36 47 L12 47 Z" fill="#e53935"/><circle cx="20" cy="42.6" r="1.9" fill="#ffffff"/><circle cx="28" cy="42.6" r="1.9" fill="#ffffff"/></svg>';
 var POWER_MENU=[
   ['zombie','🧟'],['vampire','🧛'],['hulk','💪'],['spider','🕷️'],['eagle','🦅'],
   ['lion','🦁'],['ship','🚀'],['bigfoot','🦶'],['mario','🍄'],['naruto','🍜'],
@@ -7653,7 +7871,7 @@ var POWER_MENU=[
   ['cat','🐱'],['missrachel','👩‍🏫'],['train','🚂'],['car','🏎️'],
   ['ironman',IRONMAN_ICON],['sonic',SONIC_ICON],['labubu',LABUBU_ICON],['shrek',SHREK_ICON],['iggy',IGGY_ICON],
   ['octopus',OCTOPUS_ICON],['cocozao',COCO_ICON],['sapo',FROG_ICON],['tiomike',TIOMIKE_ICON],['tiomikeiggy',TIOMIKEIGGY_ICON],['vovo',VOVO_ICON],
-  ['luna',LUNA_ICON],['didizona',DIDIZONA_ICON],['dara',DARA_ICON],['vivian',VIVIAN_ICON],['wolf',WOLF_ICON],['tiogu',GU_ICON],['batman',BATMAN_ICON],['superman',SUPERMAN_ICON],['tartaruganinja',TURTLE_ICON],['xixi',XIXI_ICON],['dinaskate',DINA_ICON],['skeletonjack',JACK_ICON],['bowser',BOWSER_ICON],['huggy',HUGGY_ICON],['killy',KILLY_ICON],['tung',TUNG_ICON],['futebol',FUTEBOL_ICON],['gigantao',GIGANTAO_ICON],['passarinho',PASSARINHO_ICON],['pateta',PATETA_ICON]
+  ['luna',LUNA_ICON],['didizona',DIDIZONA_ICON],['dara',DARA_ICON],['vivian',VIVIAN_ICON],['wolf',WOLF_ICON],['tiogu',GU_ICON],['batman',BATMAN_ICON],['superman',SUPERMAN_ICON],['tartaruganinja',TURTLE_ICON],['xixi',XIXI_ICON],['dinaskate',DINA_ICON],['skeletonjack',JACK_ICON],['bowser',BOWSER_ICON],['huggy',HUGGY_ICON],['killy',KILLY_ICON],['tung',TUNG_ICON],['futebol',FUTEBOL_ICON],['gigantao',GIGANTAO_ICON],['passarinho',PASSARINHO_ICON],['pateta',PATETA_ICON],['mickey',MICKEY_ICON]
 ];
 var POWER_SOUNDS={
   zombie:function(){ sBurger(); }, vampire:function(){ sVampire(); }, hulk:function(){ sHulk(); },
@@ -7683,7 +7901,8 @@ var POWER_SOUNDS={
   futebol:function(){ sFutebol(); },
   gigantao:function(){ sGigantao(); },
   passarinho:function(){ sPassarinho(); },
-  pateta:function(){ sPateta(); }
+  pateta:function(){ sPateta(); },
+  mickey:function(){ sMickey(); }
 };
 var POWER_BURSTS={
   zombie:['#69c24a','#8dff6a','#2e5b23'], vampire:['#b39ddb','#7a2e9e','#ff5252','#fff'],
@@ -7723,7 +7942,8 @@ var POWER_BURSTS={
   futebol:['#ffd23e','#2e9e4f','#2246c8','#ffffff','#009739'],
   gigantao:['#8ba877','#a9c08d','#6d4c2f','#5f7a4f','#ffffff'],
   passarinho:['#17b6c9','#5fdcee','#ffffff','#a3a398','#0d8fa3'],
-  pateta:['#f07d18','#2e9e4f','#2246c8','#ffd23e','#ffffff']
+  pateta:['#f07d18','#2e9e4f','#2246c8','#ffd23e','#ffffff'],
+  mickey:['#e53935','#1c1c22','#ffd23e','#f2c894','#ffffff']
 };
 // FESTINHA CLEAN SCREEN (pedido do Mike): while the Festinha song is
 // playing, #wrap wears .party-clean and EVERY button and ALL UI hide —
@@ -7868,6 +8088,22 @@ function refreshPowerMenu(){
   if(gtb){ gtb.style.display = power==='pateta' ? 'flex' : 'none'; if(goofyRoll) gtb.classList.add('busy'); else gtb.classList.remove('busy'); }
   var gcb=document.getElementById('goofyCarBtn');
   if(gcb){ gcb.style.display = power==='pateta' ? 'flex' : 'none'; if(goofyCar) gcb.classList.add('busy'); else gcb.classList.remove('busy'); }
+  // MICKEY MOUSE'S FIVE CARTOON BUTTONS: they show ONLY while the
+  // Mickey is active — every other form (and normal Liam) hides all
+  // five. The one whose gag is RUNNING right now wears the .busy
+  // glow (broomas marching, balloons out, notes flying, the cheese
+  // wheel rolling, the wheel in his gloves). And NOTE: the poop
+  // button above NEVER shows for the Mickey — he is not in its list!
+  var mhb=document.getElementById('mickeyHatBtn');
+  if(mhb){ mhb.style.display = power==='mickey' ? 'flex' : 'none'; if(mickeyBrooms.length) mhb.classList.add('busy'); else mhb.classList.remove('busy'); }
+  var mbb=document.getElementById('mickeyBalloonBtn');
+  if(mbb){ mbb.style.display = power==='mickey' ? 'flex' : 'none'; if(mickeyBalloons.length) mbb.classList.add('busy'); else mbb.classList.remove('busy'); }
+  var mbd=document.getElementById('mickeyBandBtn');
+  if(mbd){ mbd.style.display = power==='mickey' ? 'flex' : 'none'; if(mickeyNotes.length) mbd.classList.add('busy'); else mbd.classList.remove('busy'); }
+  var mch=document.getElementById('mickeyCheeseBtn');
+  if(mch){ mch.style.display = power==='mickey' ? 'flex' : 'none'; if(mickeyCheese) mch.classList.add('busy'); else mch.classList.remove('busy'); }
+  var mwb=document.getElementById('mickeyWhistleBtn');
+  if(mwb){ mwb.style.display = power==='mickey' ? 'flex' : 'none'; if(mickeyWheelT>0) mwb.classList.add('busy'); else mwb.classList.remove('busy'); }
   // CACHOEIRINHA DE XIXI PEIDANDO'S PEE BUTTON: shows ONLY while he
   // is active, and wears the .streaming glow while the button is
   // HELD (the xixi lonjão is flowing).
@@ -8194,6 +8430,119 @@ function goofyCarAction(){
   goofyCar={ x:(dir>0? -120 : W+60), dir:dir, honkT:0 };
   sGoofyHonk();
   floater(liam.x+17, liam.y-84, 'LÁ VEM O JALOPÃO! 🚙', '#ef9a9a');
+  refreshPowerMenu();
+}
+// ---------- MICKEY MOUSE: the FIVE cartoon buttons ----------
+// Each button is a DIFFERENT Mickey gag, and all five only exist
+// while the Mickey power is active (see refreshPowerMenu). Every
+// kill here pays out through the very same defeat flow as a normal
+// kill (burst + score + floater + 3–5 coins), via mickeyDefeat().
+// And the Mickey has NO POOP BUTTON — the poop button's rule in
+// refreshPowerMenu simply never lists him, so it stays hidden.
+function mickeyDefeat(idx, pts, msg, color, colors){
+  var r=robots[idx]; if(!r) return;
+  var rTop=robotTop(r);
+  burst(r.x+r.w/2, rTop+r.h/2, colors, 20, 3.8);
+  score+=pts; floater(r.x, rTop-10, msg, color); updateHUD();
+  var nc=3+Math.floor(Math.random()*3);
+  for(var ci=0;ci<nc;ci++){ coinsArr.push({x:r.x+r.w/2,y:rTop+r.h/2,vx:(Math.random()-0.2)*3.4,vy:-3.5-Math.random()*2.6,ph:Math.random()*6,landed:false}); }
+  robots.splice(idx,1);
+  shake=Math.max(shake,5);
+}
+// 1) 🧹 CHAPÉU DE FEITICEIRO: the Sorcerer's Apprentice! He puts on
+// the blue starry wizard hat and summons MAGIC BROOMS that march
+// across the screen carrying buckets — every bicho a broom touches
+// is SWEPT away (defeated, normal coin flow).
+function mickeyHatAction(){
+  ac();
+  if(power!=='mickey') return;
+  mickeyHatT=2800; // the hat stays ON while the brooms march!
+  var face=liam.face||1;
+  for(var bi=0;bi<3 && mickeyBrooms.length<6;bi++){
+    var dirB=(bi===1)? -face : face; // two march the way he faces, one marches the other way — vassouras pra todo lado!
+    mickeyBrooms.push({ x:liam.x+17+dirB*(26+bi*16), y:GROUND, dir:dirB, ph:bi*2 });
+  }
+  sSorcerer(); setTimeout(function(){ sBroomMarch(); },240);
+  burst(liam.x+17, liam.y-58, ['#1e56c8','#ffd23e','#a8ecff','#ffffff'],16,3);
+  floater(liam.x+17, liam.y-88, 'VASSOURAS MÁGICAS! 🧹✨', '#90caf9');
+  refreshPowerMenu();
+}
+// 2) 🎈 BALÕES: he lets go a bunch of colorful balloons — each one
+// flies to one of the nearest bichos, GRABS it and carries it UP,
+// off the top of the screen (defeated, normal coin flow).
+function mickeyBalloonAction(){
+  ac();
+  if(power!=='mickey') return;
+  var cx=liam.x+17, cy=liam.y-44;
+  var cand=[];
+  for(var i=0;i<robots.length;i++){ var r=robots[i];
+    if(r.saucer || r.launched || r.squashed || r.hugHeld || r.mickeyLifted || r.type==='drone') continue;
+    cand.push({ r:r, d:Math.abs((r.x+r.w/2)-cx) });
+  }
+  cand.sort(function(a,b2){ return a.d-b2.d; });
+  var colors=['#e53935','#ffd23e','#42a5f5','#ff5a8a','#69f0ae'];
+  var n=Math.min(5, cand.length);
+  for(var k=0;k<n;k++){
+    mickeyBalloons.push({ x:cx+(k-(n-1)/2)*10, y:cy-6-k*4, color:colors[k%colors.length], phase:'seek', target:cand[k].r, life:6000 });
+  }
+  if(n===0){ // nenhum bicho por perto — the balloons just float up and away, happy!
+    for(var k2=0;k2<3;k2++) mickeyBalloons.push({ x:cx+(k2-1)*12, y:cy-6-k2*5, color:colors[k2%colors.length], phase:'seek', target:null, life:2600 });
+  }
+  sBalloonUp();
+  burst(cx, cy, ['#e53935','#ffd23e','#42a5f5','#ff5a8a','#ffffff'],12,2.6);
+  floater(liam.x+17, liam.y-88, 'BALÕES! 🎈', '#ff9ec4');
+  refreshPowerMenu();
+}
+// 3) 🎺 BANDINHA: he plays the TUBA — music notes fly FORWARD in a
+// line as projectiles, defeating every bicho they hit.
+function mickeyBandAction(){
+  ac();
+  if(power!=='mickey') return;
+  var face=liam.face||1, cx=liam.x+17+face*24, cy=liam.y-42;
+  for(var ni=0;ni<6;ni++){
+    mickeyNotes.push({ x:cx+face*ni*7, y:cy+((ni%3)-1)*5, vx:face*4.4, ph:ni*1.3, dbl:(ni%2===0), life:1500 });
+  }
+  mickeyTubaT=700; // the tuba stays at his mouth while the notes fly!
+  sTuba();
+  burst(cx, cy, ['#ffd23e','#f2b81e','#ffffff'],10,2.4);
+  floater(liam.x+17, liam.y-88, 'BANDINHA! 🎺🎶', '#ffe082');
+  refreshPowerMenu();
+}
+// 4) 🧀 RODA DE QUEIJO: a GIANT cheese wheel drops beside him and
+// rolls FORWARD, the way he is facing, FLATTENING every bicho in
+// its path — then it is gone.
+function mickeyCheeseAction(){
+  ac();
+  if(power!=='mickey' || mickeyCheese) return; // one cheese wheel at a time!
+  var face=liam.face||1;
+  mickeyCheese={ x:liam.x+17+face*30, dir:face, rot:0, t:0 };
+  sCheeseRoll();
+  burst(liam.x+17+face*30, GROUND-24, ['#ffd23e','#f9a825','#ffffff'],12,2.6);
+  floater(liam.x+17, liam.y-88, 'RODA DE QUEIJO! 🧀', '#ffd23e');
+  refreshPowerMenu();
+}
+// 5) 🚢 APITO DO BARCO: Steamboat Willie style! He holds the ship's
+// wheel and BLOWS THE BOAT WHISTLE (sBoatWhistle — SYNTHESIZED via
+// WebAudio, NEVER Disney audio!): the blast SHOVES every bicho on
+// screen far away and leaves them all STUNNED (atordoados) for a
+// little while, stars circling their heads.
+function mickeyWhistleAction(){
+  ac();
+  if(power!=='mickey') return;
+  mickeyWheelT=1000; // the wheel stays in his gloves while he blows!
+  var cx=liam.x+17;
+  for(var i=0;i<robots.length;i++){ var r=robots[i];
+    if(r.saucer || r.launched) continue;
+    var away=((r.x+r.w/2)>=cx)? 1 : -1;
+    r.x += away*135; // EMPURROU PRA BEM LONGE!
+    if(r.x<-30) r.x=-30; if(r.x>W-r.w+30) r.x=W-r.w+30; // …mas continua na tela, atordoado!
+    r.mickeyStunT=2600; // ATORDOADO!
+    burst(r.x+r.w/2, robotTop(r)-4, ['#ffd23e','#ffffff','#a8ecff'],5,1.8);
+  }
+  sBoatWhistle();
+  shake=Math.max(shake,4);
+  burst(cx, liam.y-46, ['#ffffff','#a8ecff','#cfd8dc'],14,3);
+  floater(liam.x+17, liam.y-88, 'APITO DO BARCO! 🚢💨', '#cfd8dc');
   refreshPowerMenu();
 }
 // VOVÓ ELEUSE TOGGLE (pedido do dono): tap the #vovoBtn button and she
@@ -9939,6 +10288,7 @@ function drawPartyCharacter(kind, X, FEET, tt){
   else if(kind==='gigantao') drawGigantaoLiam(ctx, X, FEET, { t:tt, punch:false, moving:true, impLoaded:true, throwing:false }); // ZUMBI GIGANTÃO joins the shows too — the giant Gargantuar stomping along WITH the Impinho riding his shoulder!
   else if(kind==='passarinho') drawPassarinhoLiam(ctx, X, FEET, { t:tt, punch:false, moving:true, air:false, flying:false, gliding:false }); // PASSARINHO DOIDO joins the shows too — the blue-footed booby plush waddling along on his GIANT turquoise feet, bicão and all!
   else if(kind==='pateta') drawPatetaLiam(ctx, X, FEET, { t:tt, punch:false, moving:true, air:false, rolling:false, rollA:0, slipped:false, dizzy:false, yelling:false, fishing:false }); // PATETA joins the shows too — the tall gangly Goofy loping along on his giant brown shoes, long ears flopping, green hat and buck teeth!
+  else if(kind==='mickey') drawMickeyLiam(ctx, X, FEET, { t:tt, punch:false, moving:true, air:false, hat:false, wheel:false, tuba:false }); // MICKEY MOUSE joins the shows too — the big round ears, red shorts with the two white buttons and the enormous yellow shoes dancing along!
   else if(kind==='dinaskate') drawDinaSkateLiam(ctx, X, FEET, { t:tt, moving:true, runFrame:Math.floor(tt/6)%2, skate:false, eat:false, burp:false });
   else if(kind==='batman') drawBatmanLiam(ctx, X, FEET, { t:tt, punch:false, moving:true, air:false, swing:false });
   else if(kind==='dino') drawDinoLiam(ctx, X, FEET, o);
@@ -11787,6 +12137,12 @@ function closePowerMenu(){
   document.getElementById('goofyFishBtn').addEventListener('click',function(e){ e.stopPropagation(); goofyFishAction(); });
   document.getElementById('goofyTripBtn').addEventListener('click',function(e){ e.stopPropagation(); goofyTripAction(); });
   document.getElementById('goofyCarBtn').addEventListener('click',function(e){ e.stopPropagation(); goofyCarAction(); });
+  // MICKEY MOUSE'S FIVE CARTOON BUTTONS wiring — plain taps, one gag each!
+  document.getElementById('mickeyHatBtn').addEventListener('click',function(e){ e.stopPropagation(); mickeyHatAction(); });
+  document.getElementById('mickeyBalloonBtn').addEventListener('click',function(e){ e.stopPropagation(); mickeyBalloonAction(); });
+  document.getElementById('mickeyBandBtn').addEventListener('click',function(e){ e.stopPropagation(); mickeyBandAction(); });
+  document.getElementById('mickeyCheeseBtn').addEventListener('click',function(e){ e.stopPropagation(); mickeyCheeseAction(); });
+  document.getElementById('mickeyWhistleBtn').addEventListener('click',function(e){ e.stopPropagation(); mickeyWhistleAction(); });
   document.getElementById('powerClose').addEventListener('click',function(e){ e.stopPropagation(); closePowerMenu(); });
 })();
 
@@ -14594,14 +14950,104 @@ function update(dt){
     }
   }
 
+  // ---- MICKEY MOUSE: his five gags tick here — the marching magic
+  // brooms, the balloons carrying bichos away, the tuba's flying
+  // notes and the rolling cheese wheel. Runs before the auto-punch
+  // loop; every kill pays through mickeyDefeat (the normal coin flow).
+  if(power==='mickey'){
+    if(mickeyHatT>0) mickeyHatT-=dt;
+    if(mickeyTubaT>0) mickeyTubaT-=dt;
+    if(mickeyWheelT>0) mickeyWheelT-=dt;
+    // 1) 🧹 VASSOURAS MÁGICAS: marching across the screen, buckets in
+    // hand — every bicho they touch is SWEPT away!
+    for(var bri=mickeyBrooms.length-1;bri>=0;bri--){ var brm=mickeyBrooms[bri];
+      brm.x += brm.dir*2.3*f - scroll;
+      if(brm.x<-70 || brm.x>W+70){ mickeyBrooms.splice(bri,1); if(!mickeyBrooms.length) refreshPowerMenu(); continue; }
+      if(frame%7===0) particles.push({x:brm.x-brm.dir*8, y:brm.y-3-Math.random()*6, vx:-brm.dir*0.7, vy:-0.3-Math.random()*0.4, g:0.04, life:9+Math.random()*5, c:Math.random()<0.5?'#cfd8dc':'#ffffff', s:2}); // the dust flying off the broom!
+      for(var bi3=robots.length-1;bi3>=0;bi3--){ var brr=robots[bi3];
+        if(brr.saucer || brr.launched || brr.squashed) continue;
+        var brTop=robotTop(brr);
+        if(rectsOverlap(brm.x-9,brm.y-30,18,30, brr.x,brTop,brr.w,brr.h)){
+          mickeyDefeat(bi3, 50, '+50 VARREU! 🧹', '#90caf9', ['#90caf9','#1e56c8','#ffd23e','#ffffff']);
+          sSlipWhistle();
+        }
+      }
+    }
+    // 2) 🎈 BALÕES: each balloon flies to its bicho, GRABS it and
+    // carries it UP and off the top of the screen!
+    for(var bai=mickeyBalloons.length-1;bai>=0;bai--){ var bal=mickeyBalloons[bai];
+      bal.life-=dt;
+      var tgt=(bal.target && robots.indexOf(bal.target)>=0)? bal.target : null;
+      if(bal.phase==='seek'){
+        if(tgt){
+          var tx2=tgt.x+tgt.w/2, ty2=robotTop(tgt)-16;
+          var dx2=tx2-bal.x, dy2=ty2-bal.y, dd2=Math.sqrt(dx2*dx2+dy2*dy2)||1;
+          var sp2=Math.min(dd2, 3.4*f);
+          bal.x+=dx2/dd2*sp2; bal.y+=dy2/dd2*sp2;
+          if(dd2<13){ bal.phase='carry'; tgt.mickeyLifted=true; sBalloonUp(); floater(tgt.x, robotTop(tgt)-14, 'AGARROU! 🎈', '#ff9ec4'); }
+        } else { bal.x-=scroll; bal.y-=1.3*f; } // no bicho to grab — it just floats up and away!
+      } else if(bal.phase==='carry'){
+        if(!tgt){ mickeyBalloons.splice(bai,1); continue; }
+        tgt.y-=1.9*f; // SUBINDO, SUBINDO… carried away by the balloon!
+        bal.x=tgt.x+tgt.w/2; bal.y=robotTop(tgt)-16;
+        if(frame%8===0) burst(tgt.x+tgt.w/2, robotTop(tgt)+tgt.h-2, ['#ffffff',bal.color],2,1.2);
+        if(robotTop(tgt)<-70){ // flew OFF the top of the screen — derrotado!
+          var tidx=robots.indexOf(tgt); tgt.mickeyLifted=false;
+          mickeyDefeat(tidx, 50, '+50 BALÃO LEVOU! 🎈', '#ff9ec4', ['#ff9ec4','#e53935','#ffd23e','#ffffff']);
+          sStar();
+          mickeyBalloons.splice(bai,1); if(!mickeyBalloons.length) refreshPowerMenu();
+          continue;
+        }
+      }
+      if(bal.life<=0 || bal.y<-40){
+        if(bal.target && bal.target.mickeyLifted && robots.indexOf(bal.target)>=0){ /* the bicho is already off-screen with it */ }
+        else if(bal.target) bal.target.mickeyLifted=false;
+        mickeyBalloons.splice(bai,1); if(!mickeyBalloons.length) refreshPowerMenu();
+      }
+    }
+    // 3) 🎺 NOTAS DA BANDINHA: flying forward in a line — every note
+    // that touches a bicho defeats it and pops away!
+    for(var noi=mickeyNotes.length-1;noi>=0;noi--){ var not=mickeyNotes[noi];
+      not.x+=not.vx*f; not.life-=dt;
+      var gone=false;
+      for(var ni3=robots.length-1;ni3>=0;ni3--){ var nrr=robots[ni3];
+        if(nrr.saucer || nrr.launched || nrr.squashed) continue;
+        var nTop=robotTop(nrr);
+        if(not.x>nrr.x-4 && not.x<nrr.x+nrr.w+4 && not.y>nTop-8 && not.y<nTop+nrr.h+6){
+          mickeyDefeat(ni3, 50, '+50 NOTA MUSICAL! 🎺', '#ffe082', ['#ffe082','#f2b81e','#ffffff','#ffd23e']);
+          sPunch();
+          gone=true; break;
+        }
+      }
+      if(gone || not.life<=0 || not.x<-30 || not.x>W+30){ mickeyNotes.splice(noi,1); if(!mickeyNotes.length) refreshPowerMenu(); }
+    }
+    // 4) 🧀 RODA DE QUEIJO: rolling forward, flattening EVERY bicho
+    // in its path — then it rolls off and is gone!
+    if(mickeyCheese){ var chw=mickeyCheese;
+      chw.t+=dt; chw.x+=chw.dir*5.4*f - scroll; chw.rot+=chw.dir*0.16*f;
+      if(frame%3===0) particles.push({x:chw.x-chw.dir*20, y:GROUND-4-Math.random()*8, vx:-chw.dir*(0.8+Math.random()), vy:-0.4-Math.random()*0.5, g:0.05, life:9+Math.random()*5, c:Math.random()<0.5?'#c9a06a':'#ffd23e', s:2});
+      for(var chi=robots.length-1;chi>=0;chi--){ var chr=robots[chi];
+        if(chr.saucer || chr.launched || chr.squashed) continue;
+        var chTop=robotTop(chr);
+        if(rectsOverlap(chw.x-21,GROUND-42,42,42, chr.x,chTop,chr.w,chr.h)){
+          mickeyDefeat(chi, 50, '+50 ACHATOU NO QUEIJO! 🧀', '#ffd23e', ['#ffd23e','#f9a825','#ffffff','#fff59d']);
+          sSmash();
+        }
+      }
+      if(chw.t>2800 || chw.x<-70 || chw.x>W+70){ burst(chw.x, GROUND-22, ['#ffd23e','#fff59d','#ffffff'],10,2.4); mickeyCheese=null; refreshPowerMenu(); }
+    }
+  }
+
   // ---- robots: auto-punch on proximity, NEVER hurt Liam ----
   var punchRange = power? 54:36;
   if(power==='tartaruganinja'){ punchRange = ninjaWeapon==='staff'? 86 : (ninjaWeapon==='nunchucks'? 58 : 62); } // TARTARUGA NINJA: the BASTÃO reaches FARTHEST (that long bō!), the spinning CHACOS a bit past his hands, the ESPADAS a clean slash range
   if(power==='gigantao') punchRange=66; // ZUMBI GIGANTÃO: the TELEPHONE POLE's ESMAGADA reaches FAR — a giant's smash!
   if(power==='passarinho') punchRange=58; // PASSARINHO DOIDO: that ENORMOUS beak pecks a little farther than a fist — a BICADA de respeito!
   if(power==='pateta') punchRange=62; // PATETA: those long lanky arms FLAIL a good bit farther than a fist — o tapão desastrado alcança longe!
+  if(power==='mickey') punchRange=58; // MICKEY MOUSE: the friendly punch with the BIG white glove reaches a good bit farther than a little fist — o soquinho amigável do ratinho!
   for(i=robots.length-1;i>=0;i--){ var r=robots[i]; r.x-=scroll; r.ph+=0.02*dt;
     if(r.flashT>0) r.flashT-=dt;
+    if(r.mickeyStunT>0) r.mickeyStunT-=dt; // APITO DO BARCO DO MICKEY: the stun wears off second by second, then he walks again
     if(r.yellowT>0) r.yellowT-=dt; // XIXI PEIDANDO's soak dries off second by second
     // GRUDADO NO COCÔ (regra geral do dono): ANY bicho that touches
     // ANY cocô dropped in the world gets STUCK in it — preso no
@@ -14648,6 +15094,8 @@ function update(dt){
     } else if(r.hugHeld){ // ABRAÇADO PELO HUGGY WUGGY: he does NOT move at all — pinned inside the abraço espremedor while the hug pass (above) drags/squeezes him!
     } else if(r.goofyHooked){ // FISGADO PELO PATETA: he does NOT walk — the fishing REEL (in the Pateta pass above) drags him in toward the Pateta!
     } else if(r.slipping){ // ESCORREGANDO NA CASCA DE BANANA: he does NOT walk either — he SPINS in place (drawn rotating in render) until he falls, defeated!
+    } else if(r.mickeyLifted){ // CARREGADO PELO BALÃO DO MICKEY: he does NOT walk — the balloon pass (in the Mickey block above) carries him UP and off the screen!
+    } else if(r.mickeyStunT>0){ // ATORDOADO PELO APITO DO BARCO DO MICKEY: he does NOT walk either — he just stands there wobbling with stars circling his head (drawn in render) until the stun wears off!
     } else moveRobot(r, dt);
     if(r.x<-90 || r.x>W+120){ robots.splice(i,1); continue; }
     if(r.launched) continue; // already defeated and flying away — no punching it again!
@@ -14684,7 +15132,7 @@ function update(dt){
       // flow below). Her three-bite eating scene lives ONLY in the
       // OCTOPUS ALIEN visit (the #dinaEatBtn button — see
       // callGuestDinaEat), where the meal is the Octopus himself!
-      if(power==='wolf') sBite(); else if(power==='killy') sKillyChomp(); else if(power==='tung') sBonk(); else if(power==='futebol') sKick(); else if(power==='gigantao') sSmash(); else if(power==='pateta') sGoofySlap(); else if(power==='passarinho') sPeck(); // PATETA doesn't punch either — he FLAIL-SLAPS with the big white glove (the arm WINDMILLS in drawPatetaLiam via punchT, som sGoofySlap)! // PASSARINHO DOIDO doesn't punch either — he PECKS with the giant turquoise beak (the BICADA stabs forward in drawPassarinhoLiam via punchT, som sPeck)! // ZUMBI GIGANTÃO doesn't punch either — he ESMAGA with the TELEPHONE POLE (the pole swings down in drawGigantaoLiam via punchT, som sSmash)! else if(power==='tartaruganinja'){ if(ninjaWeapon==='swords') sSwordSlash(); else if(ninjaWeapon==='nunchucks') sNunchuckHit(); else sStaffHit(); } else if(power!=='vovo') sPunch(); // TUNG TUNG SAHUR doesn't punch either — he BONKS with his cassetete (mouth open club swing in drawTungLiam via punchT, som sBonk)! // HOMEM LOBO doesn't punch — he BITES (jaws snap in drawWolfLiam via punchT)! KILLY WILLY doesn't punch either — he CHOMPS and swipes his GARRA (mouth opens wide + claw swipe in drawKillyLiam via punchT, som sKillyChomp)! VOVÓ ELEUSE doesn't punch either — she CHINELA (her slap sound is in her own branch, right below)! TARTARUGA NINJA doesn't punch either — he SLASHES, CLACKS or BONKS with the chosen weapon!
+      if(power==='wolf') sBite(); else if(power==='killy') sKillyChomp(); else if(power==='tung') sBonk(); else if(power==='futebol') sKick(); else if(power==='gigantao') sSmash(); else if(power==='pateta') sGoofySlap(); else if(power==='mickey') sMickeyPunch(); else if(power==='passarinho') sPeck(); // PATETA doesn't punch either — he FLAIL-SLAPS with the big white glove (the arm WINDMILLS in drawPatetaLiam via punchT, som sGoofySlap)! // PASSARINHO DOIDO doesn't punch either — he PECKS with the giant turquoise beak (the BICADA stabs forward in drawPassarinhoLiam via punchT, som sPeck)! // ZUMBI GIGANTÃO doesn't punch either — he ESMAGA with the TELEPHONE POLE (the pole swings down in drawGigantaoLiam via punchT, som sSmash)! else if(power==='tartaruganinja'){ if(ninjaWeapon==='swords') sSwordSlash(); else if(ninjaWeapon==='nunchucks') sNunchuckHit(); else sStaffHit(); } else if(power!=='vovo') sPunch(); // TUNG TUNG SAHUR doesn't punch either — he BONKS with his cassetete (mouth open club swing in drawTungLiam via punchT, som sBonk)! // HOMEM LOBO doesn't punch — he BITES (jaws snap in drawWolfLiam via punchT)! KILLY WILLY doesn't punch either — he CHOMPS and swipes his GARRA (mouth opens wide + claw swipe in drawKillyLiam via punchT, som sKillyChomp)! VOVÓ ELEUSE doesn't punch either — she CHINELA (her slap sound is in her own branch, right below)! TARTARUGA NINJA doesn't punch either — he SLASHES, CLACKS or BONKS with the chosen weapon!
       if(power==='vovo'){ // CHINELADA DA VOVÓ ELEUSE (pedido do dono): her CLOSE attack on the baratas — when she gets PERTO of one, she slaps it with her CHINELO ("PÁ!", sChinelada) and the barata fica ESPREMIDA — squashed FLAT on the floor for a moment (r.squashed, handled at the top of this loop), then the normal coin flow takes over. ONE slap squashes ANY barata, even the toughest — chinelo de vó não falha! Her pão de queijo / cocô throw (the toggle) stays her FAR attack.
         r.squashed=true; r.squashT=900; slipperT=280;
         sChinelada(); shake=Math.max(shake,4);
@@ -14717,7 +15165,7 @@ function update(dt){
       }
       burst(r.x+r.w/2, rTop+r.h/2, ['#90a4ae','#42a5f5','#ffd23e','#ff5252','#fff'],20,3.8);
       shake=Math.max(shake, (power==='hulk'||power==='gigantao')?8:5);
-      var rPts = (power==='hulk'||power==='bigfoot'||power==='dino'||power==='dragon'||power==='monster'||power==='train'||power==='car'||power==='ironman'||power==='sonic'||power==='shrek'||power==='wolf'||power==='superman'||power==='tartaruganinja'||power==='killy'||power==='tung'||power==='futebol'||power==='gigantao'||power==='passarinho'||power==='pateta')? 50 : (power==='vampire'||power==='octopus'||power==='cocozao'||power==='sapo'||power==='batman'? 40:30);
+      var rPts = (power==='hulk'||power==='bigfoot'||power==='dino'||power==='dragon'||power==='monster'||power==='train'||power==='car'||power==='ironman'||power==='sonic'||power==='shrek'||power==='wolf'||power==='superman'||power==='tartaruganinja'||power==='killy'||power==='tung'||power==='futebol'||power==='gigantao'||power==='passarinho'||power==='pateta'||power==='mickey')? 50 : (power==='vampire'||power==='octopus'||power==='cocozao'||power==='sapo'||power==='batman'? 40:30);
       var rMsg='+30 SOCO! 👊';
       if(power==='batman' && batSwing){ rPts=50; rMsg='+50 BAT-SWING! 🦇'; }
       else if(power==='batman') rMsg='+40 BATMAN! 🦇';
@@ -14747,6 +15195,7 @@ function update(dt){
       else if(power==='gigantao') rMsg='+50 ESMAGADA DO GIGANTÃO! 🧟';
       else if(power==='passarinho') rMsg='+50 BICADA DO PASSARINHO DOIDO! 🐦';
       else if(power==='pateta') rMsg='+50 TAPÃO DO PATETA! 🐶';
+      else if(power==='mickey') rMsg='+50 SOCO DO MICKEY! 🐭';
       else if(power==='cat') rMsg='+30 ARRANHÃO! 🐱';
       else if(power==='vampire') rMsg='+40 VAMPIRO! 🧛';
       score+=rPts; floater(r.x, rTop-10, rMsg,'#8ecbff');
@@ -14982,6 +15431,10 @@ function render(){
       ctx.beginPath(); ctx.ellipse(rr3.x+rr3.w*0.16, pkTop+rr3.h*0.62, rr3.w*0.15, rr3.h*0.12, 0, 0, 7); ctx.fill();
       ctx.fillStyle='#5d3a16'; ctx.fillRect(Math.round(rr3.x)+2, Math.round(pkTop)+rr3.h-3, rr3.w-4, 3); // the brown line where he stands IN the cocô!
       if(Math.floor(t/6+rr3.ph)%2===0){ px(Math.round(rr3.x)+4, Math.round(pkTop)+rr3.h-8, 2, 5, '#8d5524'); px(Math.round(rr3.x)+rr3.w-6, Math.round(pkTop)+rr3.h-11, 2, 6, '#5d3a16'); } // brown drips running off him!
+    }
+    if(rr3.mickeyStunT>0){ // ATORDOADO PELO APITO DO BARCO DO MICKEY: little golden stars CIRCLING his head while the stun lasts!
+      var msTop=robotTop(rr3);
+      for(var msi=0;msi<3;msi++){ var msa=t*0.16+msi*2.09+rr3.ph; px(Math.round(rr3.x+rr3.w/2+Math.cos(msa)*13)-1, Math.round(msTop-7+Math.sin(msa)*3), 3, 3, '#ffd23e'); }
     }
   }
   for(i=0;i<coinsArr.length;i++) drawCoin(coinsArr[i]);
@@ -15344,6 +15797,10 @@ function render(){
   // PATETA'S WORLD FX: the GRITO's sound rings, the fishing line out
   // to the hooked bicho, and the JALOPÃO crossing the screen
   if(power==='pateta') drawPatetaFX();
+  // MICKEY MOUSE'S WORLD FX: the marching magic brooms, the balloons
+  // carrying bichos away, the tuba's flying notes and the giant
+  // rolling cheese wheel
+  if(power==='mickey') drawMickeyFX();
   // PODER BATATÃO'S COMPANION: the COCOZÃO BATATÃO, drawn right
   // AFTER Liam (and the bonk) so when he HUGS the Batatão his
   // little stretched arm wraps OVER him — mosquinha fedida e tudo!
