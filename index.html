@@ -498,6 +498,26 @@
   #mickeyCheeseBtn:active{box-shadow:0 1px 0 #000, inset 0 0 0 2px #ffffff;}
   #mickeyWhistleBtn{top:322px;background:radial-gradient(circle at 50% 42%, #cfd8dc 0%, #78909c 55%, #37474f 100%);box-shadow:0 3px 0 #000, inset 0 0 0 2px #1c1c22, 0 0 14px rgba(120,144,156,.75);}
   #mickeyWhistleBtn:active{box-shadow:0 1px 0 #000, inset 0 0 0 2px #1c1c22;}
+  /* PATO DONALD'S FIVE SAILOR BUTTONS — same right-hand column and
+     slots as the Pateta's and Mickey's five (90 / 148 / 206 / 264 /
+     322), visible ONLY while the Donald power is active (see
+     refreshPowerMenu). Temper red for the FÚRIA, sky blue for the
+     SOBRINHOS, water blue for the MANGUEIRA, cream for the TORTA NA
+     CARA and steel gray for the ÂNCORA. */
+  .donaldBtn{position:absolute;right:14px;z-index:20;width:50px;height:50px;border-radius:50%;border:3px solid #000;cursor:pointer;display:none;align-items:center;justify-content:center;padding:0;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:none;}
+  .donaldBtn:active{transform:translateY(2px);}
+  .donaldBtn svg{width:38px;height:38px;overflow:visible;}
+  .donaldBtn.busy{transform:scale(1.16);animation:flyGlow .5s steps(2) infinite alternate;}
+  #donaldFuryBtn{top:90px;background:radial-gradient(circle at 50% 42%, #ffab91 0%, #e53935 55%, #7a1010 100%);box-shadow:0 3px 0 #000, inset 0 0 0 2px #ffd23e, 0 0 14px rgba(229,57,53,.75);}
+  #donaldFuryBtn:active{box-shadow:0 1px 0 #000, inset 0 0 0 2px #ffd23e;}
+  #donaldNephewsBtn{top:148px;background:radial-gradient(circle at 50% 42%, #b3e5fc 0%, #29b6f6 55%, #01579b 100%);box-shadow:0 3px 0 #000, inset 0 0 0 2px #ffffff, 0 0 14px rgba(41,182,246,.75);}
+  #donaldNephewsBtn:active{box-shadow:0 1px 0 #000, inset 0 0 0 2px #ffffff;}
+  #donaldHoseBtn{top:206px;background:radial-gradient(circle at 50% 42%, #81d4fa 0%, #1e88e5 55%, #0d2a6b 100%);box-shadow:0 3px 0 #000, inset 0 0 0 2px #a8ecff, 0 0 14px rgba(30,136,229,.75);}
+  #donaldHoseBtn:active{box-shadow:0 1px 0 #000, inset 0 0 0 2px #a8ecff;}
+  #donaldPieBtn{top:264px;background:radial-gradient(circle at 50% 42%, #fff8e1 0%, #ffe0b2 55%, #c79400 100%);box-shadow:0 3px 0 #000, inset 0 0 0 2px #e53935, 0 0 14px rgba(255,224,178,.75);}
+  #donaldPieBtn:active{box-shadow:0 1px 0 #000, inset 0 0 0 2px #e53935;}
+  #donaldAnchorBtn{top:322px;background:radial-gradient(circle at 50% 42%, #cfd8dc 0%, #607d8b 55%, #263238 100%);box-shadow:0 3px 0 #000, inset 0 0 0 2px #ffd23e, 0 0 14px rgba(96,125,139,.75);}
+  #donaldAnchorBtn:active{box-shadow:0 1px 0 #000, inset 0 0 0 2px #ffd23e;}
   /* SKELETON JACK'S SLEIGH BUTTON — in the poop-button slot (top
      slot), ONLY while SKELETON JACK is active: APERTA (tap) and
      Santa's sleigh flies in, picks him up and he rides it a little
@@ -655,6 +675,11 @@
   <button id="mickeyBandBtn" class="mickeyBtn" aria-label="Bandinha: o Mickey toca uma tuba e as notas musicais saem voando pra frente em linha como projéteis, derrotando os inimigos que acertarem"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 8 L20 22 L20 34 Q20 40 14 40 Q8 40 8 34 L8 26" fill="#f2b81e"/><path d="M6 8 L20 22" stroke="#c79400" stroke-width="3" stroke-linecap="round"/><ellipse cx="6" cy="7" rx="5" ry="3.4" fill="#ffd23e"/><ellipse cx="14" cy="36" rx="7.4" ry="5" fill="#ffd23e"/><ellipse cx="14" cy="36" rx="4.4" ry="2.8" fill="#c79400"/><path d="M30 12 v11" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="27" cy="25" rx="3.2" ry="2.5" fill="#ffffff"/><path d="M41 6 v11" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="38" cy="19" rx="3.2" ry="2.5" fill="#ffffff"/><path d="M30 12 q6 -2 11 -6" stroke="#ffffff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></button>
   <button id="mickeyCheeseBtn" class="mickeyBtn" aria-label="Roda de Queijo: uma roda de queijo gigante cai do lado do Mickey e sai rolando pra frente, na direção pra onde ele está virado, achatando todo inimigo no caminho"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="22" cy="26" r="17" fill="#ffd23e"/><circle cx="22" cy="26" r="17" fill="none" stroke="#c79400" stroke-width="2.4"/><circle cx="16" cy="20" r="3.4" fill="#f9a825"/><circle cx="28" cy="31" r="4" fill="#f9a825"/><circle cx="29" cy="18" r="2.4" fill="#f9a825"/><circle cx="15" cy="33" r="2.2" fill="#f9a825"/><circle cx="23" cy="25" r="1.8" fill="#f9a825"/><path d="M40 12 l6 -3 M42 20 l6 -1 M39 5 l4 -4" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/></svg></button>
   <button id="mickeyWhistleBtn" class="mickeyBtn" aria-label="Apito do Barco: estilo Steamboat Willie, o Mickey segura um timão de navio e sopra o apito do barco; a soprada empurra todos os inimigos da tela pra bem longe e deixa eles atordoados por um tempinho"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="26" r="13" fill="none" stroke="#ffffff" stroke-width="3.4"/><circle cx="24" cy="26" r="4" fill="#ffffff"/><path d="M24 13 V6 M24 39 v7 M11 26 H4 M37 26 h7 M15 17 l-5 -5 M33 17 l5 -5 M15 35 l-5 5 M33 35 l5 5" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="6" r="2.2" fill="#ffd23e"/><circle cx="24" cy="46" r="2.2" fill="#ffd23e"/><path d="M38 4 q4 3 2 7 M43 2 q5 4 3 10" stroke="#a8ecff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+  <button id="donaldFuryBtn" class="donaldBtn" aria-label="Fúria do Donald: o famoso ataque de raiva do Donald — ele gira que nem um tornado, pulando e balançando os braços, derrotando todos os inimigos ao redor enquanto a fúria dura"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 10 h32 M13 18 h27 M18 26 h22 M22 34 h15" stroke="#ffffff" stroke-width="4.4" stroke-linecap="round"/><path d="M24 41 h8" stroke="#ffd23e" stroke-width="4" stroke-linecap="round"/><path d="M10 5 l-3 5 M38 5 l3 5" stroke="#ff8a80" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+  <button id="donaldNephewsBtn" class="donaldBtn" aria-label="Sobrinhos: os três patinhos de bonezinho vermelho, azul e verde marcham em fila pela tela, bicando todos os inimigos no caminho"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="12" cy="26" r="8" fill="#ffffff"/><path d="M6 21 h12 v3 H6 Z" fill="#e53935"/><ellipse cx="18" cy="29" rx="5" ry="2.6" fill="#ff8f1f"/><circle cx="25" cy="20" r="8" fill="#ffffff"/><path d="M19 15 h12 v3 H19 Z" fill="#1e56c8"/><ellipse cx="31" cy="23" rx="5" ry="2.6" fill="#ff8f1f"/><circle cx="37" cy="27" r="7" fill="#ffffff"/><path d="M31.6 22.4 h11 v2.6 h-11 Z" fill="#2e9e4f"/><ellipse cx="42" cy="30" rx="4.4" ry="2.3" fill="#ff8f1f"/><circle cx="10.6" cy="25" r="1.3" fill="#101016"/><circle cx="23.6" cy="19" r="1.3" fill="#101016"/><circle cx="35.8" cy="26" r="1.2" fill="#101016"/></svg></button>
+  <button id="donaldHoseBtn" class="donaldBtn" aria-label="Mangueira: o Donald pega a mangueira do jardim e solta um jato de água forte na direção pra onde ele está virado — os inimigos atingidos são empurrados pra bem longe e ficam ensopados, pingando e lentos por um tempinho"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 34 q10 8 20 2" stroke="#2e9e4f" stroke-width="4.4" fill="none" stroke-linecap="round"/><path d="M22 30 l10 -12 5 4 -9 13 Z" fill="#2e9e4f"/><path d="M33 16 l4 -5 4 3 -4 5 Z" fill="#ffd23e"/><path d="M40 12 q6 -2 6 -6 M42 20 q5 1 7 -2 M38 6 q3 -3 7 -3" stroke="#a8ecff" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="44" cy="26" r="2" fill="#4fc3f7"/><circle cx="39" cy="31" r="1.7" fill="#4fc3f7"/></svg></button>
+  <button id="donaldPieBtn" class="donaldBtn" aria-label="Torta na Cara: o Donald joga uma torta de creme que voa até o inimigo mais próximo e estoura na cara dele, derrotando ele com creme pra todo lado"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="30" rx="16" ry="6" fill="#d29a55"/><ellipse cx="24" cy="27" rx="15" ry="5.6" fill="#fff8e1"/><circle cx="17" cy="24" r="4.6" fill="#ffffff"/><circle cx="25" cy="21.6" r="5.6" fill="#ffffff"/><circle cx="32" cy="24.4" r="4.2" fill="#ffffff"/><circle cx="25" cy="17" r="2.6" fill="#e53935"/><path d="M6 12 q4 3 8 1 M4 20 q4 2 7 0" stroke="#a8ecff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></button>
+  <button id="donaldAnchorBtn" class="donaldBtn" aria-label="Âncora: uma âncora gigante cai do céu em cima dos inimigos na frente do Donald, achatando todos eles, com o chão tremendo no impacto"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="7" r="3.6" fill="none" stroke="#ffffff" stroke-width="2.8"/><path d="M24 11 V40 M15 17 h18 M10 28 q1 12 14 12 q13 0 14 -12" stroke="#ffffff" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M10 28 l-2.6 5 M10 28 l5.4 1.4 M38 28 l2.6 5 M38 28 l-5.4 1.4" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/><path d="M6 44 h36" stroke="#ffd23e" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="4 4"/></svg></button>
   <button id="sleighBtn" aria-label="Chamar o trenó do Papai Noel: apertar para o trenó vir voando, pegar o Skeleton Jack e sair voando baixinho jogando presentinhos; apertar de novo para ele pular do trenó e voltar para o chão"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 40 Q24 44 42 40" stroke="#f2b81e" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M38 40 Q44 40 43 34" stroke="#f2b81e" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M12 36 L14 31 M34 36 L32 31" stroke="#b8860b" stroke-width="2.6"/><path d="M7 24 L41 24 L37 33 L10 33 Z" fill="#c62828"/><path d="M7 24 L41 24 L40 27 L8 27 Z" fill="#e53935"/><path d="M7 23 H41" stroke="#ffd23e" stroke-width="2"/><path d="M38 24 Q43 24 42 19" stroke="#c62828" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="10" y="12" width="10" height="9" fill="#2e7d32"/><rect x="10" y="12" width="10" height="3" fill="#43a047"/><rect x="14" y="12" width="2.4" height="9" fill="#ffd23e"/><rect x="23" y="9" width="9" height="8" fill="#e53935"/><rect x="26.4" y="9" width="2.2" height="8" fill="#ffd23e"/><rect x="23" y="12" width="9" height="2.2" fill="#ffd23e"/><circle cx="5" cy="8" r="1.6" fill="#ffffff"/><circle cx="44" cy="6" r="1.6" fill="#ffffff"/><circle cx="36" cy="3" r="1.3" fill="#ffffff"/></svg></button>
   <button id="fireBtn" aria-label="Cuspir uma bola de fogo: apertar e o Bowser cospe uma bola de fogo na direção que ele está olhando, que explode em chamas no bicho e no chão"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2 Q28 11 33 17 Q39 24 39 31 Q39 42 24 42 Q9 42 9 31 Q9 23 14 17 Q15 23 19 26 Q17 14 24 2 Z" fill="#ff7b1c"/><path d="M24 19 Q30 26 30 32 Q30 39 24 39 Q18 39 18 32 Q18 26 24 19 Z" fill="#ffb300"/><path d="M24 28 Q27 31 27 34 Q27 37 24 37 Q21 37 21 34 Q21 31 24 28 Z" fill="#fff3b0"/></svg></button>
   <button id="hugBtn" aria-label="Abraçar e espremer um bicho: apertar e o Huggy Wuggy estica o bração comprido, abraça o bicho mais perto e espreme ele até estourar em moedas"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 8 Q2 24 8 34 Q12 41 19 40" stroke="#42a5f5" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M42 8 Q46 24 40 34 Q36 41 29 40" stroke="#42a5f5" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M6 8 Q2 24 8 34 Q12 41 19 40" stroke="#90caf9" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M42 8 Q46 24 40 34 Q36 41 29 40" stroke="#90caf9" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M24 40 Q10 31 10 21 Q10 13 17 13 Q21 13 24 17 Q27 13 31 13 Q38 13 38 21 Q38 31 24 40 Z" fill="#ff5a8a"/><path d="M17 17 Q14 21 17 26" stroke="#ff9ec4" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="7" cy="7" r="3.4" fill="#ffd23e"/><circle cx="41" cy="7" r="3.4" fill="#ffd23e"/></svg></button>
@@ -936,6 +961,32 @@ function sBoatWhistle(){ // O APITO DO BARCO (Steamboat Willie) — 100% SYNTHES
   beep(622,.5,'triangle',.085,26); beep(466,.5,'sine',.08,18); // the two steam tones together!
   setTimeout(function(){ beep(622,.16,'triangle',.06,-40); beep(466,.16,'sine',.055,-30); },540); // the short answer toot!
   setTimeout(function(){ beep(932,.22,'sine',.04,300); },120); // the steam hiss riding on top!
+}
+function sDonald(){ // PATO DONALD transformation: a happy sailor QUACK fanfare — three bouncy quacks hopping up with a cheerful whistle on top: o pato marinheiro chegou!
+  beep(340,.09,'sawtooth',.07,-140); setTimeout(function(){ beep(390,.09,'sawtooth',.07,-140); },110);
+  setTimeout(function(){ beep(460,.11,'sawtooth',.07,-160); },230); setTimeout(function(){ beep(880,.12,'triangle',.055,200); },380); // quack-quack-quack + o assobio do marinheiro!
+}
+function sDonaldPunch(){ // O SOCO BRAVO DO DONALD: an ANGRY quack-punch — a hard WHAP with a furious squawk on top!
+  beep(300,.06,'sawtooth',.09,-120); setTimeout(function(){ beep(130,.11,'square',.09,-50); },40);
+  setTimeout(function(){ beep(520,.06,'sawtooth',.06,-200); },95); // the angry squawk!
+}
+function sDonaldFury(){ // A FÚRIA DO DONALD: the famous TANTRUM — a storm of furious quacks, faster and faster, over the tornado whoosh!
+  for(var fi=0;fi<7;fi++){ (function(k){ setTimeout(function(){ beep(300+((k*67)%160),.07,'sawtooth',.075,-160); },k*105); })(fi); }
+  setTimeout(function(){ beep(200,.3,'sawtooth',.06,500); },760); // the tornado whoosh underneath!
+}
+function sNephews(){ // OS SOBRINHOS: three LITTLE quacks in a row — one per patinho — then the tiny marching feet pattering along!
+  beep(620,.07,'sawtooth',.06,-160); setTimeout(function(){ beep(700,.07,'sawtooth',.06,-160); },130);
+  setTimeout(function(){ beep(780,.09,'sawtooth',.06,-160); },260);
+  for(var ni2=0;ni2<4;ni2++){ (function(k){ setTimeout(function(){ beep(500,.04,'square',.04,-100); },400+k*120); })(ni2); } // pat-pat-pat-pat!
+}
+function sHose(){ // A MANGUEIRA: a pressurized PSSSHHH of water blasting out of the garden hose — the water-spit spray, longer and stronger, ending in splashes!
+  sWaterSpit(); setTimeout(function(){ sSplash(); },300); setTimeout(function(){ sSplash(); },620);
+}
+function sPieThrow(){ // A TORTA VOANDO: a happy WHOOSH as the cream pie sails through the air toward its target!
+  beep(400,.2,'sine',.06,700); setTimeout(function(){ beep(900,.08,'triangle',.05,300); },150);
+}
+function sAnchorDrop(){ // A ÂNCORA CAINDO: a heavy whistling DIVE from the sky — whiiii — then the CRASH is sSmash() at the impact!
+  beep(1200,.4,'sine',.06,-1000); setTimeout(function(){ beep(90,.16,'square',.08,-30); },380);
 }
 function sImpThrow(){ // JOGAR O IMP! A big WHOOSH as the gigantão hurls the little guy, with the Imp's own tiny squeaky "wheee!" on top!
   beep(300,.22,'sawtooth',.06,900); setTimeout(function(){ beep(140,.14,'square',.09,-40); },40);
@@ -1295,7 +1346,8 @@ var POWER_VOICE_FILES={
   gigantao:'poder-zumbi-gigantao.mp3', // PODER ZUMBI GIGANTÃO: "Poder Zumbi Gigantão!" — Dina's canonical clip (Voz 3 + eco), played EVERY time the Gargantuar power is chosen
   passarinho:'poder-passarinho-doido.mp3', // PODER PASSARINHO DOIDO: "Poder Passarinho Doido!" — Dina's canonical clip (Voz 3 + eco), played EVERY time the blue-footed booby power is chosen
   pateta:'poder-pateta.mp3', // PODER PATETA: "Poder Pateta!" — Dina's canonical clip (Voz 3 + eco), played EVERY time the Goofy power is chosen
-  mickey:'poder-mickey.mp3' // PODER MICKEY MOUSE: "Poder Mickey!" — Dina's canonical clip (Voz 3 + eco), played EVERY time the Mickey Mouse power is chosen
+  mickey:'poder-mickey.mp3', // PODER MICKEY MOUSE: "Poder Mickey!" — Dina's canonical clip (Voz 3 + eco), played EVERY time the Mickey Mouse power is chosen
+  donald:'poder-donald.mp3' // PODER PATO DONALD: "Poder Donald!" — Dina's canonical clip (Voz 3 + eco), played EVERY time the Donald Duck power is chosen
 };
 var powerVoiceBufs={}, powerVoiceLoading={}, powerVoiceEls={}, powerVoicesUnlocked=false;
 function powerVoiceEl(kind){
@@ -1589,6 +1641,30 @@ function mickeyCancel(){
   for(var mi=0;mi<robots.length;mi++){ if(robots[mi].mickeyLifted) robots[mi].mickeyLifted=false; if(robots[mi].mickeyStunT) robots[mi].mickeyStunT=0; }
   mickeyBrooms=[]; mickeyBalloons=[]; mickeyNotes=[]; mickeyCheese=null; mickeyHatT=0; mickeyTubaT=0; mickeyWheelT=0; // changing character ALWAYS cleans up the Mickey's mess: brooms vanish, balloons pop away, notes fade, the cheese wheel is gone and nobody stays stunned or lifted — no Mickey trick survives his form!
 } // PASSARINHO DOIDO's FLIGHT (the #birdFlyBtn button): passFly = he is UP IN THE AIR in booby form (flying up or gliding down); passHold = the bird fly button is being HELD right now (while held he FLAPS and RISES; the moment it is released he GLIDES — falls MUCH slower than a normal fall — until he lands, and landing ends the flight: passFly=false again). passTouchEndAt guards against the emulated mousedown browsers fire right after a touch (see passFlyPress/passFlyRelease)
+
+// PATO DONALD state — his FIVE sailor tricks, all cleaned up by
+// donaldCancel() on ANY form change (activatePower / endPower / reset):
+//  donaldFuryT    = while >0 he is in the FÚRIA tantrum: spinning
+//                   like a tornado, hopping and flailing his arms —
+//                   every bicho he touches is defeated!
+//  donaldNephews[]= the SOBRINHOS marching in a line ({x, y (feet),
+//                   dir, ph, cap}) — every bicho they peck is
+//                   defeated (bicada = derrotado, normal coin flow)
+//  donaldHoseT    = while >0 the MANGUEIRA jet is blasting forward:
+//                   bichos caught in the jet are SHOVED far back and
+//                   left SOAKED (r.donaldSoakT — dripping wet and
+//                   SLOWED while it lasts, drawn wet in render)
+//  donaldPie      = the TORTA NA CARA flying at the NEAREST bicho
+//                   ({x, y, target, life}) — splat on the face =
+//                   defeated, cream everywhere!
+//  donaldAnchor   = the ÂNCORA plummeting from the sky ({x, y,
+//                   phase:'fall'|'hit', t}) — on impact it FLATTENS
+//                   every bicho around it, with a big SCREEN SHAKE!
+var donaldFuryT=0, donaldNephews=[], donaldHoseT=0, donaldPie=null, donaldAnchor=null;
+function donaldCancel(){
+  for(var di=0;di<robots.length;di++){ if(robots[di].donaldSoakT) robots[di].donaldSoakT=0; }
+  donaldFuryT=0; donaldNephews=[]; donaldHoseT=0; donaldPie=null; donaldAnchor=null; // changing character ALWAYS cleans up the Donald's mess: the tantrum stops spinning, the nephews march off, the hose dries up, the pie and the anchor vanish and nobody stays soaked — no Donald trick survives his form!
+}
 var superFly=false, superHold=false, superHoverY=0, superPressAt=0, superPressY=0, superWasFlying=false, superTouchEndAt=0; // SUPER-HOMEM's FLIGHT (the #flyBtn button): superFly = he is UP IN THE AIR (flying/hovering); superHold = the fly button is being HELD right now (while held he RISES); superHoverY = the EXACT height he stays at when the button is released — he hovers there and can fly forward/backward at that height; superPressAt/superPressY/superWasFlying remember the current press so a quick TAP while already flying reads as "fall back down" while a real HOLD reads as "rise, then stay" (see superFlyPress/superFlyRelease)
 var dinaOnSkate=false; // DINA SILVA SAURO's SKATE (the #skateBtn button, pedido do dono): while the DINA SILVA SAURO power is active, tapping the skate button puts her ON her vivid-pink skateboard — dinaOnSkate=true: she stands on the deck and KEEPS SKATEBOARDING, rolling on her own in the direction she faces, faster than walking (see the auto-roll in update()). Tapping the button AGAIN takes her OFF the skate (dinaOnSkate=false) and she walks on her own two feet again. Changing form (or turning the power off) always starts her OFF the skate.
 var sleigh=null, sleighRide=false, jackGiftT=0, jackGifts=[]; // SKELETON JACK's SANTA SLEIGH (the #sleighBtn button, pedido do dono): while SKELETON JACK is active, tapping the sleigh button calls Santa's sleigh — sleigh = {phase:'in'|'ride'|'out', x (center), y (the deck line his feet stand on), dir, vx}: it FLIES IN from the side of the screen, picks Jack up (phase 'ride', sleighRide=true: the physics branch in update() holds him flying A LITTLE ABOVE THE GROUND, free to ride forward/backward) and while he rides he THROWS LITTLE PRESENTS (presentinhos) non-stop — jackGifts[] are the falling presentinhos, his attack: each one that bonks a bicho defeats/dents it like Vovó's pães de queijo. Tapping the button AGAIN (or a jump tap) makes him JUMP OFF: sleighRide=false, normal gravity takes him back to the ground, and the sleigh FLIES AWAY on its own (phase 'out') until it leaves the screen. Changing form (or turning the power off) cancels the ride cleanly — sleigh, sleighRide and jackGifts all cleared in activatePower / endPower / reset.
@@ -1963,7 +2039,7 @@ function reset(){
   killZombieShow(); // …and the Thriller zombie show too — music off, every zombie gone
   killComidinha(); // …and the comidinha too — music off, every food gone, Liam back to normal size
   score=0; coinsCollected=0; dist=0; worldX=0; scrollNow=0;
-  stage=1; stageElapsed=0; power=null; menuOpen=false; currentThemeIdx=0; lasers=[]; spiderT=0; spiderSwinging=false; laserT=0; shipShotT=0; shurikenT=0; fireT=0; jackpotT=0; danceNoteT=0; boneT=0; barkT=0; meowT=0; smokeT=0; whistleT=0; revT=0; repulsorT=0; iggyT=0; labubuT=0; inkT=0; gasT=0; fartT=0; bigFartT=3000; gasClouds=[]; tongueT=0; tongueStrike=null; frogHopT=0; poops=[]; poopT=0; dinoPoopHold=null; narutoPoopHold=null; poopHouses=[]; insidePoopHouse=false; insidePoopHouseT=0; poopCar=null; poopCarRide=false; poopCarMount=null; meltingPoopCars=[]; runawayPoopCars=[]; narutoClones=[]; guestLiam=null; guestDina=null; ambulance=null; facePoopT=0; facePoopFly=null; thrownPoops=[]; burstQueue=[]; peeDrops=[]; peeStreamT=0; peeFallT=0; peeShotT=0; peeHold=false; narutoStarHeld=false; spitDrops=[]; spitHold=false; spitShotT=0; mikePeeDrops=[]; mikePeeHold=false; mikePeeShotT=0; explosions=[]; explosionFlash=0; homingBats=[]; batSwing=null; ninjaWeapon='swords'; dinaOnSkate=false; superFly=false; superHold=false; superHoverY=0; passarinhoCancel(); patetaCancel(); mickeyCancel(); sleigh=null; sleighRide=false; jackGifts=[]; jackGiftT=0; fireballs=[]; fireballCd=0; bowserSpitT=0; huggyCancel(); tungCancel(); gigantaoCancel(); rasenganCancel(); rasenganBlasts=[]; toiletSeq=null; cheeseT=0; cheeses=[]; vovoPoopMode=false; slipperT=0; atomicT=0; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; camY=0; altZone=0; giftShots=[]; gifts=[]; smokePuffs=[]; pickup=null; truckRide=false; mountAnim=null; marioGrow=0; spinDash=null; poopAnim=null;
+  stage=1; stageElapsed=0; power=null; menuOpen=false; currentThemeIdx=0; lasers=[]; spiderT=0; spiderSwinging=false; laserT=0; shipShotT=0; shurikenT=0; fireT=0; jackpotT=0; danceNoteT=0; boneT=0; barkT=0; meowT=0; smokeT=0; whistleT=0; revT=0; repulsorT=0; iggyT=0; labubuT=0; inkT=0; gasT=0; fartT=0; bigFartT=3000; gasClouds=[]; tongueT=0; tongueStrike=null; frogHopT=0; poops=[]; poopT=0; dinoPoopHold=null; narutoPoopHold=null; poopHouses=[]; insidePoopHouse=false; insidePoopHouseT=0; poopCar=null; poopCarRide=false; poopCarMount=null; meltingPoopCars=[]; runawayPoopCars=[]; narutoClones=[]; guestLiam=null; guestDina=null; ambulance=null; facePoopT=0; facePoopFly=null; thrownPoops=[]; burstQueue=[]; peeDrops=[]; peeStreamT=0; peeFallT=0; peeShotT=0; peeHold=false; narutoStarHeld=false; spitDrops=[]; spitHold=false; spitShotT=0; mikePeeDrops=[]; mikePeeHold=false; mikePeeShotT=0; explosions=[]; explosionFlash=0; homingBats=[]; batSwing=null; ninjaWeapon='swords'; dinaOnSkate=false; superFly=false; superHold=false; superHoverY=0; passarinhoCancel(); patetaCancel(); mickeyCancel(); donaldCancel(); sleigh=null; sleighRide=false; jackGifts=[]; jackGiftT=0; fireballs=[]; fireballCd=0; bowserSpitT=0; huggyCancel(); tungCancel(); gigantaoCancel(); rasenganCancel(); rasenganBlasts=[]; toiletSeq=null; cheeseT=0; cheeses=[]; vovoPoopMode=false; slipperT=0; atomicT=0; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; camY=0; altZone=0; giftShots=[]; gifts=[]; smokePuffs=[]; pickup=null; truckRide=false; mountAnim=null; marioGrow=0; spinDash=null; poopAnim=null;
   var fbR=document.getElementById('flyBtn'); if(fbR){ fbR.classList.remove('flying'); fbR.classList.remove('holding'); }
   var bbR=document.getElementById('birdFlyBtn'); if(bbR){ bbR.classList.remove('flying'); bbR.classList.remove('holding'); }
   var pbR=document.getElementById('poopBtn'); if(pbR){ pbR.classList.remove('growing'); pbR.classList.remove('autoing'); }
@@ -4016,6 +4092,121 @@ function drawMickeyFX(){
     ctx.fillStyle='#f9a825';
     for(var hi=0;hi<5;hi++){ var ha=cw.rot+hi*1.256, hx2=ccx+Math.cos(ha)*11, hy2=ccy+Math.sin(ha)*11; ctx.beginPath(); ctx.arc(hx2,hy2,hi%2? 3:4,0,7); ctx.fill(); } // the holes SPIN with the wheel!
     ctx.fillStyle='rgba(255,255,255,0.5)'; ctx.beginPath(); ctx.ellipse(ccx-8,ccy-11,6,3.4,-0.6,0,7); ctx.fill();
+  }
+}
+// PATO DONALD (Donald Duck) — the WHITE DUCK in the sailor suit:
+// the white SAILOR HAT with the blue band, the BLUE SAILOR SUIT with
+// the white trim and gold buttons, the RED BOW TIE, the big flat
+// ORANGE BEAK and the ORANGE WEBBED FEET. While he PUNCHES the front
+// wing shoots forward in the angry soco bravo; while the FÚRIA runs
+// (o.fury) he hops mad and FLAILS both wings like a tantrum tornado;
+// while the MANGUEIRA runs (o.hose) he holds the hose nozzle out
+// front with both wings (the jet itself is drawn in drawDonaldFX).
+function drawDonaldLiam(g, X, FEET, o){
+  function P(x,y,w,h,c){ gpx(g,x,y,w,h,c); }
+  function C(cx,cy,r,c){ g.fillStyle=c; g.beginPath(); g.arc(cx,cy,r,0,7); g.fill(); }
+  var t=o.t, moving=o.moving, punch=o.punch;
+  var WHITE='#ffffff', WHITED='#e8e6da', BLUE='#1e56c8', BLUED='#0d2a6b', BLUEL='#2f6bff', RED='#e53935', ORANGE='#ff8f1f', ORANGED='#e56f00', BLACKD='#101016';
+  var step=moving? (Math.floor(t/5)%2) : 0;
+  var bob=o.air? Math.round(Math.sin(t*0.16)*1.5) : (moving? 0 : (Math.floor(t/16)%2===0?0:1));
+  if(o.fury){ bob-=Math.abs(Math.round(Math.sin(t*0.55)*3)); X+=(Math.floor(t/2)%2)? 1:-1; } // A FÚRIA: hopping mad, shaking side to side!
+  // ----- THE WHITE TAIL PUFF sticking out behind -----
+  C(X+4,FEET-26+bob,5,WHITE); C(X+1,FEET-23+bob,3.6,WHITED);
+  // ----- THE SHORT WHITE LEGS -----
+  var liftA=(moving&&step===0)? 3:0, liftB=(moving&&step===1)? 3:0;
+  P(X+12,FEET-13,4,8-liftA,WHITE); P(X+22,FEET-13,4,8-liftB,WHITE);
+  // ----- THE ORANGE WEBBED FEET -----
+  P(X+6,FEET-5-liftA,15,5,ORANGE); P(X+9,FEET-5-liftA,2,5,ORANGED); P(X+14,FEET-5-liftA,2,5,ORANGED); // the toe splits of the webbed foot!
+  P(X+19,FEET-5-liftB,16,5,ORANGE); P(X+23,FEET-5-liftB,2,5,ORANGED); P(X+28,FEET-5-liftB,2,5,ORANGED); // the front foot is even BIGGER!
+  // ----- THE BLUE SAILOR SUIT with the white trim -----
+  P(X+8,FEET-28+bob,22,16,BLUE); P(X+8,FEET-28+bob,22,3,BLUED);
+  P(X+8,FEET-15+bob,22,2,WHITE); // the white belt line
+  P(X+16,FEET-28+bob,2,13,BLUEL); // the suit's front shading
+  C(X+13,FEET-21+bob,1.8,'#ffd23e'); C(X+25,FEET-21+bob,1.8,'#ffd23e'); // the gold buttons!
+  // ----- THE SAILOR COLLAR flap at the back -----
+  P(X+6,FEET-31+bob,11,5,BLUED); P(X+6,FEET-31+bob,11,1.6,WHITE);
+  // ----- THE RED BOW TIE at his neck -----
+  P(X+22,FEET-32+bob,4,4,RED); P(X+29,FEET-32+bob,4,4,RED); C(X+27,FEET-30+bob,1.9,'#b71c1c'); // A GRAVATINHA VERMELHA!
+  // ----- BACK WING (white arm) -----
+  if(o.fury){ var fa=(Math.floor(t/2)%2)? -7:5; P(X+2,FEET-30+bob+fa,4,11,WHITE); C(X+3,FEET-19+bob+fa,4,WHITE); P(X+0,FEET-22+bob+fa,6,2,WHITED); } // FLAILING in the tantrum!
+  else if(!o.hose){ var bsw=moving? (step===0?2:-2) : 0; P(X+3,FEET-28+bob,4,11,WHITE); C(X+4+bsw,FEET-16+bob,4,WHITE); P(X+1+bsw,FEET-19+bob,6,2,WHITED); }
+  // ----- THE HEAD: white and round -----
+  var hx=X+18, hy=FEET-40+bob;
+  C(hx,hy,11,WHITE); C(hx,hy,11,WHITE); // the round white head
+  P(hx-8,hy+6,15,5,WHITED); // the cheek fluff shading
+  // the tall EYES, side by side, with their brows
+  P(hx-2,hy-1,2.6,4,BLACKD); P(hx+3,hy-1,2.6,4,BLACKD); // the pupils, looking forward
+  if(o.fury){ P(hx-5,hy-6,5,1.8,BLACKD); P(hx-4,hy-8,4,1.6,BLACKD); P(hx+2,hy-8,4,1.6,BLACKD); P(hx+1,hy-6,5,1.8,BLACKD); } // the ANGRY brows, slanting down at the middle!
+  else { P(hx-5,hy-8,4,1.4,BLACKD); P(hx+2,hy-8,4,1.4,BLACKD); } // the calm brows
+  // the BIG flat ORANGE BEAK
+  g.fillStyle=ORANGE; g.beginPath(); g.ellipse(hx+6,hy+5,9.4,4.4,0,0,7); g.fill(); // the wide upper beak!
+  g.fillStyle=ORANGED; g.beginPath(); g.ellipse(hx+6,hy+8,8,2.2,0,0,7); g.fill(); // the lower beak
+  P(hx-2,hy+3.4,5,1.4,ORANGED); // the beak's base line
+  if(o.fury){ P(hx+2,hy+8.6,7,3,'#7a1010'); P(hx+3,hy+10.6,4,1,'#e57373'); } // the WIDE-OPEN yelling mouth under the beak!
+  // ----- THE WHITE SAILOR HAT with the blue band -----
+  P(hx-6,hy-16,13,3.4,WHITE); P(hx-6,hy-16,13,1.2,WHITED); // the puffy top of the cap
+  P(hx-8,hy-13,17,4,WHITE); P(hx-8,hy-10.4,17,1.6,BLUE); // the cap + A FAIXA AZUL!
+  // ----- FRONT WING + PROPS -----
+  if(o.hose){ // A MANGUEIRA: both wings on the hose, nozzle pointing forward!
+    P(X+24,FEET-27+bob,10,4,WHITE); P(X+8,FEET-26+bob,7,4,WHITE); // both wings reaching to the nozzle
+    P(X+31,FEET-29+bob,9,6,'#2e9e4f'); P(X+38,FEET-28+bob,5,4,'#ffd23e'); // the green hose end + the brass nozzle!
+    C(X+30,FEET-25+bob,4,WHITE); // the wing gripping it!
+  } else if(o.fury){ var fb=(Math.floor(t/2)%2)? 5:-7; P(X+26,FEET-30+bob+fb,4,11,WHITE); C(X+28,FEET-19+bob+fb,4.4,WHITE); P(X+25,FEET-22+bob+fb,6,2,WHITED); } // the front wing FLAILING too!
+  else if(punch){ // O SOCO BRAVO: the front wing SHOOTS forward, fist balled tight!
+    P(X+26,FEET-28+bob,13,5,WHITE);
+    C(X+42,FEET-26+bob,5.6,WHITE); P(X+37,FEET-29+bob,9,3,WHITED); // O PUNHO BRANCO no soco!
+  } else { // hanging at his side, swaying as he waddles
+    var sw=moving? (step===0?-2:2) : 0;
+    P(X+27,FEET-28+bob,4,11,WHITE); C(X+29-sw,FEET-16+bob,4,WHITE); P(X+26-sw,FEET-19+bob,6,2,WHITED); // front wing + tip
+  }
+}
+// DONALD'S WORLD FX (drawn AFTER Liam): the marching SOBRINHOS, the
+// MANGUEIRA's water jet, the flying TORTA and the falling ÂNCORA.
+function drawDonaldFX(){
+  var i, b;
+  // ----- OS SOBRINHOS, marching in a line -----
+  for(i=0;i<donaldNephews.length;i++){ b=donaldNephews[i];
+    var nx=Math.round(b.x), ny=Math.round(b.y), nb=(Math.floor(t/4+b.ph)%2)? -1:0, nd=b.dir;
+    px(nx-7,ny-5,15,5,'#ff8f1f'); px(nx-4,ny-5,2,5,'#e56f00'); px(nx+1,ny-5,2,5,'#e56f00'); // the orange webbed feet, marching!
+    px(nx-6,ny-16+nb,13,11,'#ffffff'); px(nx-6,ny-16+nb,13,2,'#e8e6da'); // the little white body
+    px(nx-nd*8,ny-13+nb,4,6,'#ffffff'); // the little wing at the back
+    var nhx=nx+nd*3, nhy=ny-21+nb;
+    ctx.fillStyle='#ffffff'; ctx.beginPath(); ctx.arc(nhx,nhy,6.4,0,7); ctx.fill(); // the round white head
+    ctx.fillStyle='#ff8f1f'; ctx.beginPath(); ctx.ellipse(nhx+nd*6,nhy+2,5.4,2.6,0,0,7); ctx.fill(); // the little orange beak, ready to PECK!
+    px(nhx-4,nhy-9,9,3.4,b.cap); px(nhx-4,nhy-6.6,9,1.2,b.cap); // O BONEZINHO COLORIDO (vermelho, azul ou verde!)
+    px(nhx+nd,nhy-2,2,3,'#101016'); // the eye
+  }
+  // ----- A MANGUEIRA: the water JET blasting forward -----
+  if(donaldHoseT>0){
+    var hd=(liam.face||1), hx2=Math.round(liam.x+17+hd*26), hy2=Math.round(liam.y-27);
+    ctx.strokeStyle='#2e9e4f'; ctx.lineWidth=4; ctx.lineCap='round';
+    ctx.beginPath(); ctx.moveTo(hx2-hd*22,hy2+3); ctx.quadraticCurveTo(hx2-hd*36,GROUND-14, hx2-hd*46,GROUND-2); ctx.stroke(); // the hose curving down behind him to the ground!
+    ctx.strokeStyle='rgba(79,195,247,0.75)'; ctx.lineWidth=7;
+    ctx.beginPath(); ctx.moveTo(hx2,hy2); ctx.quadraticCurveTo(hx2+hd*60,hy2-4+Math.sin(t*0.7)*2, hx2+hd*120,hy2+9); ctx.stroke(); // the thick jet!
+    ctx.strokeStyle='rgba(168,236,255,0.9)'; ctx.lineWidth=3.2;
+    ctx.beginPath(); ctx.moveTo(hx2,hy2); ctx.quadraticCurveTo(hx2+hd*60,hy2-2, hx2+hd*120,hy2+7); ctx.stroke(); // the bright core!
+    for(var di2=0;di2<5;di2++){ var dp=((frame*9+di2*23)%112); px(hx2+hd*dp-1, hy2+Math.round(Math.sin(t*0.6+di2*1.7)*4)+((di2%3)-1)*3, 3, 3, '#4fc3f7'); } // the spray droplets flying off!
+  }
+  // ----- A TORTA, flying at the nearest bicho -----
+  if(donaldPie){ var pcx=Math.round(donaldPie.x), pcy=Math.round(donaldPie.y);
+    ctx.fillStyle='#d29a55'; ctx.beginPath(); ctx.ellipse(pcx,pcy+2,10,4.6,0,0,7); ctx.fill(); // the crust
+    ctx.fillStyle='#fff8e1'; ctx.beginPath(); ctx.ellipse(pcx,pcy-1,9,4.6,0,0,7); ctx.fill(); // the CREAM!
+    ctx.fillStyle='#ffffff'; ctx.beginPath(); ctx.arc(pcx,pcy-5,3.4,0,7); ctx.fill(); // the cream swirl on top!
+    px(pcx-14,pcy-2,3,2,'#fff8e1'); px(pcx-19,pcy+1,2,2,'#ffffff'); // the speed streaks behind it!
+  }
+  // ----- A ÂNCORA, plummeting from the sky -----
+  if(donaldAnchor){ var a=donaldAnchor, ax=Math.round(a.x), ay=Math.round(a.y);
+    if(a.phase==='fall'){ ctx.strokeStyle='rgba(38,50,56,0.45)'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(ax,-4); ctx.lineTo(ax,ay-26); ctx.stroke(); } // the rope running up to the sky!
+    ctx.strokeStyle='#37474f'; ctx.lineCap='round';
+    ctx.lineWidth=5; ctx.beginPath(); ctx.moveTo(ax,ay-22); ctx.lineTo(ax,ay+15); ctx.stroke(); // the shank
+    ctx.lineWidth=4.4; ctx.beginPath(); ctx.moveTo(ax-9,ay-14); ctx.lineTo(ax+9,ay-14); ctx.stroke(); // the crossbar
+    ctx.lineWidth=3.4; ctx.beginPath(); ctx.arc(ax,ay-27,5,0,7); ctx.stroke(); // the ring on top
+    ctx.lineWidth=5;
+    ctx.beginPath(); ctx.moveTo(ax-15,ay+2); ctx.quadraticCurveTo(ax-16,ay+17, ax-4,ay+17); ctx.stroke(); // the left arm curving up…
+    ctx.beginPath(); ctx.moveTo(ax+15,ay+2); ctx.quadraticCurveTo(ax+16,ay+17, ax+4,ay+17); ctx.stroke(); // …and the right arm!
+    px(ax-19,ay-1,5,7,'#37474f'); px(ax+14,ay-1,5,7,'#37474f'); // the fluke tips
+    px(ax-1,ay-21,3,32,'#607d8b'); // the steel highlight down the shank
+    if(a.phase==='hit'){ px(ax-24,GROUND-4,7,3,'#8d6e63'); px(ax+18,GROUND-4,7,3,'#8d6e63'); px(ax-30,GROUND-8,4,2,'#a1887f'); px(ax+27,GROUND-8,4,2,'#a1887f'); } // the impact dust at its feet!
   }
 }
 function tungBonkPose(){
@@ -6863,6 +7054,8 @@ function drawLiam(){
     drawPatetaLiam(ctx, X, FEET, { t:t, punch:(liam.punchT>0 && !goofyWave), moving:liam.moving, air:air, rolling:!!goofyRoll, rollA:(goofyRoll? goofyRoll.t*0.022*goofyRoll.dir : 0), slipped:goofySlipT>0, dizzy:(goofyDizzyT>0 && goofySlipT<=0), yelling:!!goofyWave, fishing:!!goofyFish }); // PATETA: the tall gangly Goofy — long black droopy ears, green hat, orange sweater, blue pants, giant brown shoes and the BUCK TEETH; while he PUNCHES his skinny arm WINDMILLS in a wild circle (o tapão desastrado!), while the TROPEÇÃO runs he is a curled-up ROLLING BALL, after slipping on his own peel he lies FLAT with stars circling, and during the GRITO his head throws back with the mouth WIDE open!
   } else if(power==='mickey'){
     drawMickeyLiam(ctx, X, FEET, { t:t, punch:liam.punchT>0, moving:liam.moving, air:air, hat:mickeyHatT>0, wheel:mickeyWheelT>0, tuba:mickeyTubaT>0 }); // MICKEY MOUSE: the big round black ears, tan face, RED SHORTS with two white buttons, enormous YELLOW SHOES and the big WHITE GLOVES — while he PUNCHES the front glove shoots forward in the friendly soquinho, while mickeyHatT runs he wears the SORCERER'S HAT, while mickeyTubaT runs the gold TUBA is at his mouth, and while mickeyWheelT runs he holds the STEAMBOAT ship's wheel!
+  } else if(power==='donald'){
+    drawDonaldLiam(ctx, X, FEET, { t:t, punch:liam.punchT>0, moving:liam.moving, air:air, fury:donaldFuryT>0, hose:donaldHoseT>0 }); // PATO DONALD: the white duck in the sailor suit — white sailor hat with the blue band, blue sailor suit, RED BOW TIE, big ORANGE BEAK and orange webbed feet; while he PUNCHES the front wing shoots forward in the soco bravo, while donaldFuryT runs he is a hopping, flailing TANTRUM, and while donaldHoseT runs he holds the garden hose nozzle out front!
   } else if(power==='dinaskate'){
     drawDinaSkateLiam(ctx, X, FEET, { t:t, moving:liam.moving, runFrame:Math.floor(liam.runPh)%2, skate:dinaOnSkate, eat:false, burp:false }); // DINA SILVA SAURO herself — and, while dinaOnSkate, standing on her VIVID-PINK skateboard! (Correção do Liam: as the playable power she does NOT eat anybody — she punches like everyone else. Her three-bite eating scene lives ONLY in the Octopus Alien visit, eating HIM — see callGuestDinaEat.)
   } else if(power==='batman'){
@@ -6927,6 +7120,7 @@ function drawLiam(){
   if(power==='passarinho' && Math.floor(t/5)%2===0){ px(X-6,FEET-52,2,2,'#5fdcee'); px(X+46,FEET-36,2,2,'#ffffff'); px(X+16,FEET-62,2,2,'#17b6c9'); if(liam.punchT>0){ px(X+58,FEET-28,3,2,'#ffffff'); px(X+62,FEET-22,2,2,'#5fdcee'); } if(passFly){ px(X-12,FEET-16,3,2,'#ffffff'); px(X+44,FEET-20,3,2,'#a8ecff'); } }
   if(power==='pateta' && Math.floor(t/6)%2===0){ px(X-6,FEET-58,2,2,'#f07d18'); px(X+44,FEET-40,2,2,'#2e9e4f'); px(X+16,FEET-70,2,2,'#ffd23e'); if(liam.punchT>0 && !goofyWave){ px(X+56,FEET-50,3,2,'#ffffff'); px(X+62,FEET-40,2,2,'#f07d18'); } if(goofyRoll){ px(X-10,FEET-14,3,2,'#ffffff'); px(X+46,FEET-20,3,2,'#a5d6a7'); } }
   if(power==='mickey' && Math.floor(t/6)%2===0){ px(X-6,FEET-56,2,2,'#e53935'); px(X+44,FEET-38,2,2,'#ffd23e'); px(X+16,FEET-66,2,2,'#ffffff'); if(liam.punchT>0){ px(X+56,FEET-46,3,2,'#ffffff'); px(X+62,FEET-38,2,2,'#e53935'); } if(mickeyHatT>0){ px(X+4,FEET-78,2,2,'#ffd23e'); px(X+30,FEET-72,2,2,'#a8ecff'); } }
+  if(power==='donald' && Math.floor(t/6)%2===0){ px(X-6,FEET-56,2,2,'#42a5f5'); px(X+44,FEET-38,2,2,'#ff8f1f'); px(X+16,FEET-66,2,2,'#ffffff'); if(liam.punchT>0){ px(X+56,FEET-46,3,2,'#ffffff'); px(X+62,FEET-38,2,2,'#e53935'); } if(donaldFuryT>0){ px(X-10,FEET-70,3,2,'#e53935'); px(X+40,FEET-74,2,2,'#ffd23e'); } }
   if(power==='didizona' && Math.floor(t/5)%2===0){ px(X-6,FEET-30,2,2,'#aed581'); px(X+42,FEET-22,2,2,'#7cb342'); px(X+14,FEET-38,2,2,'#ffcc80'); }
   if(power==='cat' && Math.floor(t/6)%2===0){ px(X-8,FEET-34,2,2,'#ff9a3d'); px(X+44,FEET-22,2,2,'#69f0ae'); }
   if(power==='wolf' && Math.floor(t/6)%2===0){ px(X-6,FEET-44,2,2,'#ff5252'); px(X+44,FEET-28,2,2,'#90a4ae'); px(X+16,FEET-50,2,2,'#2246c8'); }
@@ -7780,7 +7974,8 @@ var POWER_INFO={
   gigantao:{ label:'🧟💪 ZUMBI GIGANTÃO!', color:'#a9c08d', fill:'repeating-linear-gradient(90deg,#72895e 0 14px,#6d4c2f 14px 28px)' },
   passarinho:{ label:'🐦 PASSARINHO DOIDO!', color:'#5fdcee', fill:'repeating-linear-gradient(90deg,#17b6c9 0 14px,#f4f3ec 14px 28px)' },
   pateta:{ label:'🐶 PATETA!', color:'#ffb74d', fill:'repeating-linear-gradient(90deg,#f07d18 0 14px,#2e9e4f 14px 28px)' },
-  mickey:{ label:'🐭 MICKEY MOUSE!', color:'#ff8a80', fill:'repeating-linear-gradient(90deg,#e53935 0 14px,#1c1c22 14px 28px)' }
+  mickey:{ label:'🐭 MICKEY MOUSE!', color:'#ff8a80', fill:'repeating-linear-gradient(90deg,#e53935 0 14px,#1c1c22 14px 28px)' },
+  donald:{ label:'🦆 PATO DONALD!', color:'#90caf9', fill:'repeating-linear-gradient(90deg,#1e56c8 0 14px,#ffffff 14px 28px)' }
 };
 // PERMANENT POWERS (pedido do Liam, 2026-12-20): a transformation chosen
 // on the powers screen NEVER expires — no timer, no countdown. It stays
@@ -7799,7 +7994,7 @@ function activatePower(kind){
   if(mikePeeHold) mikePeeRelease(); // switching forms stops Tio Mike's xixi too
   power=kind;
   powerTotal=0; powerUntil=Infinity;
-  vampIsBat=false; vampFormT=0; spiderT=0; spiderSwinging=false; laserT=0; shipShotT=0; shurikenT=0; fireT=0; danceNoteT=0; boneT=0; barkT=0; meowT=0; smokeT=0; whistleT=0; revT=0; repulsorT=0; iggyT=0; labubuT=0; inkT=0; lasers=[]; enemyLasers=[]; gasT=0; fartT=300; bigFartT=2400; gasClouds=[]; tongueT=0; tongueStrike=null; frogHopT=0; poopT=3500; cheeseT=250; cheeses=[]; vovoPoopMode=false; slipperT=0; atomicT=12000+Math.random()*6000; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; truckRide=false; mountAnim=null; pickup=null; poopCarRide=false; poopCarMount=null; marioGrow=0; spinDash=null; poopAnim=null; toiletSeq=null; homingBats=[]; batSwing=null; ninjaWeapon='swords'; dinaOnSkate=false; superFly=false; superHold=false; superHoverY=0; passarinhoCancel(); patetaCancel(); mickeyCancel(); sleigh=null; sleighRide=false; jackGifts=[]; jackGiftT=0; fireballs=[]; fireballCd=0; bowserSpitT=0; narutoClones=[]; huggyCancel(); tungCancel(); gigantaoCancel(); rasenganCancel(); // changing character ALWAYS cancels Naruto's Rasengan too — sphere and charge clone gone, chargeable again from zero on the next Naruto visit // changing character ALWAYS resets the Gigantão's Imp to his shoulder too — no Imp cycle survives a form change // changing character ALWAYS cancels Bowser's fireballs too — and Tung Tung Sahur's bonk: the bração shrinks right back, no giant club without Tung! — and Naruto's shadow clones vanish with his form — no fireballs without Bowser // changing character ALWAYS cancels Huggy's hug too — the bração springs back and the bicho is freed (huggyCancel) // changing character ALWAYS cancels Skeleton Jack's sleigh ride cleanly — the trenó vanishes and he drops back to the ground // changing character ALWAYS lands Super-Homem — no flying carries over to another form // changing character ALWAYS resets Mario's mushroom growth AND cancels Sonic's spin dash (and any pants-down squat in progress) — and Batman's homing bats vanish + his rope swing is cut. Enemy lasers vanish too: the aliens/UFOs only exist while HOMEM LOBO is active — any other form brings the normal robots (and no enemy fire) back.
+  vampIsBat=false; vampFormT=0; spiderT=0; spiderSwinging=false; laserT=0; shipShotT=0; shurikenT=0; fireT=0; danceNoteT=0; boneT=0; barkT=0; meowT=0; smokeT=0; whistleT=0; revT=0; repulsorT=0; iggyT=0; labubuT=0; inkT=0; lasers=[]; enemyLasers=[]; gasT=0; fartT=300; bigFartT=2400; gasClouds=[]; tongueT=0; tongueStrike=null; frogHopT=0; poopT=3500; cheeseT=250; cheeses=[]; vovoPoopMode=false; slipperT=0; atomicT=12000+Math.random()*6000; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; truckRide=false; mountAnim=null; pickup=null; poopCarRide=false; poopCarMount=null; marioGrow=0; spinDash=null; poopAnim=null; toiletSeq=null; homingBats=[]; batSwing=null; ninjaWeapon='swords'; dinaOnSkate=false; superFly=false; superHold=false; superHoverY=0; passarinhoCancel(); patetaCancel(); mickeyCancel(); donaldCancel(); sleigh=null; sleighRide=false; jackGifts=[]; jackGiftT=0; fireballs=[]; fireballCd=0; bowserSpitT=0; narutoClones=[]; huggyCancel(); tungCancel(); gigantaoCancel(); rasenganCancel(); // changing character ALWAYS cancels Naruto's Rasengan too — sphere and charge clone gone, chargeable again from zero on the next Naruto visit // changing character ALWAYS resets the Gigantão's Imp to his shoulder too — no Imp cycle survives a form change // changing character ALWAYS cancels Bowser's fireballs too — and Tung Tung Sahur's bonk: the bração shrinks right back, no giant club without Tung! — and Naruto's shadow clones vanish with his form — no fireballs without Bowser // changing character ALWAYS cancels Huggy's hug too — the bração springs back and the bicho is freed (huggyCancel) // changing character ALWAYS cancels Skeleton Jack's sleigh ride cleanly — the trenó vanishes and he drops back to the ground // changing character ALWAYS lands Super-Homem — no flying carries over to another form // changing character ALWAYS resets Mario's mushroom growth AND cancels Sonic's spin dash (and any pants-down squat in progress) — and Batman's homing bats vanish + his rope swing is cut. Enemy lasers vanish too: the aliens/UFOs only exist while HOMEM LOBO is active — any other form brings the normal robots (and no enemy fire) back.
   robots=robots.filter(function(r){ return !r.saucer; }); // ambient saucers belong to the WOLF only — any form change makes the discs vanish from the sky
   if(kind==='wolf'){ for(var wi=0;wi<robots.length;wi++){ robots[wi].shootT=500+Math.random()*1100; } saucerT=1500; robots.push(makeSaucer(Math.random()<0.5?-1:1)); burst(liam.x+17,liam.y-26,['#90a4ae','#607d8b','#ff5252','#2246c8'],10,2); }
   document.getElementById('powerBarWrap').classList.remove('on');
@@ -7817,7 +8012,7 @@ function endPower(silent){
   if(narutoStarHeld) narutoStarRelease(); // turning back to normal stops Naruto's held shuriken stream too
   if(spitHold) spitRelease(); // turning back to normal stops Tio Mike's water spit too
   if(mikePeeHold) mikePeeRelease(); // turning back to normal stops Tio Mike's xixi too
-  power=null; powerUntil=0; vampIsBat=false; vampFormT=0; spiderSwinging=false; lasers=[]; enemyLasers=[]; gasClouds=[]; tongueStrike=null; tongueT=0; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; truckRide=false; mountAnim=null; pickup=null; poopCarRide=false; poopCarMount=null; vovoPoopMode=false; cheeses=[]; slipperT=0; marioGrow=0; spinDash=null; poopAnim=null; toiletSeq=null; homingBats=[]; batSwing=null; ninjaWeapon='swords'; dinaOnSkate=false; superFly=false; superHold=false; superHoverY=0; passarinhoCancel(); patetaCancel(); mickeyCancel(); sleigh=null; sleighRide=false; jackGifts=[]; jackGiftT=0; fireballs=[]; fireballCd=0; bowserSpitT=0; narutoClones=[]; huggyCancel(); tungCancel(); gigantaoCancel(); rasenganCancel(); // back to normal Liam: Naruto's Rasengan is cancelled completely too — no sphere, no charge clone, state reset // back to normal Liam: the Gigantão's Imp vanishes with the form too (he starts back on the shoulder next time) // back to normal Liam: Bowser's fireballs vanish too — and Tung's giant arm+club shrink away with his form — and so do Naruto's shadow clones // back to normal Liam: Huggy's hug is cancelled too — bração recolhido, bicho solto (huggyCancel) // back to normal Liam: Skeleton Jack's sleigh ride is cancelled cleanly too — trenó gone, presentinhos gone // back to normal Liam: Super-Homem's flight is over too — he drops back to the ground (the y clamp right below puts him there) // back to normal Liam: Mario growth and spin dash reset too (and any pants-down squat in progress), Batman's bats vanish and his rope is cut — and the aliens turn back into the usual robots, enemy lasers gone
+  power=null; powerUntil=0; vampIsBat=false; vampFormT=0; spiderSwinging=false; lasers=[]; enemyLasers=[]; gasClouds=[]; tongueStrike=null; tongueT=0; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; truckRide=false; mountAnim=null; pickup=null; poopCarRide=false; poopCarMount=null; vovoPoopMode=false; cheeses=[]; slipperT=0; marioGrow=0; spinDash=null; poopAnim=null; toiletSeq=null; homingBats=[]; batSwing=null; ninjaWeapon='swords'; dinaOnSkate=false; superFly=false; superHold=false; superHoverY=0; passarinhoCancel(); patetaCancel(); mickeyCancel(); donaldCancel(); sleigh=null; sleighRide=false; jackGifts=[]; jackGiftT=0; fireballs=[]; fireballCd=0; bowserSpitT=0; narutoClones=[]; huggyCancel(); tungCancel(); gigantaoCancel(); rasenganCancel(); // back to normal Liam: Naruto's Rasengan is cancelled completely too — no sphere, no charge clone, state reset // back to normal Liam: the Gigantão's Imp vanishes with the form too (he starts back on the shoulder next time) // back to normal Liam: Bowser's fireballs vanish too — and Tung's giant arm+club shrink away with his form — and so do Naruto's shadow clones // back to normal Liam: Huggy's hug is cancelled too — bração recolhido, bicho solto (huggyCancel) // back to normal Liam: Skeleton Jack's sleigh ride is cancelled cleanly too — trenó gone, presentinhos gone // back to normal Liam: Super-Homem's flight is over too — he drops back to the ground (the y clamp right below puts him there) // back to normal Liam: Mario growth and spin dash reset too (and any pants-down squat in progress), Batman's bats vanish and his rope is cut — and the aliens turn back into the usual robots, enemy lasers gone
   robots=robots.filter(function(r){ return !r.saucer; }); saucerT=0; // the ambient flying saucers vanish too — they only exist while the wolf is out
   if(liam.y>GROUND) liam.y=GROUND;
   document.getElementById('powerBarWrap').classList.remove('on');
@@ -7864,6 +8059,7 @@ var GIGANTAO_ICON='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M40 2 L4
 var PASSARINHO_ICON='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 37 L17 37 L16 42 L12 40 L9 43 L6 40 L3 42 Z" fill="#0d8fa3"/><path d="M21 38 L41 38 L40 43 L34 41 L30 44 L26 41 L21 43 Z" fill="#17b6c9"/><path d="M10 28 h4 v10 h-4 Z" fill="#17b6c9"/><path d="M29 28 h4 v10 h-4 Z" fill="#0d8fa3"/><ellipse cx="22" cy="22" rx="14" ry="12" fill="#ffffff"/><path d="M9 16 Q5 22 9 29 L15 27 Q11 21 15 17 Z" fill="#a3a398"/><path d="M10 19 L14 20 M10 23 L14 24" stroke="#7c7c72" stroke-width="1.4"/><ellipse cx="22" cy="26" rx="9" ry="6" fill="#f4f3ec"/><circle cx="23" cy="10" r="8.6" fill="#f4f3ec"/><path d="M15 8 Q15 2 23 2 Q31 2 31 8 L29 6 Q23 4 17 6 Z" fill="#a3a398"/><path d="M19 7 h13 v6 h-13 Z" fill="#17b6c9"/><circle cx="20.6" cy="9" r="3" fill="#ffffff"/><circle cx="27" cy="8" r="3.4" fill="#ffffff"/><circle cx="21.6" cy="10" r="1.6" fill="#263238"/><circle cx="28.2" cy="9.2" r="1.8" fill="#263238"/><path d="M29 8 L45 14 Q46 16.6 42 17.6 L31 15 Q28 11 29 8 Z" fill="#17b6c9"/><path d="M31 15 L40 17.4 L34 21 Z" fill="#0d8fa3"/><path d="M30 9.4 L42 13.4" stroke="#5fdcee" stroke-width="1.8"/></svg>';
 var PATETA_ICON='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 14 L11 34 L16 35 L17 16 Z" fill="#1c1c22"/><path d="M35 14 L37 34 L32 35 L31 16 Z" fill="#1c1c22"/><path d="M15 8 h18 v5 h-18 Z" fill="#2e9e4f"/><path d="M13 12 h22 v2.6 H13 Z" fill="#1e7a35"/><circle cx="24" cy="24" r="13" fill="#1c1c22"/><ellipse cx="28" cy="29" rx="9" ry="6.4" fill="#f2c894"/><circle cx="35" cy="27" r="2.8" fill="#101016"/><circle cx="20.6" cy="19" r="3" fill="#ffffff"/><circle cx="26.4" cy="19" r="3" fill="#ffffff"/><circle cx="21.4" cy="20.4" r="1.5" fill="#101016"/><circle cx="27.2" cy="20.4" r="1.5" fill="#101016"/><path d="M23 32.4 h3.4 v4 h-3.4 Z M27.4 32.4 h3.4 v4 h-3.4 Z" fill="#ffffff"/><path d="M14 42 L20 38 L24 41 L28 38 L34 42 L34 46 L14 46 Z" fill="#f07d18"/></svg>';
 var MICKEY_ICON='<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="13" cy="10" r="8" fill="#1c1c22"/><circle cx="35" cy="10" r="8" fill="#1c1c22"/><circle cx="24" cy="24" r="14" fill="#1c1c22"/><ellipse cx="24" cy="29" rx="9.6" ry="7" fill="#f2c894"/><ellipse cx="30" cy="26" rx="4.4" ry="3.2" fill="#f2c894"/><circle cx="33.4" cy="25" r="2.6" fill="#101016"/><circle cx="18.6" cy="21" r="3" fill="#ffffff"/><circle cx="26" cy="21" r="3" fill="#ffffff"/><circle cx="19.4" cy="22.4" r="1.5" fill="#101016"/><circle cx="26.8" cy="22.4" r="1.5" fill="#101016"/><path d="M17 31 Q24 36 31 31" stroke="#101016" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M12 44 L16 38 L24 41 L32 38 L36 44 L36 47 L12 47 Z" fill="#e53935"/><circle cx="20" cy="42.6" r="1.9" fill="#ffffff"/><circle cx="28" cy="42.6" r="1.9" fill="#ffffff"/></svg>';
+var DONALD_ICON='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 5 h16 v6.4 H16 Z" fill="#ffffff"/><path d="M14 11.4 h20 v3.6 H14 Z" fill="#ffffff"/><path d="M14 13.8 h20 v1.8 H14 Z" fill="#1e56c8"/><circle cx="24" cy="26" r="13" fill="#ffffff" stroke="#b0bec5" stroke-width="1.2"/><ellipse cx="29" cy="31" rx="10" ry="5" fill="#ff8f1f"/><path d="M21 33.4 Q29 36 37 33.4 L36 35.6 Q29 37.6 22 35.6 Z" fill="#e56f00"/><circle cx="20.4" cy="23.4" r="1.5" fill="#101016"/><circle cx="26.8" cy="23.4" r="1.5" fill="#101016"/><path d="M15.4 17.6 l4.6 1.4 M32.6 17.6 l-4.6 1.4" stroke="#101016" stroke-width="1.7" stroke-linecap="round"/><path d="M14 44 L19 39 L24 42 L29 39 L34 44 L34 47 L14 47 Z" fill="#1e56c8"/><path d="M24 40.6 l-3.6 -2.8 v5.6 Z M24 40.6 l3.6 -2.8 v5.6 Z" fill="#e53935"/><circle cx="24" cy="40.6" r="1.5" fill="#b71c1c"/></svg>';
 var POWER_MENU=[
   ['zombie','🧟'],['vampire','🧛'],['hulk','💪'],['spider','🕷️'],['eagle','🦅'],
   ['lion','🦁'],['ship','🚀'],['bigfoot','🦶'],['mario','🍄'],['naruto','🍜'],
@@ -7871,7 +8067,7 @@ var POWER_MENU=[
   ['cat','🐱'],['missrachel','👩‍🏫'],['train','🚂'],['car','🏎️'],
   ['ironman',IRONMAN_ICON],['sonic',SONIC_ICON],['labubu',LABUBU_ICON],['shrek',SHREK_ICON],['iggy',IGGY_ICON],
   ['octopus',OCTOPUS_ICON],['cocozao',COCO_ICON],['sapo',FROG_ICON],['tiomike',TIOMIKE_ICON],['tiomikeiggy',TIOMIKEIGGY_ICON],['vovo',VOVO_ICON],
-  ['luna',LUNA_ICON],['didizona',DIDIZONA_ICON],['dara',DARA_ICON],['vivian',VIVIAN_ICON],['wolf',WOLF_ICON],['tiogu',GU_ICON],['batman',BATMAN_ICON],['superman',SUPERMAN_ICON],['tartaruganinja',TURTLE_ICON],['xixi',XIXI_ICON],['dinaskate',DINA_ICON],['skeletonjack',JACK_ICON],['bowser',BOWSER_ICON],['huggy',HUGGY_ICON],['killy',KILLY_ICON],['tung',TUNG_ICON],['futebol',FUTEBOL_ICON],['gigantao',GIGANTAO_ICON],['passarinho',PASSARINHO_ICON],['pateta',PATETA_ICON],['mickey',MICKEY_ICON]
+  ['luna',LUNA_ICON],['didizona',DIDIZONA_ICON],['dara',DARA_ICON],['vivian',VIVIAN_ICON],['wolf',WOLF_ICON],['tiogu',GU_ICON],['batman',BATMAN_ICON],['superman',SUPERMAN_ICON],['tartaruganinja',TURTLE_ICON],['xixi',XIXI_ICON],['dinaskate',DINA_ICON],['skeletonjack',JACK_ICON],['bowser',BOWSER_ICON],['huggy',HUGGY_ICON],['killy',KILLY_ICON],['tung',TUNG_ICON],['futebol',FUTEBOL_ICON],['gigantao',GIGANTAO_ICON],['passarinho',PASSARINHO_ICON],['pateta',PATETA_ICON],['mickey',MICKEY_ICON],['donald',DONALD_ICON]
 ];
 var POWER_SOUNDS={
   zombie:function(){ sBurger(); }, vampire:function(){ sVampire(); }, hulk:function(){ sHulk(); },
@@ -7902,7 +8098,8 @@ var POWER_SOUNDS={
   gigantao:function(){ sGigantao(); },
   passarinho:function(){ sPassarinho(); },
   pateta:function(){ sPateta(); },
-  mickey:function(){ sMickey(); }
+  mickey:function(){ sMickey(); },
+  donald:function(){ sDonald(); }
 };
 var POWER_BURSTS={
   zombie:['#69c24a','#8dff6a','#2e5b23'], vampire:['#b39ddb','#7a2e9e','#ff5252','#fff'],
@@ -7943,7 +8140,8 @@ var POWER_BURSTS={
   gigantao:['#8ba877','#a9c08d','#6d4c2f','#5f7a4f','#ffffff'],
   passarinho:['#17b6c9','#5fdcee','#ffffff','#a3a398','#0d8fa3'],
   pateta:['#f07d18','#2e9e4f','#2246c8','#ffd23e','#ffffff'],
-  mickey:['#e53935','#1c1c22','#ffd23e','#f2c894','#ffffff']
+  mickey:['#e53935','#1c1c22','#ffd23e','#f2c894','#ffffff'],
+  donald:['#1e56c8','#ffffff','#ff8f1f','#e53935','#ffd23e']
 };
 // FESTINHA CLEAN SCREEN (pedido do Mike): while the Festinha song is
 // playing, #wrap wears .party-clean and EVERY button and ALL UI hide —
@@ -8104,6 +8302,23 @@ function refreshPowerMenu(){
   if(mch){ mch.style.display = power==='mickey' ? 'flex' : 'none'; if(mickeyCheese) mch.classList.add('busy'); else mch.classList.remove('busy'); }
   var mwb=document.getElementById('mickeyWhistleBtn');
   if(mwb){ mwb.style.display = power==='mickey' ? 'flex' : 'none'; if(mickeyWheelT>0) mwb.classList.add('busy'); else mwb.classList.remove('busy'); }
+  // PATO DONALD'S FIVE SAILOR BUTTONS: they show ONLY while the
+  // Donald is active — every other form (and normal Liam) hides all
+  // five. The one whose gag is RUNNING right now wears the .busy
+  // glow (the tantrum spinning, the nephews marching, the hose
+  // blasting, the pie flying, the anchor falling). And NOTE: the
+  // poop button above NEVER shows for the Donald either — he is not
+  // in its list, exactly like the Pateta and the Mickey!
+  var dfb=document.getElementById('donaldFuryBtn');
+  if(dfb){ dfb.style.display = power==='donald' ? 'flex' : 'none'; if(donaldFuryT>0) dfb.classList.add('busy'); else dfb.classList.remove('busy'); }
+  var dnb=document.getElementById('donaldNephewsBtn');
+  if(dnb){ dnb.style.display = power==='donald' ? 'flex' : 'none'; if(donaldNephews.length) dnb.classList.add('busy'); else dnb.classList.remove('busy'); }
+  var dhb=document.getElementById('donaldHoseBtn');
+  if(dhb){ dhb.style.display = power==='donald' ? 'flex' : 'none'; if(donaldHoseT>0) dhb.classList.add('busy'); else dhb.classList.remove('busy'); }
+  var dpb=document.getElementById('donaldPieBtn');
+  if(dpb){ dpb.style.display = power==='donald' ? 'flex' : 'none'; if(donaldPie) dpb.classList.add('busy'); else dpb.classList.remove('busy'); }
+  var dab=document.getElementById('donaldAnchorBtn');
+  if(dab){ dab.style.display = power==='donald' ? 'flex' : 'none'; if(donaldAnchor) dab.classList.add('busy'); else dab.classList.remove('busy'); }
   // CACHOEIRINHA DE XIXI PEIDANDO'S PEE BUTTON: shows ONLY while he
   // is active, and wears the .streaming glow while the button is
   // HELD (the xixi lonjão is flowing).
@@ -8543,6 +8758,96 @@ function mickeyWhistleAction(){
   shake=Math.max(shake,4);
   burst(cx, liam.y-46, ['#ffffff','#a8ecff','#cfd8dc'],14,3);
   floater(liam.x+17, liam.y-88, 'APITO DO BARCO! 🚢💨', '#cfd8dc');
+  refreshPowerMenu();
+}
+// ---------- PATO DONALD: the FIVE sailor buttons ----------
+// Each button is a DIFFERENT Donald gag, and all five only exist
+// while the Donald power is active (see refreshPowerMenu). Every
+// kill here pays out through the very same defeat flow as a normal
+// kill (burst + score + floater + 3–5 coins), via donaldDefeat().
+// And the Donald has NO POOP BUTTON — the poop button's rule in
+// refreshPowerMenu simply never lists him, so it stays hidden.
+function donaldDefeat(idx, pts, msg, color, colors){
+  var r=robots[idx]; if(!r) return;
+  var rTop=robotTop(r);
+  burst(r.x+r.w/2, rTop+r.h/2, colors, 20, 3.8);
+  score+=pts; floater(r.x, rTop-10, msg, color); updateHUD();
+  var nc=3+Math.floor(Math.random()*3);
+  for(var ci=0;ci<nc;ci++){ coinsArr.push({x:r.x+r.w/2,y:rTop+r.h/2,vx:(Math.random()-0.2)*3.4,vy:-3.5-Math.random()*2.6,ph:Math.random()*6,landed:false}); }
+  robots.splice(idx,1);
+  shake=Math.max(shake,5);
+}
+// 1) 🌪️ FÚRIA DO DONALD: his famous TEMPER TANTRUM! He spins like a
+// tornado, hopping mad and flailing his arms — every bicho he
+// touches while the tantrum lasts is defeated (the spin itself is
+// drawn in drawDonaldLiam via donaldFuryT, the kills tick in
+// update's Donald pass).
+function donaldFuryAction(){
+  ac();
+  if(power!=='donald' || donaldFuryT>0) return; // one tantrum at a time!
+  donaldFuryT=2600; // the fúria lasts a few seconds!
+  sDonaldFury();
+  burst(liam.x+17, liam.y-58, ['#e53935','#ffd23e','#ffffff','#ff8f1f'],16,3.4);
+  floater(liam.x+17, liam.y-88, 'FÚRIA DO DONALD! 🌪️', '#ff8a80');
+  refreshPowerMenu();
+}
+// 2) 🐤 SOBRINHOS: Huey, Dewey and Louie — the three little
+// ducklings in their RED, BLUE and GREEN caps — march in a line
+// across the screen, PECKING every bicho in their path (pecked =
+// defeated, normal coin flow; the march ticks in update).
+function donaldNephewsAction(){
+  ac();
+  if(power!=='donald') return;
+  var face=liam.face||1;
+  var caps=['#e53935','#1e56c8','#2e9e4f']; // vermelho, azul e verde!
+  for(var ni=0;ni<3 && donaldNephews.length<6;ni++){
+    donaldNephews.push({ x:liam.x+17-face*(16+ni*22), y:GROUND, dir:face, ph:ni*2, cap:caps[ni%3] }); // they line up BEHIND him and march past, in a fila!
+  }
+  sNephews();
+  burst(liam.x+17, liam.y-52, ['#ffffff','#ff8f1f','#29b6f6','#ffd23e'],12,2.6);
+  floater(liam.x+17, liam.y-88, 'SOBRINHOS! 🐤🐤🐤', '#81d4fa');
+  refreshPowerMenu();
+}
+// 3) 💦 MANGUEIRA: he grabs the garden hose and BLASTS a strong
+// water jet the way he is facing — bichos caught in the jet are
+// SHOVED far back and left SOAKED (ensopados: dripping wet and
+// slowed for a little while; the jet ticks in update).
+function donaldHoseAction(){
+  ac();
+  if(power!=='donald' || donaldHoseT>0) return; // one blast at a time!
+  donaldHoseT=1100; // the jet blasts while the timer runs!
+  sHose();
+  burst(liam.x+17+(liam.face||1)*30, liam.y-27, ['#4fc3f7','#a8ecff','#ffffff'],12,2.6);
+  floater(liam.x+17, liam.y-88, 'MANGUEIRA! 💦', '#81d4fa');
+  refreshPowerMenu();
+}
+// 4) 🥧 TORTA NA CARA: he throws a CREAM PIE that flies straight to
+// the NEAREST bicho and SPLATS on its face — defeated, cream
+// everywhere! (The flight ticks in update.)
+function donaldPieAction(){
+  ac();
+  if(power!=='donald' || donaldPie) return; // one pie at a time!
+  var cx=liam.x+17, cy=liam.y-42, best=null, bd=1e9;
+  for(var i=0;i<robots.length;i++){ var r=robots[i];
+    if(r.saucer || r.launched || r.squashed || r.hugHeld) continue;
+    var d=Math.abs((r.x+r.w/2)-cx)+Math.abs((robotTop(r)+r.h/2)-cy);
+    if(d<bd){ bd=d; best=r; }
+  }
+  donaldPie={ x:cx+(liam.face||1)*16, y:cy, target:best, life:2200 };
+  sPieThrow();
+  floater(liam.x+17, liam.y-88, 'TORTA NA CARA! 🥧', '#ffe0b2');
+  refreshPowerMenu();
+}
+// 5) ⚓ ÂNCORA: a GIANT ANCHOR drops out of the sky onto the bichos
+// in front of him, FLATTENING them all — with a big SCREEN SHAKE on
+// impact! (The fall ticks in update.)
+function donaldAnchorAction(){
+  ac();
+  if(power!=='donald' || donaldAnchor) return; // one anchor at a time!
+  var face=liam.face||1;
+  donaldAnchor={ x:liam.x+17+face*78, y:-46, phase:'fall', t:0 };
+  sAnchorDrop();
+  floater(liam.x+17, liam.y-88, 'ÂNCORA! ⚓', '#cfd8dc');
   refreshPowerMenu();
 }
 // VOVÓ ELEUSE TOGGLE (pedido do dono): tap the #vovoBtn button and she
@@ -10288,7 +10593,8 @@ function drawPartyCharacter(kind, X, FEET, tt){
   else if(kind==='gigantao') drawGigantaoLiam(ctx, X, FEET, { t:tt, punch:false, moving:true, impLoaded:true, throwing:false }); // ZUMBI GIGANTÃO joins the shows too — the giant Gargantuar stomping along WITH the Impinho riding his shoulder!
   else if(kind==='passarinho') drawPassarinhoLiam(ctx, X, FEET, { t:tt, punch:false, moving:true, air:false, flying:false, gliding:false }); // PASSARINHO DOIDO joins the shows too — the blue-footed booby plush waddling along on his GIANT turquoise feet, bicão and all!
   else if(kind==='pateta') drawPatetaLiam(ctx, X, FEET, { t:tt, punch:false, moving:true, air:false, rolling:false, rollA:0, slipped:false, dizzy:false, yelling:false, fishing:false }); // PATETA joins the shows too — the tall gangly Goofy loping along on his giant brown shoes, long ears flopping, green hat and buck teeth!
-  else if(kind==='mickey') drawMickeyLiam(ctx, X, FEET, { t:tt, punch:false, moving:true, air:false, hat:false, wheel:false, tuba:false }); // MICKEY MOUSE joins the shows too — the big round ears, red shorts with the two white buttons and the enormous yellow shoes dancing along!
+  else if(kind==='mickey') drawMickeyLiam(ctx, X, FEET, { t:tt, punch:false, moving:true, air:false, hat:false, wheel:false, tuba:false });
+  else if(kind==='donald') drawDonaldLiam(ctx, X, FEET, { t:tt, punch:false, moving:true, air:false, fury:false, hose:false }); // PATO DONALD joins the shows too — the white duck waddling along in his sailor suit, red bow tie, orange beak and webbed feet! // MICKEY MOUSE joins the shows too — the big round ears, red shorts with the two white buttons and the enormous yellow shoes dancing along!
   else if(kind==='dinaskate') drawDinaSkateLiam(ctx, X, FEET, { t:tt, moving:true, runFrame:Math.floor(tt/6)%2, skate:false, eat:false, burp:false });
   else if(kind==='batman') drawBatmanLiam(ctx, X, FEET, { t:tt, punch:false, moving:true, air:false, swing:false });
   else if(kind==='dino') drawDinoLiam(ctx, X, FEET, o);
@@ -12143,6 +12449,12 @@ function closePowerMenu(){
   document.getElementById('mickeyBandBtn').addEventListener('click',function(e){ e.stopPropagation(); mickeyBandAction(); });
   document.getElementById('mickeyCheeseBtn').addEventListener('click',function(e){ e.stopPropagation(); mickeyCheeseAction(); });
   document.getElementById('mickeyWhistleBtn').addEventListener('click',function(e){ e.stopPropagation(); mickeyWhistleAction(); });
+  // PATO DONALD'S FIVE SAILOR BUTTONS wiring — plain taps, one gag each!
+  document.getElementById('donaldFuryBtn').addEventListener('click',function(e){ e.stopPropagation(); donaldFuryAction(); });
+  document.getElementById('donaldNephewsBtn').addEventListener('click',function(e){ e.stopPropagation(); donaldNephewsAction(); });
+  document.getElementById('donaldHoseBtn').addEventListener('click',function(e){ e.stopPropagation(); donaldHoseAction(); });
+  document.getElementById('donaldPieBtn').addEventListener('click',function(e){ e.stopPropagation(); donaldPieAction(); });
+  document.getElementById('donaldAnchorBtn').addEventListener('click',function(e){ e.stopPropagation(); donaldAnchorAction(); });
   document.getElementById('powerClose').addEventListener('click',function(e){ e.stopPropagation(); closePowerMenu(); });
 })();
 
@@ -15038,6 +15350,97 @@ function update(dt){
     }
   }
 
+  // ---- PATO DONALD: his five gags tick here — the FÚRIA tantrum,
+  // the marching SOBRINHOS, the MANGUEIRA jet, the flying TORTA and
+  // the falling ÂNCORA. Runs before the auto-punch loop; every kill
+  // pays through donaldDefeat (the normal coin flow).
+  if(power==='donald'){
+    // 1) 🌪️ FÚRIA DO DONALD: spinning like a tornado, hopping mad
+    // and flailing — every bicho he touches is defeated!
+    if(donaldFuryT>0){
+      donaldFuryT-=dt;
+      if(frame%4===0) particles.push({x:liam.x+17+(Math.random()-0.5)*46, y:liam.y-6-Math.random()*30, vx:(Math.random()-0.5)*1.6, vy:-0.6-Math.random()*0.7, g:0.02, life:10+Math.random()*6, c:Math.random()<0.5?'#ffffff':'#90caf9', s:2}); // the tornado dust swirling around him!
+      for(var fui=robots.length-1;fui>=0;fui--){ var fur=robots[fui];
+        if(fur.saucer || fur.launched || fur.squashed) continue;
+        var fuTop=robotTop(fur);
+        if(rectsOverlap(liam.x-24, liam.y-72, 82, 76, fur.x, fuTop, fur.w, fur.h)){
+          donaldDefeat(fui, 50, '+50 FÚRIA DO DONALD! 🌪️', '#ff8a80', ['#e53935','#ffffff','#ffd23e','#ff8f1f']);
+          sDonaldPunch();
+        }
+      }
+      if(donaldFuryT<=0) refreshPowerMenu();
+    }
+    // 2) 🐤 SOBRINHOS: marching in a line across the screen,
+    // PECKING every bicho in their path!
+    for(var dni=donaldNephews.length-1;dni>=0;dni--){ var nep=donaldNephews[dni];
+      nep.x += nep.dir*2.6*f - scroll;
+      if(nep.x<-50 || nep.x>W+50){ donaldNephews.splice(dni,1); if(!donaldNephews.length) refreshPowerMenu(); continue; }
+      for(var dni2=robots.length-1;dni2>=0;dni2--){ var ner=robots[dni2];
+        if(ner.saucer || ner.launched || ner.squashed) continue;
+        var neTop=robotTop(ner);
+        if(rectsOverlap(nep.x-9, nep.y-26, 18, 26, ner.x, neTop, ner.w, ner.h)){
+          donaldDefeat(dni2, 50, '+50 BICADA DOS SOBRINHOS! 🐤', '#81d4fa', ['#ffffff','#ff8f1f','#29b6f6','#ffd23e']);
+          sPeck();
+        }
+      }
+    }
+    // 3) 💦 MANGUEIRA: the jet blasts forward — every bicho caught
+    // in it is SHOVED far back and left SOAKED (ensopado)!
+    if(donaldHoseT>0){
+      donaldHoseT-=dt;
+      var hFace=liam.face||1, hx3=liam.x+17+hFace*24;
+      for(var hoi=robots.length-1;hoi>=0;hoi--){ var hor=robots[hoi];
+        if(hor.saucer || hor.launched || hor.squashed) continue;
+        var hoTop=robotTop(hor), hcx=hor.x+hor.w/2;
+        var inJet = hFace>0 ? (hcx>hx3-6 && hcx<hx3+128) : (hcx<hx3+6 && hcx>hx3-128);
+        if(inJet && hoTop+hor.h>liam.y-56 && hoTop<liam.y+6){
+          hor.x += hFace*3.4*f; // EMPURROU PRA LONGE!
+          hor.donaldSoakT=2600; // ENSOPADO — pingando e lento!
+          if(frame%5===0) burst(hor.x+hor.w/2, hoTop+hor.h/2, ['#4fc3f7','#a8ecff','#ffffff'],3,1.6);
+        }
+      }
+      if(donaldHoseT<=0) refreshPowerMenu();
+    }
+    // 4) 🥧 TORTA NA CARA: the pie homes in on the nearest bicho
+    // and SPLATS on its face — defeated, cream everywhere!
+    if(donaldPie){ var pie=donaldPie; pie.life-=dt;
+      var ptgt=(pie.target && robots.indexOf(pie.target)>=0)? pie.target : null;
+      if(ptgt){
+        var ptx=ptgt.x+ptgt.w/2, pty=robotTop(ptgt)+10;
+        var pdx=ptx-pie.x, pdy=pty-pie.y, pdd=Math.sqrt(pdx*pdx+pdy*pdy)||1;
+        var psp=Math.min(pdd, 5.2*f);
+        pie.x+=pdx/pdd*psp; pie.y+=pdy/pdd*psp;
+        if(pdd<14){
+          var pidx=robots.indexOf(ptgt);
+          donaldDefeat(pidx, 50, '+50 TORTA NA CARA! 🥧', '#ffe0b2', ['#fff8e1','#ffffff','#d29a55','#ffe0b2']);
+          sSplash();
+          donaldPie=null; refreshPowerMenu();
+        }
+      } else { pie.x += (liam.face||1)*4.4*f; pie.y-=0.4*f; } // no bicho left — the pie just sails on and away!
+      if(donaldPie && (pie.life<=0 || pie.x<-30 || pie.x>W+30)){ donaldPie=null; refreshPowerMenu(); }
+    }
+    // 5) ⚓ ÂNCORA: it PLUMMETS from the sky — on impact it
+    // FLATTENS every bicho around it, with a big SCREEN SHAKE!
+    if(donaldAnchor){ var anc=donaldAnchor;
+      if(anc.phase==='fall'){
+        anc.y += 13*f;
+        if(anc.y>=GROUND-18){
+          anc.y=GROUND-18; anc.phase='hit'; anc.t=0;
+          shake=Math.max(shake,11); // O CHÃO TREMEU!
+          sSmash();
+          burst(anc.x, GROUND-6, ['#90a4ae','#cfd8dc','#8d6e63','#ffffff'],18,3.4); // the dust exploding out sideways!
+          for(var ani=robots.length-1;ani>=0;ani--){ var anr=robots[ani];
+            if(anr.saucer || anr.launched || anr.squashed) continue;
+            if(Math.abs((anr.x+anr.w/2)-anc.x)<58 && robotTop(anr)+anr.h>GROUND-52){
+              donaldDefeat(ani, 50, '+50 ACHATOU NA ÂNCORA! ⚓', '#cfd8dc', ['#607d8b','#cfd8dc','#ffd23e','#ffffff']);
+            }
+          }
+          refreshPowerMenu();
+        }
+      } else { anc.t+=dt; if(anc.t>420){ donaldAnchor=null; refreshPowerMenu(); } }
+    }
+  }
+
   // ---- robots: auto-punch on proximity, NEVER hurt Liam ----
   var punchRange = power? 54:36;
   if(power==='tartaruganinja'){ punchRange = ninjaWeapon==='staff'? 86 : (ninjaWeapon==='nunchucks'? 58 : 62); } // TARTARUGA NINJA: the BASTÃO reaches FARTHEST (that long bō!), the spinning CHACOS a bit past his hands, the ESPADAS a clean slash range
@@ -15045,9 +15448,11 @@ function update(dt){
   if(power==='passarinho') punchRange=58; // PASSARINHO DOIDO: that ENORMOUS beak pecks a little farther than a fist — a BICADA de respeito!
   if(power==='pateta') punchRange=62; // PATETA: those long lanky arms FLAIL a good bit farther than a fist — o tapão desastrado alcança longe!
   if(power==='mickey') punchRange=58; // MICKEY MOUSE: the friendly punch with the BIG white glove reaches a good bit farther than a little fist — o soquinho amigável do ratinho!
+  if(power==='donald') punchRange=58; // PATO DONALD: the ANGRY punch — that furious wing reaches a good bit farther than a little fist — o soco bravo do pato!
   for(i=robots.length-1;i>=0;i--){ var r=robots[i]; r.x-=scroll; r.ph+=0.02*dt;
     if(r.flashT>0) r.flashT-=dt;
     if(r.mickeyStunT>0) r.mickeyStunT-=dt; // APITO DO BARCO DO MICKEY: the stun wears off second by second, then he walks again
+    if(r.donaldSoakT>0) r.donaldSoakT-=dt; // MANGUEIRA DO DONALD: the soak dries off second by second, then he walks at full speed again
     if(r.yellowT>0) r.yellowT-=dt; // XIXI PEIDANDO's soak dries off second by second
     // GRUDADO NO COCÔ (regra geral do dono): ANY bicho that touches
     // ANY cocô dropped in the world gets STUCK in it — preso no
@@ -15096,6 +15501,8 @@ function update(dt){
     } else if(r.slipping){ // ESCORREGANDO NA CASCA DE BANANA: he does NOT walk either — he SPINS in place (drawn rotating in render) until he falls, defeated!
     } else if(r.mickeyLifted){ // CARREGADO PELO BALÃO DO MICKEY: he does NOT walk — the balloon pass (in the Mickey block above) carries him UP and off the screen!
     } else if(r.mickeyStunT>0){ // ATORDOADO PELO APITO DO BARCO DO MICKEY: he does NOT walk either — he just stands there wobbling with stars circling his head (drawn in render) until the stun wears off!
+    } else if(r.donaldSoakT>0){ // ENSOPADO PELA MANGUEIRA DO DONALD: he still walks — but SLOW, dripping wet, every step a squelch (drawn wet in render) until he dries off!
+      moveRobot(r, dt*0.35);
     } else moveRobot(r, dt);
     if(r.x<-90 || r.x>W+120){ robots.splice(i,1); continue; }
     if(r.launched) continue; // already defeated and flying away — no punching it again!
@@ -15132,7 +15539,7 @@ function update(dt){
       // flow below). Her three-bite eating scene lives ONLY in the
       // OCTOPUS ALIEN visit (the #dinaEatBtn button — see
       // callGuestDinaEat), where the meal is the Octopus himself!
-      if(power==='wolf') sBite(); else if(power==='killy') sKillyChomp(); else if(power==='tung') sBonk(); else if(power==='futebol') sKick(); else if(power==='gigantao') sSmash(); else if(power==='pateta') sGoofySlap(); else if(power==='mickey') sMickeyPunch(); else if(power==='passarinho') sPeck(); // PATETA doesn't punch either — he FLAIL-SLAPS with the big white glove (the arm WINDMILLS in drawPatetaLiam via punchT, som sGoofySlap)! // PASSARINHO DOIDO doesn't punch either — he PECKS with the giant turquoise beak (the BICADA stabs forward in drawPassarinhoLiam via punchT, som sPeck)! // ZUMBI GIGANTÃO doesn't punch either — he ESMAGA with the TELEPHONE POLE (the pole swings down in drawGigantaoLiam via punchT, som sSmash)! else if(power==='tartaruganinja'){ if(ninjaWeapon==='swords') sSwordSlash(); else if(ninjaWeapon==='nunchucks') sNunchuckHit(); else sStaffHit(); } else if(power!=='vovo') sPunch(); // TUNG TUNG SAHUR doesn't punch either — he BONKS with his cassetete (mouth open club swing in drawTungLiam via punchT, som sBonk)! // HOMEM LOBO doesn't punch — he BITES (jaws snap in drawWolfLiam via punchT)! KILLY WILLY doesn't punch either — he CHOMPS and swipes his GARRA (mouth opens wide + claw swipe in drawKillyLiam via punchT, som sKillyChomp)! VOVÓ ELEUSE doesn't punch either — she CHINELA (her slap sound is in her own branch, right below)! TARTARUGA NINJA doesn't punch either — he SLASHES, CLACKS or BONKS with the chosen weapon!
+      if(power==='wolf') sBite(); else if(power==='killy') sKillyChomp(); else if(power==='tung') sBonk(); else if(power==='futebol') sKick(); else if(power==='gigantao') sSmash(); else if(power==='pateta') sGoofySlap(); else if(power==='mickey') sMickeyPunch(); else if(power==='donald') sDonaldPunch(); else if(power==='passarinho') sPeck(); // PATETA doesn't punch either — he FLAIL-SLAPS with the big white glove (the arm WINDMILLS in drawPatetaLiam via punchT, som sGoofySlap)! // PASSARINHO DOIDO doesn't punch either — he PECKS with the giant turquoise beak (the BICADA stabs forward in drawPassarinhoLiam via punchT, som sPeck)! // ZUMBI GIGANTÃO doesn't punch either — he ESMAGA with the TELEPHONE POLE (the pole swings down in drawGigantaoLiam via punchT, som sSmash)! else if(power==='tartaruganinja'){ if(ninjaWeapon==='swords') sSwordSlash(); else if(ninjaWeapon==='nunchucks') sNunchuckHit(); else sStaffHit(); } else if(power!=='vovo') sPunch(); // TUNG TUNG SAHUR doesn't punch either — he BONKS with his cassetete (mouth open club swing in drawTungLiam via punchT, som sBonk)! // HOMEM LOBO doesn't punch — he BITES (jaws snap in drawWolfLiam via punchT)! KILLY WILLY doesn't punch either — he CHOMPS and swipes his GARRA (mouth opens wide + claw swipe in drawKillyLiam via punchT, som sKillyChomp)! VOVÓ ELEUSE doesn't punch either — she CHINELA (her slap sound is in her own branch, right below)! TARTARUGA NINJA doesn't punch either — he SLASHES, CLACKS or BONKS with the chosen weapon!
       if(power==='vovo'){ // CHINELADA DA VOVÓ ELEUSE (pedido do dono): her CLOSE attack on the baratas — when she gets PERTO of one, she slaps it with her CHINELO ("PÁ!", sChinelada) and the barata fica ESPREMIDA — squashed FLAT on the floor for a moment (r.squashed, handled at the top of this loop), then the normal coin flow takes over. ONE slap squashes ANY barata, even the toughest — chinelo de vó não falha! Her pão de queijo / cocô throw (the toggle) stays her FAR attack.
         r.squashed=true; r.squashT=900; slipperT=280;
         sChinelada(); shake=Math.max(shake,4);
@@ -15165,7 +15572,7 @@ function update(dt){
       }
       burst(r.x+r.w/2, rTop+r.h/2, ['#90a4ae','#42a5f5','#ffd23e','#ff5252','#fff'],20,3.8);
       shake=Math.max(shake, (power==='hulk'||power==='gigantao')?8:5);
-      var rPts = (power==='hulk'||power==='bigfoot'||power==='dino'||power==='dragon'||power==='monster'||power==='train'||power==='car'||power==='ironman'||power==='sonic'||power==='shrek'||power==='wolf'||power==='superman'||power==='tartaruganinja'||power==='killy'||power==='tung'||power==='futebol'||power==='gigantao'||power==='passarinho'||power==='pateta'||power==='mickey')? 50 : (power==='vampire'||power==='octopus'||power==='cocozao'||power==='sapo'||power==='batman'? 40:30);
+      var rPts = (power==='hulk'||power==='bigfoot'||power==='dino'||power==='dragon'||power==='monster'||power==='train'||power==='car'||power==='ironman'||power==='sonic'||power==='shrek'||power==='wolf'||power==='superman'||power==='tartaruganinja'||power==='killy'||power==='tung'||power==='futebol'||power==='gigantao'||power==='passarinho'||power==='pateta'||power==='mickey'||power==='donald')? 50 : (power==='vampire'||power==='octopus'||power==='cocozao'||power==='sapo'||power==='batman'? 40:30);
       var rMsg='+30 SOCO! 👊';
       if(power==='batman' && batSwing){ rPts=50; rMsg='+50 BAT-SWING! 🦇'; }
       else if(power==='batman') rMsg='+40 BATMAN! 🦇';
@@ -15196,6 +15603,7 @@ function update(dt){
       else if(power==='passarinho') rMsg='+50 BICADA DO PASSARINHO DOIDO! 🐦';
       else if(power==='pateta') rMsg='+50 TAPÃO DO PATETA! 🐶';
       else if(power==='mickey') rMsg='+50 SOCO DO MICKEY! 🐭';
+      else if(power==='donald') rMsg='+50 SOCO DO DONALD! 🦆';
       else if(power==='cat') rMsg='+30 ARRANHÃO! 🐱';
       else if(power==='vampire') rMsg='+40 VAMPIRO! 🧛';
       score+=rPts; floater(r.x, rTop-10, rMsg,'#8ecbff');
@@ -15435,6 +15843,11 @@ function render(){
     if(rr3.mickeyStunT>0){ // ATORDOADO PELO APITO DO BARCO DO MICKEY: little golden stars CIRCLING his head while the stun lasts!
       var msTop=robotTop(rr3);
       for(var msi=0;msi<3;msi++){ var msa=t*0.16+msi*2.09+rr3.ph; px(Math.round(rr3.x+rr3.w/2+Math.cos(msa)*13)-1, Math.round(msTop-7+Math.sin(msa)*3), 3, 3, '#ffd23e'); }
+    }
+    if(rr3.donaldSoakT>0){ // ENSOPADO PELA MANGUEIRA DO DONALD: DRIPPING WET — a blue watery sheen all over him and drips running off him while the soak lasts (he walks SLOW until he dries)!
+      var dsTop=robotTop(rr3);
+      ctx.fillStyle='rgba(79,195,247,0.30)'; ctx.fillRect(Math.round(rr3.x), Math.round(dsTop), rr3.w, rr3.h);
+      if(Math.floor(t/5+rr3.ph)%2===0){ px(Math.round(rr3.x)+3, Math.round(dsTop)+rr3.h-9, 2, 6, '#4fc3f7'); px(Math.round(rr3.x)+rr3.w-5, Math.round(dsTop)+rr3.h-12, 2, 7, '#29b6f6'); px(Math.round(rr3.x)+Math.floor(rr3.w/2), Math.round(dsTop)+rr3.h-7, 2, 5, '#81d4fa'); } // the drips running off him!
     }
   }
   for(i=0;i<coinsArr.length;i++) drawCoin(coinsArr[i]);
@@ -15801,6 +16214,7 @@ function render(){
   // carrying bichos away, the tuba's flying notes and the giant
   // rolling cheese wheel
   if(power==='mickey') drawMickeyFX();
+  if(power==='donald') drawDonaldFX();
   // PODER BATATÃO'S COMPANION: the COCOZÃO BATATÃO, drawn right
   // AFTER Liam (and the bonk) so when he HUGS the Batatão his
   // little stretched arm wraps OVER him — mosquinha fedida e tudo!
