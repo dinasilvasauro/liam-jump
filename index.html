@@ -360,6 +360,15 @@
   #rockBtn{position:absolute;top:612px;right:14px;z-index:20;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 50% 42%, #4a4a5a 0%, #1c1c26 55%, #0a0a12 100%);border:3px solid #000;box-shadow:0 3px 0 #000, inset 0 0 0 2px #ff2e97, 0 0 12px rgba(255,46,151,.6);cursor:pointer;display:none;align-items:center;justify-content:center;padding:0;font-size:25px;line-height:1;}
   #rockBtn:active{transform:translateY(2px);box-shadow:0 1px 0 #000, inset 0 0 0 2px #ff2e97;}
   #rockBtn.singing{transform:scale(1.16);box-shadow:0 3px 0 #000, inset 0 0 0 3px #ffffff, 0 0 24px rgba(255,46,151,.95);animation:flyGlow .5s steps(2) infinite alternate;}
+  /* ESCOVAR O DENTE BUTTON — an ELEVENTH slot in NORMAL Liam's column
+     (below the rock button), ONLY while Liam is NORMAL: one tap and
+     the screen ZOOMS into Liam's mouth for the tooth-brushing
+     mini-game — teeth all dirty, the finger controls the toothbrush,
+     scrub back and forth until they are all white with a sparkle
+     and the voice says "Good job!!" (see startBrushGame).
+     Toothpaste-mint button, white ring, 🪥 on it. */
+  #brushBtn{position:absolute;top:670px;right:14px;z-index:20;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 50% 42%, #a7f3d0 0%, #14b8a6 55%, #0f766e 100%);border:3px solid #000;box-shadow:0 3px 0 #000, inset 0 0 0 2px #ffffff, 0 0 12px rgba(45,212,191,.6);cursor:pointer;display:none;align-items:center;justify-content:center;padding:0;font-size:25px;line-height:1;}
+  #brushBtn:active{transform:translateY(2px);box-shadow:0 1px 0 #000, inset 0 0 0 2px #ffffff;}
   /* FESTINHA CLEAN SCREEN (pedido do Mike): while the Festinha song is
      playing (partyShow on, not in the leaving phase), EVERY button and
      ALL of the UI vanish — the HUD pills, the power bar, the stage
@@ -832,6 +841,15 @@
     .fBtn{width:52px;height:52px;font-size:19px;}
     .fBtn small{font-size:6px;}
   }
+  /* SHORT SCREENS: normal Liam's column now has ELEVEN buttons (the
+     🪥 escovar-o-dente button is the eleventh) — on shorter phones
+     the column squeezes a little so every button stays on screen. */
+  @media (max-height:860px){
+    #poopBtn,#throwBtn,#burstBtn,#burpBtn,#toiletBtn,#partyBtn,#potinhoBtn,#zombieBtn,#foodBtn,#rockBtn,#brushBtn{width:44px;height:44px;right:12px;}
+    #poopBtn{top:84px;} #throwBtn{top:134px;} #burstBtn{top:184px;} #burpBtn{top:234px;}
+    #toiletBtn{top:284px;} #partyBtn{top:334px;} #potinhoBtn{top:384px;} #zombieBtn{top:434px;}
+    #foodBtn{top:484px;} #rockBtn{top:534px;} #brushBtn{top:584px;}
+  }
 </style>
 </head>
 <body>
@@ -934,6 +952,7 @@
   <button id="zombieBtn" aria-label="Botão do show Thriller zumbi: apertar e começa a tocar a música Buu, a Dança do Zumbi Bobão cantada pela Dina, some tudo da tela e só fica o botão dos poderes, o clima escurece com neblina, a Dina zumbi canta com o microfone, o Liam dança do lado dela e todos os personagens dos poderes entram em versão zumbi, com a pele verde-acinzentada e os bracinhos pra frente, dançando no cemitério à noite com os mesmos passinhos variados dos outros shows, morceguinhos voando pelo céu, fila de zumbis no meio da música, pose final do Thriller e confete verde, roxo e laranja; apertar num personagem zumbi faz ele explodir e virar morceguinhos que voam pra fora da tela; no fim todos os que restaram saem andando de zumbi; trocar de poder acaba a música na hora">🧟</button>
   <button id="foodBtn" aria-label="Botão da comidinha: apertar e começa a tocar a música Arroz, Carninha e Ovo e começa a cair comida do céu — ovo cozido, carne cozida e pratinho de arroz; toda vez que o Liam chega perto de uma comida pousada ele pega, come com um nhac e fica um pouquinho maior; a comida continua caindo até a música acabar, e quando a música acaba as comidas que sobraram somem e o Liam volta ao tamanho normal com brilhinhos e um pop; apertar de novo enquanto a música toca não faz nada; trocar de poder para a música, limpa as comidas e volta o tamanho normal"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 13 Q13 7 19 6 Q21 3 24 6 Q27 3 30 6 Q35 7 33 13 Q32 17 28 17 L20 17 Q16 17 15 13 Z" fill="#ffffff"/><circle cx="24" cy="11" r="3.6" fill="#ffb300"/><circle cx="22.8" cy="9.8" r="1.2" fill="#ffd54f"/><path d="M34 8 Q38 5 40 8 L37 12 Q34 12 34 8 Z" fill="#8d4a2f"/><path d="M38 4 L41 2 M41 2 L43 4 M41 2 L40 5" stroke="#fff8e1" stroke-width="1.8" stroke-linecap="round"/><path d="M5 20 H43 L40 33 Q39 37 35 37 H13 Q9 37 8 33 Z" fill="#42a5f5"/><path d="M5 20 H43 L42 24 H6 Z" fill="#90caf9"/><rect x="16" y="39" width="16" height="3" rx="1.4" fill="#1e88e5"/></svg></button>
   <button id="rockBtn" aria-label="Botão do show de rock: apertar e começa a tocar a música Missão Potinho Turbo cantada pela Dina, some tudo da tela e só fica o botão dos poderes, o Liam toca bateria com baquetinhas batendo nos tambores e nos pratos, a Dina canta do lado dele igual uma rockeira balançando a cabeça e chacoalhando o cabelo, e todos os personagens dos poderes aparecem de quatro em quatro dançando fazendo coisa de rock — guitarra imaginária, balançando a cabeça, pulando e fazendo chifrinho de rock, todo mundo de visual rock, o céu mudando de cor com raios e fogos, e os personagens se revezando: primeiro tocam guitarra e depois sentam no potinho pra fazer cocozinho; apertar num personagem faz ele explodir em confete, e apertar no potinho também explode o potinho em confete, sem parar a música; apertar de novo para acabar o show; trocar de poder acaba a música na hora">🎸</button>
+  <button id="brushBtn" aria-label="Botão de escovar o dente: apertar e a tela dá um zoom na boca do Liam, os dentinhos todos sujos de amarelo e verde com restinhos de comida; o dedo controla a escova de dente e tem que esfregar de um lado pro outro nos dentes pra ir limpando com espuminha; quando ficar tudo limpinho os dentes ficam branquinhos, dá um brilho com estrelinhas e a voz fala Good job, e aí volta pro jogo; trocar de poder sai do mini-game">🪥</button>
   <button id="burstBtn" aria-label="Explosão de cocô para todos os lados"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 1 V8 M24 40 V47 M1 24 H8 M40 24 H47 M8 8 L13 13 M35 35 L40 40 M40 8 L35 13 M13 35 L8 40" stroke="#ff9800" stroke-width="3" stroke-linecap="round"/><path d="M24 14 Q27 17 25.4 20 Q30 21 30.6 24.6 Q34 26.4 33.4 30.4 Q32.8 35.4 24 35.4 Q15.2 35.4 14.6 30.4 Q14 26.4 17.4 24.6 Q18 21 22.6 20 Q21 17 24 14 Z" fill="#8d5524"/><path d="M19.4 25.4 Q24 23.4 28.6 25.4" stroke="#5d3a16" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M17.4 30.6 Q24 28.4 30.6 30.6" stroke="#5d3a16" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M20.6 19.6 Q24 18.2 27.4 19.6" stroke="#d29a55" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button>
   <div id="powerPanel" role="dialog" aria-label="Poderes">
     <button id="powerClose" aria-label="Fechar">✕</button>
@@ -2949,6 +2968,7 @@ function reset(){
   killZombieShow(); // …and the Thriller zombie show too — music off, every zombie gone
   killComidinha(); // …and the comidinha too — music off, every food gone, Liam back to normal size
   killRockShow(); // …and the rock show too — music off, drums and cast gone
+  killBrushGame(); // …and the escovar-o-dente mini-game too — a reset exits the mouth zoom outright
   score=0; coinsCollected=0; dist=0; worldX=0; scrollNow=0;
   stage=1; stageElapsed=0; power=null; menuOpen=false; currentThemeIdx=0; lasers=[]; spiderT=0; spiderSwinging=false; laserT=0; shipShotT=0; shurikenT=0; fireT=0; jackpotT=0; danceNoteT=0; boneT=0; barkT=0; meowT=0; smokeT=0; whistleT=0; revT=0; repulsorT=0; iggyT=0; labubuT=0; inkT=0; gasT=0; fartT=0; bigFartT=3000; gasClouds=[]; tongueT=0; tongueStrike=null; frogHopT=0; poops=[]; poopT=0; dinoPoopHold=null; narutoPoopHold=null; poopHouses=[]; insidePoopHouse=false; insidePoopHouseT=0; poopCar=null; poopCarRide=false; poopCarMount=null; meltingPoopCars=[]; runawayPoopCars=[]; narutoClones=[]; guestLiam=null; guestDina=null; ambulance=null; facePoopT=0; facePoopFly=null; thrownPoops=[]; burstQueue=[]; peeDrops=[]; peeStreamT=0; peeFallT=0; peeShotT=0; peeHold=false; narutoStarHeld=false; spitDrops=[]; spitHold=false; spitShotT=0; mikePeeDrops=[]; mikePeeHold=false; mikePeeShotT=0; explosions=[]; explosionFlash=0; homingBats=[]; batSwing=null; ninjaWeapon='swords'; dinaOnSkate=false; superFly=false; superHold=false; superHoverY=0; passarinhoCancel(); patetaCancel(); mickeyCancel(); donaldCancel(); garfieldCancel(); buzzCancel(); minhocaCancel(); sasukeCancel(); venomCancel(); kuramaCancel(); sleigh=null; sleighRide=false; jackGifts=[]; jackGiftT=0; fireballs=[]; fireballCd=0; bowserSpitT=0; huggyCancel(); tungCancel(); gigantaoCancel(); rasenganCancel(); rasenganBlasts=[]; toiletSeq=null; cheeseT=0; cheeses=[]; vovoPoopMode=false; slipperT=0; atomicT=0; atomicCloud=null; mosquitoes=[]; stinkWaves=[]; camY=0; altZone=0; giftShots=[]; gifts=[]; smokePuffs=[]; pickup=null; truckRide=false; mountAnim=null; marioGrow=0; spinDash=null; poopAnim=null;
   var fbR=document.getElementById('flyBtn'); if(fbR){ fbR.classList.remove('flying'); fbR.classList.remove('holding'); }
@@ -3495,12 +3515,14 @@ wrapEl.addEventListener('touchstart',function(e){
   if(!onControl(e)) return;
   if(menuOpen){ e.preventDefault(); return; }
   if(fightMode){ e.preventDefault(); return; } // na lutinha, toque na tela não anda — só os botões da luta!
+  if(typeof brushGame!=='undefined' && brushGame){ e.preventDefault(); ac(); if(e.touches.length===1) brushPointer(e.touches[0].clientX, e.touches[0].clientY, true); return; } // 🪥 o dedo É a escova!
   e.preventDefault(); ac(); unlockJackpot(); unlockPowerVoices(); unlockRasenganVoice(); unlockBuzzInfinityVoice(); unlockSharinganVoice(); unlockFightVoices();
   if(e.touches.length===1){ var tch=e.touches[0]; drag.active=true; drag.startX=tch.clientX; drag.startY=tch.clientY; drag.dx=0; drag.dy=0; drag.jumped=false; drag.ducked=false; drag.startT=Date.now(); drag.onLiam=tapHitsLiam(tch.clientX, tch.clientY); drag.onZombie=zombieTapIndex(tch.clientX, tch.clientY); drag.onRock=rockTapIndex(tch.clientX, tch.clientY); drag.onRockPotty=rockTapPotty(tch.clientX, tch.clientY); setHold(tch.clientX, tch.clientY); }
 },{passive:false});
 wrapEl.addEventListener('touchmove',function(e){
   if(!onControl(e)) return;
   e.preventDefault();
+  if(typeof brushGame!=='undefined' && brushGame){ if(e.touches.length===1) brushPointer(e.touches[0].clientX, e.touches[0].clientY, true); return; } // 🪥 esfrega de um lado pro outro!
   if(!drag.active || e.touches.length!==1) return;
   var tch=e.touches[0];
   setHold(tch.clientX, tch.clientY);
@@ -3513,6 +3535,7 @@ wrapEl.addEventListener('touchmove',function(e){
 wrapEl.addEventListener('touchend',function(e){
   if(!onControl(e)) return;
   e.preventDefault();
+  if(typeof brushGame!=='undefined' && brushGame){ brushPointer(0,0,false); return; }
   if(!drag.active) return;
   // quick tap = jump — ONLY if the tap was ON LIAM HIMSELF (correção do
   // dono): the touch must have STARTED on his sprite (drag.onLiam, set
@@ -3523,11 +3546,12 @@ wrapEl.addEventListener('touchend',function(e){
   else if(drag.onLiam && Date.now()-drag.startT<240 && Math.abs(drag.dx)<14 && Math.abs(drag.dy)<14){ doJump(); }
   drag.active=false; drag.dx=0; drag.dy=0; drag.onLiam=false; drag.onZombie=-1; drag.onRock=-1; drag.onRockPotty=false; clearHold();
 },{passive:false});
-wrapEl.addEventListener('touchcancel',function(){ drag.active=false; drag.dx=0; drag.dy=0; drag.onLiam=false; drag.onZombie=-1; drag.onRock=-1; drag.onRockPotty=false; clearHold(); },{passive:false});
+wrapEl.addEventListener('touchcancel',function(){ if(typeof brushGame!=='undefined' && brushGame) brushPointer(0,0,false); drag.active=false; drag.dx=0; drag.dy=0; drag.onLiam=false; drag.onZombie=-1; drag.onRock=-1; drag.onRockPotty=false; clearHold(); },{passive:false});
 
 var mouseDown=false;
-wrapEl.addEventListener('mousedown',function(e){ if(!onControl(e)) return; if(menuOpen) return; if(fightMode) return; ac(); unlockJackpot(); unlockPowerVoices(); unlockRasenganVoice(); unlockBuzzInfinityVoice(); unlockSharinganVoice(); unlockFightVoices(); mouseDown=true; drag.active=true; drag.startX=e.clientX; drag.startY=e.clientY; drag.dx=0; drag.dy=0; drag.jumped=false; drag.ducked=false; drag.startT=Date.now(); drag.onLiam=tapHitsLiam(e.clientX, e.clientY); drag.onZombie=zombieTapIndex(e.clientX, e.clientY); drag.onRock=rockTapIndex(e.clientX, e.clientY); drag.onRockPotty=rockTapPotty(e.clientX, e.clientY); setHold(e.clientX, e.clientY); });
+wrapEl.addEventListener('mousedown',function(e){ if(!onControl(e)) return; if(menuOpen) return; if(fightMode) return; if(typeof brushGame!=='undefined' && brushGame){ ac(); mouseDown=true; brushPointer(e.clientX, e.clientY, true); return; } ac(); unlockJackpot(); unlockPowerVoices(); unlockRasenganVoice(); unlockBuzzInfinityVoice(); unlockSharinganVoice(); unlockFightVoices(); mouseDown=true; drag.active=true; drag.startX=e.clientX; drag.startY=e.clientY; drag.dx=0; drag.dy=0; drag.jumped=false; drag.ducked=false; drag.startT=Date.now(); drag.onLiam=tapHitsLiam(e.clientX, e.clientY); drag.onZombie=zombieTapIndex(e.clientX, e.clientY); drag.onRock=rockTapIndex(e.clientX, e.clientY); drag.onRockPotty=rockTapPotty(e.clientX, e.clientY); setHold(e.clientX, e.clientY); });
 window.addEventListener('mousemove',function(e){
+  if(typeof brushGame!=='undefined' && brushGame){ if(mouseDown) brushPointer(e.clientX, e.clientY, true); return; } // 🪥 o mouse também escova!
   if(!mouseDown || !drag.active) return;
   setHold(e.clientX, e.clientY);
   drag.dx=(e.clientX-drag.startX)*canvasScaleX();
@@ -3536,6 +3560,7 @@ window.addEventListener('mousemove',function(e){
   if(drag.dy>30 && !drag.ducked){ drag.ducked=true; doDuck(); }
 });
 window.addEventListener('mouseup',function(e){
+  if(typeof brushGame!=='undefined' && brushGame){ mouseDown=false; brushPointer(0,0,false); return; }
   if(!mouseDown) return;
   // quick click on a ZOMBIE DANCER during the Thriller show = it EXPLODES into bats! 🦇
   if(drag.onRockPotty && Date.now()-drag.startT<300 && Math.abs(drag.dx)<16 && Math.abs(drag.dy)<16){ explodeRockPotty(); } // APERTOU NO POTINHO DO ROCK: EXPLODE EM CONFETE! 🎉
@@ -9224,6 +9249,7 @@ function activatePower(kind){
   stopZombieShow(); // THRILLER INTERROMPIDO: same rule — choosing a power stops the zombie song AT ONCE and the whole zombie cast walks off
   stopRockShow(); // SHOW DE ROCK INTERROMPIDO: same rule — choosing a power stops the rock song AT ONCE, the drums vanish and the whole cast walks off
   killComidinha(); // COMIDINHA INTERROMPIDA: same rule — choosing a power stops the comidinha song AT ONCE, every food vanishes and Liam is back to his normal size
+  killBrushGame(); // ESCOVAR O DENTE INTERROMPIDO: choosing a power exits the mouth-zoom mini-game at once
   if(dinoPoopHold) dinoPoopRelease(); // switching forms drops the dino's growing poop at its current size
   if(narutoPoopHold) narutoPoopRelease(); // switching forms stops Naruto's auto-poop stream
   if(peeHold) peeRelease(); // switching forms stops the cachoeirinha's xixi lonjão
@@ -9245,6 +9271,7 @@ function endPower(silent){
   stopZombieShow(); // THRILLER INTERROMPIDO: same rule — music stops on the spot, the zombie cast walks off
   stopRockShow(); // SHOW DE ROCK INTERROMPIDO: same rule — music stops on the spot, the drums vanish, the cast walks off
   killComidinha(); // COMIDINHA INTERROMPIDA: same rule — music stops on the spot, foods vanish, normal size restored
+  killBrushGame(); // ESCOVAR O DENTE INTERROMPIDO: back to normal exits the mini-game on the spot too
   if(dinoPoopHold) dinoPoopRelease(); // turning back to normal drops the dino's growing poop at its current size
   if(narutoPoopHold) narutoPoopRelease(); // turning back to normal stops Naruto's auto-poop stream
   if(peeHold) peeRelease(); // turning back to normal stops the xixi lonjão too
@@ -9407,7 +9434,7 @@ function syncPartyCleanUI(){
   // the clean screen covers ALL FOUR shows: the Festinha, the Show
   // do Potinho, the Thriller zombie show AND the Rock Show — while
   // any song is playing, only the atom button stays.
-  if((partyShow && partyShow.phase!=='leaving') || (typeof potinhoShow!=='undefined' && potinhoShow && potinhoShow.phase!=='leaving') || (typeof zombieShow!=='undefined' && zombieShow && zombieShow.phase!=='leaving') || (typeof rockShow!=='undefined' && rockShow && rockShow.phase!=='leaving')) w.classList.add('party-clean');
+  if((partyShow && partyShow.phase!=='leaving') || (typeof potinhoShow!=='undefined' && potinhoShow && potinhoShow.phase!=='leaving') || (typeof zombieShow!=='undefined' && zombieShow && zombieShow.phase!=='leaving') || (typeof rockShow!=='undefined' && rockShow && rockShow.phase!=='leaving') || (typeof brushGame!=='undefined' && brushGame)) w.classList.add('party-clean'); // …and the 🪥 escovar-o-dente mini-game too — zoom na boca, só o átomo fica!
   else w.classList.remove('party-clean');
 }
 function refreshPowerMenu(){
@@ -9799,6 +9826,10 @@ function refreshPowerMenu(){
   // the .singing glow (see startRockShow / stopRockShow).
   var rkb=document.getElementById('rockBtn');
   if(rkb){ rkb.style.display = power ? 'none' : 'flex'; if(typeof rockShow!=='undefined' && rockShow && rockShow.phase!=='leaving') rkb.classList.add('singing'); else rkb.classList.remove('singing'); }
+  // NORMAL LIAM'S ESCOVAR-O-DENTE BUTTON: same rule as the show and
+  // comidinha buttons — ONLY while Liam is NORMAL (see startBrushGame).
+  var brb=document.getElementById('brushBtn');
+  if(brb){ brb.style.display = power ? 'none' : 'flex'; }
   // TARTARUGA NINJA'S THREE WEAPON BUTTONS: they show ONLY while the
   // turtle is active, in a column right below the atom button, and
   // the one holding his CURRENT weapon glows (.active) — swords,
@@ -16149,6 +16180,7 @@ function finishComidinha(){ // the song ENDED: leftovers vanish, Liam pops back 
   refreshPowerMenu(); // the comidinha button goes back to normal
 }
 function killComidinha(){ // hard stop (power change / reset / another show starting): music off, foods gone, size normal AT ONCE
+  if(typeof brushGame!=='undefined' && brushGame) killBrushGame(); // starting a show or the comidinha also exits the 🪥 mini-game cleanly (startBrushGame sets brushGame only AFTER this, so it never kills itself)
   comidinhaSongStop();
   comidinha=null; comidaScale=1; comidaScaleTarget=1;
   var fb=document.getElementById('foodBtn'); if(fb) fb.classList.remove('eating');
@@ -16224,6 +16256,334 @@ function drawComidinhaEat(){
   var cy=(e.y-12)+(my-(e.y-12))*k - Math.sin(k*Math.PI)*9; // a little arc up to the mouth
   if(k>0.75) cx+=(Math.floor(e.t/45)%2)? 1 : -1; // mastigando! the chomp wobble at the mouth
   ctx.drawImage(comidaSprites[e.kind], Math.round(cx-12), Math.round(cy-12));
+}
+// ============================================================
+// ESCOVAR O DENTE — o mini-game da escovinha! (pedido do Mike):
+// NORMAL Liam's ELEVENTH button (#brushBtn, 🪥, below the rock
+// button), ONLY while Liam is NORMAL — every power hides it.
+// One tap and the screen ZOOMS right into Liam's MOUTH: his big
+// face fills the screen, mouth wide open, and ALL his teeth are
+// DIRTY — yellow-green gunk and little food bits stuck on every
+// tooth. The player's FINGER (touch or mouse) IS the toothbrush:
+// drag it back and forth over the teeth and the dirt fades away
+// exactly where the brush scrubs, with foam bubbles and squeaks.
+// When every tooth is clean: the teeth turn ALL WHITE, a shine
+// sweeps across them with sparkles ✨, the voice says
+// "Good job!!" (data:application/octet-stream;base64,SUQzBAAAAAAIJUNPTU0AAAASAAADZW5nAEFJIEdlbmVyYXRlZABQUklWAAAHXAAAWE1QADw/eHBhY2tldCBiZWdpbj0nJyBpZD0nVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkJz8+Cjx4OnhtcG1ldGEgeG1sbnM6eD0nYWRvYmU6bnM6bWV0YS8nPgo8cmRmOlJERiB4bWxuczpyZGY9J2h0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMnPgo8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0nJyB4bWxuczpJcHRjNHhtcEV4dD0naHR0cDovL2lwdGMub3JnL3N0ZC9JcHRjNHhtcEV4dC8yMDA4LTAyLTI5LycgeG1sbnM6ZGM9J2h0dHA6Ly9wdXJsLm9yZy9kYy9lbGVtZW50cy8xLjEvJyB4bWxuczp4bXA9J2h0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8nIHhtbG5zOnhtcE1NPSdodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvbW0vJz4KPElwdGM0eG1wRXh0OkRpZ2l0YWxTb3VyY2VUeXBlPmh0dHA6Ly9jdi5pcHRjLm9yZy9uZXdzY29kZXMvZGlnaXRhbHNvdXJjZXR5cGUvdHJhaW5lZEFsZ29yaXRobWljTWVkaWE8L0lwdGM0eG1wRXh0OkRpZ2l0YWxTb3VyY2VUeXBlPgo8ZGM6cHVibGlzaGVyPjxyZGY6QmFnPjxyZGY6bGk+TWV0YTwvcmRmOmxpPjwvcmRmOkJhZz48L2RjOnB1Ymxpc2hlcj4KPElwdGM0eG1wRXh0OkFJU3lzdGVtVXNlZD5NdXNlPC9JcHRjNHhtcEV4dDpBSVN5c3RlbVVzZWQ+CjxJcHRjNHhtcEV4dDpBSVN5c3RlbVZlcnNpb25Vc2VkPjE8L0lwdGM0eG1wRXh0OkFJU3lzdGVtVmVyc2lvblVzZWQ+Cjx4bXA6Q3JlYXRlRGF0ZT4yMDI3LTAxLTAyVDA0OjAyOjQ3WjwveG1wOkNyZWF0ZURhdGU+CjxkYzppZGVudGlmaWVyPnVybjp1dWlkOjg4YjgwOGY5LTVhMGItNDNjNy05MzdlLWQ0NjM4OTY4M2RhOTwvZGM6aWRlbnRpZmllcj4KPHhtcE1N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elqzSJVbCyCiQ2wgp3jbiccVIweFBGBQHGhBVVtkFPqns5hTqdVMCVEdy4QxgGpaX/7f//NExJIUmeqmPmDE9lbamFKgtQPG1OJf/iqEwaU5AMJEAeTt+gHpukXq0YWRrzkoplegZ1kD23HhmKDy5A1nQqG8I6s3+pbGK5bpK4ys0wRQg4DPCuv/EZEEhMFjuy5X//NExJIT8dZ03mpEPKfVfTX/760rq445LIwCkr1FARM/nJEmoGWcJ5ZauLAD8MCpJhnU4fD++f/SVoCMGEEIK6fnQoELZGq5f/8iGq6VlJfYOCamzV/qrqVLCq/+6hUH//NExJUSMVaCXkmEdH9W7j5b1C5qBi1ArlXubybLApXsatr/EJ2zORSIk61eHeW1WgUbFelk/9yIUjjVJchL1rbuUCwabcmDgiMb/lZ5f///qXYUFCx2+GTJqXUGCxMa//NExJ8Skc6RngGGFnGd3DWY7hC7NC3tec1bFiE1bVwTFkT65RA6NZis/+1DLwgUZAImJrYSHHvf/vLUf//b9/Vdys09CCJuN2yjyaSDhQJu3SUy6X/cnwFqRscKWJWv//NExKcRcWJQEHlNKGm//2lZWCtqsf//rn1z7Lvf+pun/07uKOkhMkxpgZAODTNs3IuiC0xOhLutHLYplCiQoMttQJLCQnirWZrWk//+lmFAgQxDWMNfaj/lR/V/9enP//NExLQRcSJICCvEPM+7Qh1URx5OloulJesI4+AdIApskXkqbrT5gyL6Ata1qr17R+uFVUfwhx/ObCQxjLI6X//6DmTRA1wtGoZYOQa9z+k7iuxprsddPK5Z+iKBoSru//NExMEMuSJg/hmFAIii1cYlFt4U6trLACIlgcyJVjSoZI+q0ZlyqYWaZzrEZhcVMqwjpZmohUFYaxZSarGhr1YfVhqhqGJqX+bOusMSKAWFQERASn+Wu7T0s6DR0dwl//NExOEQsSo0AEvFAJHK8sDrHQq4ShJK4pM6hgZNDVqTWQ1hkatDKUmWSyxyP/5SNaR3NWtllTCRNfM0/kTCIwNQ0W/0sxXcxRKVRaq1/8u/9VDn4lBxXZLZv3fMll8k//NExPETWRIoAGPE5LFaYURLKSpMQU1FMy4xMDCqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq//NExPYWqWX0AMPGWKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq//NExO4ToZFwAhhHhaqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq — the canonical clip, copied
+// byte-for-byte, never re-recorded) and the mini-game ends,
+// back to the normal game right where it was. While it runs the
+// normal game is FROZEN (update() early-returns, like the
+// lutinha) and the screen goes CLEAN like the shows — every
+// button and all UI hide EXCEPT the atom button
+// (syncPartyCleanUI covers it), so picking a power exits at
+// once; starting a show or the comidinha also exits cleanly
+// (killComidinha kills the brush game too — see there).
+var brushGame=null; // {phase:'scrub'|'clean', t, cleanT, teeth:[{dirt,spots:[{dx,dy,r,c}]}], brush:{x,y,down,tilt}, lastX,lastY, foam:[], sparkles:[], scrubbed, squeakT, dingT}
+var goodJobEl=null, goodJobBuf=null, goodJobLoading=false, goodJobUnlocked=false;
+try{ goodJobEl=new Audio('data:application/octet-stream;base64,SUQzBAAAAAAIJUNPTU0AAAASAAADZW5nAEFJIEdlbmVyYXRlZABQUklWAAAHXAAAWE1QADw/eHBhY2tldCBiZWdpbj0nJyBpZD0nVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkJz8+Cjx4OnhtcG1ldGEgeG1sbnM6eD0nYWRvYmU6bnM6bWV0YS8nPgo8cmRmOlJERiB4bWxuczpyZGY9J2h0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMnPgo8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0nJyB4bWxuczpJcHRjNHhtcEV4dD0naHR0cDovL2lwdGMub3JnL3N0ZC9JcHRjNHhtcEV4dC8yMDA4LTAyLTI5LycgeG1sbnM6ZGM9J2h0dHA6Ly9wdXJsLm9yZy9kYy9lbGVtZW50cy8xLjEvJyB4bWxuczp4bXA9J2h0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8nIHhtbG5zOnhtcE1NPSdodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvbW0vJz4KPElwdGM0eG1wRXh0OkRpZ2l0YWxTb3VyY2VUeXBlPmh0dHA6Ly9jdi5pcHRjLm9yZy9uZXdzY29kZXMvZGlnaXRhbHNvdXJjZXR5cGUvdHJhaW5lZEFsZ29yaXRobWljTWVkaWE8L0lwdGM0eG1wRXh0OkRpZ2l0YWxTb3VyY2VUeXBlPgo8ZGM6cHVibGlzaGVyPjxyZGY6QmFnPjxyZGY6bGk+TWV0YTwvcmRmOmxpPjwvcmRmOkJhZz48L2RjOnB1Ymxpc2hlcj4KPElwdGM0eG1wRXh0OkFJU3lzdGVtVXNlZD5NdXNlPC9JcHRjNHhtcEV4dDpBSVN5c3RlbVVzZWQ+CjxJcHRjNHhtcEV4dDpBSVN5c3RlbVZlcnNpb25Vc2VkPjE8L0lwdGM0eG1wRXh0OkFJU3lzdGVtVmVyc2lvblVzZWQ+Cjx4bXA6Q3JlYXRlRGF0ZT4yMDI3LTAxLTAyVDA0OjAyOjQ3WjwveG1wOkNyZWF0ZURhdGU+CjxkYzppZGVudGlmaWVyPnVybjp1dWlkOjg4YjgwOGY5LTVhMGItNDNjNy05MzdlLWQ0NjM4OTY4M2RhOTwvZGM6aWRlbnRpZmllcj4KPHhtcE1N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elqzSJVbCyCiQ2wgp3jbiccVIweFBGBQHGhBVVtkFPqns5hTqdVMCVEdy4QxgGpaX/7f//NExJIUmeqmPmDE9lbamFKgtQPG1OJf/iqEwaU5AMJEAeTt+gHpukXq0YWRrzkoplegZ1kD23HhmKDy5A1nQqG8I6s3+pbGK5bpK4ys0wRQg4DPCuv/EZEEhMFjuy5X//NExJIT8dZ03mpEPKfVfTX/760rq445LIwCkr1FARM/nJEmoGWcJ5ZauLAD8MCpJhnU4fD++f/SVoCMGEEIK6fnQoELZGq5f/8iGq6VlJfYOCamzV/qrqVLCq/+6hUH//NExJUSMVaCXkmEdH9W7j5b1C5qBi1ArlXubybLApXsatr/EJ2zORSIk61eHeW1WgUbFelk/9yIUjjVJchL1rbuUCwabcmDgiMb/lZ5f///qXYUFCx2+GTJqXUGCxMa//NExJ8Skc6RngGGFnGd3DWY7hC7NC3tec1bFiE1bVwTFkT65RA6NZis/+1DLwgUZAImJrYSHHvf/vLUf//b9/Vdys09CCJuN2yjyaSDhQJu3SUy6X/cnwFqRscKWJWv//NExKcRcWJQEHlNKGm//2lZWCtqsf//rn1z7Lvf+pun/07uKOkhMkxpgZAODTNs3IuiC0xOhLutHLYplCiQoMttQJLCQnirWZrWk//+lmFAgQxDWMNfaj/lR/V/9enP//NExLQRcSJICCvEPM+7Qh1URx5OloulJesI4+AdIApskXkqbrT5gyL6Ata1qr17R+uFVUfwhx/ObCQxjLI6X//6DmTRA1wtGoZYOQa9z+k7iuxprsddPK5Z+iKBoSru//NExMEMuSJg/hmFAIii1cYlFt4U6trLACIlgcyJVjSoZI+q0ZlyqYWaZzrEZhcVMqwjpZmohUFYaxZSarGhr1YfVhqhqGJqX+bOusMSKAWFQERASn+Wu7T0s6DR0dwl//NExOEQsSo0AEvFAJHK8sDrHQq4ShJK4pM6hgZNDVqTWQ1hkatDKUmWSyxyP/5SNaR3NWtllTCRNfM0/kTCIwNQ0W/0sxXcxRKVRaq1/8u/9VDn4lBxXZLZv3fMll8k//NExPETWRIoAGPE5LFaYURLKSpMQU1FMy4xMDCqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq//NExPYWqWX0AMPGWKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq//NExO4ToZFwAhhHhaqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq'); goodJobEl.preload='auto'; }catch(e){}
+function loadGoodJobBuf(){
+  if(goodJobBuf || goodJobLoading) return;
+  var c=ac(); if(!c || !c.decodeAudioData || typeof fetch==='undefined') return;
+  goodJobLoading=true;
+  fetch('data:application/octet-stream;base64,SUQzBAAAAAAIJUNPTU0AAAASAAADZW5nAEFJIEdlbmVyYXRlZABQUklWAAAHXAAAWE1QADw/eHBhY2tldCBiZWdpbj0nJyBpZD0nVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkJz8+Cjx4OnhtcG1ldGEgeG1sbnM6eD0nYWRvYmU6bnM6bWV0YS8nPgo8cmRmOlJERiB4bWxuczpyZGY9J2h0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMnPgo8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0nJyB4bWxuczpJcHRjNHhtcEV4dD0naHR0cDovL2lwdGMub3JnL3N0ZC9JcHRjNHhtcEV4dC8yMDA4LTAyLTI5LycgeG1sbnM6ZGM9J2h0dHA6Ly9wdXJsLm9yZy9kYy9lbGVtZW50cy8xLjEvJyB4bWxuczp4bXA9J2h0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8nIHhtbG5zOnhtcE1NPSdodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvbW0vJz4KPElwdGM0eG1wRXh0OkRpZ2l0YWxTb3VyY2VUeXBlPmh0dHA6Ly9jdi5pcHRjLm9yZy9uZXdzY29kZXMvZGlnaXRhbHNvdXJjZXR5cGUvdHJhaW5lZEFsZ29yaXRobWljTWVkaWE8L0lwdGM0eG1wRXh0OkRpZ2l0YWxTb3VyY2VUeXBlPgo8ZGM6cHVibGlzaGVyPjxyZGY6QmFnPjxyZGY6bGk+TWV0YTwvcmRmOmxpPjwvcmRmOkJhZz48L2RjOnB1Ymxpc2hlcj4KPElwdGM0eG1wRXh0OkFJU3lzdGVtVXNlZD5NdXNlPC9JcHRjNHhtcEV4dDpBSVN5c3RlbVVzZWQ+CjxJcHRjNHhtcEV4dDpBSVN5c3RlbVZlcnNpb25Vc2VkPjE8L0lwdGM0eG1wRXh0OkFJU3lzdGVtVmVyc2lvblVzZWQ+Cjx4bXA6Q3JlYXRlRGF0ZT4yMDI3LTAxLTAyVDA0OjAyOjQ3WjwveG1wOkNyZWF0ZURhdGU+CjxkYzppZGVudGlmaWVyPnVybjp1dWlkOjg4YjgwOGY5LTVhMGItNDNjNy05MzdlLWQ0NjM4OTY4M2RhOTwvZGM6aWRlbnRpZmllcj4KPHhtcE1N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elqzSJVbCyCiQ2wgp3jbiccVIweFBGBQHGhBVVtkFPqns5hTqdVMCVEdy4QxgGpaX/7f//NExJIUmeqmPmDE9lbamFKgtQPG1OJf/iqEwaU5AMJEAeTt+gHpukXq0YWRrzkoplegZ1kD23HhmKDy5A1nQqG8I6s3+pbGK5bpK4ys0wRQg4DPCuv/EZEEhMFjuy5X//NExJIT8dZ03mpEPKfVfTX/760rq445LIwCkr1FARM/nJEmoGWcJ5ZauLAD8MCpJhnU4fD++f/SVoCMGEEIK6fnQoELZGq5f/8iGq6VlJfYOCamzV/qrqVLCq/+6hUH//NExJUSMVaCXkmEdH9W7j5b1C5qBi1ArlXubybLApXsatr/EJ2zORSIk61eHeW1WgUbFelk/9yIUjjVJchL1rbuUCwabcmDgiMb/lZ5f///qXYUFCx2+GTJqXUGCxMa//NExJ8Skc6RngGGFnGd3DWY7hC7NC3tec1bFiE1bVwTFkT65RA6NZis/+1DLwgUZAImJrYSHHvf/vLUf//b9/Vdys09CCJuN2yjyaSDhQJu3SUy6X/cnwFqRscKWJWv//NExKcRcWJQEHlNKGm//2lZWCtqsf//rn1z7Lvf+pun/07uKOkhMkxpgZAODTNs3IuiC0xOhLutHLYplCiQoMttQJLCQnirWZrWk//+lmFAgQxDWMNfaj/lR/V/9enP//NExLQRcSJICCvEPM+7Qh1URx5OloulJesI4+AdIApskXkqbrT5gyL6Ata1qr17R+uFVUfwhx/ObCQxjLI6X//6DmTRA1wtGoZYOQa9z+k7iuxprsddPK5Z+iKBoSru//NExMEMuSJg/hmFAIii1cYlFt4U6trLACIlgcyJVjSoZI+q0ZlyqYWaZzrEZhcVMqwjpZmohUFYaxZSarGhr1YfVhqhqGJqX+bOusMSKAWFQERASn+Wu7T0s6DR0dwl//NExOEQsSo0AEvFAJHK8sDrHQq4ShJK4pM6hgZNDVqTWQ1hkatDKUmWSyxyP/5SNaR3NWtllTCRNfM0/kTCIwNQ0W/0sxXcxRKVRaq1/8u/9VDn4lBxXZLZv3fMll8k//NExPETWRIoAGPE5LFaYURLKSpMQU1FMy4xMDCqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq//NExPYWqWX0AMPGWKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq//NExO4ToZFwAhhHhaqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq').then(function(r){ return r.arrayBuffer(); }).then(function(ab){
+    return c.decodeAudioData(ab);
+  }).then(function(buf){ goodJobBuf=buf; goodJobLoading=false; }).catch(function(){ goodJobLoading=false; });
+}
+function unlockGoodJobVoice(){
+  loadGoodJobBuf();
+  if(goodJobUnlocked || !goodJobEl) return;
+  goodJobUnlocked=true;
+  try{
+    goodJobEl.muted=true;
+    var pr=goodJobEl.play();
+    if(pr && pr.then) pr.then(function(){ try{ goodJobEl.pause(); goodJobEl.currentTime=0; goodJobEl.muted=false; }catch(e){} });
+    else { try{ goodJobEl.pause(); goodJobEl.muted=false; }catch(e){} }
+  }catch(e){}
+}
+function sGoodJobVoice(){ // "Good job!!" — the canonical clip, WebAudio first, HTMLAudio fallback (same path as the fight voices)
+  if(muted) return;
+  var c=ac();
+  if(c && goodJobBuf){
+    try{
+      var src=c.createBufferSource(); src.buffer=goodJobBuf;
+      var g=c.createGain(); g.gain.value=1;
+      src.connect(g); g.connect(c.destination); src.start();
+      return;
+    }catch(e){}
+  }
+  loadGoodJobBuf();
+  if(goodJobEl){
+    try{ goodJobEl.currentTime=0; var pr2=goodJobEl.play(); if(pr2 && pr2.catch) pr2.catch(function(){}); }catch(e){}
+  }
+}
+function brushLayout(){ // the zoomed mouth geometry, from the live canvas size (portrait or landscape)
+  var mw=Math.min(W*0.88, 430), mh=mw*0.66;
+  var cx=W/2, cy=Math.max(mh*0.72, Math.min(H-mh*0.62, H*0.56));
+  return { cx:cx, cy:cy, mw:mw, mh:mh };
+}
+function brushToothRect(L, i){ // i: 0-7 upper row, 8-15 lower row
+  var col=i%8, upper=i<8;
+  var tw=L.mw*0.80/8, x=L.cx-L.mw*0.40+col*tw;
+  var arc=Math.pow(Math.abs(col-3.5)/3.5,2)*L.mh*0.045; // the smile curve: side teeth sit a little higher/lower
+  if(upper) return { x:x+1.5, y:L.cy-L.mh*0.40+arc, w:tw-3, h:L.mh*0.36-arc*0.4, upper:true };
+  return { x:x+1.5, y:L.cy+L.mh*0.40-L.mh*0.30-arc, w:tw-3, h:L.mh*0.30-arc*0.4, upper:false };
+}
+function brushDirtAvg(){
+  if(!brushGame) return 0;
+  var s=0; for(var i=0;i<brushGame.teeth.length;i++) s+=brushGame.teeth[i].dirt;
+  return s/brushGame.teeth.length;
+}
+function startBrushGame(){
+  ac(); unlockGoodJobVoice(); // the tap unlocks the "Good job!!" clip long before it is needed
+  if(power) return; // safety: the brush button only exists for normal Liam
+  if(brushGame) return; // já está escovando!
+  if(toiletSeq || fightMode) return; // busy: no brushing mid-toilet / mid-lutinha
+  killPartyShow(); killPotinhoShow(); killZombieShow(); killRockShow(); // mutually exclusive with the shows…
+  killComidinha(); // …and with the comidinha (song off, foods gone, normal size)
+  clearHold(); keys.left=false; keys.right=false;
+  var teeth=[], cols=['#8a9a2e','#c9a227','#6d8f2a','#d97b2f','#7a4a21','#a8b83a'];
+  for(var i=0;i<16;i++){
+    var spots=[];
+    for(var j=0;j<7;j++) spots.push({ dx:0.12+Math.random()*0.76, dy:0.12+Math.random()*0.76, r:0.10+Math.random()*0.20, c:cols[Math.floor(Math.random()*cols.length)] });
+    teeth.push({ dirt:0.78+Math.random()*0.22, spots:spots, dinged:false });
+  }
+  var L=brushLayout();
+  brushGame={ phase:'scrub', t:0, cleanT:0, teeth:teeth, startDirt:0,
+    brush:{ x:L.cx+L.mw*0.30, y:L.cy-L.mh*0.18, down:false, tilt:0 },
+    lastX:0, lastY:0, foam:[], sparkles:[], scrubbed:0, squeakT:0, dingT:0 };
+  brushGame.startDirt=brushDirtAvg(); // the clean-o-meter starts EMPTY and fills as the dirt goes
+  refreshPowerMenu(); // screen goes clean — only the atom button stays
+  beep(880,.12,'triangle',.06,440); setTimeout(function(){ beep(1320,.16,'triangle',.06,440); },110); // zoom-in sparkle!
+}
+function killBrushGame(){ // hard exit (power change / show / comidinha / reset): back to the normal game at once
+  if(typeof brushGame==='undefined' || !brushGame) return;
+  brushGame=null; clearHold(); keys.left=false; keys.right=false;
+  if(typeof refreshPowerMenu==='function') refreshPowerMenu(); // all the buttons and UI come back
+}
+function finishBrushGame(){ // the sparkle celebration is over — back to the normal game, dentinhos limpinhos!
+  brushGame=null; clearHold(); keys.left=false; keys.right=false;
+  refreshPowerMenu();
+  floater(liam.x-14, liam.y-96, 'DENTINHOS LIMPINHOS! ✨', '#8ecbff');
+  burst(liam.x+17, liam.y-52, ['#ffffff','#ffd23e','#8ecbff','#69f0ae'], 18, 2.6);
+  sStar();
+}
+function brushPointer(clientX, clientY, down){
+  if(!brushGame) return;
+  var r=cv.getBoundingClientRect(); if(r.width<=0 || r.height<=0) return;
+  var x=(clientX-r.left)*W/r.width, y=(clientY-r.top)*H/r.height;
+  var b=brushGame.brush;
+  if(down && !b.down){ b.down=true; brushGame.lastX=x; brushGame.lastY=y; }
+  if(!down){ b.down=false; return; }
+  b.tilt=Math.max(-0.5, Math.min(0.5, (x-b.x)*0.02));
+  b.x=x; b.y=y;
+  if(brushGame.phase!=='scrub') return;
+  var dist=Math.hypot(x-brushGame.lastX, y-brushGame.lastY);
+  brushGame.lastX=x; brushGame.lastY=y;
+  if(dist<0.5) return;
+  brushGame.scrubbed+=dist;
+  // SCRUB! the dirt fades on every tooth under the brush head,
+  // in proportion to how far the finger travelled — back and
+  // forth, back and forth, until it is all white!
+  var L=brushLayout(), rad=L.mw*0.16, cleanedAny=false; // generous radius: scrubbing across the middle cleans BOTH rows a little — no dead zone for little fingers!
+  for(var i=0;i<16;i++){
+    var tr=brushToothRect(L,i), tcx=tr.x+tr.w/2, tcy=tr.y+tr.h/2;
+    var d=Math.hypot(x-tcx, y-tcy);
+    if(d<rad && brushGame.teeth[i].dirt>0){
+      var before=brushGame.teeth[i].dirt;
+      brushGame.teeth[i].dirt=Math.max(0, before-dist*0.0019*(1-d/rad*0.45));
+      if(brushGame.teeth[i].dirt<before) cleanedAny=true;
+      if(before>0 && brushGame.teeth[i].dirt===0 && !brushGame.teeth[i].dinged){
+        brushGame.teeth[i].dinged=true; // um dentinho limpinho! ✨
+        brushGame.sparkles.push({ x:tcx, y:tcy, t:0, r:7+Math.random()*6 });
+        if(Date.now()-brushGame.dingT>260){ brushGame.dingT=Date.now(); beep(1568,.14,'sine',.05,520); }
+      }
+    }
+  }
+  if(cleanedAny){
+    // espuminha! foam bubbles where the brush is scrubbing
+    var nf=Math.min(4, 1+Math.floor(dist/14));
+    for(var fi=0;fi<nf;fi++) brushGame.foam.push({ x:x+(Math.random()-0.5)*30, y:y+(Math.random()-0.5)*18, r:2.5+Math.random()*4.5, vy:-(0.15+Math.random()*0.4), life:0, max:520+Math.random()*520 });
+    if(Date.now()-brushGame.squeakT>150){ brushGame.squeakT=Date.now(); beep(760+Math.random()*520,.07,'sine',.028,320); } // squeak squeak!
+  }
+  if(brushDirtAvg()<=0.015){ // TUDO LIMPINHO!! ✨
+    for(var ci=0;ci<16;ci++) brushGame.teeth[ci].dirt=0;
+    brushGame.phase='clean'; brushGame.cleanT=0; brushGame.brush.down=false;
+    sGoodJobVoice(); // "Good job!!" 🎉
+    var seqB=[1046,1318,1568,2093];
+    for(var ni=0;ni<seqB.length;ni++) noteAt(seqB[ni], ni*115, .18, 'triangle', .06);
+  }
+}
+function updateBrushGame(dt){
+  var g=brushGame; if(!g) return;
+  g.t+=dt;
+  for(var i=g.foam.length-1;i>=0;i--){ var f=g.foam[i]; f.life+=dt; f.y+=f.vy*dt/16.7; if(f.life>f.max) g.foam.splice(i,1); }
+  for(var si=g.sparkles.length-1;si>=0;si--){ g.sparkles[si].t+=dt; if(g.sparkles[si].t>620) g.sparkles.splice(si,1); }
+  if(g.phase==='clean'){
+    g.cleanT+=dt;
+    if(Math.random()<0.5){ var L=brushLayout(); g.sparkles.push({ x:L.cx+(Math.random()-0.5)*L.mw*0.8, y:L.cy+(Math.random()-0.5)*L.mh*0.7, t:0, r:6+Math.random()*9 }); }
+    if(g.cleanT>3000) finishBrushGame(); // brilhou, falou "Good job!!", acabou — de volta ao jogo!
+  }
+}
+function brushRR(x,y,w,h,r){ // rounded-rect path (no ctx.roundRect dependency)
+  r=Math.min(r, w/2, h/2);
+  ctx.beginPath();
+  ctx.moveTo(x+r,y); ctx.lineTo(x+w-r,y); ctx.arcTo(x+w,y,x+w,y+r,r);
+  ctx.lineTo(x+w,y+h-r); ctx.arcTo(x+w,y+h,x+w-r,y+h,r);
+  ctx.lineTo(x+r,y+h); ctx.arcTo(x,y+h,x,y+h-r,r);
+  ctx.lineTo(x,y+r); ctx.arcTo(x,y,x+r,y,r); ctx.closePath();
+}
+function drawBrushSparkle(x,y,r,alpha){
+  ctx.save(); ctx.globalAlpha=alpha; ctx.fillStyle='#fff7ae';
+  ctx.beginPath();
+  ctx.moveTo(x,y-r); ctx.quadraticCurveTo(x,y,x+r,y); ctx.quadraticCurveTo(x,y,x,y+r);
+  ctx.quadraticCurveTo(x,y,x-r,y); ctx.quadraticCurveTo(x,y,x,y-r);
+  ctx.fill(); ctx.restore();
+}
+function drawBrushGame(){
+  var g=brushGame, L=brushLayout(), cx=L.cx, cy=L.cy, mw=L.mw, mh=L.mh;
+  // bathroom tiles behind the big zoomed face
+  var grad=ctx.createLinearGradient(0,0,0,H);
+  grad.addColorStop(0,'#b3e5fc'); grad.addColorStop(1,'#4fc3f7');
+  ctx.fillStyle=grad; ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='rgba(255,255,255,0.45)'; ctx.lineWidth=2;
+  for(var tx=0;tx<=W;tx+=44){ ctx.beginPath(); ctx.moveTo(tx,0); ctx.lineTo(tx,H); ctx.stroke(); }
+  for(var ty=0;ty<=H;ty+=44){ ctx.beginPath(); ctx.moveTo(0,ty); ctx.lineTo(W,ty); ctx.stroke(); }
+  // LIAM'S BIG FACE — the zoom! (skin #ffcf9e, hair #9c6b30, blue eyes: his approved look, HUGE)
+  var faceW=Math.min(W*1.04, mw*1.34), faceH=Math.max(H*1.02, mh*2.5), faceCY=cy-mh*0.16;
+  ctx.fillStyle='#f0a868'; // ears
+  ctx.beginPath(); ctx.ellipse(cx-faceW/2+6, faceCY, faceW*0.07, faceH*0.09, 0, 0, 6.29); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(cx+faceW/2-6, faceCY, faceW*0.07, faceH*0.09, 0, 0, 6.29); ctx.fill();
+  ctx.fillStyle='#ffcf9e';
+  ctx.beginPath(); ctx.ellipse(cx, faceCY, faceW/2, faceH/2, 0, 0, 6.29); ctx.fill();
+  // tousled light-brown hair swooping over the top
+  ctx.fillStyle='#9c6b30';
+  ctx.beginPath();
+  ctx.ellipse(cx, faceCY-faceH/2+faceH*0.055, faceW*0.52, faceH*0.13, 0, 0, 6.29); ctx.fill();
+  for(var hi=0;hi<7;hi++){
+    var hx=cx-faceW*0.42+hi*faceW*0.14, hy=faceCY-faceH/2+faceH*0.10+((hi%2)? faceH*0.018 : 0);
+    ctx.beginPath(); ctx.ellipse(hx, hy, faceW*0.085, faceH*0.055, (hi-3)*0.22, 0, 6.29); ctx.fill();
+  }
+  ctx.fillStyle='#cf9a55';
+  ctx.beginPath(); ctx.ellipse(cx-faceW*0.16, faceCY-faceH/2+faceH*0.045, faceW*0.20, faceH*0.035, -0.18, 0, 6.29); ctx.fill();
+  // big blue eyes, pupils following the brush!
+  var eyeY=Math.max(64, cy-mh*1.06), eyeDX=mw*0.24, eyeR=Math.min(30, mw*0.075);
+  var lookX=Math.max(-1,Math.min(1,(g.brush.x-cx)/(mw*0.6))), lookY=Math.max(-1,Math.min(1,(g.brush.y-eyeY)/(mh*1.2)));
+  for(var ei=-1;ei<=1;ei+=2){
+    var ex=cx+ei*eyeDX;
+    ctx.fillStyle='#ffffff'; ctx.beginPath(); ctx.ellipse(ex, eyeY, eyeR, eyeR*1.18, 0, 0, 6.29); ctx.fill();
+    ctx.fillStyle='#2f7fe0'; ctx.beginPath(); ctx.arc(ex+lookX*eyeR*0.34, eyeY+lookY*eyeR*0.34, eyeR*0.55, 0, 6.29); ctx.fill();
+    ctx.fillStyle='#14213d'; ctx.beginPath(); ctx.arc(ex+lookX*eyeR*0.38, eyeY+lookY*eyeR*0.38, eyeR*0.28, 0, 6.29); ctx.fill();
+    ctx.fillStyle='#ffffff'; ctx.beginPath(); ctx.arc(ex+lookX*eyeR*0.38-eyeR*0.14, eyeY+lookY*eyeR*0.38-eyeR*0.16, eyeR*0.13, 0, 6.29); ctx.fill();
+    ctx.strokeStyle='#6f4420'; ctx.lineWidth=Math.max(3,eyeR*0.20); ctx.lineCap='round';
+    ctx.beginPath(); ctx.moveTo(ex-eyeR*0.95, eyeY-eyeR*1.55); ctx.quadraticCurveTo(ex, eyeY-eyeR*1.95, ex+eyeR*0.95, eyeY-eyeR*1.55); ctx.stroke();
+  }
+  // nose + rosy cheeks
+  ctx.strokeStyle='#e08e4e'; ctx.lineWidth=4; ctx.lineCap='round';
+  ctx.beginPath(); ctx.moveTo(cx+3, cy-mh*0.78); ctx.quadraticCurveTo(cx+mw*0.045, cy-mh*0.62, cx, cy-mh*0.58); ctx.stroke();
+  ctx.fillStyle='rgba(255,120,140,0.40)';
+  ctx.beginPath(); ctx.ellipse(cx-mw*0.47, cy-mh*0.34, mw*0.085, mh*0.10, 0, 0, 6.29); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(cx+mw*0.47, cy-mh*0.34, mw*0.085, mh*0.10, 0, 0, 6.29); ctx.fill();
+  // THE MOUTH, wide open — dark inside, tongue at the bottom
+  ctx.fillStyle='#c2183f'; // lips
+  ctx.beginPath(); ctx.ellipse(cx, cy, mw*0.52, mh*0.55, 0, 0, 6.29); ctx.fill();
+  ctx.fillStyle='#7a1f2b';
+  ctx.beginPath(); ctx.ellipse(cx, cy, mw*0.485, mh*0.50, 0, 0, 6.29); ctx.fill();
+  ctx.fillStyle='#ff7d9c'; // tongue
+  ctx.beginPath(); ctx.ellipse(cx, cy+mh*0.42, mw*0.30, mh*0.20, 0, 0, 6.29); ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,0.35)';
+  ctx.beginPath(); ctx.ellipse(cx-mw*0.10, cy+mh*0.36, mw*0.12, mh*0.05, -0.2, 0, 6.29); ctx.fill();
+  ctx.fillStyle='#ff8fab'; // gums behind the teeth
+  brushRR(cx-mw*0.42, cy-mh*0.46, mw*0.84, mh*0.13, mh*0.06); ctx.fill();
+  brushRR(cx-mw*0.42, cy+mh*0.34, mw*0.84, mh*0.13, mh*0.06); ctx.fill();
+  // THE TEETH — dirty yellow-green with food bits, whitening where scrubbed
+  for(var ti=0;ti<16;ti++){
+    var tr=brushToothRect(L,ti), dirt=g.teeth[ti].dirt;
+    ctx.fillStyle='#ffffff';
+    brushRR(tr.x, tr.y, tr.w, tr.h, Math.min(9,tr.w*0.28)); ctx.fill();
+    if(dirt>0.01){
+      ctx.save();
+      brushRR(tr.x, tr.y, tr.w, tr.h, Math.min(9,tr.w*0.28)); ctx.clip();
+      ctx.fillStyle='rgba(196,164,32,'+(dirt*0.55)+')'; ctx.fillRect(tr.x, tr.y, tr.w, tr.h);
+      ctx.fillStyle='rgba(109,143,42,'+(dirt*0.35)+')';
+      ctx.fillRect(tr.x, tr.upper? tr.y+tr.h*0.55 : tr.y, tr.w, tr.h*0.45);
+      for(var sp2=0;sp2<g.teeth[ti].spots.length;sp2++){
+        var spt=g.teeth[ti].spots[sp2];
+        ctx.globalAlpha=Math.min(1, dirt*1.25);
+        ctx.fillStyle=spt.c;
+        ctx.beginPath(); ctx.arc(tr.x+spt.dx*tr.w, tr.y+spt.dy*tr.h, Math.max(2,spt.r*tr.w*0.5), 0, 6.29); ctx.fill();
+      }
+      ctx.restore(); ctx.globalAlpha=1;
+    }
+    ctx.strokeStyle='rgba(90,60,30,0.35)'; ctx.lineWidth=2;
+    brushRR(tr.x, tr.y, tr.w, tr.h, Math.min(9,tr.w*0.28)); ctx.stroke();
+  }
+  if(g.phase==='clean'){ // the shine sweep across the all-white teeth ✨
+    var sweep=((g.cleanT%1400)/1400)*1.5-0.25;
+    ctx.save();
+    ctx.beginPath(); ctx.ellipse(cx, cy, mw*0.485, mh*0.50, 0, 0, 6.29); ctx.clip();
+    ctx.translate(cx-mw*0.5+sweep*mw, cy); ctx.rotate(0.42);
+    ctx.fillStyle='rgba(255,255,255,0.55)'; ctx.fillRect(-mw*0.055, -mh*0.8, mw*0.11, mh*1.6);
+    ctx.fillStyle='rgba(255,255,255,0.30)'; ctx.fillRect(mw*0.075, -mh*0.8, mw*0.05, mh*1.6);
+    ctx.restore();
+  }
+  // foam bubbles
+  for(var fi2=0;fi2<g.foam.length;fi2++){
+    var fb=g.foam[fi2], fa=1-fb.life/fb.max;
+    ctx.fillStyle='rgba(255,255,255,'+(0.85*fa)+')';
+    ctx.beginPath(); ctx.arc(fb.x, fb.y, fb.r, 0, 6.29); ctx.fill();
+    ctx.strokeStyle='rgba(140,220,255,'+(0.8*fa)+')'; ctx.lineWidth=1.4; ctx.stroke();
+  }
+  // sparkles
+  for(var ski=0;ski<g.sparkles.length;ski++){
+    var sk=g.sparkles[ski], skA=1-sk.t/620;
+    drawBrushSparkle(sk.x, sk.y, sk.r*(0.6+0.4*Math.sin(sk.t/620*Math.PI)), skA);
+  }
+  // THE TOOTHBRUSH — the finger controls it (idle: it bobs beside the mouth, waiting)
+  if(g.phase==='scrub'){
+    var bx=g.brush.x, by=g.brush.y;
+    if(!g.brush.down && g.scrubbed<30){ bx=cx+mw*0.34+Math.sin(g.t/280)*mw*0.05; by=cy-mh*0.16+Math.cos(g.t/340)*8; }
+    ctx.save(); ctx.translate(bx, by); ctx.rotate(0.72+g.brush.tilt);
+    ctx.fillStyle='#1565c0'; brushRR(-9, 6, 18, 148, 9); ctx.fill(); // handle
+    ctx.fillStyle='#42a5f5'; brushRR(-9, 6, 8, 148, 4); ctx.fill();
+    ctx.fillStyle='#ffd23e'; brushRR(-9, 118, 18, 14, 6); ctx.fill(); // grip band
+    ctx.fillStyle='#0d47a1'; brushRR(-15, -16, 30, 26, 8); ctx.fill(); // head
+    for(var bi=0;bi<5;bi++){ // bristles, blue and white
+      ctx.fillStyle=(bi%2)? '#ffffff' : '#64b5f6';
+      ctx.fillRect(-13+bi*5.4, -26, 4.2, 12);
+    }
+    ctx.fillStyle='#a7f3d0'; // toothpaste blob with foam
+    ctx.beginPath(); ctx.ellipse(0, -28, 15, 7, 0, 0, 6.29); ctx.fill();
+    ctx.fillStyle='rgba(255,255,255,0.9)';
+    ctx.beginPath(); ctx.arc(-9,-31,4.5,0,6.29); ctx.arc(2,-34,5.5,0,6.29); ctx.arc(11,-30,4,0,6.29); ctx.fill();
+    ctx.restore();
+  }
+  // title + clean-o-meter
+  var fs=Math.max(12, Math.min(19, W*0.04));
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.font=fs+'px "Press Start 2P", monospace';
+  ctx.fillStyle='#0d47a1'; ctx.fillText('ESCOVA OS DENTINHOS!', cx+2, 30+2);
+  ctx.fillStyle='#ffffff'; ctx.fillText('ESCOVA OS DENTINHOS!', cx, 30);
+  var prog=g.startDirt>0? Math.max(0,Math.min(1,(g.startDirt-brushDirtAvg())/g.startDirt)) : 1, barW=Math.min(mw*0.72, W-150), barX=cx-barW/2, barY=48;
+  ctx.fillStyle='rgba(10,16,40,0.78)'; brushRR(barX-3, barY-3, barW+6, 20, 8); ctx.fill();
+  ctx.fillStyle='#37474f'; brushRR(barX, barY, barW, 14, 6); ctx.fill();
+  if(prog>0.01){ ctx.fillStyle='#69f0ae'; brushRR(barX, barY, Math.max(12,barW*prog), 14, 6); ctx.fill(); }
+  if(g.phase==='scrub' && g.scrubbed<260){ // the hint: scrub back and forth!
+    var hintA=0.65+0.35*Math.sin(g.t/220);
+    ctx.save(); ctx.globalAlpha=hintA;
+    ctx.font=Math.max(12,fs*0.92)+'px "Press Start 2P", monospace';
+    var hy=Math.min(H-34, cy+mh*0.78);
+    ctx.fillStyle='#0d47a1'; ctx.fillText('← ESFREGA! →', cx+2, hy+2);
+    ctx.fillStyle='#fff7ae'; ctx.fillText('← ESFREGA! →', cx, hy);
+    ctx.restore();
+  }
+  if(g.phase==='clean'){ // GOOD JOB!! 🎉
+    var pop=Math.min(1, g.cleanT/260), bounce=1+Math.sin(pop*Math.PI)*0.16;
+    ctx.save(); ctx.translate(cx, Math.max(96, cy-mh*1.02)); ctx.scale(bounce,bounce);
+    ctx.font=Math.max(24, Math.min(44, W*0.092))+'px "Press Start 2P", monospace';
+    ctx.fillStyle='#c2183f'; ctx.fillText('GOOD JOB!!', 3, 3);
+    ctx.fillStyle='#ffd23e'; ctx.fillText('GOOD JOB!!', 0, 0);
+    ctx.restore();
+  }
 }
 // ============================================================
 // SHOW DE ROCK — "MISSÃO POTINHO TURBO"! (pedido do Mike):
@@ -17880,7 +18240,7 @@ function closePowerMenu(){
       grid.appendChild(b);
     })(POWER_MENU[i][0], POWER_MENU[i][1]);
   }
-  document.getElementById('atomBtn').addEventListener('click',function(e){ e.stopPropagation(); ac(); unlockJackpot(); unlockPowerVoices(); unlockRasenganVoice(); unlockBuzzInfinityVoice(); unlockSharinganVoice(); unlockFightVoices(); openPowerMenu(); });
+  document.getElementById('atomBtn').addEventListener('click',function(e){ e.stopPropagation(); ac(); unlockJackpot(); unlockPowerVoices(); unlockRasenganVoice(); unlockBuzzInfinityVoice(); unlockSharinganVoice(); unlockFightVoices(); unlockGoodJobVoice(); openPowerMenu(); });
   var poopBtnEl=document.getElementById('poopBtn');
   poopBtnEl.addEventListener('click',function(e){ e.stopPropagation(); if(power!=='dino' && power!=='naruto') manualPoop(); }); // the dino's and Naruto's poops come from the holds below, never from this click
   // DINOSSAURO HOLD-TO-GROW + NARUTO HOLD-TO-REPEAT wiring: pressing the
@@ -17908,6 +18268,7 @@ function closePowerMenu(){
   document.getElementById('zombieBtn').addEventListener('click',function(e){ e.stopPropagation(); startZombieShow(); });
   document.getElementById('foodBtn').addEventListener('click',function(e){ e.stopPropagation(); startComidinha(); });
   document.getElementById('rockBtn').addEventListener('click',function(e){ e.stopPropagation(); startRockShow(); });
+  document.getElementById('brushBtn').addEventListener('click',function(e){ e.stopPropagation(); startBrushGame(); });
   document.getElementById('houseBtn').addEventListener('click',function(e){ e.stopPropagation(); buildPoopHouse(); });
   document.getElementById('poopCarBtn').addEventListener('click',function(e){ e.stopPropagation(); buildPoopCar(); });
   document.getElementById('throwBtn').addEventListener('click',function(e){ e.stopPropagation(); throwPoop(); });
@@ -19475,6 +19836,9 @@ function update(dt){
   // ⚔️ LUTINHA NARUTO vs SASUKE: o jogo normal congela do jeitinho
   // que estava (inimigos, fase, pontos) e só a luta anda.
   if(fightMode){ updateFight(dt); return; }
+  // 🪥 ESCOVAR O DENTE: o jogo normal congela do jeitinho que estava
+  // (inimigos, fase, pontos) e só o mini-game da boca anda.
+  if(typeof brushGame!=='undefined' && brushGame){ updateBrushGame(dt); return; }
 
   // ===== STAGE TIMER: every 60 seconds, a NEW STAGE! =====
   // THRILLER ZUMBI (correção do Mike): while the zombie show runs, the
@@ -23122,6 +23486,8 @@ function render(){
   if(buzzMoon || buzzSpacePhase()){ drawBuzzSpaceScene(); return; }
   // ⚔️ LUTINHA: a arena toma a tela toda até a luta acabar.
   if(fightMode){ renderFight(); return; }
+  // 🪥 ESCOVAR O DENTE: o zoom na boca toma a tela toda até limpar tudo.
+  if(typeof brushGame!=='undefined' && brushGame){ drawBrushGame(); return; }
   // VERTICAL CAMERA: while Liam is high on the poop tower, the whole
   // world shifts DOWN by camY so he stays in view; the strip above the
   // shifted sky is pre-filled with the sky's top color (seamless).
