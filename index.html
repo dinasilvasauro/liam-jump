@@ -16478,14 +16478,74 @@ function foamPush(p){
   }
   g.foam.push(p);
 }
-function sFoamPop(r){ // o barulhinho do estouro — bigger bubble, deeper pop
-  var g=brushGame; if(!g) return;
+// POP AUDÍVEL (correção do Mike: "só escutei o pop no Liam 2"):
+// o pop antigo era um sine de vol ≤.075 por 90ms — ~22dB abaixo
+// da musiquinha (gain 1.0), sumia no meio da música, e ainda
+// pulava 55% das bolhinhas no sorteio. Agora é um ESTOURO de
+// verdade em três camadas — corpo grave caindo rápido, estalo
+// de ruído (o "pop" que atravessa a música) e um harmônico pra
+// brilhar no alto-falante do celular — com pico ~10x maior
+// (0.50–0.90), por um compressor próprio pra tempestade de
+// espuma não distorcer. TODA bolha estoura audível: throttle
+// leve de 30ms só pra não virar chiado, e bolha grande (r≥15)
+// sempre passa. Bigger bubble = deeper pop.
+var foamPopBusNode=null, foamPopNoiseBuf=null, foamPopLog=[];
+function foamPopBus(c){
+  if(foamPopBusNode && foamPopBusNode.context===c) return foamPopBusNode;
+  try{
+    var comp=c.createDynamicsCompressor();
+    comp.threshold.value=-18; comp.knee.value=18; comp.ratio.value=8;
+    comp.attack.value=0.002; comp.release.value=0.12;
+    var g=c.createGain(); g.gain.value=1;
+    g.connect(comp); comp.connect(c.destination);
+    foamPopBusNode=g;
+  }catch(e){ foamPopBusNode=null; }
+  return foamPopBusNode;
+}
+function sFoamPop(r){ // o ESTOURO da bolha — bigger bubble, deeper pop, ALTO por cima da musiquinha!
+  var g=brushGame; if(!g || muted) return;
   var now=Date.now();
-  if(now-g.popSndT<55) return; // throttle: a foam storm must not become a noise storm
-  if(r<7 && Math.random()<0.55) return;
+  if(now-g.popSndT<30 && r<15) return; // throttle leve: a foam storm must not become a noise storm (bolha grande sempre estoura)
+  if(now-g.popSndT<10) return; // nunca dois estouros no mesmo frame — o compressor cuida do resto
   g.popSndT=now;
-  var f=Math.max(320, 1150-r*34)+(Math.random()-0.5)*180;
-  beep(f,.09,'sine',Math.min(.075,.035+r*.0022),-f*0.74); // pop!
+  var c=ac(); if(!c) return; // ac() dá resume() se o contexto estiver suspenso (iOS)
+  var bus=foamPopBus(c) || c.destination;
+  var t=c.currentTime;
+  var f=Math.max(360, 1380-r*40)+(Math.random()-0.5)*160; // bolha grande = pop mais grave
+  var peak=Math.min(0.90, 0.38+r*0.024); // r5→.50, r12→.67, r22→.90 — atravessa a musiquinha (gain 1.0)
+  try{
+    // 1) corpo do pop: sine caindo rápido, ataque instantâneo
+    var o=c.createOscillator(), og=c.createGain();
+    o.type='sine';
+    o.frequency.setValueAtTime(f,t);
+    o.frequency.exponentialRampToValueAtTime(Math.max(90,f*0.22),t+0.11);
+    og.gain.setValueAtTime(0.0001,t);
+    og.gain.exponentialRampToValueAtTime(peak,t+0.006);
+    og.gain.exponentialRampToValueAtTime(0.001,t+0.13);
+    o.connect(og); og.connect(bus); o.start(t); o.stop(t+0.15);
+    // 2) estalinho: ruído curto em bandpass — o "POP!" que corta a música
+    if(!foamPopNoiseBuf){
+      foamPopNoiseBuf=c.createBuffer(1,Math.ceil(c.sampleRate*0.06),c.sampleRate);
+      var nd=foamPopNoiseBuf.getChannelData(0);
+      for(var ni=0;ni<nd.length;ni++) nd[ni]=(Math.random()*2-1)*(1-ni/nd.length);
+    }
+    var ns=c.createBufferSource(); ns.buffer=foamPopNoiseBuf;
+    var bp=c.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=Math.min(5200,f*3.2); bp.Q.value=0.9;
+    var ng=c.createGain();
+    ng.gain.setValueAtTime(peak*0.8,t);
+    ng.gain.exponentialRampToValueAtTime(0.001,t+0.05);
+    ns.connect(bp); bp.connect(ng); ng.connect(bus); ns.start(t); ns.stop(t+0.07);
+    // 3) harmônico curtinho: garante o pop no alto-falante pequenininho do celular
+    var o2=c.createOscillator(), og2=c.createGain();
+    o2.type='triangle';
+    o2.frequency.setValueAtTime(f*2,t);
+    o2.frequency.exponentialRampToValueAtTime(Math.max(180,f*0.5),t+0.07);
+    og2.gain.setValueAtTime(peak*0.35,t);
+    og2.gain.exponentialRampToValueAtTime(0.001,t+0.08);
+    o2.connect(og2); og2.connect(bus); o2.start(t); o2.stop(t+0.09);
+  }catch(e){}
+  foamPopLog.push({ r:Math.round(r*10)/10, f:Math.round(f), peak:Math.round(peak*1000)/1000, ctx:c.state, t:now });
+  if(foamPopLog.length>300) foamPopLog.splice(0,foamPopLog.length-300);
 }
 function spawnFoamBubble(x,y,big){ // bolha se formando e crescendo nos dentes
   foamPush({ kind:'bubble', x:x, y:y,
@@ -16521,12 +16581,19 @@ function foamBurst(x,y,n,power){ // explosão de espuma pra todo lado!
     spawnFoamFly(x+(Math.random()-0.5)*36, y+(Math.random()-0.5)*24, Math.cos(a), Math.sin(a), power||1);
   }
 }
+// gancho de verificação (probe) da escovação: estado + log dos
+// pops (raio, frequência e pico de gain de cada estouro)
+window.__liamBrush={ start:startBrushGame, kill:killBrushGame,
+  state:function(){ return brushGame? { phase:brushGame.phase, foam:brushGame.foam.length, dirt:Math.round(brushDirtAvg()*1000)/1000 } : null; },
+  pops:function(){ return foamPopLog.slice(); },
+  clearPops:function(){ foamPopLog.length=0; },
+  ctxState:function(){ return AC? AC.state : 'none'; } };
 function brushPointer(clientX, clientY, down){
   if(!brushGame) return;
   var r=cv.getBoundingClientRect(); if(r.width<=0 || r.height<=0) return;
   var x=(clientX-r.left)*W/r.width, y=(clientY-r.top)*H/r.height;
   var b=brushGame.brush;
-  if(down && !b.down){ b.down=true; brushGame.lastX=x; brushGame.lastY=y; }
+  if(down && !b.down){ b.down=true; brushGame.lastX=x; brushGame.lastY=y; ac(); } // dedo na tela = gesto: resume() no contexto aqui dentro (iOS) pros pops saírem
   if(!down){ b.down=false; return; }
   b.tilt=Math.max(-0.5, Math.min(0.5, (x-b.x)*0.02));
   b.x=x; b.y=y;
