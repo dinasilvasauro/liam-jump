@@ -3458,6 +3458,7 @@ function gamePointFromClient(clientX, clientY){
 }
 function zombieTapIndex(clientX, clientY){
   if(typeof zombieShow==='undefined' || !zombieShow || zombieShow.phase!=='show') return -1;
+  if(zombieShow.duel && zombieShow.duel.finale) return -1; // 🏆 golpe final/comemoração: ninguém explode o vencedor!
   var pt=gamePointFromClient(clientX, clientY); if(!pt) return -1;
   if(tapHitsLiam(clientX, clientY)) return -1; // o Liam é o ANFITRIÃO — apertar nele não explode nada!
   var d=zombieShow.dina;
@@ -16003,9 +16004,10 @@ function beginZombieLeave(stopMusic){
   // everybody walks off FROM WHERE THEY ARE — capture each
   // dancer's current spot first. EXPLODED dancers (viraram
   // morceguinhos!) are skipped: they do NOT join the walk-off.
-  if(ps.duel){ // ⚔️ quem estava brigando sai andando DO MEIO DO PALCO, sem teleporte!
-    ps.dancers[ps.duel.a].leaveFrom={ x:ps.duel.fa.x-18, feetY:GROUND, cx:ps.duel.fa.x, scale:1.5 };
-    ps.dancers[ps.duel.b].leaveFrom={ x:ps.duel.fb.x-18, feetY:GROUND, cx:ps.duel.fb.x, scale:1.5 };
+  if(ps.duel && ps.duel.finale && !ps.duel.finale.done) return; // 🏆 segura a saída: o vencedor está comemorando!
+  if(ps.duel){ // ⚔️ quem estava brigando sai andando DA PLATAFORMA DO MEIO, sem teleporte!
+    ps.dancers[ps.duel.a].leaveFrom={ x:ps.duel.fa.x-18, feetY:duelPlatformY(ps), cx:ps.duel.fa.x, scale:duelScale(ps) };
+    ps.dancers[ps.duel.b].leaveFrom={ x:ps.duel.fb.x-18, feetY:duelPlatformY(ps), cx:ps.duel.fb.x, scale:duelScale(ps) };
     ps.duel=null;
   }
   for(var li=0; li<ps.dancers.length; li++){
@@ -16353,9 +16355,10 @@ function stopRockShow(){
   if(!rockShow) return;
   rockSongStop(); // A MÚSICA PARA NA HORA — power change, second tap or song's end
   if(rockShow.phase==='leaving') return;
-  if(rockShow.duel){ // ⚔️ quem estava brigando sai andando DO MEIO DO PALCO, sem teleporte!
-    rockShow.dancers[rockShow.duel.a].duelLeaveFrom={ x:rockShow.duel.fa.x-18, feetY:GROUND, scale:1.5 };
-    rockShow.dancers[rockShow.duel.b].duelLeaveFrom={ x:rockShow.duel.fb.x-18, feetY:GROUND, scale:1.5 };
+  if(rockShow.duel && rockShow.duel.finale && !rockShow.duel.finale.done) return; // 🏆 segura a saída: o vencedor está comemorando!
+  if(rockShow.duel){ // ⚔️ quem estava brigando sai andando DA PLATAFORMA DO MEIO, sem teleporte!
+    rockShow.dancers[rockShow.duel.a].duelLeaveFrom={ x:rockShow.duel.fa.x-18, feetY:duelPlatformY(rockShow), scale:duelScale(rockShow) };
+    rockShow.dancers[rockShow.duel.b].duelLeaveFrom={ x:rockShow.duel.fb.x-18, feetY:duelPlatformY(rockShow), scale:duelScale(rockShow) };
     rockShow.duel=null;
   }
   rockShow.phase='leaving'; rockShow.leaveT=0; rockShow.pottyTurn=null; // …e TODO MUNDO SAI (walks off, below) — and the drums and potty vanish
@@ -16547,6 +16550,7 @@ function rockConfettiBurst(x, y, big){
 // explodes anything.
 function rockTapIndex(clientX, clientY){
   if(typeof rockShow==='undefined' || !rockShow || rockShow.phase!=='show') return -1;
+  if(rockShow.duel && rockShow.duel.finale) return -1; // 🏆 golpe final/comemoração: ninguém explode o vencedor!
   var pt=gamePointFromClient(clientX, clientY); if(!pt) return -1;
   if(tapHitsLiam(clientX, clientY)) return -1; // o Liam é o ANFITRIÃO (e o baterista!)
   var d=rockShow.dina;
@@ -16967,9 +16971,8 @@ function drawRockDancers(){
       }
     }
   }
-  drawShowDuel(ps,false); // ⚔️ a briga automática no meio do palco do rock!
 }
-// (a briga automática é desenhada no fim de drawRockDancers, via drawShowDuel)
+// (a briga automática é desenhada NA FRENTE de todo mundo, na plataforma do meio — drawShowDuel no draw principal!)
 // DINA, THE ROCKER SINGER: walks in, then stands beside Liam's
 // drums SINGING into her microphone (drawDinaSprite's sing pose)
 // and HEADBANGING — whole body rocking around the hips, blonde
@@ -17315,7 +17318,7 @@ function updateZombieShow(dt){
     launchZombieConfetti(); // CONFETE ASSUSTADOR na pose final! 🧟🎉
     floater(W/2, 74, 'POSE DO THRILLER! 🧟🌙', '#ce93d8');
   }
-  if(!leaving && songMs>=ZOMBIE_LEAVE_AT) beginZombieLeave(false); // os últimos ~10s: todo mundo sai andando de zumbi, a música toca até o fim
+  if(!leaving && songMs>=ZOMBIE_LEAVE_AT && !ps.duel) beginZombieLeave(false); // os últimos ~10s: todo mundo sai andando de zumbi, a música toca até o fim (se tiver BRIGA, ela fica até o final da música decidir o vencedor 50/50!)
   // Fallback end: if the audio could not play (muted / blocked),
   // the show still ends when the song would have ended.
   if(!leaving && ps.t>ZOMBIE_SONG_MS+2500) stopZombieShow();
@@ -17712,7 +17715,6 @@ function drawZombieDancers(){
       drawZombieSpriteCached(i, X+sway+18, Math.round(feet-bounce), face, sc, rot+tilt, spinX, useB);
     }
   }
-  drawShowDuel(ps,true); // ⚔️ a briga automática no meio do cemitério!
 }
 
 // ZOMBIE DINA, THE SINGER: the Festinha's singing Dina (microphone,
@@ -18093,10 +18095,18 @@ function rectsOverlap(ax,ay,aw,ah,bx,by,bw,bh){ return ax<bx+bw && ax+aw>bx && a
 // personagem explode ele (confete/morceguinhos) e ele some pro resto
 // do show. Se o jogador explodir TODO MUNDO e sobrarem SÓ dois
 // rivais sozinhos — Naruto + Sasuke, ou Homem-Aranha + Venom — eles
-// param de dançar, se encaram no meio do palco e começam a BRIGAR
-// sozinhos: soco, chute, pulo e os poderes deles, com barrinha de
-// vida que enche de novo quando esvazia (ninguém morre!) — brigando
-// sem parar até a música acabar. Qualquer outra combinação que
+// param de dançar e vão brigar NA PLATAFORMA DO MEIO, centralizada
+// no meio da tela (a fileira central das arquibancadas, com um
+// tablado dourado e holofote — correção do Mike: nada de ficar
+// atrás do Liam tocando bateria nem da Dina; a briga é desenhada
+// NA FRENTE de todo mundo, bem visível!): soco, chute, pulo e os
+// poderes deles, com barrinha de vida que enche de novo quando
+// esvazia — brigando sem parar até o FINAL DA MÚSICA, quando um
+// deles GANHA: o vencedor é sorteado 50/50 (moeda no ar, metade
+// pra cada um!), dá o ÚLTIMO GOLPE, o outro cai deitado com
+// estrelinhas na cabeça, o vencedor comemora pulando de coroa
+// com confete e "FULANO VENCEU! 🏆", e só depois todo mundo sai.
+// Qualquer outra combinação que
 // sobrar = show normal. Música acabou / trocou de poder = tudo volta
 // ao normal do jeitinho de sempre. (Liam e Dina são os anfitriões do
 // show e continuam cantando/tocando do ladinho!)
@@ -18114,8 +18124,29 @@ function showDuelPair(ps){
   if(ps.dancers[left[0]].enterK<1 || ps.dancers[left[1]].enterK<1) return null;
   return left;
 }
-function mkDuelFighter(cx){
-  return { x:cx, homeX:cx, y:GROUND, vy:0, kb:0, hp:100,
+// A PLATAFORMA DO MEIO (correção do Mike): a fileira CENTRAL das
+// arquibancadas do show — o meio da tela, bem acima do Liam na
+// bateria e da Dina cantando, pra briga ficar visível!
+function duelPlatformY(ps){
+  var L=partyLayout(ps.dancers.length);
+  var midRow=Math.floor(L.rows/2); // a fileira do meio!
+  return Math.round(GROUND-midRow*L.slotH);
+}
+function duelScale(ps){ // grandões, mas sem sair da tela em tela baixa!
+  return Math.max(0.85, Math.min(1.5, (duelPlatformY(ps)-64)/84));
+}
+function duelOffsetX(){ return Math.min(84, Math.max(58, W*0.19)); } // um de cada lado do centro
+function duelSongRemaining(ps){ // quanto falta pra música acabar (ms)
+  if(typeof rockShow!=='undefined' && ps===rockShow){
+    var ms=(typeof rockAudio!=='undefined' && rockAudio && rockAudio.currentTime>0)? rockAudio.currentTime*1000 : ps.t;
+    return ROCK_SONG_MS-ms;
+  }
+  if(typeof zombieShow!=='undefined' && ps===zombieShow) return ZOMBIE_SONG_MS-zombieSongMs();
+  return 999999;
+}
+var DUEL_FINALE_MS=4200; // o ÚLTIMO GOLPE + a comemoração do vencedor
+function mkDuelFighter(cx, floorY){
+  return { x:cx, homeX:cx, y:floorY, vy:0, kb:0, hp:100, ko:false, celebrateT:0,
     atkT:500+Math.random()*600, lunge:0, hurtT:0, punchT:0, webT:0, tongueT:0 };
 }
 function updateShowDuel(ps,dt){
@@ -18125,16 +18156,80 @@ function updateShowDuel(ps,dt){
   if(!pair){ ps.duel=null; return; }
   if(!ps.duel || ps.duel.a!==pair[0] || ps.duel.b!==pair[1]){
     var ka=ps.dancers[pair[0]].kind, kb=ps.dancers[pair[1]].kind;
-    ps.duel={ a:pair[0], b:pair[1], ka:ka, kb:kb, t:0, fx:[], projs:[],
-      fa:mkDuelFighter(W/2-80), fb:mkDuelFighter(W/2+80) };
+    var platY0=duelPlatformY(ps), off0=duelOffsetX();
+    ps.duel={ a:pair[0], b:pair[1], ka:ka, kb:kb, t:0, fx:[], projs:[], finale:null,
+      fa:mkDuelFighter(W/2-off0, platY0), fb:mkDuelFighter(W/2+off0, platY0) };
     if(ps.pottyTurn) ps.pottyTurn=null; // a briga cancela o rodízio do potinho!
     var leftKind=(ka==='naruto'||ka==='sasuke')? 'naruto' : 'venom';
-    floater(W/2-70, GROUND-150, '⚔️ '+FIGHT_INFO[leftKind].name+' VS '+FIGHT_INFO[FIGHT_INFO[leftKind].foe].name+'!', '#ffd23e');
-    burst(W/2, GROUND-52, ['#ffd23e','#ffffff','#ff5252','#57c8ff'], 22, 3.4);
+    floater(W/2-70, platY0-140, '⚔️ '+FIGHT_INFO[leftKind].name+' VS '+FIGHT_INFO[FIGHT_INFO[leftKind].foe].name+'!', '#ffd23e');
+    burst(W/2, platY0-52, ['#ffd23e','#ffffff','#ff5252','#57c8ff'], 22, 3.4);
     sFightVoice(leftKind==='venom'? 'vsVenom' : 'vs'); // o narrador anuncia a briga!
   }
   var du=ps.duel, f=dt/16.7; if(f<=0) f=1; if(f>2.4) f=2.4;
   du.t+=dt;
+  var platY=duelPlatformY(ps), offX=duelOffsetX();
+  du.fa.homeX=W/2-offX; du.fb.homeX=W/2+offX; // centralizados na plataforma do meio!
+  // 🏆 FINAL DA MÚSICA: faltando DUEL_FINALE_MS pra acabar, começa
+  // o ÚLTIMO GOLPE — o vencedor é sorteado 50/50, metade pra cada!
+  if(!du.finale && du.t>500 && duelSongRemaining(ps)<=DUEL_FINALE_MS){
+    var winnerIsA=Math.random()<0.5; // 50% / 50% — moeda no ar!
+    du.finale={ t:0, winnerIsA:winnerIsA, impacted:false, done:false,
+      winnerKind: winnerIsA? du.ka : du.kb };
+    du.projs=[]; // os projéteis somem: agora é o golpe final!
+    floater(W/2-62, platY-148, 'ÚLTIMO GOLPE! ⚔️', '#ffd23e');
+    beep(880,.16,'square',.06,220);
+  }
+  if(du.finale){
+    var fin=du.finale; fin.t+=dt;
+    var winF=fin.winnerIsA? du.fa : du.fb, loseF=fin.winnerIsA? du.fb : du.fa;
+    var wFace=loseF.x>=winF.x?1:-1;
+    for(var ffi=0;ffi<2;ffi++){
+      var ff2=ffi===0? du.fa : du.fb;
+      if(ff2.hurtT>0) ff2.hurtT-=dt;
+      if(ff2.punchT>0) ff2.punchT-=dt;
+      if(ff2.webT>0) ff2.webT-=dt;
+      if(ff2.tongueT>0) ff2.tongueT-=dt;
+      ff2.lunge*=Math.pow(0.86,f); ff2.kb*=Math.pow(0.88,f);
+      ff2.x += (ff2.homeX+ff2.kb-ff2.x)*Math.min(1,0.08*f);
+      ff2.vy+=0.55*f; ff2.y+=ff2.vy*f;
+      if(ff2.y>=platY){ ff2.y=platY; ff2.vy=0; }
+    }
+    if(fin.t<650){ // o vencedor se prepara… e AVANÇA pro golpe final!
+      winF.lunge=wFace*Math.min(52, fin.t*0.09);
+      winF.punchT=200;
+    } else if(!fin.impacted){ // 💥 O ÚLTIMO GOLPE ACERTOU!
+      fin.impacted=true;
+      loseF.hp=0; loseF.ko=true; loseF.hurtT=600; loseF.webT=0;
+      loseF.kb=wFace*34; loseF.vy=-6.5; // voa pra trás e cai deitado!
+      winF.lunge=wFace*58; winF.punchT=420;
+      burst(loseF.x, loseF.y-52, ['#ffd23e','#ffffff','#ff5252','#57c8ff'], 30, 4);
+      for(var si=0;si<12;si++){ var sa=Math.random()*6.28, ssp=1+Math.random()*2.8;
+        du.fx.push({kind:'star',x:loseF.x,y:loseF.y-52,vx:Math.cos(sa)*ssp,vy:Math.sin(sa)*ssp-1.4,t:0,life:520+Math.random()*260,c:['#ffd23e','#ffffff','#ff8a3d'][si%3]}); }
+      floater(W/2-78, platY-152, '🏆 '+FIGHT_INFO[fin.winnerKind].name+' VENCEU!', '#ffd23e');
+      launchConfetti(); // CONFETE PRO VENCEDOR! 🎉
+      sSmash(); beep(660,.14,'triangle',.07,0);
+      setTimeout(function(){ beep(880,.14,'triangle',.07,0); },140);
+      setTimeout(function(){ beep(1320,.22,'triangle',.08,0); },300);
+    } else { // o vencedor COMEMORA pulando de coroa; o outro fica deitado, tontinho!
+      winF.celebrateT+=dt;
+      if(winF.y>=platY-2 && winF.celebrateT>360){ winF.celebrateT=0; winF.vy=-8.6; winF.punchT=300; }
+      if(Math.random()<0.14) burst(winF.x+(Math.random()-0.5)*56, platY-86-Math.random()*30, ['#ffd23e','#ffffff','#ff5a8a','#57c8ff'], 5, 2);
+    }
+    for(var fei=du.fx.length-1;fei>=0;fei--){
+      var fe=du.fx[fei]; fe.t+=dt;
+      if(fe.kind==='star'){ fe.x+=fe.vx*f; fe.y+=fe.vy*f; fe.vy+=0.14*f; }
+      if(fe.t>fe.life) du.fx.splice(fei,1);
+    }
+    var fda=ps.dancers[du.a], fdb=ps.dancers[du.b], fsc=duelScale(ps);
+    fda.drawX=du.fa.x-18; fda.drawFeet=du.fa.y; fda.drawScale=fsc;
+    fdb.drawX=du.fb.x-18; fdb.drawFeet=du.fb.y; fdb.drawScale=fsc;
+    if(fin.t>=DUEL_FINALE_MS && !fin.done){ // comemoração feita: todo mundo sai andando
+      fin.done=true;
+      if(typeof rockShow!=='undefined' && ps===rockShow) stopRockShow();
+      else if(typeof zombieShow!=='undefined' && ps===zombieShow) beginZombieLeave(false);
+    }
+    return;
+  }
   var fighters=[du.fa,du.fb], kinds=[du.ka,du.kb];
   for(var fi=0;fi<2;fi++){
     var me=fighters[fi], foe=fighters[1-fi], kind=kinds[fi];
@@ -18146,7 +18241,7 @@ function updateShowDuel(ps,dt){
     me.kb*=Math.pow(0.88,f);
     me.x += (me.homeX+me.kb-me.x)*Math.min(1,0.08*f);
     me.vy+=0.55*f; me.y+=me.vy*f;
-    if(me.y>=GROUND){ me.y=GROUND; me.vy=0; }
+    if(me.y>=platY){ me.y=platY; me.vy=0; } // pousa NA PLATAFORMA DO MEIO!
     me.atkT-=dt;
     if(me.atkT<=0 && me.webT<=0){
       me.atkT=620+Math.random()*760; // porradinha sem parar, mas de desenho!
@@ -18158,7 +18253,7 @@ function updateShowDuel(ps,dt){
         duelHit(ps,foe,dmg,face,roll<0.3?'👊':'🦵');
         beep(roll<0.3?300:220,.08,'square',.04,180);
       } else if(roll<0.66){ // pulo chutando!
-        if(me.y>=GROUND-2) me.vy=-9.5;
+        if(me.y>=platY-2) me.vy=-9.5;
         duelHit(ps,foe,8,face,'🦵');
       } else { // o PODER do personagem!
         duelPower(ps,me,foe,kind,face);
@@ -18174,7 +18269,7 @@ function updateShowDuel(ps,dt){
       if(pr.kind==='web') tgt.webT=950; // preso na teia um pouquinho!
       du.projs.splice(pi,1); continue;
     }
-    if(pr.x<-40||pr.x>W+40||pr.y>GROUND+12) du.projs.splice(pi,1);
+    if(pr.x<-40||pr.x>W+40||pr.y>platY+16) du.projs.splice(pi,1);
   }
   for(var ei=du.fx.length-1;ei>=0;ei--){
     var e=du.fx[ei]; e.t+=dt;
@@ -18182,9 +18277,9 @@ function updateShowDuel(ps,dt){
     if(e.t>e.life) du.fx.splice(ei,1);
   }
   // o lugar na tela fica guardado pro toque (dá pra explodir um deles e acabar a briga!)
-  var da=ps.dancers[du.a], db=ps.dancers[du.b];
-  da.drawX=du.fa.x-18; da.drawFeet=du.fa.y; da.drawScale=1.5;
-  db.drawX=du.fb.x-18; db.drawFeet=du.fb.y; db.drawScale=1.5;
+  var da=ps.dancers[du.a], db=ps.dancers[du.b], dsc=duelScale(ps);
+  da.drawX=du.fa.x-18; da.drawFeet=du.fa.y; da.drawScale=dsc;
+  db.drawX=du.fb.x-18; db.drawFeet=du.fb.y; db.drawScale=dsc;
 }
 function duelHit(ps,foe,dmg,face,emoji){
   var du=ps.duel; if(!du) return;
@@ -18239,7 +18334,7 @@ function duelPower(ps,me,foe,kind,face){
       du.projs.push({kind:'web',target:target,x:me.x+face*26,y:me.y-54,vx:face*7,vy:0,dmg:8,emoji:'🕸️'});
       floater(me.x-22, me.y-118, 'TEIA! 🕸️', '#ffffff');
     } else { // 🕷️ balanço de teia chutando!
-      if(me.y>=GROUND-2) me.vy=-10.5;
+      if(me.y>=duelPlatformY(ps)-2) me.vy=-10.5;
       me.lunge=face*52;
       du.fx.push({kind:'line',x1:me.x+face*14,y1:me.y-60,x2:me.x+face*90,y2:me.y-300,t:0,life:460,c:'rgba(255,255,255,0.9)'});
       floater(me.x-34, me.y-118, 'BALANÇO! 🕷️', '#ff8a80');
@@ -18249,21 +18344,29 @@ function duelPower(ps,me,foe,kind,face){
   }
 }
 function drawDuelFighter(ps,idx,kind,ftr,face,isZombie){
-  var sc=1.5, cx=Math.round(ftr.x+ftr.lunge), feet=Math.round(ftr.y);
-  ctx.fillStyle='rgba(0,0,0,0.24)';
-  ctx.fillRect(Math.round(cx-22*sc), GROUND+4, Math.round(44*sc), 4); // sombra no chão do palco
+  var sc=duelScale(ps), cx=Math.round(ftr.x+ftr.lunge), feet=Math.round(ftr.y);
+  var platY=duelPlatformY(ps);
+  var du=ps.duel, isWinner=!!(du && du.finale && du.finale.impacted &&
+    ((du.finale.winnerIsA && ftr===du.fa) || (!du.finale.winnerIsA && ftr===du.fb)));
+  ctx.fillStyle='rgba(0,0,0,0.28)';
+  ctx.fillRect(Math.round(cx-22*sc), platY+4, Math.round(44*sc), 4); // sombra NA PLATAFORMA DO MEIO
   if(isZombie){
     // no Thriller eles brigam de ZUMBI mesmo (sprite assado do show)!
-    drawZombieSpriteCached(idx, cx, feet, face, sc, ftr.hurtT>0? Math.sin(t*0.9)*0.08 : 0.06, 1, Math.floor(t/6)%2===1);
+    // perdeu no final? cai DEITADO de costas, tontinho!
+    drawZombieSpriteCached(idx, cx, feet, face, sc,
+      ftr.ko? -face*1.32 : (ftr.hurtT>0? Math.sin(t*0.9)*0.08 : 0.06),
+      1, Math.floor(t/6)%2===1);
   } else {
     ctx.save();
-    ctx.translate(cx,feet); ctx.scale(face*sc,sc); ctx.translate(-cx,-feet);
+    ctx.translate(cx,feet);
+    if(ftr.ko) ctx.rotate(-face*1.32); // CAIU DEITADO! (o golpe final derrubou ele)
+    ctx.scale(face*sc,sc); ctx.translate(-cx,-feet);
     if(ftr.hurtT>0 && Math.floor(t/3)%2===0) ctx.globalAlpha=0.72;
     var punch=ftr.punchT>0;
-    if(kind==='naruto') drawLiamSprite(ctx,cx-18,feet,{naruto:true,punch:punch,moving:true,air:feet<GROUND-3,runFrame:Math.floor(t/6)%2,t:t});
-    else if(kind==='sasuke') drawSasukeLiam(ctx,cx-20,feet,{t:t,punch:punch,moving:true,air:feet<GROUND-3,eye:Math.floor(t/70)%2===0});
-    else if(kind==='venom') drawVenomLiam(ctx,cx-17,feet,{t:t,punch:punch,moving:true,air:false,scale:0.92,bite:punch,eat:ftr.tongueT>0});
-    else drawLiamSprite(ctx,cx-18,feet,{spider:true,punch:punch,moving:true,air:feet<GROUND-3,runFrame:Math.floor(t/6)%2,t:t});
+    if(kind==='naruto') drawLiamSprite(ctx,cx-18,feet,{naruto:true,punch:punch,moving:!ftr.ko,air:feet<platY-3,runFrame:Math.floor(t/6)%2,t:t});
+    else if(kind==='sasuke') drawSasukeLiam(ctx,cx-20,feet,{t:t,punch:punch,moving:!ftr.ko,air:feet<platY-3,eye:Math.floor(t/70)%2===0});
+    else if(kind==='venom') drawVenomLiam(ctx,cx-17,feet,{t:t,punch:punch,moving:!ftr.ko,air:false,scale:0.92,bite:punch,eat:ftr.tongueT>0});
+    else drawLiamSprite(ctx,cx-18,feet,{spider:true,punch:punch,moving:!ftr.ko,air:feet<platY-3,runFrame:Math.floor(t/6)%2,t:t});
     drawRockAccessories(idx, cx-18, feet); // visual rock continua na briga! 🤘
     ctx.restore();
   }
@@ -18272,23 +18375,45 @@ function drawDuelFighter(ps,idx,kind,ftr,face,isZombie){
     ctx.strokeStyle='rgba(255,255,255,0.9)'; ctx.lineWidth=2.4; ctx.lineCap='round';
     for(var wi=0;wi<4;wi++){ ctx.beginPath(); ctx.ellipse(cx,feet-44,30-wi*3,42-wi*4,0.5-wi*0.3,0,7); ctx.stroke(); }
   }
-  // barrinha de vida + nome (enche de novo — ninguém morre!)
-  var bw=68, bh=7, bx=cx-bw/2, by=feet-122;
+  // 😵 perdeu: estrelinhas girando na cabeça do caído!
+  if(ftr.ko){
+    for(var dsi=0;dsi<3;dsi++){
+      var dang=t*0.16+dsi*2.09;
+      drawFightStar(cx-face*Math.round(36*sc)+Math.cos(dang)*13, feet-16+Math.sin(dang)*5, 4.5, '#ffd23e');
+    }
+  }
+  // barrinha de vida + nome (enche de novo durante a briga — só o golpe final zera!)
+  var bw=68, bh=7, bx=cx-bw/2, by=feet-Math.round(78*sc)-12;
   ctx.fillStyle='rgba(10,16,40,0.85)'; ctx.fillRect(bx-2,by-2,bw+4,bh+4);
   ctx.fillStyle='#3a0d0d'; ctx.fillRect(bx,by,bw,bh);
   ctx.fillStyle=ftr.hp>30? FIGHT_INFO[kind].color : '#ff5252';
   ctx.fillRect(bx,by,bw*Math.max(0,ftr.hp)/100,bh);
   ctx.font='8px "Press Start 2P", monospace'; ctx.textAlign='center';
   ctx.fillStyle='#fff'; ctx.shadowColor='#000'; ctx.shadowOffsetX=1; ctx.shadowOffsetY=1;
-  ctx.fillText(FIGHT_INFO[kind].name, cx, by-6);
+  ctx.fillText((isWinner? '👑 ':'')+FIGHT_INFO[kind].name, cx, by-6);
   ctx.shadowOffsetX=0; ctx.shadowOffsetY=0; ctx.textAlign='left';
 }
 function drawShowDuel(ps,isZombie){
   var du=ps.duel; if(!du || ps.phase!=='show') return;
   if(ps.dancers[du.a].exploded || ps.dancers[du.b].exploded) return;
+  var platY=duelPlatformY(ps), sc=duelScale(ps);
+  // 🔦 HOLOFOTE na plataforma do meio: a briga é a estrela agora!
+  ctx.fillStyle='rgba(255,210,62,0.13)';
+  ctx.beginPath();
+  ctx.moveTo(W/2-26, 0); ctx.lineTo(W/2+26, 0);
+  ctx.lineTo(W/2+190, platY+8); ctx.lineTo(W/2-190, platY+8);
+  ctx.closePath(); ctx.fill();
+  // 🏟️ O TABLADO DO MEIO, centralizado: prancha dourada com
+  // suportes, bem no meio da tela — é AQUI que eles brigam!
+  var pw=Math.min(W-20, Math.max(250, duelOffsetX()*2+170)), px0=Math.round(W/2-pw/2);
+  px(px0-4, platY+3, pw+8, 4, '#ffd23e'); // borda dourada brilhando!
+  px(px0, platY+7, pw, 7, isZombie? '#4a5d23' : '#3a2a4a');
+  px(px0, platY+7, pw, 2, isZombie? '#688a3a' : '#57355c');
+  px(px0, platY+12, pw, 2, '#17101f');
+  for(var sup=0;sup<5;sup++){ var supX=px0+14+sup*Math.round((pw-28)/4); px(supX, platY+14, 6, 26, '#241428'); px(supX, platY+14, 2, 26, '#3a2a4a'); }
   // ⚔️ no meio dos dois!
   ctx.font='24px serif'; ctx.textAlign='center';
-  ctx.fillText('⚔️', W/2, GROUND-128+Math.sin(t*0.14)*4);
+  ctx.fillText('⚔️', W/2, platY-Math.round(96*sc)+Math.sin(t*0.14)*4);
   ctx.textAlign='left';
   drawDuelFighter(ps,du.a,du.ka,du.fa,du.fb.x>=du.fa.x?1:-1,isZombie);
   drawDuelFighter(ps,du.b,du.kb,du.fb,du.fa.x>=du.fb.x?1:-1,isZombie);
@@ -18312,6 +18437,20 @@ function drawShowDuel(ps,isZombie){
       ctx.beginPath(); ctx.moveTo(e.x1,e.y1); ctx.lineTo(e.x2,e.y2); ctx.stroke(); ctx.globalAlpha=1; }
     else drawFightStar(e.x,e.y,5*k+1.5,e.c);
   }
+  // 🏆 A FAIXA DO VENCEDOR, grandona no meio da tela!
+  if(du.finale && du.finale.impacted){
+    var banner='🏆 '+FIGHT_INFO[du.finale.winnerKind].name+' VENCEU!';
+    var bfs=Math.max(11, Math.min(19, Math.floor(W/25)));
+    ctx.font=bfs+'px "Press Start 2P", monospace'; ctx.textAlign='center';
+    var btw=ctx.measureText(banner).width;
+    var bxx=W/2-btw/2-14, byy=Math.max(34, platY-Math.round(150*sc));
+    ctx.fillStyle='rgba(10,16,40,0.88)';
+    ctx.beginPath(); ctx.roundRect(bxx, byy-bfs-8, btw+28, bfs+22, 9); ctx.fill();
+    ctx.strokeStyle='#ffd23e'; ctx.lineWidth=2.4; ctx.stroke();
+    ctx.fillStyle='#ffd23e'; ctx.shadowColor='#000'; ctx.shadowOffsetX=2; ctx.shadowOffsetY=2;
+    ctx.fillText(banner, W/2, byy+2);
+    ctx.shadowOffsetX=0; ctx.shadowOffsetY=0; ctx.textAlign='left';
+  }
 }
 // gancho de verificação (probe) da briga dos shows
 window.__liamShowDuel={ state:function(){ return (typeof rockShow!=='undefined'&&rockShow&&rockShow.duel)||(typeof zombieShow!=='undefined'&&zombieShow&&zombieShow.duel)||null; },
@@ -18321,6 +18460,15 @@ window.__liamShowDuel={ state:function(){ return (typeof rockShow!=='undefined'&
     for(var i=0;i<ps.dancers.length;i++){ var d=ps.dancers[i];
       if(d.kind!==ka && d.kind!==kb && !d.exploded){ d.enterK=1; d.exploded=true; } }
     if(ps.pottyTurn) ps.pottyTurn=null;
+    return 'ok';
+  },
+  platformY:function(){ var ps=(typeof rockShow!=='undefined'&&rockShow)? rockShow : ((typeof zombieShow!=='undefined'&&zombieShow)? zombieShow : null);
+    return ps? duelPlatformY(ps) : null; },
+  forceFinale:function(){ var ps=(typeof rockShow!=='undefined'&&rockShow)? rockShow : ((typeof zombieShow!=='undefined'&&zombieShow)? zombieShow : null);
+    if(!ps || !ps.duel) return 'no-duel';
+    if(ps===rockShow && typeof rockAudio!=='undefined' && rockAudio){ try{ rockAudio.currentTime=Math.max(0,ROCK_SONG_MS/1000-3.6); }catch(e){} ps.t=ROCK_SONG_MS-3600; }
+    if(ps===zombieShow && typeof zombieAudio!=='undefined' && zombieAudio){ try{ zombieAudio.currentTime=Math.max(0,ZOMBIE_SONG_MS/1000-3.6); }catch(e){} ps.t=ZOMBIE_SONG_MS-3600; }
+    ps.duel.t=Math.max(ps.duel.t,600);
     return 'ok';
   } };
 
@@ -23520,6 +23668,11 @@ function render(){
   // SHOW DE ROCK: LIAM'S DRUM KIT in front of him (sticks flying!),
   // DINA THE ROCKER headbanging beside him, notes rising!
   if(rockShow){ drawRockDrums(); drawRockDina(); drawRockNotes(); }
+  // ⚔️ A BRIGA DA PLATAFORMA DO MEIO vai NA FRENTE DE TODO MUNDO
+  // (correção do Mike): nada de ficar atrás do Liam na bateria,
+  // da Dina ou do coro — bem no meio da tela, bem visível!
+  if(zombieShow) drawShowDuel(zombieShow,true);
+  if(rockShow) drawShowDuel(rockShow,false);
   if(facePoopFly) drawFacePoopFly(); // the cocô sailing through the air toward Tio Mike's face!
   // …and the poop house's FRONT (walls, open door, swirl roof) goes
   // OVER him — see-through while he is inside that house.
